@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="MotherBoard logo mark">
+<!-- MotherBoard logo, Concept A Circuit Heart Home, clean vector rebuild.
+     Icon only, on Warm White.
+     Parts: gold gradient house frame with chimney, sage interior panel, cream pinstripe, mirrored cream circuit traces with identical ring nodes, glowing outline heart.
+     Geometry is symmetric about the vertical axis except the chimney;
+     all circuit nodes are identical open rings. -->
+
+  <defs>
+    <linearGradient id="goldGrad" gradientUnits="userSpaceOnUse" x1="120" y1="60" x2="480" y2="540">
+      <stop offset="0" stop-color="#F0D48C"/>
+      <stop offset="0.45" stop-color="#C5A46D"/>
+      <stop offset="1" stop-color="#8F6D32"/>
+    </linearGradient>
+    <linearGradient id="sageGrad" gradientUnits="userSpaceOnUse" x1="300" y1="104" x2="300" y2="508">
+      <stop offset="0" stop-color="#98B08C"/>
+      <stop offset="1" stop-color="#7D9B76"/>
+    </linearGradient>
+    <filter id="blurFrame" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="blurHeart" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="#FDFBF7"/>
+
+  <g id="mb-icon">
+    <!-- soft outer glow behind the frame -->
+    <g filter="url(#blurFrame)" opacity="0.14"><path d="M64 312 L300 88 L428 210" fill="none" stroke="#E9B949" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" /><path d="M464 244 L536 312" fill="none" stroke="#E9B949" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" /><path d="M409 134 H483 V146 H478 V276 L414 215 V146 H409 Z" fill="#E9B949"/><path d="M110 282 V492 Q110 520 138 520 H462 Q490 520 490 492 V282" fill="none" stroke="#E9B949" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <!-- sage interior -->
+    <path d="M300 104 L482 278 V508 H118 V278 Z" fill="url(#sageGrad)"/>
+    <path d="M300 136 L458 298 V492 H142 V298 Z" fill="none" stroke="#F7EFDC" stroke-width="2.5" opacity="0.55"/>
+    <!-- circuit traces: left half, mirrored copy, center runs -->
+    <g id="traces-left"><path d="M244 280 L217 255" fill="none" stroke="#F7EFDC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 338 H181" fill="none" stroke="#F7EFDC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 392 L216 424 H197" fill="none" stroke="#F7EFDC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="208" cy="246" r="13" fill="none" stroke="#F7EFDC" stroke-width="6"/><circle cx="168" cy="338" r="13" fill="none" stroke="#F7EFDC" stroke-width="6"/><circle cx="184" cy="424" r="13" fill="none" stroke="#F7EFDC" stroke-width="6"/></g>
+    <use href="#traces-left" transform="matrix(-1 0 0 1 600 0)"/>
+    <path d="M300 290 V195" fill="none" stroke="#F7EFDC" stroke-width="7" stroke-linecap="round"/><path d="M300 440 V461" fill="none" stroke="#F7EFDC" stroke-width="7" stroke-linecap="round"/><circle cx="300" cy="182" r="13" fill="none" stroke="#F7EFDC" stroke-width="6"/><circle cx="300" cy="474" r="13" fill="none" stroke="#F7EFDC" stroke-width="6"/>
+    <!-- heart: tight neon edge, narrow blurred halo, gold rim, cream core; interior left clean -->
+    <path d="M300 445 C262 402 216 368 216 326 C216 293 241 273 268 273 C285 273 297 284 300 298 C303 284 315 273 332 273 C359 273 384 293 384 326 C384 368 338 402 300 445 Z" fill="none" stroke="#E9B949" stroke-width="16" opacity="0.35" filter="url(#blurHeart)"/>
+    <path d="M300 445 C262 402 216 368 216 326 C216 293 241 273 268 273 C285 273 297 284 300 298 C303 284 315 273 332 273 C359 273 384 293 384 326 C384 368 338 402 300 445 Z" fill="none" stroke="#D9A83F" stroke-width="13" opacity="0.9"/>
+    <path d="M300 445 C262 402 216 368 216 326 C216 293 241 273 268 273 C285 273 297 284 300 298 C303 284 315 273 332 273 C359 273 384 293 384 326 C384 368 338 402 300 445 Z" fill="none" stroke="#F9EFD2" stroke-width="8"/>
+    <!-- gold frame on top, one even stroke; solid chimney first, roof slopes painted over its base -->
+    <path d="M409 134 H483 V146 H478 V276 L414 215 V146 H409 Z" fill="url(#goldGrad)"/><rect x="437" y="149" width="18" height="25" rx="9" fill="#7A5A28" opacity="0.32"/><path d="M64 312 L300 88 L428 210" fill="none" stroke="url(#goldGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" /><path d="M464 244 L536 312" fill="none" stroke="url(#goldGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" /><path d="M110 282 V492 Q110 520 138 520 H462 Q490 520 490 492 V282" fill="none" stroke="url(#goldGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

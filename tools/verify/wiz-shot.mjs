@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--no-sandbox'], userDataDir: '/tmp/wiz-profile' });
+const p = await b.newPage();
+await p.setViewport({ width: 834, height: 1112 });
+await p.goto('https://mothering.app/app/?v=p13', { waitUntil: 'networkidle2', timeout: 60000 });
+await new Promise(r => setTimeout(r, 3000));
+await p.screenshot({ path: '/tmp/wiz-step0.png' });
+const t = await p.evaluate(() => document.body.innerText.slice(0, 320));
+console.log(t.replace(/\n/g, ' | '));
+await b.close();

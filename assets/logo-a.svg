@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="MotherBoard logo: a house with a heart lit like a circuit">
+  <!-- Concept A: Circuit Heart Home, V1 tidied (logo of record, refined Dec 5, 2026).
+       All four circuit nodes sit inside the house; symmetric traces; larger heart. -->
+  <path d="M22 52 L60 18 L98 52" fill="none" stroke="#7D9B76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 46 V100 H88 V46" fill="none" stroke="#7D9B76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#C5A46D" stroke-width="3.4" fill="none" stroke-linecap="round">
+    <path d="M60 47 V38"/>
+    <path d="M46 62 H41"/>
+    <path d="M74 62 H79"/>
+    <path d="M60 79 V86"/>
+  </g>
+  <g fill="#C5A46D">
+    <circle cx="60" cy="34" r="3.8"/>
+    <circle cx="37" cy="62" r="3.8"/>
+    <circle cx="83" cy="62" r="3.8"/>
+    <circle cx="60" cy="90" r="3.8"/>
+  </g>
+  <path d="M60 80 C45 67 40 57 44.5 49.5 C48 44 56 44.5 60 52 C64 44.5 72 44 75.5 49.5 C80 57 75 67 60 80 Z" fill="#C5A46D"/>
+</svg>

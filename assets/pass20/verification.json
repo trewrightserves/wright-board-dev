@@ -1,0 +1,328 @@
+{
+  "baseline": "e51d3cf",
+  "frontDoor": [
+    {
+      "device": "dark",
+      "width": 834,
+      "height": 1112,
+      "surface": "landing",
+      "light": true
+    },
+    {
+      "device": "dark",
+      "width": 834,
+      "height": 1112,
+      "surface": "start",
+      "light": true
+    },
+    {
+      "device": "dark",
+      "width": 834,
+      "height": 1112,
+      "surface": "help",
+      "light": true
+    },
+    {
+      "device": "dark",
+      "width": 834,
+      "height": 1112,
+      "surface": "wizard welcome, step 1, completed household, first board reload",
+      "light": true,
+      "trial": "trial",
+      "persisted": "light",
+      "firstFrameLight": true
+    },
+    {
+      "device": "light",
+      "width": 834,
+      "height": 1112,
+      "surface": "landing",
+      "light": true
+    },
+    {
+      "device": "light",
+      "width": 834,
+      "height": 1112,
+      "surface": "start",
+      "light": true
+    },
+    {
+      "device": "light",
+      "width": 834,
+      "height": 1112,
+      "surface": "help",
+      "light": true
+    },
+    {
+      "device": "light",
+      "width": 834,
+      "height": 1112,
+      "surface": "wizard welcome, step 1, completed household, first board reload",
+      "light": true,
+      "trial": "trial",
+      "persisted": "light",
+      "firstFrameLight": true
+    },
+    {
+      "device": "dark",
+      "width": 1180,
+      "height": 820,
+      "surface": "landing",
+      "light": true
+    },
+    {
+      "device": "dark",
+      "width": 1180,
+      "height": 820,
+      "surface": "start",
+      "light": true
+    },
+    {
+      "device": "dark",
+      "width": 1180,
+      "height": 820,
+      "surface": "help",
+      "light": true
+    },
+    {
+      "device": "dark",
+      "width": 1180,
+      "height": 820,
+      "surface": "wizard welcome, step 1, completed household, first board reload",
+      "light": true,
+      "trial": "trial",
+      "persisted": "light",
+      "firstFrameLight": true
+    },
+    {
+      "device": "light",
+      "width": 1180,
+      "height": 820,
+      "surface": "landing",
+      "light": true
+    },
+    {
+      "device": "light",
+      "width": 1180,
+      "height": 820,
+      "surface": "start",
+      "light": true
+    },
+    {
+      "device": "light",
+      "width": 1180,
+      "height": 820,
+      "surface": "help",
+      "light": true
+    },
+    {
+      "device": "light",
+      "width": 1180,
+      "height": 820,
+      "surface": "wizard welcome, step 1, completed household, first board reload",
+      "light": true,
+      "trial": "trial",
+      "persisted": "light",
+      "firstFrameLight": true
+    }
+  ],
+  "settings": [
+    {
+      "width": 834,
+      "height": 1112,
+      "choice": "dark",
+      "resolved": "dark",
+      "reloaded": true,
+      "firstFrameCorrect": true,
+      "deviceChangeCorrect": true
+    },
+    {
+      "width": 834,
+      "height": 1112,
+      "choice": "device",
+      "resolved": "dark",
+      "reloaded": true,
+      "firstFrameCorrect": true,
+      "deviceChangeCorrect": true
+    },
+    {
+      "width": 834,
+      "height": 1112,
+      "choice": "light",
+      "resolved": "light",
+      "reloaded": true,
+      "firstFrameCorrect": true,
+      "deviceChangeCorrect": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "choice": "dark",
+      "resolved": "dark",
+      "reloaded": true,
+      "firstFrameCorrect": true,
+      "deviceChangeCorrect": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "choice": "device",
+      "resolved": "dark",
+      "reloaded": true,
+      "firstFrameCorrect": true,
+      "deviceChangeCorrect": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "choice": "light",
+      "resolved": "light",
+      "reloaded": true,
+      "firstFrameCorrect": true,
+      "deviceChangeCorrect": true
+    }
+  ],
+  "palettePairs": [
+    {
+      "width": 834,
+      "height": 1112,
+      "palette": "light",
+      "pngBytesIdentical": true,
+      "allCSSDeclarationsIdentical": true
+    },
+    {
+      "width": 834,
+      "height": 1112,
+      "palette": "dark",
+      "pngBytesIdentical": true,
+      "allCSSDeclarationsIdentical": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "palette": "light",
+      "pngBytesIdentical": true,
+      "allCSSDeclarationsIdentical": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "palette": "dark",
+      "pngBytesIdentical": true,
+      "allCSSDeclarationsIdentical": true
+    }
+  ],
+  "boot": [
+    {
+      "name": "unset",
+      "device": "dark",
+      "resolved": "light",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    },
+    {
+      "name": "legacy",
+      "device": "dark",
+      "resolved": "light",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    },
+    {
+      "name": "invalid",
+      "device": "dark",
+      "resolved": "light",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    },
+    {
+      "name": "malformed",
+      "device": "dark",
+      "resolved": "light",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    },
+    {
+      "name": "denied",
+      "device": "dark",
+      "resolved": "light",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    },
+    {
+      "name": "dark",
+      "device": "light",
+      "resolved": "dark",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    },
+    {
+      "name": "device-dark",
+      "device": "dark",
+      "resolved": "dark",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    },
+    {
+      "name": "device-light",
+      "device": "light",
+      "resolved": "light",
+      "mainScriptDisabled": true,
+      "firstFrameCorrect": true
+    }
+  ],
+  "sync": [
+    {
+      "width": 834,
+      "height": 1112,
+      "choice": "dark",
+      "secondProfileResolved": "dark",
+      "reloaded": true
+    },
+    {
+      "width": 834,
+      "height": 1112,
+      "choice": "device",
+      "secondProfileResolved": "dark",
+      "reloaded": true
+    },
+    {
+      "width": 834,
+      "height": 1112,
+      "choice": "light",
+      "secondProfileResolved": "light",
+      "reloaded": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "choice": "dark",
+      "secondProfileResolved": "dark",
+      "reloaded": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "choice": "device",
+      "secondProfileResolved": "dark",
+      "reloaded": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "choice": "light",
+      "secondProfileResolved": "light",
+      "reloaded": true
+    }
+  ],
+  "pageErrors": [],
+  "transport": "Isolated in-memory versioned API; all non-local requests intercepted.",
+  "source": {
+    "landingBytesIdentical": true,
+    "seedASTIdentical": true,
+    "statementsOutsideReviewedThemeFunctionsIdentical": true,
+    "convertedDarkMediaBlocks": 6,
+    "publicLightPNGBytesIdentical": true
+  },
+  "gets": 26,
+  "puts": 12
+}

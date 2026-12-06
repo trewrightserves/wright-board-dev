@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--no-sandbox'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 900 });
+await page.goto('http://127.0.0.1:8899/', { waitUntil: 'networkidle2', timeout: 60000 });
+await new Promise(r => setTimeout(r, 800));
+const el = await page.$('#buildsPanel');
+await el.scrollIntoView();
+await new Promise(r => setTimeout(r, 400));
+await el.screenshot({ path: '/tmp/arena-builds-panel.png' });
+await browser.close();
+console.log('SHOT_OK');

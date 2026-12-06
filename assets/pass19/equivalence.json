@@ -1,0 +1,44 @@
+{
+  "class2ExpandedASTIdentical": true,
+  "nonScriptBytesIdentical": true,
+  "constants": {
+    "PIN_RETRY_WAIT_MS": 30000,
+    "MS_PER_DAY": 86400000,
+    "SYNC_REQUEST_TIMEOUT_MS": 45000,
+    "SYNC_POLL_TIMEOUT_MS": 25000,
+    "DISPLAY_SYNC_POLL_INTERVAL_MS": 15000,
+    "SYNC_POLL_INTERVAL_MS": 60000,
+    "SYNC_SAVE_DEBOUNCE_MS": 2000,
+    "SYNC_INTERACTIVE_TIMEOUT_MS": 60000,
+    "BOARD_VISION_ROTATION_MS": 20000,
+    "FEED_REQUEST_TIMEOUT_MS": 20000,
+    "FEED_REFRESH_THROTTLE_MS": 60000,
+    "MS_PER_MINUTE": 60000,
+    "MESSAGE_SYNC_RETRY_MS": 500,
+    "MESSAGE_TEXT_LIMIT": 140,
+    "URGENT_MESSAGE_RECHIME_MS": 30000,
+    "MESSAGE_DISPLAY_CHECK_MS": 1000,
+    "MESSAGE_NOTE_ROTATION_MS": 10000,
+    "DISPLAY_ROTATION_MS": 6000,
+    "IDLE_DISPLAY_AFTER_MS": 180000,
+    "IDLE_CHECK_INTERVAL_MS": 20000
+  },
+  "viewports": [
+    {
+      "width": 1180,
+      "height": 820,
+      "light": true,
+      "domIdentical": true,
+      "pngBytesIdentical": true,
+      "pageErrors": []
+    },
+    {
+      "width": 834,
+      "height": 1112,
+      "light": true,
+      "domIdentical": true,
+      "pngBytesIdentical": true,
+      "pageErrors": []
+    }
+  ]
+}

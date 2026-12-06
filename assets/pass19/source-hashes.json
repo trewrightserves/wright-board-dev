@@ -1,0 +1,22 @@
+{
+  "app/index.html": {
+    "before": "6f2c7443d67a8a12ff815111268d6af4642eb7a51ee7f37a94605b87723cc7a9",
+    "class1": "b02e263f750000314c27bd6f4e8660b9fa44f47c5ce2ca1b0a846ffa2f6c63ee",
+    "after": "52b4d9aa2b8026cdbbf0abf02d0c66c549ff48de1a0e02b77c49164a5bc7478f"
+  },
+  "index.html": {
+    "before": "0bc3bbdd15989820565d689290077b830e259342189ea30c9c87a0ef1ef1e74d",
+    "class1": "8a2737afe09c97539f29568f2569cdf626854f7c6d1572c62f542f0fcd291922",
+    "after": "8a2737afe09c97539f29568f2569cdf626854f7c6d1572c62f542f0fcd291922"
+  },
+  "start/index.html": {
+    "before": "bf4a80d2f5026772b737201427860c56dc5c25e7c498073d2b260a01e75379bc",
+    "class1": "03724d14ad35209edf10e2b219be7908f622e0777c61fa5f987fa0395f3e9655",
+    "after": "03724d14ad35209edf10e2b219be7908f622e0777c61fa5f987fa0395f3e9655"
+  },
+  "help/index.html": {
+    "before": "ef08f280cac183acceb626a18eb6bb631aff11c6920d13c3b90d7031cdc179b9",
+    "class1": "f485bb62188cf88d7fafe2deb169e507c21f9e9abb27ec9b21c1345432dd2aa6",
+    "after": "f485bb62188cf88d7fafe2deb169e507c21f9e9abb27ec9b21c1345432dd2aa6"
+  }
+}

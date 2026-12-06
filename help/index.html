@@ -1,0 +1,729 @@
+<!-- MotherBoard help and family manual.
+Major parts: page metadata, responsive styles, accessible page content.
+Run: serve the repository root locally and open /help/.
+QA: tools/verify/strip-comments.mjs checks this file against the Pass 18 snapshot.
+Page check: open this route in light and dark mode; links keep their existing destinations.
+--><!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Family Organizer Help and Setup Guide | MotherBoard</title>
+    <!-- Page discovery and sharing. Keep this summary aligned with the public page.
+    Canonical addresses use the same home for every family. Preview artwork never changes page layout.
+    Check: serve this page locally and inspect its source and shared preview fields. -->
+    <meta name="description" content="Learn how to organize your household with MotherBoard. Get help with family setup, calendars, routines, chores, meals, screen sync, and one-time unlocking.">
+    <link rel="canonical" href="https://mothering.app/help/">
+    <meta property="og:title" content="Family Organizer Help and Setup Guide | MotherBoard">
+    <meta property="og:description" content="Learn how to organize your household with MotherBoard. Get help with family setup, calendars, routines, chores, meals, screen sync, and one-time unlocking.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mothering.app/help/">
+    <meta property="og:image" content="https://mothering.app/assets/og-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Family Organizer Help and Setup Guide | MotherBoard">
+    <meta name="twitter:description" content="Learn how to organize your household with MotherBoard. Get help with family setup, calendars, routines, chores, meals, screen sync, and one-time unlocking.">
+    <meta name="twitter:url" content="https://mothering.app/help/">
+    <meta name="twitter:image" content="https://mothering.app/assets/og-card.png">
+    <meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+    <style>/* Styles. Purpose: preserve the page's existing hierarchy on each screen size.
+Flow: base rules, component rules, then responsive and preference overrides.
+Invariants: keep the cascade order, pinned colors, focus cues, and reduced-motion choices.
+Numbers: breakpoints switch layouts before content becomes cramped; SVG coordinates and
+inline sizes preserve the original artwork and card proportions. Zero resets browser spacing.
+Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark route review.
+*/
+      /* Public help stays light on every device; verified in tools/verify/pass20.mjs. */
+      :root {/* These dimensions preserve the established component proportions. */
+        --bg: #FDFBF7;
+        --surface: #ffffff;
+        --surface-2: #e8eddd;
+        --ink: #242923;
+        --ink-soft: #5f6a58;
+        --line: #e7e4d9;
+        --accent: #46583F;
+        --accent-ink: #46583F;
+        --accent-soft: #e8eddd;
+        --gold: #C5A46D;
+        --gold-soft: #FBE8A8;
+        --slot-bg: #ffffff;
+        color-scheme: light;
+      }
+
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: auto; }
+      body {/* Spacing leaves breathing room between neighboring content. Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. */
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {/* Weights distinguish headings and controls from supporting text. Line heights preserve legibility and the established card density. */
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--accent-ink);
+      }
+      a { color: var(--accent-ink); }
+      a:focus-visible {/* These dimensions preserve the established component proportions. Corner radii keep related controls and cards visually consistent. */
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .wrap {/* Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 4rem;
+      }
+
+      /* Header */
+      header.site {/* Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Gaps keep neighboring items distinct without changing their order. */
+        padding: 2.5rem 0 1.75rem;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+      }
+      .brand {/* Gaps keep neighboring items distinct without changing their order. */
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .brand .mark {/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */
+        flex: none;
+        width: 3.25rem;
+        height: 3.25rem;
+      }
+      .mark .house {/* Widths preserve the existing artwork proportions and available reading space. */
+        fill: none;
+        stroke: var(--accent-ink);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .mark .heart { fill: var(--gold); }
+      .mark .node { fill: var(--gold); }
+      .mark .trace {/* Widths preserve the existing artwork proportions and available reading space. */ fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; }
+      .brand h1 {/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. Letter spacing preserves the established wordmark and heading proportions. */
+        font-size: 2.375rem;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      .brand p {/* Spacing leaves breathing room between neighboring content. Type sizes preserve the existing reading hierarchy. */
+        margin: 0.3rem 0 0;
+        font-size: 1.125rem;
+        color: var(--ink-soft);
+      }
+      .brand p.verse {/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */
+        font-size: 0.95rem;
+        font-style: italic;
+        margin-top: 0.35rem;
+      }
+
+      /* Gold circuit traces */
+      .trace {/* Spacing leaves breathing room between neighboring content. */
+        margin-top: 0.85rem;
+      }
+      .trace-svg {/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */
+        display: block;
+        width: 100%;
+        height: 20px;
+      }
+      .trace-svg path {/* Widths preserve the existing artwork proportions and available reading space. Opacity keeps decoration quieter than the family content. */
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.5;
+        opacity: 0.6;
+      }
+      .trace-svg circle {/* Opacity keeps decoration quieter than the family content. */ fill: var(--gold); opacity: 0.8; }
+      .trace-svg circle.node-o {/* Widths preserve the existing artwork proportions and available reading space. */
+        fill: var(--bg);
+        stroke: var(--gold);
+        stroke-width: 1.5;
+      }
+      .trace-foot {/* Spacing leaves breathing room between neighboring content. */ margin: 0 0 0.85rem; }
+      .board-link {/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. Corner radii keep related controls and cards visually consistent. */
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.55rem 1.15rem;
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 999px;
+      }
+
+      .board-link:hover {/* These dimensions preserve the established component proportions. */ filter: brightness(1.07); }
+
+      /* Ask the Helper */
+      section.helper {/* Spacing leaves breathing room between neighboring content. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */
+        position: relative;
+        margin: 2rem 0 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1.5rem 1.5rem 1.75rem;
+      }
+      .hub {/* Offsets align decoration and overlays with their owning surface. Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */
+        position: absolute;
+        top: 0.6rem;
+        right: 0.9rem;
+        width: 8.75rem;
+        height: 5.6rem;
+        pointer-events: none;
+      }
+      .hub path {/* Widths preserve the existing artwork proportions and available reading space. Opacity keeps decoration quieter than the family content. */
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.5;
+        opacity: 0.5;
+      }
+      .hub circle {/* Opacity keeps decoration quieter than the family content. */ fill: var(--gold); opacity: 0.7; }
+      .hub circle.hub-core {/* Opacity keeps decoration quieter than the family content. */ opacity: 0.9; }
+      @media (max-width: 40rem) {
+        .hub { display: none; }
+      }
+      section.helper h2 {/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */
+        font-size: 1.5rem;
+        margin: 0 0 0.35rem;
+      }
+      section.helper p {/* Spacing leaves breathing room between neighboring content. */
+        margin: 0 0 1.1rem;
+        color: var(--ink-soft);
+      }
+      #helper-embed-slot {/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. */
+        border: 2px dashed var(--line);
+        border-radius: 12px;
+        background: var(--slot-bg);
+        min-height: 10rem;
+        padding: 1rem;
+      }
+      #helper-embed-slot > div {/* Widths preserve the existing artwork proportions and available reading space. */
+        width: 100%;
+      }
+
+      /* Layout: TOC + manual */
+      .layout {/* Spacing leaves breathing room between neighboring content. */
+        display: block;
+        margin-top: 2.25rem;
+      }
+
+      /* Mobile TOC: a plain contents card at the top, no script needed */
+      nav.toc-mobile {/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        padding: 0.9rem 0.5rem 0.75rem;
+      }
+      nav.toc-mobile h2 {/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */
+        font-size: 1.05rem;
+        font-family: inherit;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0.6rem;
+        color: var(--ink-soft);
+      }
+
+      aside.toc-desktop { display: none; }
+
+      .toc-list {/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .toc-list li {/* Spacing leaves breathing room between neighboring content. */ margin: 0; }
+      .toc-list a {/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. Type sizes preserve the existing reading hierarchy. */
+        display: flex;
+        align-items: center;
+        min-height: 2.25rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 8px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.98rem;
+      }
+      .toc-list a:hover { background: var(--accent-soft); }
+
+      @media (min-width: 56rem) {
+        nav.toc-mobile { display: none; }
+        .layout {/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. */
+          display: grid;
+          grid-template-columns: 15.5rem minmax(0, 1fr);
+          gap: 3rem;
+          align-items: start;
+        }
+        aside.toc-desktop {/* Offsets align decoration and overlays with their owning surface. */
+          display: block;
+          position: sticky;
+          top: 1.5rem;
+        }
+        aside.toc-desktop h2 {/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */
+          font-size: 1.05rem;
+          font-family: inherit;
+          font-weight: 700;
+          margin: 0 0 0.6rem 0.6rem;
+          color: var(--ink-soft);
+        }
+      }
+
+      /* Manual sections */
+      main.manual {/* Widths preserve the existing artwork proportions and available reading space. */ min-width: 0; }
+      main.manual section {/* Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Offsets align decoration and overlays with their owning surface. */
+        padding: 1.75rem 0 2rem;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 4.5rem;
+      }
+      main.manual section:first-child {/* Inner spacing keeps text and touch controls clear of edges. */ padding-top: 0.25rem; }
+      main.manual section:last-of-type { border-bottom: none; }
+      main.manual h2 {/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */
+        font-size: 1.65rem;
+        margin: 0 0 0.8rem;
+      }
+      main.manual p {/* Spacing leaves breathing room between neighboring content. */ margin: 0 0 0.9rem; }
+      main.manual p:last-child {/* Spacing leaves breathing room between neighboring content. */ margin-bottom: 0; }
+      main.manual ul, main.manual ol {/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */
+        margin: 0 0 0.9rem;
+        padding-left: 1.4rem;
+      }
+      main.manual li {/* Spacing leaves breathing room between neighboring content. */ margin-bottom: 0.45rem; }
+      main.manual li:last-child {/* Spacing leaves breathing room between neighboring content. */ margin-bottom: 0; }
+      main.manual li > ul {/* Spacing leaves breathing room between neighboring content. */ margin-top: 0.45rem; margin-bottom: 0; }
+      main.manual strong {/* Weights distinguish headings and controls from supporting text. */ font-weight: 650; }
+      .quote-note {/* Gradient stops and alpha values preserve the existing decorative contrast. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Spacing leaves breathing room between neighboring content. */
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 0.85rem 1.1rem;
+        margin: 0 0 0.9rem;
+        font-style: italic;
+      }
+      dl.trouble {/* Spacing leaves breathing room between neighboring content. */ margin: 0; }
+      dl.trouble dt {/* Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */ font-weight: 650; margin-top: 1.1rem; }
+      dl.trouble dt:first-child {/* Spacing leaves breathing room between neighboring content. */ margin-top: 0; }
+      dl.trouble dd {/* Spacing leaves breathing room between neighboring content. */ margin: 0.2rem 0 0; color: var(--ink); }
+
+      footer.page-foot {/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Type sizes preserve the existing reading hierarchy. Gaps keep neighboring items distinct without changing their order. */
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 2rem;
+        justify-content: space-between;
+      }
+      footer.page-foot a {/* Heights preserve artwork proportions and touch-control space. */
+        display: inline-flex;
+        align-items: center;
+        min-height: 2rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    /* Brand lockup. Keep the complete render with the existing manual label and verse.
+Flow: size only this image. Invariants: preserve the help content and destinations.
+Tests: local route and viewport review. The fourteen-rem cap keeps the tall art balanced on phones. */
+      .brand-lockup{--brand-lockup-max-width:14rem;display:block;width:var(--brand-lockup-max-width);max-width:100%;height:auto}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- Section: site. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><header class="site">
+        <div class="brand">
+          <div>
+            <h1><img class="brand-lockup" src="/assets/logo-lockup-light.svg" alt="MotherBoard, Family Operating System" width="1000" height="915"></h1>
+            <p>Help and user manual</p>
+            <p class="verse">&ldquo;She looketh well to the ways of her household.&rdquo; &mdash; Proverbs 31:27</p>
+          </div>
+        </div>
+        <a class="board-link" href="https://mothering.app/app/">Open your board</a>
+      </header>
+
+      <div class="trace" aria-hidden="true">
+        <svg class="trace-svg" viewBox="0 0 1440 20" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path d="M-4 10 H240 l12 -6 H470 l12 6 H700 l12 -6 H940 l12 6 H1200 l12 -6 H1444" />
+          <path d="M340 10 v6 H420" />
+          <path d="M1080 10 v6 h70" />
+          <circle cx="240" cy="10" r="3" />
+          <circle cx="482" cy="10" r="3" />
+          <circle class="node-o" cx="712" cy="4" r="3" />
+          <circle cx="952" cy="10" r="3" />
+          <circle cx="420" cy="16" r="2.5" />
+          <circle class="node-o" cx="1150" cy="16" r="2.5" />
+        </svg>
+      </div>
+
+      <!-- Section: helper. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section class="helper" aria-labelledby="ask-the-helper">
+        <svg class="hub" viewBox="0 0 140 90" aria-hidden="true" focusable="false">
+          <path d="M18 72 L58 22 M18 72 L104 12 M18 72 L128 46 M18 72 L84 68" />
+          <circle class="hub-core" cx="18" cy="72" r="4" />
+          <circle cx="58" cy="22" r="2.6" />
+          <circle cx="104" cy="12" r="2.6" />
+          <circle cx="128" cy="46" r="2.6" />
+          <circle cx="84" cy="68" r="2.6" />
+        </svg>
+        <h2 id="ask-the-helper">Ask the Helper</h2>
+        <p>Questions? The MotherBoard Helper answers from this manual.</p>
+        <div id="helper-embed-slot">
+          <script src="https://studio.mothering.app/api/embed/bundle.js" defer></script>
+          <div id="deployment-663f7ff1-7ade-42e9-8b26-11a8ae6a2655"></div>
+        </div>
+      </section>
+
+      <div class="layout">
+
+        <!-- Section: toc-mobile. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><nav class="toc-mobile" aria-label="Manual contents">
+          <h2>Contents</h2>
+          <ul class="toc-list">
+              <li><a href="#what-wright-board-is">What MotherBoard is</a></li>
+              <li><a href="#getting-started">Getting started</a></li>
+              <li><a href="#the-five-tabs">The five tabs</a></li>
+              <li><a href="#chores-and-coins">Chores and coins</a></li>
+              <li><a href="#calendar">Calendar</a></li>
+              <li><a href="#meals">Meals</a></li>
+              <li><a href="#vision-and-display">Vision and Display</a></li>
+              <li><a href="#family-sync">Family Sync</a></li>
+              <li><a href="#family-messages">Family Messages</a></li>
+              <li><a href="#parent-pin">Parent PIN</a></li>
+              <li><a href="#medicines">Medicines</a></li>
+              <li><a href="#lists">Lists</a></li>
+              <li><a href="#more-features">More features</a></li>
+              <li><a href="#trial-and-unlocking">Trial and unlocking</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#what-the-helper-can-and-cannot-do">What the Helper can and cannot do</a></li>
+            </ul>
+        </nav>
+
+        <aside class="toc-desktop">
+          <h2>Contents</h2>
+          <!-- Section: nav. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><nav aria-label="Manual contents">
+            <ul class="toc-list">
+              <li><a href="#what-wright-board-is">What MotherBoard is</a></li>
+              <li><a href="#getting-started">Getting started</a></li>
+              <li><a href="#the-five-tabs">The five tabs</a></li>
+              <li><a href="#chores-and-coins">Chores and coins</a></li>
+              <li><a href="#calendar">Calendar</a></li>
+              <li><a href="#meals">Meals</a></li>
+              <li><a href="#vision-and-display">Vision and Display</a></li>
+              <li><a href="#family-sync">Family Sync</a></li>
+              <li><a href="#family-messages">Family Messages</a></li>
+              <li><a href="#parent-pin">Parent PIN</a></li>
+              <li><a href="#medicines">Medicines</a></li>
+              <li><a href="#lists">Lists</a></li>
+              <li><a href="#more-features">More features</a></li>
+              <li><a href="#trial-and-unlocking">Trial and unlocking</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#what-the-helper-can-and-cannot-do">What the Helper can and cannot do</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Section: manual. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><main class="manual">
+
+          <!-- Section: what-wright-board-is. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="what-wright-board-is">
+            <h2>What MotherBoard is</h2>
+            <p>MotherBoard is a family command center that runs in a web browser at mothering.app. One board holds your family's vision, calendar, chores and coins, meals, medicines, lists and more. It works on a kitchen screen, a tablet, or a phone. There is nothing to install: open the page and it is your board. Your board is saved on each device and, with Family Sync on, shared with your other devices.</p>
+          </section>
+
+          <!-- Section: getting-started. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="getting-started">
+            <h2>Getting started</h2>
+            <ol>
+              <li>Open mothering.app.</li>
+              <li>The first-run guide asks how you want to begin:
+                <ul>
+                  <li><strong>Start fresh:</strong> name your household and add your people.</li>
+                  <li><strong>Bring in the sample family:</strong> explore a ready-made board first, then make it yours.</li>
+                  <li><strong>Join a family with a code:</strong> if your family already has a board, enter the family code (see Family Sync).</li>
+                </ul>
+              </li>
+              <li>Adding people is role-first: pick Adult, Teen, Child, or Pet for each person, and the board sets sensible starting permissions for that role.</li>
+              <li>After setup, the Board shows a "Get started" checklist of seven steps. Work through it at your own pace; it tracks itself.</li>
+            </ol>
+          </section>
+
+          <!-- Section: the-five-tabs. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="the-five-tabs">
+            <h2>The five tabs</h2>
+            <ul>
+              <li><strong>Board:</strong> today at a glance. Vision, today's schedule, tonight's dinner, weather for your ZIP code, and quick cards.</li>
+              <li><strong>Calendar:</strong> month, week and day views of events and dated jobs, plus connected calendars.</li>
+              <li><strong>Chores:</strong> the family chore list, completions, coins and rewards.</li>
+              <li><strong>Meals:</strong> the week plan, recipes, and the shopping list they build.</li>
+              <li><strong>More:</strong> everything else in one menu: Vision, Lists, Medicines, Play, Display, Settings, and more.</li>
+            </ul>
+          </section>
+
+          <!-- Section: chores-and-coins. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="chores-and-coins">
+            <h2>Chores and coins</h2>
+            <ul>
+              <li>A chore is either Together (one shared checklist item the family completes once) or per-person (each assigned person has their own copy to complete).</li>
+              <li>A Together chore does not need anyone assigned. A per-person chore needs at least one person.</li>
+              <li>Completing a chore with a coin value adds those coins to each assigned person's balance and writes a line in the coin ledger (for example, "Chore: Water the plants, +5").</li>
+              <li>Parents can give or take coins from Settings &gt; Coins, with a reason. Adjustments are PIN-protected (see Parent PIN) and always show in the ledger.</li>
+              <li>Set a reward goal and pin it; celebrations appear when chores are completed and when goals are reached.</li>
+              <li>Routines are reusable chore templates. Streaks track day-after-day follow-through.</li>
+              <li>Duties are standing responsibilities, separate from dated chores.</li>
+              <li>Discipline, in MotherBoard, is a parent taking coins away with a written reason, through the same PIN-protected coin controls. There are no strikes or behaviour logs.</li>
+            </ul>
+          </section>
+
+          <!-- Section: calendar. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="calendar">
+            <h2>Calendar</h2>
+            <ul>
+              <li>Add events and dated jobs from the Calendar tab. Jobs are dated tasks; events are appointments.</li>
+              <li>Connected calendars: you can connect outside calendars by their iCal (.ics) feed link. Connected calendars are read-only on the board; edit those events in the calendar they came from.</li>
+              <li>To connect a Google Calendar: in Google Calendar settings, open the settings for the calendar, find "Integrate calendar", and copy the public address in iCal format (or the secret address if the calendar is private). Paste it into MotherBoard under Calendar &gt; Connected calendars, give it a name and a colour, and tap Add.</li>
+              <li>Each feed can be filtered to certain people with the filter chips.</li>
+              <li>Feeds refresh on their own and with the Refresh button. If a feed shows "Could not update", the board keeps showing the last copy it saved and tries again later. Check that the link is still correct and still published.</li>
+            </ul>
+          </section>
+
+          <!-- Section: meals. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="meals">
+            <h2>Meals</h2>
+            <ul>
+              <li>The Meals tab is tap-to-plan: tap a day, pick a recipe or type a meal, and it lands on the plan and on the Board's "tonight's dinner" card.</li>
+              <li>Recipes can add their ingredients to the shopping list, and amounts combine when several recipes need the same thing.</li>
+              <li>Each person can have meal notes (likes, dislikes, allergies) on their profile, shown where meals are planned.</li>
+              <li>Lists have a "Use soon" template for food that needs eating first.</li>
+            </ul>
+          </section>
+
+          <!-- Section: vision-and-display. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="vision-and-display">
+            <h2>Vision and Display</h2>
+            <ul>
+              <li>The Vision area holds your family's mission and a digital vision board.</li>
+              <li>Display mode turns the board into a rotating family display: your vision, vision cards, a "Vision + today" summary (today's schedule, tonight's dinner, the shopping list), and a clock that stays on screen.</li>
+              <li>Tap anywhere on the display to return to the Board, in any phase.</li>
+              <li>A Sabbath banner appears from Friday sundown to Saturday sundown.</li>
+              <li>Privacy Mode hides sensitive amounts and details when the board is on show.</li>
+            </ul>
+          </section>
+
+          <!-- Section: family-sync. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="family-sync">
+            <h2>Family Sync</h2>
+            <ul>
+              <li>Family Sync keeps one board the same on every device: kitchen screen, phones, tablets.</li>
+              <li>Turn it on in Settings &gt; Family Sync. The board creates a family code made of three words and four numbers, like marble-timber-iris-2416.</li>
+              <li>Write the code down and keep it safe. The code IS the key to your board: anyone with the code can join the board, and there is no password on top of it.</li>
+              <li>On another device, choose Join a family and enter the code. The app warns you that the device's current board will be replaced by the family board; confirm to join.</li>
+              <li>The first sync after the service has been quiet can take up to a minute. That is normal; the board will show "Sync pending" and then "Synced".</li>
+              <li>When two devices change the same board while apart, the newer saved board wins, and the device that was overwritten is told so, in plain words:</li>
+            </ul>
+            <p class="quote-note">"Another device saved a newer board, so this device loaded that version. Your unsaved changes were kept as a backup."</p>
+            <ul>
+              <li>Nothing is lost in that moment: the overwritten copy is kept under Settings &gt; Your data &gt; Conflict backups. Restoring a backup replaces the board on that device and pushes it to the family board at the next sync, on top of whatever the server has. Restoring is a deliberate overwrite, so restore only when you mean it.</li>
+            </ul>
+          </section>
+
+          <!-- Section: family-messages. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="family-messages">
+            <h2>Family Messages</h2>
+            <p>On the Board’s Messages card, tap <strong>Send a message</strong>. Choose your name from your family members, tap a preset or write up to 140 characters, and choose Announce or Note. Your current Show identity is selected when available.</p>
+            <p><strong>Announce</strong> calls the family together with a large message and a chime in Display mode. Tap the big <strong>Got it</strong> button on any screen to acknowledge for the household. The sender sees <strong>Seen · name · time</strong>. With Everyone selected, the acknowledgment is labeled Family screen. Acknowledged announcements remain in today’s history on the Messages card.</p>
+            <p><strong>Urgent</strong> announcements chime again about every 30 seconds until someone acknowledges. Tap the family screen once after opening MotherBoard to enable sound, as browsers require. Keep the screen awake and MotherBoard open. Sabbath rest stays visible and the trial gate takes priority.</p>
+            <p><strong>Notes</strong> stay quiet. The latest note appears on the card; multiple notes rotate every 10 seconds.</p>
+            <p>Messages use your existing Family Sync code, backup, and restore. Sending and Got it request a sync immediately. Open screens check on the normal cycle, about every minute; Display mode checks about every 15 seconds. Internet access and Family Sync must be on for other screens to receive them. Pending changes retry through normal sync.</p>
+            <p>A phone with MotherBoard closed or locked gets no buzz. There is no background push notification. Family Messages reaches open, connected MotherBoard screens.</p>
+          </section>
+
+          <!-- Section: parent-pin. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="parent-pin">
+            <h2>Parent PIN</h2>
+            <ul>
+              <li>Parents can set a 4-digit PIN in Settings. The PIN is stored only as a salted hash; nobody, including the seller, can read it back.</li>
+              <li>The PIN protects Settings, coin give/take adjustments, Discipline, and switching into a parent view.</li>
+              <li>Entering the PIN once unlocks parent controls for that session. The lock in the header shows the state; tap it to re-lock.</li>
+              <li>Removing the PIN requires entering the current PIN.</li>
+              <li>Choose a PIN your family can remember and keep a copy somewhere safe.</li>
+            </ul>
+          </section>
+
+          <!-- Section: medicines. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="medicines">
+            <h2>Medicines</h2>
+            <ul>
+              <li>Medicines hold each person's medicine schedule, dose times, and a stock count.</li>
+              <li>The board warns when stock runs low so you can reorder before it runs out.</li>
+            </ul>
+          </section>
+
+          <!-- Section: lists. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="lists">
+            <h2>Lists</h2>
+            <ul>
+              <li>Lists can be shown as a board or a checklist. A list can be private to one person or shared.</li>
+              <li>Templates speed up common lists, including the "Use soon" food list.</li>
+            </ul>
+          </section>
+
+          <!-- Section: more-features. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="more-features">
+            <h2>More features</h2>
+            <ul>
+              <li><strong>Profiles:</strong> each person has a profile, and a Caregiver Card gathers what a sitter or grandparent needs in one place.</li>
+              <li><strong>Board Helper:</strong> family members can send requests to an approval inbox that a parent approves or declines.</li>
+              <li><strong>Evening check-in:</strong> a short feelings check-in for the family at the end of the day.</li>
+              <li><strong>Two homes:</strong> a handover list helps children and parents track what travels between two homes.</li>
+              <li><strong>Play:</strong> a prize wheel and timers, for chores, turns and family fun.</li>
+              <li><strong>Bills &amp; Debts:</strong> a simple tracker for what the household owes and when it is due.</li>
+              <li><strong>Weather:</strong> the Board's weather card uses your ZIP code.</li>
+            </ul>
+          </section>
+
+          <!-- Section: trial-and-unlocking. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="trial-and-unlocking">
+            <h2>Trial and unlocking</h2>
+            <ul>
+              <li>MotherBoard starts with a free trial of 5 calendar days from the first time you open it.</li>
+              <li>After the trial, one one-time payment unlocks the board for good: $23 at the founding launch price, $38 at the regular price. There is no subscription and no monthly fee.</li>
+              <li>To unlock: pay through the seller's payment link (in Settings, or ask the seller), then enter the unlock code you receive in Settings. The board unlocks immediately and stays unlocked on every synced device.</li>
+              <li>A board that already holds your family's saved data is treated as the owner's board and never locks.</li>
+              <li>If the unlock area says "Ask the seller for the payment link", contact the seller and they will send it.</li>
+            </ul>
+          </section>
+
+          <!-- Section: troubleshooting. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+            <dl class="trouble">
+              <dt>Sync seems stuck on "Sync pending"</dt>
+              <dd>Wait a full minute first; the sync service naps when idle and the first sync after a quiet spell is slow. Check the device is online. It settles to "Synced" on its own.</dd>
+              <dt>A calendar feed says "Could not update"</dt>
+              <dd>The board is showing the last saved copy. Check the feed link is correct and still published in the source calendar, then tap Refresh.</dd>
+              <dt>A change I made disappeared</dt>
+              <dd>Another device probably saved a newer board. Your copy is not lost; look in Settings &gt; Your data &gt; Conflict backups and restore it if it is the one you want.</dd>
+              <dt>The board asks for a PIN and I am a parent</dt>
+              <dd>Enter the family PIN once and parent controls stay open for the session.</dd>
+              <dt>Still stuck</dt>
+              <dd>Ask the MotherBoard Helper on this page, or contact the seller.</dd>
+            </dl>
+          </section>
+
+          <!-- Section: what-the-helper-can-and-cannot-do. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><section id="what-the-helper-can-and-cannot-do">
+            <h2>What the Helper can and cannot do</h2>
+            <p>The MotherBoard Helper answers questions from this manual only. It does not take payments, does not hand out unlock codes, and cannot see or change your family's board. If it does not know an answer, it says so and points you to the seller.</p>
+          </section>
+
+          <div class="trace trace-foot" aria-hidden="true">
+            <svg class="trace-svg" viewBox="0 0 1440 20" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <path d="M-4 10 H240 l12 -6 H470 l12 6 H700 l12 -6 H940 l12 6 H1200 l12 -6 H1444" />
+              <path d="M340 10 v6 H420" />
+              <path d="M1080 10 v6 h70" />
+              <circle cx="240" cy="10" r="3" />
+              <circle cx="482" cy="10" r="3" />
+              <circle class="node-o" cx="712" cy="4" r="3" />
+              <circle cx="952" cy="10" r="3" />
+              <circle cx="420" cy="16" r="2.5" />
+              <circle class="node-o" cx="1150" cy="16" r="2.5" />
+            </svg>
+          </div>
+
+          <!-- Section: page-foot. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><footer class="page-foot">
+            <span>Manual last updated December 2, 2026.</span>
+            <a href="https://mothering.app/app/">Open your board</a>
+            <a href="/whats-new/">What's New</a>
+            <a href="/roadmap/">Roadmap</a>
+          </footer>
+
+        </main>
+      </div>
+    </div>
+  <script src="../assets/dev-feedback.js"></script>
+  </body>
+</html>

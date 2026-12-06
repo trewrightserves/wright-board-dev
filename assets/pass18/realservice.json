@@ -1,0 +1,1221 @@
+{
+  "startedAt": "2026-12-05T16:40:26.104Z",
+  "transport": "https://wright-board-sync.onrender.com",
+  "app": "http://localhost:8118/app/",
+  "familyCode": "test-cedar-orbit-7301",
+  "requestInterception": false,
+  "browserLaunch": {
+    "package": "puppeteer-core",
+    "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "headless": "new",
+    "args": [
+      "--disable-gpu"
+    ]
+  },
+  "browserProfilesStarted": 2,
+  "checks": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true
+  },
+  "steps": {
+    "1": {
+      "name": "Profile A pushes demo household to production and independent GET confirms it",
+      "status": "passed",
+      "startedAt": "2026-12-05T16:40:26.127Z",
+      "durationMs": 17753,
+      "evidence": {
+        "version": 1,
+        "priorDisposableBoardVersion": 0,
+        "people": [
+          {
+            "id": "idz5k39ullo6",
+            "name": "Alex"
+          },
+          {
+            "id": "idu5xo2h2lo6",
+            "name": "Jordan"
+          },
+          {
+            "id": "id90hs76slo6",
+            "name": "Maya"
+          },
+          {
+            "id": "ids3uew8rlo6",
+            "name": "Eli"
+          },
+          {
+            "id": "idn80dwfwlo6",
+            "name": "Noa"
+          },
+          {
+            "id": "id5rjvckklo6",
+            "name": "Biscuit"
+          }
+        ],
+        "unlocked": true
+      }
+    },
+    "2": {
+      "name": "Fresh Profile B joins and pulls A household",
+      "status": "passed",
+      "startedAt": "2026-12-05T16:40:43.881Z",
+      "durationMs": 5927,
+      "evidence": {
+        "version": 1,
+        "identicalPeopleIds": true,
+        "unlocked": true,
+        "freshProfile": true,
+        "displayOpened": true
+      }
+    },
+    "3": {
+      "name": "A sends announcement through app composer and production stores it",
+      "status": "passed",
+      "startedAt": "2026-12-05T16:40:49.809Z",
+      "durationMs": 2056,
+      "evidence": {
+        "messageId": "idhm0h9iss7s",
+        "text": "Real service test: dinner is ready",
+        "kind": "announce",
+        "version": 3
+      }
+    },
+    "4": {
+      "name": "B Display receives announcement and renders takeover within 45 seconds",
+      "status": "passed",
+      "startedAt": "2026-12-05T16:40:51.865Z",
+      "durationMs": 9874,
+      "evidence": {
+        "text": "🕯️ Sabbath rest. Put the work down and enjoy each other.Alex saysReal service test: dinner is readyGot itA little word for the whole family.",
+        "hidden": false,
+        "receivedAt": 1796488861649,
+        "version": 3,
+        "limitMs": 45000,
+        "pollIntervalMs": 15000,
+        "manualPull": false
+      }
+    },
+    "5": {
+      "name": "B Got it receipt syncs back and A displays Seen",
+      "status": "passed",
+      "startedAt": "2026-12-05T16:41:01.747Z",
+      "durationMs": 42339,
+      "evidence": {
+        "receipt": [
+          {
+            "by": "Family screen",
+            "at": "2026-12-05T16:41:01.758Z"
+          }
+        ],
+        "cardText": "MessagesA little closer, on every open family screen.Send a messageLeave a gentle note or call everyone together.Today’s history · 1Alex · 10:40 AMReal service test: dinner is readySeen · Family screen · 10:41 AM",
+        "manualPull": false,
+        "normalPollIntervalMs": 60000
+      }
+    },
+    "6": {
+      "name": "A short note appears on B Messages card",
+      "status": "passed",
+      "startedAt": "2026-12-05T16:41:44.088Z",
+      "durationMs": 3155,
+      "evidence": {
+        "messageId": "idqhsisgzy27",
+        "text": "Real service test: see you soon",
+        "cardText": "MessagesA little closer, on every open family screen.Send a messageAlex · 10:41 AMReal service test: see you soonGentle noteToday’s history · 1Alex · 10:40 AMReal service test: dinner is readySeen · Family screen · 10:41 AM",
+        "manualPull": false
+      }
+    },
+    "7": {
+      "name": "Zero page errors in both profiles throughout",
+      "status": "passed",
+      "startedAt": "2026-12-05T16:41:47.244Z",
+      "durationMs": 2,
+      "evidence": {
+        "A": 0,
+        "B": 0
+      }
+    }
+  },
+  "timings": {
+    "healthWakeMs": 12764,
+    "initialPushAndReadbackMs": 2321,
+    "joinPullMs": 852,
+    "announcementPushAndReadbackMs": 1877,
+    "announcementSendToObservedTakeoverMs": 11662,
+    "acknowledgmentPushAndReadbackMs": 2036,
+    "acknowledgmentToASeenMs": 42189,
+    "noteSendToMessagesCardMs": 2417,
+    "totalMs": 81400
+  },
+  "pageErrors": {
+    "A": [],
+    "B": []
+  },
+  "consoleErrors": {
+    "A": [],
+    "B": []
+  },
+  "console": [],
+  "failedRequests": [],
+  "serviceResponses": [
+    {
+      "source": "independent Node fetch",
+      "step": 1,
+      "at": "2026-12-05T16:40:26.129Z",
+      "url": "https://wright-board-sync.onrender.com/health",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547e1ec9917455-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:38 GMT",
+        "rndr-id": "f475c6ac-a8ba-4fbe",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "rawBody": "{\"ok\":true}",
+      "durationMs": 12764
+    },
+    {
+      "source": "independent Node fetch",
+      "step": 1,
+      "at": "2026-12-05T16:40:38.894Z",
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 404,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547e6bde247455-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:39 GMT",
+        "rndr-id": "4f88ea0c-b789-4770",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "rawBody": "{\"error\":\"no_board_yet\"}",
+      "durationMs": 451
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:40:42.089Z",
+      "step": 1,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547e7dea0aba37-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:42 GMT",
+        "rndr-id": "e56c33e0-42a5-40f9",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:40:43.493Z",
+      "step": 1,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547e7fb8e7ba37-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:43 GMT",
+        "rndr-id": "c386f8db-639f-4a20",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":1,\"updatedAt\":\"2026-12-05T16:40:42.405Z\"}"
+    },
+    {
+      "source": "independent Node fetch",
+      "step": 1,
+      "at": "2026-12-05T16:40:43.497Z",
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547e89bfcfaea4-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:43 GMT",
+        "rndr-id": "e1d52fb1-1bf5-42ef",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "rawBody": "{\"version\":1,\"updatedAt\":\"2026-12-05T16:40:42.405Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":false,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}",
+      "durationMs": 379
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:40:45.752Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547e955adba753-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:45 GMT",
+        "rndr-id": "2f621281-fd25-4117",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:40:45.941Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547e969f57a753-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:45 GMT",
+        "rndr-id": "00e520e0-c6f4-43ed",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":1,\"updatedAt\":\"2026-12-05T16:40:42.405Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":false,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:40:49.381Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547ea56e89b0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:49 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "ebec2c6a-7946-4d56",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":2,\"updatedAt\":\"2026-12-05T16:40:48.341Z\"}"
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:40:49.605Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547eada8cec288-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:49 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "c51d31f0-b41a-4ddc",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:40:49.802Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547eaecdb5c288-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:49 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "fb3920d8-5c68-4b11",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":2,\"updatedAt\":\"2026-12-05T16:40:48.341Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:40:51.273Z",
+      "step": 3,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547eb14fd9c288-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:51 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "b9566eee-2ba1-4c04",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":3,\"updatedAt\":\"2026-12-05T16:40:50.206Z\"}"
+    },
+    {
+      "source": "independent Node fetch",
+      "step": 3,
+      "at": "2026-12-05T16:40:51.362Z",
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547ebb7a83f991-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:40:51 GMT",
+        "rndr-id": "fbcbac47-7177-45bb",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "rawBody": "{\"version\":3,\"updatedAt\":\"2026-12-05T16:40:50.206Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}",
+      "durationMs": 501
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:01.353Z",
+      "step": 4,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547ef6fd6fb0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:01 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "a6686e82-37f2-493d",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:01.549Z",
+      "step": 4,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547ef82a2bb0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:01 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "d77a25b6-7b66-40c0",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":3,\"updatedAt\":\"2026-12-05T16:40:50.206Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:03.069Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547efadd98b0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:03 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "0bedacae-34f1-4ae5",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":4,\"updatedAt\":\"2026-12-05T16:41:01.987Z\"}"
+    },
+    {
+      "source": "independent Node fetch",
+      "step": 5,
+      "at": "2026-12-05T16:41:03.112Z",
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547f04ef47b88d-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:03 GMT",
+        "rndr-id": "584fc0b6-309f-4505",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "rawBody": "{\"version\":4,\"updatedAt\":\"2026-12-05T16:41:01.987Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}",
+      "durationMs": 672
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:16.394Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547f54dd4fb0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:16 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "a9c544aa-6deb-47dc",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:16.610Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547f565b98b0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:16 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "a30a5c6d-946f-4227",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":4,\"updatedAt\":\"2026-12-05T16:41:01.987Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:31.668Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547fb26c12b0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:31 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "ab6d4281-0b3e-4e57",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:31.889Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547fb5c9a4b0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:31 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "49ab464e-d7a8-4b2b",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":4,\"updatedAt\":\"2026-12-05T16:41:01.987Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:41:43.728Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6547fffca52ba37-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:43 GMT",
+        "rndr-id": "fe0c6ad7-d757-4cd5",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:41:43.931Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a65480010db3a4c1-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:43 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "ac250e7d-f12a-4fb8",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":4,\"updatedAt\":\"2026-12-05T16:41:01.987Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "source": "browser A",
+      "at": "2026-12-05T16:41:45.939Z",
+      "step": 6,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a65480045956a4c1-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:45 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "8d8df985-1417-4204",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":5,\"updatedAt\":\"2026-12-05T16:41:44.473Z\"}"
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:46.312Z",
+      "step": 6,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "status": 204,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a654800fecc0b0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:46 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "df3ebc6b-871d-483f",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "bodyReadError": "ProtocolError: Could not load body for this request. This might happen if the request is a preflight request."
+    },
+    {
+      "source": "browser B",
+      "at": "2026-12-05T16:41:46.534Z",
+      "step": 6,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a65480115aceb0a8-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:46 GMT",
+        "priority": "u=1,i",
+        "rndr-id": "f86d6203-5dbf-40d9",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "fromCache": false,
+      "fromServiceWorker": false,
+      "rawBody": "{\"version\":5,\"updatedAt\":\"2026-12-05T16:41:44.473Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]},{\"id\":\"idqhsisgzy27\",\"from\":\"Alex\",\"text\":\"Real service test: see you soon\",\"createdAt\":\"2026-12-05T16:41:44.239Z\",\"kind\":\"note\",\"urgent\":false,\"seen\":[]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "source": "independent Node fetch",
+      "step": 6,
+      "at": "2026-12-05T16:41:46.642Z",
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, X-Family-Code",
+        "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6548014fc79a4e2-MIA",
+        "content-encoding": "br",
+        "content-type": "application/json",
+        "date": "Sat, 05 Dec 2026 16:41:47 GMT",
+        "rndr-id": "03db9595-5ecc-4a65",
+        "server": "cloudflare",
+        "vary": "Accept-Encoding",
+        "x-render-origin-server": "Render"
+      },
+      "rawBody": "{\"version\":5,\"updatedAt\":\"2026-12-05T16:41:44.473Z\",\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]},{\"id\":\"idqhsisgzy27\",\"from\":\"Alex\",\"text\":\"Real service test: see you soon\",\"createdAt\":\"2026-12-05T16:41:44.239Z\",\"kind\":\"note\",\"urgent\":false,\"seen\":[]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}",
+      "durationMs": 462
+    }
+  ],
+  "serviceRequests": [
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:40:41.681Z",
+      "step": 1,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": "{\"baseVersion\":0,\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":false,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:40:41.684Z",
+      "step": 1,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "content-type,x-family-code",
+        "access-control-request-method": "PUT",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:40:45.221Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "x-family-code",
+        "access-control-request-method": "GET",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:40:45.222Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:40:48.122Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": "{\"baseVersion\":1,\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:40:49.440Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:40:49.440Z",
+      "step": 2,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "x-family-code",
+        "access-control-request-method": "GET",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:40:50.021Z",
+      "step": 3,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": "{\"baseVersion\":2,\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:01.122Z",
+      "step": 4,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:01.124Z",
+      "step": 4,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "x-family-code",
+        "access-control-request-method": "GET",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:01.767Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": "{\"baseVersion\":3,\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:16.125Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:16.127Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "x-family-code",
+        "access-control-request-method": "GET",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:31.123Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:31.127Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "x-family-code",
+        "access-control-request-method": "GET",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:41:43.506Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:41:43.507Z",
+      "step": 5,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "x-family-code",
+        "access-control-request-method": "GET",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "A",
+      "at": "2026-12-05T16:41:44.253Z",
+      "step": 6,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "PUT",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": "{\"baseVersion\":4,\"doc\":{\"v\":1,\"people\":[{\"id\":\"idz5k39ullo6\",\"name\":\"Alex\",\"nickname\":\"\",\"role\":\"parent\",\"age\":38,\"color\":\"#5f7f52\",\"avatar\":\"/assets/avatar-alex.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"idu5xo2h2lo6\",\"name\":\"Jordan\",\"nickname\":\"\",\"role\":\"parent\",\"age\":36,\"color\":\"#c07a4a\",\"avatar\":\"/assets/avatar-jordan.webp\",\"care\":\"\",\"pinnedReward\":\"\"},{\"id\":\"id90hs76slo6\",\"name\":\"Maya\",\"nickname\":\"\",\"role\":\"child\",\"age\":9,\"color\":\"#b85c7e\",\"avatar\":\"/assets/avatar-maya.webp\",\"care\":\"Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"idx0gh3aklo6\"},{\"id\":\"ids3uew8rlo6\",\"name\":\"Eli\",\"nickname\":\"\",\"role\":\"child\",\"age\":6,\"color\":\"#5b84ad\",\"avatar\":\"/assets/avatar-eli.webp\",\"care\":\"Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.\",\"pinnedReward\":\"\"},{\"id\":\"idn80dwfwlo6\",\"name\":\"Noa\",\"nickname\":\"\",\"role\":\"child\",\"age\":1,\"color\":\"#8d76a8\",\"avatar\":\"/assets/avatar-noa.webp\",\"care\":\"Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.\",\"pinnedReward\":\"\"},{\"id\":\"id5rjvckklo6\",\"name\":\"Biscuit\",\"nickname\":\"\",\"role\":\"pet\",\"age\":4,\"color\":\"#b08d3e\",\"avatar\":\"\",\"care\":\"Fed twice a day. Vet: Happy Paws Clinic, 555-0119.\",\"pinnedReward\":\"\"}],\"license\":{\"trialStart\":\"2026-12-05\",\"unlocked\":true,\"tier\":\"\",\"owner\":false,\"paymentLink\":\"\"},\"settings\":{\"householdName\":\"\",\"zip\":\"\",\"unit\":\"F\",\"weatherFallback\":\"Check the sky together and dress for the day!\",\"idleMode\":\"vision\",\"wallpaper\":\"\",\"displayCards\":{\"vision\":true,\"weather\":true,\"feelings\":true,\"duties\":true,\"handover\":true,\"coins\":true},\"handoverHome\":\"Grandma Rose’s house\",\"setupStarted\":false,\"setupDismissed\":true,\"sleepTried\":true,\"pinSalt\":\"\",\"pinDigest\":\"\",\"calFeeds\":[]},\"vision\":{\"framing\":\"Write the vision and make it plain. (Habakkuk 2:2)\",\"mission\":\"Our family loves God, loves each other, and builds a home where everyone grows.\",\"statement\":\"We are becoming a family that learns together, works with our hands, and makes room at our table for others.\",\"values\":[\"Faith first\",\"Kind words\",\"Work done with joy\",\"Room at the table\"],\"targets\":[{\"id\":\"idr5nru1llo6\",\"name\":\"Plant our first big garden\",\"cur\":3,\"goal\":10,\"unit\":\"garden beds\"},{\"id\":\"id8lwn96llo6\",\"name\":\"Read together as a family\",\"cur\":12,\"goal\":40,\"unit\":\"books\"},{\"id\":\"id7z6mczxlo6\",\"name\":\"Become debt-free\",\"cur\":40,\"goal\":100,\"unit\":\"% of the way\"}],\"cards\":[{\"id\":\"id9cx16p7lo6\",\"title\":\"A garden & family land someday\",\"caption\":\"Land to grow food, host friends, and teach the kids where dinner comes from.\",\"color\":\"#5f7f52\",\"img\":\"\",\"progress\":25},{\"id\":\"id4ekx1bdlo6\",\"title\":\"Faith at the centre\",\"caption\":\"Prayer, Scripture and worship woven into ordinary days.\",\"color\":\"#8d76a8\",\"img\":\"\",\"progress\":60},{\"id\":\"idcb6mp2llo6\",\"title\":\"Learning together\",\"caption\":\"Curious kids, real skills, and books on every table.\",\"color\":\"#5b84ad\",\"img\":\"\",\"progress\":45},{\"id\":\"idd2b4ug6lo6\",\"title\":\"Strong, healthy bodies\",\"caption\":\"Good food, fresh air, and rest we actually take.\",\"color\":\"#c07a4a\",\"img\":\"\",\"progress\":35},{\"id\":\"idd1pojqylo6\",\"title\":\"Becoming debt-free\",\"caption\":\"Every small payment is a step toward freedom.\",\"color\":\"#b85c7e\",\"img\":\"\",\"progress\":40}],\"cleared\":false},\"events\":[{\"id\":\"idudojzjklo6\",\"title\":\"Library story time\",\"date\":\"2026-12-05\",\"time\":\"10:00\",\"person\":\"id90hs76slo6\",\"notes\":\"Bring the returned books in the blue tote bag by the door. Stay for craft time if Noa is happy.\"},{\"id\":\"id7fn0lthlo6\",\"title\":\"Soccer practice\",\"date\":\"2026-12-06\",\"time\":\"17:30\",\"person\":\"ids3uew8rlo6\",\"notes\":\"Shin guards are in the hall basket.\"},{\"id\":\"id7u61k65lo6\",\"title\":\"Family game night\",\"date\":\"2026-12-07\",\"time\":\"19:00\",\"person\":\"\",\"notes\":\"\"},{\"id\":\"id24fv5lilo6\",\"title\":\"Dentist: Maya\",\"date\":\"2026-12-09\",\"time\":\"09:00\",\"person\":\"id90hs76slo6\",\"notes\":\"\"}],\"chores\":[{\"id\":\"idato5kihlo6\",\"title\":\"Set the table for dinner\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"each\",\"coins\":2,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"ida5xt27xlo6\",\"title\":\"Feed Biscuit\",\"people\":[\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":1,\"date\":\"\",\"anytime\":false,\"done\":{}},{\"id\":\"idlfy25d2lo6\",\"title\":\"Tidy the living room together\",\"people\":[\"id90hs76slo6\",\"ids3uew8rlo6\"],\"mode\":\"together\",\"coins\":3,\"date\":\"\",\"anytime\":true,\"done\":{}},{\"id\":\"id7fd54dzlo6\",\"title\":\"Water the garden\",\"people\":[\"id90hs76slo6\"],\"mode\":\"together\",\"coins\":2,\"date\":\"2026-12-06\",\"anytime\":false,\"done\":{}}],\"routines\":[{\"id\":\"id72tsbgvlo6\",\"name\":\"Morning Ready\",\"person\":\"id90hs76slo6\",\"repeat\":\"daily\",\"days\":[1,2,3,4,5],\"paused\":false,\"steps\":[{\"icon\":\"🌅\",\"text\":\"Wake up & make bed\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"👕\",\"text\":\"Get dressed\"},{\"icon\":\"🍽\",\"text\":\"Breakfast\"},{\"icon\":\"🎒\",\"text\":\"Backpack by the door\"}],\"log\":{}},{\"id\":\"idec5hnialo6\",\"name\":\"Bedtime Wind-Down\",\"person\":\"ids3uew8rlo6\",\"repeat\":\"everyother\",\"days\":[],\"paused\":false,\"steps\":[{\"icon\":\"🚿\",\"text\":\"Bath\"},{\"icon\":\"🛏\",\"text\":\"Pyjamas on\"},{\"icon\":\"🦷\",\"text\":\"Brush teeth\"},{\"icon\":\"📖\",\"text\":\"Story with a parent\"},{\"icon\":\"🙏\",\"text\":\"Prayers\"}],\"log\":{}}],\"rewards\":[{\"id\":\"idx0gh3aklo6\",\"name\":\"Ice-cream trip\",\"cost\":30},{\"id\":\"idpe6pymslo6\",\"name\":\"Family movie night pick\",\"cost\":20},{\"id\":\"id8ia7v01lo6\",\"name\":\"Trip to the big park\",\"cost\":15}],\"ledger\":[{\"id\":\"id3jfopn2lo6\",\"person\":\"id90hs76slo6\",\"delta\":12,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"},{\"id\":\"idk0lflculo6\",\"person\":\"ids3uew8rlo6\",\"delta\":8,\"reason\":\"Welcome bonus\",\"date\":\"2026-12-05\"}],\"discipline\":{\"behaviors\":[{\"id\":\"idak4y1felo6\",\"name\":\"Unkind words\"},{\"id\":\"iddezld23lo6\",\"name\":\"Not listening the first time\"}],\"privileges\":[{\"id\":\"id60w5bc6lo6\",\"name\":\"Tablet time\",\"threshold\":3},{\"id\":\"id8kq9s29lo6\",\"name\":\"Choosing the Friday treat\",\"threshold\":2}],\"strikes\":[]},\"meals\":{},\"recipes\":[{\"id\":\"idxtb8p8glo6\",\"name\":\"Veggie Pasta Night\",\"ings\":[{\"name\":\"Pasta\",\"aisle\":\"Pantry\"},{\"name\":\"Zucchini\",\"aisle\":\"Produce\"},{\"name\":\"Tomatoes\",\"aisle\":\"Produce\"},{\"name\":\"Parmesan\",\"aisle\":\"Dairy & Eggs\"}],\"steps\":\"Boil pasta. Soften the veggies in olive oil, toss together, shower with parmesan.\"},{\"id\":\"id71g081tlo6\",\"name\":\"Taco Tuesday\",\"ings\":[{\"name\":\"Tortillas\",\"aisle\":\"Bakery\"},{\"name\":\"Ground turkey\",\"aisle\":\"Meat & Deli\"},{\"name\":\"Lettuce\",\"aisle\":\"Produce\"},{\"name\":\"Cheese\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Salsa\",\"aisle\":\"Pantry\"}],\"steps\":\"Brown the turkey with taco seasoning. Warm tortillas. Everyone builds their own.\"},{\"id\":\"id8t5ri9ulo6\",\"name\":\"Pancake Saturday\",\"ings\":[{\"name\":\"Flour\",\"aisle\":\"Pantry\"},{\"name\":\"Eggs\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Milk\",\"aisle\":\"Dairy & Eggs\"},{\"name\":\"Blueberries\",\"aisle\":\"Produce\"}],\"steps\":\"Whisk, rest 5 minutes, fry small and golden. Blueberries on top.\"}],\"lists\":[{\"id\":\"idrod1vijlo6\",\"name\":\"Groceries\",\"priv\":false,\"items\":[{\"id\":\"idz05fslqlo6\",\"text\":\"Eggs\",\"aisle\":\"Dairy & Eggs\",\"done\":false},{\"id\":\"idvtdxu3ulo6\",\"text\":\"Apples\",\"aisle\":\"Produce\",\"done\":false},{\"id\":\"idwchjdislo6\",\"text\":\"Bread\",\"aisle\":\"Bakery\",\"done\":false}]}],\"meds\":[{\"id\":\"idz9rxp1mlo6\",\"name\":\"Vitamin D gummies\",\"person\":\"id90hs76slo6\",\"dose\":\"1 gummy with breakfast\",\"log\":{}},{\"id\":\"id0inw9wclo6\",\"name\":\"Joint chew\",\"person\":\"id5rjvckklo6\",\"dose\":\"1 chew with dinner\",\"log\":{}}],\"habits\":[{\"id\":\"idxbjo540lo6\",\"name\":\"Read 15 minutes\",\"person\":\"id90hs76slo6\",\"log\":{}},{\"id\":\"idvpm3mftlo6\",\"name\":\"Practise piano\",\"person\":\"ids3uew8rlo6\",\"log\":{}}],\"messages\":[{\"id\":\"idhm0h9iss7s\",\"from\":\"Alex\",\"text\":\"Real service test: dinner is ready\",\"createdAt\":\"2026-12-05T16:40:50.008Z\",\"kind\":\"announce\",\"urgent\":false,\"seen\":[{\"by\":\"Family screen\",\"at\":\"2026-12-05T16:41:01.758Z\"}]},{\"id\":\"idqhsisgzy27\",\"from\":\"Alex\",\"text\":\"Real service test: see you soon\",\"createdAt\":\"2026-12-05T16:41:44.239Z\",\"kind\":\"note\",\"urgent\":false,\"seen\":[]}],\"feelings\":[],\"bills\":[],\"debts\":[],\"duties\":[{\"id\":\"idsomknrilo6\",\"name\":\"School pickup\",\"day\":6,\"person\":\"idz5k39ullo6\"},{\"id\":\"idg444vrelo6\",\"name\":\"Bedtime duty\",\"day\":6,\"person\":\"idu5xo2h2lo6\"},{\"id\":\"idcmqzar3lo6\",\"name\":\"Feed Biscuit (evening)\",\"day\":6,\"person\":\"ids3uew8rlo6\"}],\"handover\":[{\"id\":\"id3ecaw95lo6\",\"text\":\"Maya’s library books\",\"done\":false},{\"id\":\"idlmx1s02lo6\",\"text\":\"Eli’s soccer kit\",\"done\":false},{\"id\":\"idofsojxdlo6\",\"text\":\"Noa’s overnight bag\",\"done\":false}],\"approvals\":[]}}"
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:46.113Z",
+      "step": 6,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"macOS\"",
+        "referer": "http://localhost:8118/",
+        "x-family-code": "test-cedar-orbit-7301",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0"
+      },
+      "rawBody": null
+    },
+    {
+      "profile": "B",
+      "at": "2026-12-05T16:41:46.115Z",
+      "step": 6,
+      "url": "https://wright-board-sync.onrender.com/v1/board",
+      "method": "OPTIONS",
+      "headers": {
+        "accept": "*/*",
+        "access-control-request-headers": "x-family-code",
+        "access-control-request-method": "GET",
+        "origin": "http://localhost:8118",
+        "sec-fetch-mode": "cors",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "rawBody": null
+    }
+  ],
+  "productHashesBefore": {
+    "app/index.html": "55f407f1b3a26a634b47d2cb57089eb690608aa58228fb2a42d084449636a46a",
+    "index.html": "8a2737afe09c97539f29568f2569cdf626854f7c6d1572c62f542f0fcd291922",
+    "start/index.html": "03724d14ad35209edf10e2b219be7908f622e0777c61fa5f987fa0395f3e9655",
+    "help/index.html": "f485bb62188cf88d7fafe2deb169e507c21f9e9abb27ec9b21c1345432dd2aa6",
+    "design.md": "afb23221ed302ea30d1a7c34e43a53ae0397eee10d501d2227c2398c4af970a3"
+  },
+  "error": null,
+  "failingStep": null,
+  "status": "PASS",
+  "methods": {
+    "A": "Isolated fresh browser context; seedData(), unlock and dismiss setup; assign only throwaway sync configuration; app syncPush().",
+    "B": "Isolated fresh browser context; first-run Join UI; household is not seeded by the test.",
+    "messages": "Submit the app composer UI and tap the Display Got it button.",
+    "receipt": "A remains visible and receives the receipt through its normal 60-second polling loop.",
+    "note": "B remains in Display mode for its normal 15-second polling loop, then exits Display to inspect the Messages card."
+  },
+  "productHashesAfter": {
+    "app/index.html": "55f407f1b3a26a634b47d2cb57089eb690608aa58228fb2a42d084449636a46a",
+    "index.html": "8a2737afe09c97539f29568f2569cdf626854f7c6d1572c62f542f0fcd291922",
+    "start/index.html": "03724d14ad35209edf10e2b219be7908f622e0777c61fa5f987fa0395f3e9655",
+    "help/index.html": "f485bb62188cf88d7fafe2deb169e507c21f9e9abb27ec9b21c1345432dd2aa6",
+    "design.md": "afb23221ed302ea30d1a7c34e43a53ae0397eee10d501d2227c2398c4af970a3"
+  },
+  "productFilesUnchanged": true,
+  "applicationFlowVerified": true,
+  "productionSyncWritesObserved": 5,
+  "finishedAt": "2026-12-05T16:41:47.528Z"
+}

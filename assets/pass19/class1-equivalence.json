@@ -1,0 +1,30 @@
+[
+  {
+    "file": "app/index.html",
+    "identical": true,
+    "beforeBytes": 318628,
+    "afterBytes": 318628,
+    "sha256": "9549b218bb3b18b2773f3e4720eabb05a79f4e0143a1a596fdbc06e9dcf5b5c2"
+  },
+  {
+    "file": "index.html",
+    "identical": true,
+    "beforeBytes": 26484,
+    "afterBytes": 26484,
+    "sha256": "fef5c9c7ecc92028c134533994401cf4ded488a922b5f81f6dede42c1bea85f2"
+  },
+  {
+    "file": "start/index.html",
+    "identical": true,
+    "beforeBytes": 5654,
+    "afterBytes": 5654,
+    "sha256": "bf4a80d2f5026772b737201427860c56dc5c25e7c498073d2b260a01e75379bc"
+  },
+  {
+    "file": "help/index.html",
+    "identical": true,
+    "beforeBytes": 29248,
+    "afterBytes": 29248,
+    "sha256": "ff3a08b48a0f39f20f42ac42156e4ba57d77d107d179ddd5ae6f83e793a2b274"
+  }
+]

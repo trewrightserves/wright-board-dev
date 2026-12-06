@@ -1,0 +1,20 @@
+{
+  "migration": true,
+  "twoProfileFastPoll": true,
+  "urgentRechime": true,
+  "acknowledgmentSync": true,
+  "chimeStops": true,
+  "conflictingSendsPreserved": true,
+  "notesRotate": true,
+  "gateWins": true,
+  "senderDoesNotChangeViewer": true,
+  "textLimit": 140,
+  "noOverflow": [
+    1180,
+    834
+  ],
+  "pageErrors": [],
+  "gets": 6,
+  "puts": 6,
+  "transport": "isolated in-memory versioned Family Sync API mock; no production writes"
+}

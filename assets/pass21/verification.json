@@ -1,0 +1,822 @@
+{
+  "_comment": "Pass 21 verification record: source, discovery, metadata, page hygiene, and visual comparisons. Rebuild with tools/verify/pass21.mjs against a local server on port 8121.",
+  "baseline": "5452b78",
+  "discovery": {
+    "/sitemap.xml": {
+      "status": 200,
+      "readbackMatches": true,
+      "validXML": true,
+      "urls": [
+        "https://mothering.app/",
+        "https://mothering.app/start/",
+        "https://mothering.app/app/",
+        "https://mothering.app/help/"
+      ]
+    },
+    "/robots.txt": {
+      "status": 200,
+      "readbackMatches": true
+    },
+    "/llms.txt": {
+      "status": 200,
+      "readbackMatches": true
+    }
+  },
+  "pages": [
+    {
+      "file": "index.html",
+      "route": "/",
+      "title": "MotherBoard | Family Command Center for Intentional Families",
+      "metas": [
+        {
+          "key": null,
+          "value": ""
+        },
+        {
+          "key": "viewport",
+          "value": "width=device-width, initial-scale=1"
+        },
+        {
+          "key": "description",
+          "value": "Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription."
+        },
+        {
+          "key": "og:title",
+          "value": "MotherBoard | Family Command Center for Intentional Families"
+        },
+        {
+          "key": "og:description",
+          "value": "Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription."
+        },
+        {
+          "key": "og:type",
+          "value": "website"
+        },
+        {
+          "key": "og:url",
+          "value": "https://mothering.app/"
+        },
+        {
+          "key": "og:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "og:image:type",
+          "value": "image/png"
+        },
+        {
+          "key": "og:image:width",
+          "value": "1200"
+        },
+        {
+          "key": "og:image:height",
+          "value": "630"
+        },
+        {
+          "key": "og:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        },
+        {
+          "key": "twitter:card",
+          "value": "summary_large_image"
+        },
+        {
+          "key": "twitter:title",
+          "value": "MotherBoard | Family Command Center for Intentional Families"
+        },
+        {
+          "key": "twitter:description",
+          "value": "Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription."
+        },
+        {
+          "key": "twitter:url",
+          "value": "https://mothering.app/"
+        },
+        {
+          "key": "twitter:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "twitter:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        }
+      ],
+      "canonical": [
+        "https://mothering.app/"
+      ],
+      "json": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "MotherBoard",
+              "url": "https://mothering.app/",
+              "description": "MotherBoard is a family operating system and family command center for vision, calendars, routines, chores, meals, and shared screens. It runs in the browser with no app download or account.",
+              "applicationCategory": "LifestyleApplication",
+              "operatingSystem": "Web",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Founding one-time unlock",
+                  "price": "23",
+                  "priceCurrency": "USD",
+                  "description": "One-time founding unlock with no subscription."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Regular one-time unlock",
+                  "price": "38",
+                  "priceCurrency": "USD",
+                  "description": "One-time regular unlock with no subscription."
+                }
+              ],
+              "publisher": {
+                "@id": "https://mothering.app/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://mothering.app/#organization",
+              "name": "One Cube Up",
+              "url": "https://mothering.app/",
+              "description": "MotherBoard is a One Cube Up product, built by a family, for families."
+            }
+          ]
+        }
+      ],
+      "h1": [
+        "MotherBoard"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "MotherBoard"
+        },
+        {
+          "level": 2,
+          "text": "Plan, organize, and steward your household together."
+        },
+        {
+          "level": 3,
+          "text": "Vision & Goals"
+        },
+        {
+          "level": 3,
+          "text": "Calendar"
+        },
+        {
+          "level": 3,
+          "text": "Routines"
+        },
+        {
+          "level": 3,
+          "text": "Responsibilities"
+        },
+        {
+          "level": 3,
+          "text": "Meals & Grocery"
+        },
+        {
+          "level": 3,
+          "text": "Finances"
+        },
+        {
+          "level": 3,
+          "text": "Learning"
+        },
+        {
+          "level": 3,
+          "text": "Faith"
+        },
+        {
+          "level": 3,
+          "text": "Family Sync"
+        },
+        {
+          "level": 3,
+          "text": "Home & Maintenance"
+        },
+        {
+          "level": 3,
+          "text": "Wellness"
+        },
+        {
+          "level": 3,
+          "text": "Legacy"
+        },
+        {
+          "level": 2,
+          "text": "Build your family's next chapter with us."
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/logo-page.svg",
+          "alt": "",
+          "group": null
+        },
+        {
+          "src": "assets/hero-family.webp",
+          "alt": "A mother and her children gathered around a laptop",
+          "group": null
+        },
+        {
+          "src": "assets/board-tablet.png",
+          "alt": "",
+          "group": "MotherBoard on a tablet, laptop, and phone"
+        },
+        {
+          "src": "assets/board-tablet.png",
+          "alt": "",
+          "group": "MotherBoard on a tablet, laptop, and phone"
+        },
+        {
+          "src": "assets/board-tablet.png",
+          "alt": "",
+          "group": "MotherBoard on a tablet, laptop, and phone"
+        },
+        {
+          "src": "assets/logo-page.svg",
+          "alt": "",
+          "group": null
+        }
+      ],
+      "links": [
+        "/",
+        "#features",
+        "/help/",
+        "/start/",
+        "#pricing",
+        "/app/",
+        "/start/",
+        "/start/",
+        "/help/",
+        "/start/",
+        "/",
+        "/help/"
+      ],
+      "sourceHeadChecked": true,
+      "internalLinksReturn200": true
+    },
+    {
+      "file": "start/index.html",
+      "route": "/start/",
+      "title": "Start Your Family Command Center | MotherBoard",
+      "metas": [
+        {
+          "key": null,
+          "value": ""
+        },
+        {
+          "key": "viewport",
+          "value": "width=device-width, initial-scale=1"
+        },
+        {
+          "key": "color-scheme",
+          "value": "light"
+        },
+        {
+          "key": "description",
+          "value": "Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed."
+        },
+        {
+          "key": "og:title",
+          "value": "Start Your Family Command Center | MotherBoard"
+        },
+        {
+          "key": "og:description",
+          "value": "Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed."
+        },
+        {
+          "key": "og:type",
+          "value": "website"
+        },
+        {
+          "key": "og:url",
+          "value": "https://mothering.app/start/"
+        },
+        {
+          "key": "og:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "og:image:type",
+          "value": "image/png"
+        },
+        {
+          "key": "og:image:width",
+          "value": "1200"
+        },
+        {
+          "key": "og:image:height",
+          "value": "630"
+        },
+        {
+          "key": "og:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        },
+        {
+          "key": "twitter:card",
+          "value": "summary_large_image"
+        },
+        {
+          "key": "twitter:title",
+          "value": "Start Your Family Command Center | MotherBoard"
+        },
+        {
+          "key": "twitter:description",
+          "value": "Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed."
+        },
+        {
+          "key": "twitter:url",
+          "value": "https://mothering.app/start/"
+        },
+        {
+          "key": "twitter:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "twitter:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        }
+      ],
+      "canonical": [
+        "https://mothering.app/start/"
+      ],
+      "json": [],
+      "h1": [
+        "Let's set up your family."
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Let's set up your family."
+        },
+        {
+          "level": 2,
+          "text": "Make it yours"
+        },
+        {
+          "level": 2,
+          "text": "Add your people"
+        },
+        {
+          "level": 2,
+          "text": "Put it on the family screen"
+        },
+        {
+          "level": 2,
+          "text": "Already set up?"
+        }
+      ],
+      "images": [],
+      "links": [
+        "/app/",
+        "/app/",
+        "https://mothering.app/help/"
+      ],
+      "sourceHeadChecked": true,
+      "internalLinksReturn200": true
+    },
+    {
+      "file": "app/index.html",
+      "route": "/app/",
+      "title": "Family Organizer for Home and Homeschool | MotherBoard",
+      "metas": [
+        {
+          "key": null,
+          "value": ""
+        },
+        {
+          "key": "viewport",
+          "value": "width=device-width, initial-scale=1, viewport-fit=cover"
+        },
+        {
+          "key": "color-scheme",
+          "value": "light"
+        },
+        {
+          "key": "description",
+          "value": "Bring family plans, routines, chores, and meals together in MotherBoard. Open your household board in a browser, with no app download or account."
+        },
+        {
+          "key": "og:title",
+          "value": "Family Organizer for Home and Homeschool | MotherBoard"
+        },
+        {
+          "key": "og:description",
+          "value": "Bring family plans, routines, chores, and meals together in MotherBoard. Open your household board in a browser, with no app download or account."
+        },
+        {
+          "key": "og:type",
+          "value": "website"
+        },
+        {
+          "key": "og:url",
+          "value": "https://mothering.app/app/"
+        },
+        {
+          "key": "og:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "og:image:type",
+          "value": "image/png"
+        },
+        {
+          "key": "og:image:width",
+          "value": "1200"
+        },
+        {
+          "key": "og:image:height",
+          "value": "630"
+        },
+        {
+          "key": "og:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        },
+        {
+          "key": "twitter:card",
+          "value": "summary_large_image"
+        },
+        {
+          "key": "twitter:title",
+          "value": "Family Organizer for Home and Homeschool | MotherBoard"
+        },
+        {
+          "key": "twitter:description",
+          "value": "Bring family plans, routines, chores, and meals together in MotherBoard. Open your household board in a browser, with no app download or account."
+        },
+        {
+          "key": "twitter:url",
+          "value": "https://mothering.app/app/"
+        },
+        {
+          "key": "twitter:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "twitter:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        }
+      ],
+      "canonical": [
+        "https://mothering.app/app/"
+      ],
+      "json": [],
+      "h1": [
+        "A little setup. A home that works together."
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "A little setup. A home that works together."
+        },
+        {
+          "level": 2,
+          "text": "Make it yours"
+        },
+        {
+          "level": 2,
+          "text": "Add your people"
+        },
+        {
+          "level": 2,
+          "text": "Put it on the family screen"
+        }
+      ],
+      "images": [
+        {
+          "src": "/assets/logo-a.svg",
+          "alt": "",
+          "group": null
+        },
+        {
+          "src": null,
+          "alt": "",
+          "group": null
+        }
+      ],
+      "links": [
+        "https://mothering.app/help/"
+      ],
+      "sourceHeadChecked": true,
+      "internalLinksReturn200": true
+    },
+    {
+      "file": "help/index.html",
+      "route": "/help/",
+      "title": "Family Organizer Help and Setup Guide | MotherBoard",
+      "metas": [
+        {
+          "key": null,
+          "value": ""
+        },
+        {
+          "key": "viewport",
+          "value": "width=device-width, initial-scale=1, viewport-fit=cover"
+        },
+        {
+          "key": "color-scheme",
+          "value": "light"
+        },
+        {
+          "key": "description",
+          "value": "Learn how to organize your household with MotherBoard. Get help with family setup, calendars, routines, chores, meals, screen sync, and one-time unlocking."
+        },
+        {
+          "key": "og:title",
+          "value": "Family Organizer Help and Setup Guide | MotherBoard"
+        },
+        {
+          "key": "og:description",
+          "value": "Learn how to organize your household with MotherBoard. Get help with family setup, calendars, routines, chores, meals, screen sync, and one-time unlocking."
+        },
+        {
+          "key": "og:type",
+          "value": "website"
+        },
+        {
+          "key": "og:url",
+          "value": "https://mothering.app/help/"
+        },
+        {
+          "key": "og:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "og:image:type",
+          "value": "image/png"
+        },
+        {
+          "key": "og:image:width",
+          "value": "1200"
+        },
+        {
+          "key": "og:image:height",
+          "value": "630"
+        },
+        {
+          "key": "og:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        },
+        {
+          "key": "twitter:card",
+          "value": "summary_large_image"
+        },
+        {
+          "key": "twitter:title",
+          "value": "Family Organizer Help and Setup Guide | MotherBoard"
+        },
+        {
+          "key": "twitter:description",
+          "value": "Learn how to organize your household with MotherBoard. Get help with family setup, calendars, routines, chores, meals, screen sync, and one-time unlocking."
+        },
+        {
+          "key": "twitter:url",
+          "value": "https://mothering.app/help/"
+        },
+        {
+          "key": "twitter:image",
+          "value": "https://mothering.app/assets/og-card.png"
+        },
+        {
+          "key": "twitter:image:alt",
+          "value": "MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White."
+        }
+      ],
+      "canonical": [
+        "https://mothering.app/help/"
+      ],
+      "json": [],
+      "h1": [
+        "MotherBoard"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "MotherBoard"
+        },
+        {
+          "level": 2,
+          "text": "Ask the Helper"
+        },
+        {
+          "level": 2,
+          "text": "Contents"
+        },
+        {
+          "level": 2,
+          "text": "What MotherBoard is"
+        },
+        {
+          "level": 2,
+          "text": "Getting started"
+        },
+        {
+          "level": 2,
+          "text": "The five tabs"
+        },
+        {
+          "level": 2,
+          "text": "Chores and coins"
+        },
+        {
+          "level": 2,
+          "text": "Calendar"
+        },
+        {
+          "level": 2,
+          "text": "Meals"
+        },
+        {
+          "level": 2,
+          "text": "Vision and Display"
+        },
+        {
+          "level": 2,
+          "text": "Family Sync"
+        },
+        {
+          "level": 2,
+          "text": "Family Messages"
+        },
+        {
+          "level": 2,
+          "text": "Parent PIN"
+        },
+        {
+          "level": 2,
+          "text": "Medicines"
+        },
+        {
+          "level": 2,
+          "text": "Lists"
+        },
+        {
+          "level": 2,
+          "text": "More features"
+        },
+        {
+          "level": 2,
+          "text": "Trial and unlocking"
+        },
+        {
+          "level": 2,
+          "text": "Troubleshooting"
+        },
+        {
+          "level": 2,
+          "text": "What the Helper can and cannot do"
+        }
+      ],
+      "images": [],
+      "links": [
+        "https://mothering.app/app/",
+        "#what-wright-board-is",
+        "#getting-started",
+        "#the-five-tabs",
+        "#chores-and-coins",
+        "#calendar",
+        "#meals",
+        "#vision-and-display",
+        "#family-sync",
+        "#family-messages",
+        "#parent-pin",
+        "#medicines",
+        "#lists",
+        "#more-features",
+        "#trial-and-unlocking",
+        "#troubleshooting",
+        "#what-the-helper-can-and-cannot-do",
+        "#what-wright-board-is",
+        "#getting-started",
+        "#the-five-tabs",
+        "#chores-and-coins",
+        "#calendar",
+        "#meals",
+        "#vision-and-display",
+        "#family-sync",
+        "#family-messages",
+        "#parent-pin",
+        "#medicines",
+        "#lists",
+        "#more-features",
+        "#trial-and-unlocking",
+        "#troubleshooting",
+        "#what-the-helper-can-and-cannot-do",
+        "https://mothering.app/app/"
+      ],
+      "sourceHeadChecked": true,
+      "internalLinksReturn200": true
+    }
+  ],
+  "visualPairs": [
+    {
+      "file": "index.html",
+      "width": 834,
+      "height": 1112,
+      "identical": true,
+      "sha256": "8f6e61d436ff2dbd1aeec10eeecb044128cd592d56aad23b3987a84a471152df"
+    },
+    {
+      "file": "index.html",
+      "width": 1180,
+      "height": 820,
+      "identical": true,
+      "sha256": "fd704ff33e2cbcb349a88063eb62896e98eed512f74d555eac331ec92e8b13cb"
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "height": 844,
+      "identical": true,
+      "sha256": "7eb36600e1488bd2e3d71d6965cd6c3468696962a8abff5aed864036e08dba78"
+    },
+    {
+      "file": "start/index.html",
+      "width": 834,
+      "height": 1112,
+      "identical": true,
+      "sha256": "e331eccd32e70bf5c3a4e708a99f49d8787e3b5b0a42517b16e8b4699bfaeef2"
+    },
+    {
+      "file": "start/index.html",
+      "width": 1180,
+      "height": 820,
+      "identical": true,
+      "sha256": "f8c01698cfbcbf41271f1de066f7d1537083a9b341a37dd4855eb5e4a109d222"
+    },
+    {
+      "file": "start/index.html",
+      "width": 390,
+      "height": 844,
+      "identical": true,
+      "sha256": "f61d3d25dcbe028974d2e5442835964b5036c666022897d92ea39b5393bf778e"
+    },
+    {
+      "file": "app/index.html",
+      "width": 834,
+      "height": 1112,
+      "identical": true,
+      "sha256": "62009291c986eb45beb2430a79735238746bdd24e533d79cdd4fb4c9da675bb3"
+    },
+    {
+      "file": "app/index.html",
+      "width": 1180,
+      "height": 820,
+      "identical": true,
+      "sha256": "194f3e68be966b15707a0cacbb4a8f1ddbcf5a7c7dca224e9f5d5ec538293142"
+    },
+    {
+      "file": "app/index.html",
+      "width": 390,
+      "height": 844,
+      "identical": true,
+      "sha256": "b9982f0f75c58b0e08193b4ec376b8943c59c546361254e0f9a64ffb8e80fa9f"
+    },
+    {
+      "file": "help/index.html",
+      "width": 834,
+      "height": 1112,
+      "identical": true,
+      "sha256": "3fe1097b67d567d50e7c617ec8eb0508362748034b04f0a80889313eba83f7ab"
+    },
+    {
+      "file": "help/index.html",
+      "width": 1180,
+      "height": 820,
+      "identical": true,
+      "sha256": "757e2f11ec202d1eecc097302195c8f24a997e2713e37707b237c7d75c323602"
+    },
+    {
+      "file": "help/index.html",
+      "width": 390,
+      "height": 844,
+      "identical": true,
+      "sha256": "d83144f2c0ed6bd0d5cae71f8456377624834850245c25c8f9f0579445a6aaa8"
+    }
+  ],
+  "pageErrors": [],
+  "source": {
+    "allFourBodiesIdentical": true,
+    "allStylesIdentical": true,
+    "allExecutableScriptsIdentical": true
+  },
+  "noindex": {
+    "trackedSiteFilesChecked": true,
+    "matches": []
+  },
+  "preview": {
+    "title": "MotherBoard",
+    "tagline": "A Connected Home for Intentional Families.",
+    "background": "rgb(253, 251, 247)",
+    "ink": "rgb(70, 88, 63)",
+    "logo": "logo-page.svg",
+    "fits": true,
+    "width": 1200,
+    "height": 630,
+    "sha256": "380b1c9d3af6cb9f52a7ef0737229999b3ad5a36bb501f8214c779473a072b87"
+  }
+}

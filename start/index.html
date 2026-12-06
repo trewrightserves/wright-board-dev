@@ -1,0 +1,135 @@
+<!-- Household setup entry page.
+Major parts: page metadata, responsive styles, accessible page content.
+Run: serve the repository root locally and open /start/.
+QA: tools/verify/strip-comments.mjs checks this file against the Pass 18 snapshot.
+Page check: open this route in light and dark mode; links keep their existing destinations.
+--><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Start Your Family Command Center | MotherBoard</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Page discovery and sharing. Keep this summary aligned with the public page.
+Canonical addresses use the same home for every family. Preview artwork never changes page layout.
+Check: serve this page locally and inspect its source and shared preview fields. -->
+<meta name="description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
+<link rel="canonical" href="https://mothering.app/start/">
+<meta property="og:title" content="Start Your Family Command Center | MotherBoard">
+<meta property="og:description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mothering.app/start/">
+<meta property="og:image" content="https://mothering.app/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Start Your Family Command Center | MotherBoard">
+<meta name="twitter:description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
+<meta name="twitter:url" content="https://mothering.app/start/">
+<meta name="twitter:image" content="https://mothering.app/assets/og-card.png">
+<meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+<style>/* Styles. Purpose: preserve the page's existing hierarchy on each screen size.
+Flow: base rules, component rules, then responsive and preference overrides.
+Invariants: keep the cascade order, pinned colors, focus cues, and reduced-motion choices.
+Numbers: breakpoints switch layouts before content becomes cramped; SVG coordinates and
+inline sizes preserve the original artwork and card proportions. Zero resets browser spacing.
+Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark route review.
+*/
+  /* Public front door stays light on every device; verified in tools/verify/pass20.mjs. */
+  :root{/* These dimensions preserve the established component proportions. */
+    color-scheme:light;
+    --warm:#FDFBF7; --forest:#46583F; --charcoal:#242923; --gold:#C5A46D;
+    --bronze:#8F6D32; --sage:#98B08C; --sky:#DCECF5; --butter:#FBE8A8; --peach:#F5D8C7;
+  }
+  *{box-sizing:border-box}
+  body{/* Spacing leaves breathing room between neighboring content. Line heights preserve legibility and the established card density. */margin:0;background:var(--warm);color:var(--charcoal);
+       font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  .wrap{/* Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */max-width:860px;margin:0 auto;padding:28px 20px 56px}
+  header{/* Inner spacing keeps text and touch controls clear of edges. */text-align:center;padding:18px 0 4px}
+  .mark{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. */width:84px;height:84px;margin:0 auto 8px}
+  h1{/* Weights distinguish headings and controls from supporting text. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--forest);
+     font-size:2.4rem;margin:.1em 0 .1em}
+  .sub{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-family:Georgia,serif;font-size:1.2rem;color:var(--forest);margin:.1em 0}
+  .verse{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */color:#5a6656;font-style:italic;font-size:.95rem;margin:12px 0 0}
+  .steps{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. Spacing leaves breathing room between neighboring content. */display:grid;grid-template-columns:1fr;gap:14px;margin:28px 0 8px}
+  @media (min-width:760px){.steps{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:1fr 1fr 1fr}}
+  .step{/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Shadow offsets and opacity preserve the existing surface depth. */background:#fff;border:1px solid #e7e0cd;border-radius:16px;padding:20px 18px;
+    box-shadow:0 8px 24px rgba(70,88,63,.07)}
+  .step .n{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Line heights preserve legibility and the established card density. Corner radii keep related controls and cards visually consistent. Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;
+    background:var(--forest);color:#fff;font-weight:700;margin-bottom:10px}
+  .step h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-family:Georgia,serif;color:var(--forest);font-size:1.15rem;margin:.1em 0 .35em}
+  .step p{/* Spacing leaves breathing room between neighboring content. Type sizes preserve the existing reading hierarchy. These dimensions preserve the established component proportions. */margin:0;font-size:.97rem;color:#3c453b}
+  .step.s1{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:#f4f8f1}.step.s2{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:#fdf6e0}.step.s3{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:#fdf1e7}
+  .cta{/* Spacing leaves breathing room between neighboring content. */text-align:center;margin:30px 0 6px}
+  .cta a{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */display:inline-block;background:var(--forest);color:#fff;text-decoration:none;
+    font-size:1.15rem;font-weight:700;padding:16px 38px;border-radius:12px;min-height:56px}
+  .cta p{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */color:#5a6656;font-size:.92rem;margin:12px 0 0}
+  .note{/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Spacing leaves breathing room between neighboring content. */background:#fff;border:1px solid #e7e0cd;border-radius:16px;padding:18px 20px;margin-top:22px}
+  .note h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-family:Georgia,serif;color:var(--forest);font-size:1.1rem;margin:.1em 0 .3em}
+  .note p{/* Spacing leaves breathing room between neighboring content. Type sizes preserve the existing reading hierarchy. */margin:.2em 0;font-size:.97rem}
+  .note a{/* Weights distinguish headings and controls from supporting text. */color:var(--bronze);font-weight:600}
+  footer{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */text-align:center;color:#5a6656;font-size:.88rem;margin-top:34px}
+  footer a{color:var(--bronze)}
+
+/* Brand lockup. Keep the complete render centered above the unique setup copy.
+Flow: size only this image. Invariants: preserve the setup heading, links, and verse.
+Tests: local route and viewport review. The fourteen-rem cap balances the tall art on phones; the bottom gap matches the former mark. */
+  .brand-lockup{--brand-lockup-max-width:14rem;display:block;width:var(--brand-lockup-max-width);max-width:100%;height:auto;margin:0 auto 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Section: header. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><header>
+    <img class="brand-lockup" src="/assets/logo-lockup-light.svg" alt="MotherBoard, Family Operating System" width="1000" height="915">
+    <h1>Let's set up your family.</h1>
+    <p class="sub">Designed for mothers. Built for families.</p>
+    <p class="verse">"She watches over the affairs of her household and does not eat the bread of idleness." · Proverbs 31:27 (NIV)</p>
+  </header>
+
+  <!-- Section: steps. Purpose: keep this part of the family journey together. Flow: show its content in reading order and follow the existing links. Invariants: preserve copy, destinations, and visual proportions. Tests: tools/verify/strip-comments.mjs and manual route review. --><div class="steps">
+    <div class="step s1">
+      <span class="n">1</span>
+      <h2>Make it yours</h2>
+      <p>A short guided setup helps you name your household, set your weather ZIP, and make your own profile. No email or account needed.</p>
+    </div>
+    <div class="step s2">
+      <span class="n">2</span>
+      <h2>Add your people</h2>
+      <p>The setup walks you through each person, their color, and your family vision. The vision goes first on the board, because everything else hangs on it.</p>
+    </div>
+    <div class="step s3">
+      <span class="n">3</span>
+      <h2>Put it on the family screen</h2>
+      <p>Your board gives you a three-word family code. Open MotherBoard on any other screen, enter the same code, and the whole house stays in step.</p>
+    </div>
+  </div>
+
+  <!-- Section: cta. Purpose: keep this part of the family journey together. Flow: show its content in reading order and follow the existing links. Invariants: preserve copy, destinations, and visual proportions. Tests: tools/verify/strip-comments.mjs and manual route review. --><div class="cta">
+    <a href="/app/">Start setup now</a>
+    <p>About five minutes. Your 5-day trial starts when you create your household at the end of setup. Then $23 founding / $38 regular, one time. No card. No subscription.</p>
+  </div>
+
+  <!-- Section: note. Purpose: keep this part of the family journey together. Flow: show its content in reading order and follow the existing links. Invariants: preserve copy, destinations, and visual proportions. Tests: tools/verify/strip-comments.mjs and manual route review. --><div class="note">
+    <h2>Already set up?</h2>
+    <p>If your family already has a board, <a href="/app/">open your board</a> and enter your family code on this screen. New here and want the full tour first? <a href="https://mothering.app/help/">See how MotherBoard works</a>.</p>
+  </div>
+
+  <!-- Section: footer. Purpose: group related content and controls.
+Flow: read in document order; existing links and controls provide the next action.
+Invariants: keep heading order, labels, destinations, and artwork geometry.
+Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
+--><footer>MotherBoard, a One Cube Up product. Built by a family, for families.</footer>
+</div>
+<script src="../assets/dev-feedback.js"></script>
+</body>
+</html>

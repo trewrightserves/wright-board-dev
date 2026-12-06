@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MotherBoard public page map. Lists the home, setup, board, and help pages.
+Keep only public canonical addresses here. Check: parse as XML and open each address. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mothering.app/</loc></url>
+  <url><loc>https://mothering.app/start/</loc></url>
+  <url><loc>https://mothering.app/app/</loc></url>
+  <url><loc>https://mothering.app/help/</loc></url>
+</urlset>

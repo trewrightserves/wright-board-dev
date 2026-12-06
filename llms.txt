@@ -1,0 +1,26 @@
+<!-- MotherBoard public guide for AI search. Summarizes the product, trial, pricing, and pages.
+Keep this guide aligned with the public site. Check: read it alongside the four linked pages. -->
+# MotherBoard
+
+> A Connected Home for Intentional Families.
+
+MotherBoard is a family operating system and family command center from One Cube Up. It runs in the browser on screens a family already owns. No app download and no account are needed.
+
+## Who it is for
+
+MotherBoard is designed for mothers and built for families who want to organize their household together. Families can use it to keep daily home and homeschool rhythms, responsibilities, and shared plans in view.
+
+## How it works
+
+Set up your household, add your people, and put your family vision first. Bring calendars, daily routines, chores and responsibilities, and meals into one family board. Family Sync connects screens with a three-word family code so the household can share the same board.
+
+## Trial and pricing
+
+The free trial lasts 5 days and starts when you create your household at the end of setup. No card is required to start. A one-time unlock costs $23 at the founding price or $38 at the regular price. There is no subscription.
+
+## Public pages
+
+- [MotherBoard](https://mothering.app/): product overview, features, and pricing.
+- [Get started](https://mothering.app/start/): setup overview and free trial details.
+- [Open MotherBoard](https://mothering.app/app/): create a household or open your family board.
+- [Help](https://mothering.app/help/): setup guide and help using the family board.

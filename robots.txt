@@ -1,0 +1,6 @@
+# MotherBoard crawler guide. All public pages may be read by every crawler.
+# The sitemap lists the main public pages. Check: open this file and the sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://mothering.app/sitemap.xml
