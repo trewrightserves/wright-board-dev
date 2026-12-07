@@ -1,13 +1,13 @@
 # MotherBoard design system
 
-The recipe every build and review works from. Source of record: Ketera's concept sheets (Dec 1-2, 2026) and the live Founders Edition build. If code and this file disagree, this file wins and the code gets fixed.
+The recipe every build and review works from. Source of record: Ketera's concept sheets (Dec 1-2, 2026) and the live Founders Edition build. Pass 29 updates the app wall board to the headerless neutral direction requested by Tré and Ketera on Dec 7, 2026. If code and this file disagree, this file wins and the code gets fixed.
 
 ## Palette (pinned)
 
 - Warm White #FDFBF7 (page background, light)
-- Sky Blue #DCECF5 (card header band, quiet surfaces)
-- Butter Yellow #FBE8A8 (warm highlights, trial pill)
-- Soft Peach #F5D8C7 (soft accents)
+- Sky Blue #DCECF5 (legacy artwork and public-page decoration)
+- Butter Yellow #FBE8A8 (legacy artwork and content highlights)
+- Soft Peach #F5D8C7 (legacy artwork)
 - Champagne Gold #C5A46D (logo nodes, decorative fills and fine lines)
 - Muted Sage #98B08C (decorative detail: traces, borders and fills)
 - Deep Forest #46583F (headings, wordmark, action accent)
@@ -18,7 +18,7 @@ The recipe every build and review works from. Source of record: Ketera's concept
 
 Champagne Gold #C5A46D and muted sage are decoration, traces, borders and fills only. Never use either for text or small icons. Readable light-mode labels use Deep Forest #46583F or Warm Charcoal #242923; long-form body copy, notes and lists use Warm Charcoal. Gold-colored interactive elements in light mode use Bronze #8F6D32; decorative gold stays #C5A46D. Verse words use readable ink; their traces stay gold. Dark text uses cream ink; dark primary labels use #1D2B16, never white.
 
-Accent rule: sage is the detail accent, forest is the action accent. Primary buttons use the deep forest fill in light mode so white text clears contrast. Nothing else gets a new color without a design note.
+App accent rule: warm white cards use charcoal titles and forest or charcoal icons. Forest is the action accent. Category header bands share the card surface. Color identifies people through their existing avatars, dots, and event markers. Champagne remains in circuit traces, action glow, and the logo. Existing content photography and routine step icons keep their colors. Primary buttons use the deep forest fill in light mode so white text clears contrast. Nothing else gets a new color without a design note.
 
 ### Dark palette (pinned)
 
@@ -46,7 +46,7 @@ The app defaults to Light. Households can choose Light, Dark, or Follow device i
 - `--tagink`: `#c4e0aa`
 - `--shadow`: `0 2px 8px rgba(0,0,0,.18)`
 
-Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags, paused states, sample and trial banners): #4A3A10, text #FFD970, border #8A6D1F where present. Sabbath banner: #4D421F to #463A1A, text #F3DF9E. The active tab badge uses `--ink`. Shared logo and chart colors retain their existing values in both modes. Success uses teal #76B9A4, separated from the pale green #C4E0AA primary fill; completed controls also carry a check mark. Dark `--text` is cream #F4EFDC; light `--text` is charcoal #242923. `--interactive-gold` is #8F6D32 in light and cream #F4EFDC in dark. `--accent2` uses readable forest/cream ink; gold remains a decorative trace token.
+Dark action text: #1D2B16; the trial pill shares the neutral card surface and cream text. Dark warning surfaces (tags, paused states, sample and trial banners): #4A3A10, text #FFD970, border #8A6D1F where present. Sabbath banner: #4D421F to #463A1A, text #F3DF9E. The active tab badge uses `--ink`. Shared logo and chart colors retain their existing values in both modes. Success uses teal #76B9A4, separated from the pale green #C4E0AA primary fill; completed controls also carry a check mark. Dark `--text` is cream #F4EFDC; light `--text` is charcoal #242923. `--interactive-gold` is #8F6D32 in light and cream #F4EFDC in dark. `--accent2` uses readable forest/cream ink; gold remains a decorative trace token.
 
 ## Type
 
@@ -59,14 +59,14 @@ Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags
 
 - Board grid (Pass 7, Bible page 2): 4 columns x 2 rows at 1000px and up, 2 columns on portrait tablet, single column on phone. TABLET IS THE PRIMARY SURFACE: verify 834x1112 and 1180x820 first, desktop second, phone as the fold-down. Tracks are minmax(0,1fr); cards size to their content (align-items:start), never stretch to the tallest neighbor.
 - Cards: 16px padding, 18px radius, one subtle shared shadow. Card previews are bounded (about 3 routines or people, 4 events) with a "View all (N)" action.
-- Phone header: compact brand row, Show viewer row, one Device menu for trial, sync, PIN, Privacy, and Display. The header scrolls away on phones. Tabs are 44px minimum, five predictable columns.
+- App shell: the Board and every section are headerless, with a standard top gutter. More contains Show, trial status, Family Sync, PIN lock, Privacy mode, Display, and Sound alerts. Setup retains its existing branded header. Tabs are 44px minimum, five predictable columns. Pass 28 wide tracks, full-width tabs, trace frame, and glow remain.
 - Every interactive target is at least 44 by 44px. No sideways scrolling at any width: long words and URLs wrap (overflow-wrap:anywhere), flexible text slots carry min-width:0.
 
 ## Brand marks
 
 - Logo is Concept A, Circuit Heart Home (logo of record, chosen Dec 4, 2026): sage house, gold circuit traces with exactly four nodes, converging on a solid gold heart. Lockup line: FAMILY OPERATING SYSTEM. Production file: assets/logo-a.svg. Header and lock screen.
-- Proverbs 31:27 appears in the header (wide screens), the Faith card, the lock screen, and the Board foot. It is part of the design, not decoration to be pruned.
-- The eight Board cards, in order: Family Vision, Daily Routines, Responsibilities, Meals, Calendar, Faith, Family Sync, Family Pulse. Family Sync is the card's name.
+- Proverbs 31:27 appears on the Clock card under its full date, in the setup header, the Faith card, the lock screen, and the Board foot. It is part of the design, not decoration to be pruned.
+- Default Board cards, in order: Clock, Calendar, Family Vision, Daily Routines, Responsibilities, Meals, Faith, Family Sync, Family Pulse, Messages. Clock is display-only, uses device-local time, refreshes at least every thirty seconds, and defaults to shown in display-card preferences. Family Sync is the card's name.
 - Gold circuit-trace divider under the header and above the footer.
 
 ## Motion (DesignCode rules, adopted Dec 3, 2026)
@@ -84,7 +84,7 @@ Dark action text: #1D2B16; trial pill text: #241A02. Dark warning surfaces (tags
 
 ## Restraint (Pass 6)
 
-Warm White leads the light board. Pastels belong in quiet header tints, pills and small panels, never equally prominent stacks of large fields. Menus and vision tiles use neutral surfaces; personal tile colors remain small edge accents. Leaf ornament is faint, static and subordinate. Functional controls prefer words or simple marks; family-authored content and celebrations may retain emoji. Preserve logo, verse and circuit traces.
+Warm White leads the light board. App card titles share the warm white surface in light mode and the pinned pine-slate card surface with cream type in dark mode. No category tint bands remain. Existing people colors and content art are preserved. Menus and vision tiles use neutral surfaces; personal tile colors remain small edge accents. Leaf ornament is faint, static and subordinate. Functional controls prefer words or simple marks; family-authored content and celebrations may retain emoji. Preserve logo, verse and circuit traces.
 
 ## Code standards (Tré, Dec 5, 2026: applies to ALL code, every pass)
 

@@ -2,8 +2,8 @@
 Major parts: page metadata, responsive styles, accessible page content, and the in-page application script.
 Run: serve the repository root locally and open /app/.
 QA: tools/verify/strip-comments.mjs checks this file against the Pass 18 snapshot.
-Behavior checks: tools/verify/pass18.mjs on port 8118; tools/verify/pass28.mjs on port 8128.
-Pass 28 adds wide circuit framing, static action glow, and device-local sound/fullscreen control.
+Behavior checks: tools/verify/pass18.mjs and tools/verify/pass29.mjs on port 8128.
+Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
   <head>
@@ -59,15 +59,8 @@ Numbers: breakpoints switch layouts before content becomes cramped; SVG coordina
 inline sizes preserve the original artwork and card proportions. Zero resets browser spacing.
 Tests: comment equivalence in tools/verify/strip-comments.mjs; Board viewports in tools/verify/pass18.mjs.
 */
-      /* MotherBoard palette , pinned by the Circuit Logo Concepts sheet
-         (Light & Airy): Warm White #FDFBF7, Sky Blue #DCECF5, Butter
-         Yellow #FBE8A8, Soft Peach #F5D8C7, gold #C5A46D, a muted sage
-         (swatch ~#98B08C, deepened a step where text sits on it) and the
-         deep forest green #46583F for headings and the wordmark. Tiles
-         and card bands cycle sky, butter, peach, pale sage. *//* Section contract. Purpose: MotherBoard palette , pinned by the Circuit Logo Concepts sheet (Light & Airy): Warm White #FDFBF7, Sky Blue #DCECF5, Butter Yellow #FBE8A8, Soft Peach #F5D8C7, gold #C5A46D, a muted sage (swatch ~#98B08C, deepened a step where text sits on it) and the deep forest green #46583F for headings and the wordmark. Tiles and card bands cycle sky, butter, peach, pale sage.
-Flow: rules apply in source order, with later media rules overriding matching declarations.
-Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
-Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
+      /* Warm neutral surfaces keep family members as the source of color.
+         Forest marks actions; champagne stays in the logo, traces, and glow. */
       :root{/* These dimensions preserve the established component proportions. */
         --bg:#fdfbf7; --bg2:#f4efe1; --card:#fffefa; --card2:#faf5e8;
         --ink:#46583f; --ink2:#46583f; --text:#242923; --interactive-gold:#8f6d32; --line:#e6dcc2;
@@ -77,6 +70,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         --tagink:#46583f;
         --shadow:0 2px 8px rgba(101,90,40,.07);
         --radius:18px;
+        --card-heading-surface:var(--card);
         color-scheme:light;
       }
       /* Household dark palette. Purpose: retain the pinned palette behind the saved choice.
@@ -103,7 +97,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         :where([data-theme="dark"]) .tabbadge{/* These dimensions preserve the established component proportions. */color:#1d2b16}
         :where([data-theme="dark"]) nav.tabs button.on .tabbadge{/* These dimensions preserve the established component proportions. */color:#f7ecc8}
         :where([data-theme="dark"]) .hcell.on,:where([data-theme="dark"]) .titem.done .box,:where([data-theme="dark"]) .mealsaved{/* These dimensions preserve the established component proportions. */color:#1d2b16}
-        :where([data-theme="dark"]) #trialPill .trialpill{/* These dimensions preserve the established component proportions. */color:#241a02}
+        :where([data-theme="dark"]) #trialPill .trialpill{color:var(--text)}
 
       *{box-sizing:border-box}
       html{/* These dimensions preserve the established component proportions. */-webkit-text-size-adjust:100%}
@@ -143,8 +137,8 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
-      header.top{/* Offsets align decoration and overlays with their owning surface. Stack levels keep overlays and controls above their background. Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. Shadow offsets and opacity preserve the existing surface depth. */position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--card) 88%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(101,90,40,.06)}
-      .topbar{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. */display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem 14px .35rem;max-width:1180px;margin:0 auto;position:relative}
+      header.setup-shell{/* Offsets align decoration and overlays with their owning surface. Stack levels keep overlays and controls above their background. Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. Shadow offsets and opacity preserve the existing surface depth. */position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--card) 88%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(101,90,40,.06)}
+      .setup-header{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. */display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem 14px .35rem;max-width:1180px;margin:0 auto;position:relative}
       .brand{/* Weights distinguish headings and controls from supporting text. Type sizes preserve the existing reading hierarchy. Letter spacing preserves the established wordmark and heading proportions. Line heights preserve legibility and the established card density. */font-family:Georgia,serif;font-weight:700;font-size:1.45rem;letter-spacing:.2px;color:var(--ink);line-height:1.05}
       /* the hand-drawn gold stroke under "Board" in the Light and Airy wordmark *//* Section contract. Purpose: the hand-drawn gold stroke under "Board" in the Light and Airy wordmark
 Flow: rules apply in source order, with later media rules overriding matching declarations.
@@ -173,12 +167,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .mmenu .mitem{/* Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */border-radius:16px;border-color:transparent;min-height:3.6rem}
       .mmenu .mitem{background:var(--card)}
       .spacer{/* Flex ratios preserve the existing balance between content and controls. */flex:1}
-      .viewer{/* Gaps keep neighboring items distinct without changing their order. *//* Section contract. Purpose: Gaps keep neighboring items distinct without changing their order.
-Flow: rules apply in source order, with later media rules overriding matching declarations.
-Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
-Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-      .viewer select{/* Widths preserve the existing artwork proportions and available reading space. */width:auto;min-width:8.5rem}
-      .trialpill{/* These dimensions preserve the established component proportions. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. Type sizes preserve the existing reading hierarchy. */background:var(--gold);color:#241a02;border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.875rem}
+      .trialpill{/* These dimensions preserve the established component proportions. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. Type sizes preserve the existing reading hierarchy. */background:var(--card2);color:var(--text);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.875rem}
       nav.tabs{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. */display:flex;gap:.35rem;flex-wrap:wrap;padding:.15rem 14px .55rem;max-width:1180px;margin:0 auto}
       nav.tabs button{/* Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. Gaps keep neighboring items distinct without changing their order. */border-radius:999px;padding:.55rem .95rem;background:var(--card);min-height:2.75rem;display:inline-flex;align-items:center;gap:.35rem}
       nav.tabs button.on{background:var(--accent-deep);color:#fff;border-color:var(--accent)}
@@ -197,13 +186,13 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       @media(min-width:760px){.cols2{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
       @media(min-width:1020px){.cols3{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:repeat(3,minmax(0,1fr))}}
       .card{/* Borders separate surfaces and focus targets. Inner spacing keeps text and touch controls clear of edges. */background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-      .card h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-size:1.2rem;margin-bottom:.4rem}
+      .card h2{/* Neutral titles keep section cards in the same family as the wall board. */color:var(--text);font-size:1.2rem;margin-bottom:.4rem}
       .card h3{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-size:1.02rem;margin:.6rem 0 .3rem}
-      /* Shared quiet sky band keeps card headings stable when cards are hidden. *//* Section contract. Purpose: Shared quiet sky band keeps card headings stable when cards are hidden.
+      /* Shared neutral titles keep hierarchy stable when cards are hidden. *//* Section contract. Purpose: Shared neutral titles keep hierarchy stable when cards are hidden.
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
-      .card>h2:first-child{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Type sizes preserve the existing reading hierarchy. Heights preserve artwork proportions and touch-control space. */background:var(--sky);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;font-size:1.12rem;min-height:2.8rem;display:flex;align-items:center}
+      .card>h2:first-child{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Type sizes preserve the existing reading hierarchy. Heights preserve artwork proportions and touch-control space. */background:var(--card-heading-surface);color:var(--text);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;font-size:1.12rem;min-height:2.8rem;display:flex;align-items:center}
       .muted{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. */color:var(--ink2);font-size:.9rem}
       .tiny{/* Type sizes preserve the existing reading hierarchy. These dimensions preserve the established component proportions. */font-size:.875rem;color:var(--ink2)}
       .row{/* Gaps keep neighboring items distinct without changing their order. *//* Section contract. Purpose: Gaps keep neighboring items distinct without changing their order.
@@ -237,7 +226,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .titem.done{/* Opacity keeps decoration quieter than the family content. */opacity:.62}
       .titem.done .box{background:var(--good);border-color:var(--good)}
       .titem.done .tt{text-decoration:line-through}
-      .tag{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Letter spacing preserves the established wordmark and heading proportions. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */font-size:.875rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--sage);
+      .tag{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Letter spacing preserves the established wordmark and heading proportions. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */font-size:.875rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--card2);
         border:1px solid transparent;border-radius:999px;padding:.12rem .5rem;color:var(--tagink);white-space:nowrap}
       .tag.warn{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#f7e3b0;color:#5c4300;border-color:#d9b84a}
       :where([data-theme="dark"]) .tag.warn{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. */background:#4a3a10;color:#ffd970;border-color:#8a6d1f}
@@ -299,7 +288,7 @@ Flow: rules apply in source order, with later media rules overriding matching de
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
       .coinbal{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. */font-size:1.7rem;font-weight:900;font-family:Georgia,serif}
-      .coin{color:var(--gold)}
+      .coin{color:var(--ink)}
       /* feelings *//* Section contract. Purpose: feelings
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
@@ -378,7 +367,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .syncbtn{/* Gaps keep neighboring items distinct without changing their order. Corner radii keep related controls and cards visually consistent. */display:inline-flex;align-items:center;gap:.45rem;border-radius:999px}
       .syncdot{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Corner radii keep related controls and cards visually consistent. Flex ratios preserve the existing balance between content and controls. Gradient stops and alpha values preserve the existing decorative contrast. */width:.72rem;height:.72rem;border-radius:50%;display:inline-block;flex:0 0 auto;background:#9a8a72}
       .syncdot.synced{background:var(--good)}
-      .syncdot.pending{background:var(--gold);}
+      .syncdot.pending{background:var(--ink);}
       .syncdot.off{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:#9a8a72}
       .synccode{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Letter spacing preserves the established wordmark and heading proportions. Line heights preserve legibility and the established card density. */font-family:Georgia,serif;font-size:2rem;font-weight:900;letter-spacing:.04em;word-break:break-all;line-height:1.15}
       #syncNotice{/* Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */display:none;max-width:1180px;margin:10px auto 0;padding:0 14px}
@@ -509,7 +498,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .card,.visionbanner,.navrow,.calrow,.personrow{overflow-wrap:anywhere}
       .fixed-count{/* Flex ratios preserve the existing balance between content and controls. */flex:0 0 auto}
       .boardgrid .card>p{/* Spacing leaves breathing room between neighboring content. */margin:0 0 12px}
-      .boardgrid .visionbanner>h2{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */background:var(--sky);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;min-height:2.8rem;display:flex;align-items:center}
+      .boardgrid .visionbanner>h2{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */background:var(--card-heading-surface);color:var(--text);margin:-16px -16px 12px;padding:11px 16px;border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;min-height:2.8rem;display:flex;align-items:center}
       .card-actions{/* Spacing leaves breathing room between neighboring content. Gaps keep neighboring items distinct without changing their order. */margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
       .visionbanner{background:var(--card);color:var(--ink);overflow:visible}
       .visionbanner h2,.visionbanner.visionfit h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-size:1.12rem;margin:0 0 12px}
@@ -517,21 +506,15 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .vision-mission{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. */font:1.25rem Georgia,serif;margin:8px 0}
       .brandwrap,.brand{/* Widths preserve the existing artwork proportions and available reading space. */min-width:0}
       .brand{overflow-wrap:anywhere}
-      .device-menu{position:relative}
-      .device-menu summary{/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. */min-height:44px;padding:10px;cursor:pointer;border:1px solid var(--line);border-radius:12px}
-      .device-controls{/* Offsets align decoration and overlays with their owning surface. Widths preserve the existing artwork proportions and available reading space. Inner spacing keeps text and touch controls clear of edges. Gaps keep neighboring items distinct without changing their order. Borders separate surfaces and focus targets. Stack levels keep overlays and controls above their background. */position:absolute;right:0;top:100%;width:min(300px,90vw);padding:12px;display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:45}
       .hcell{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. */min-width:44px;min-height:44px;height:auto;padding:4px}
       .habitgrid{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto}
       .habitgrid>span:first-child,.habitgrid>span:nth-child(9){/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1 / -1}
       .calday{/* Widths preserve the existing artwork proportions and available reading space. */min-width:44px}
       @media(max-width:759px){
-        header.top{position:relative}
-        .topbar{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. */display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-        .topbar>.spacer{display:none}
+        header.setup-shell{position:relative}
+        .setup-header{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. */display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+        .setup-header>.spacer{display:none}
         .brand{/* Type sizes preserve the existing reading hierarchy. */font-size:1.2rem}.brand small{/* Type sizes preserve the existing reading hierarchy. */font-size:.6rem}
-        .viewer{/* Grid counts and track sizes preserve the existing responsive card arrangement. Widths preserve the existing artwork proportions and available reading space. */grid-row:2;grid-column:1 / -1;flex-wrap:nowrap;min-width:0}
-        .viewer select{/* Flex ratios preserve the existing balance between content and controls. Widths preserve the existing artwork proportions and available reading space. */flex:1;min-width:0;width:100%}
-        .device-menu{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:2;grid-row:1}
         nav.tabs{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. */display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
         nav.tabs button{/* Inner spacing keeps text and touch controls clear of edges. Type sizes preserve the existing reading hierarchy. Widths preserve the existing artwork proportions and available reading space. Corner radii keep related controls and cards visually consistent. */justify-content:center;padding:8px 2px;font-size:.875rem;min-width:44px;flex-wrap:wrap;border-radius:10px;overflow-wrap:anywhere}
         .meal-preview{/* Grid counts and track sizes preserve the existing responsive card arrangement. */display:grid;grid-template-columns:minmax(0,1fr) auto}
@@ -590,8 +573,8 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
-      header.top{position:relative;box-shadow:none;background:var(--bg)}
-      .topbar{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. */display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:20px 18px 12px;align-items:center}
+      header.setup-shell{position:relative;box-shadow:none;background:var(--bg)}
+      .setup-header{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. */display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:20px 18px 12px;align-items:center}
       .brandwrap{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:2;grid-row:1;justify-content:center}
       .brand{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. */font-size:2.2rem;white-space:nowrap;font-weight:400}
       .brand .uswash{/* Inner spacing keeps text and touch controls clear of edges. *//* Section contract. Purpose: Inner spacing keeps text and touch controls clear of edges.
@@ -603,10 +586,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .leafsprig{/* Opacity keeps decoration quieter than the family content. */opacity:.09}
       .prov{/* Grid counts and track sizes preserve the existing responsive card arrangement. These dimensions preserve the established component proportions. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. */display:block;grid-column:3;grid-row:1;font: .78rem/1.4 Georgia,serif;color:var(--text);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);max-width:265px;margin:0;justify-self:end}
       .prov strong{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. */display:block;font:600 .72rem system-ui,sans-serif;margin-bottom:4px;color:var(--ink)}
-      .topbar>.spacer{display:none}
-      .viewer{/* Grid counts and track sizes preserve the existing responsive card arrangement. Type sizes preserve the existing reading hierarchy. */grid-column:1;grid-row:1;flex-wrap:nowrap;font-size:.875rem}
-      .viewer select{/* Widths preserve the existing artwork proportions and available reading space. */min-width:0;max-width:125px}
-      .device-menu{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1;grid-row:2;justify-self:start}
+      .setup-header>.spacer{display:none}
       nav.tabs{/* Offsets align decoration and overlays with their owning surface. Transforms keep the existing art placement and motion endpoints. Widths preserve the existing artwork proportions and available reading space. Stack levels keep overlays and controls above their background. Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Shadow offsets and opacity preserve the existing surface depth. */position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:1180px;z-index:42;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:6px 12px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(70,88,63,.06)}
       nav.tabs button{/* Gaps keep neighboring items distinct without changing their order. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. Type sizes preserve the existing reading hierarchy. */display:flex;flex-direction:column;justify-content:center;gap:0;border:0;border-radius:9px;background:transparent;padding:4px;min-height:54px;font-size:.875rem}
       nav.tabs button::before{/* Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. Weights distinguish headings and controls from supporting text. */font-size:1.25rem;line-height:1.1;content:'⌂';font-weight:400}
@@ -620,10 +600,7 @@ Flow: rules apply in source order, with later media rules overriding matching de
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */gap:10px;align-items:start}
       .boardgrid>.card,.boardgrid>.visionbanner{/* Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. */padding:12px;border-radius:14px;overflow:hidden}
-      .boardgrid>*>h2:first-child,.boardgrid .visionbanner>h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */font-size:1.08rem;margin:-12px -12px 10px;padding:9px 12px;border-radius:13px 13px 0 0;min-height:42px;background:var(--sage)}
-      .boardgrid> :nth-child(2)>h2,.boardgrid> :nth-child(6)>h2{background:var(--butter)}
-      .boardgrid> :nth-child(4)>h2,.boardgrid> :nth-child(8)>h2{background:var(--peach)}
-      .boardgrid> :nth-child(5)>h2{background:var(--sky)}
+      .boardgrid>*>h2:first-child,.boardgrid .visionbanner>h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */font-size:1.08rem;margin:-12px -12px 10px;padding:9px 12px;border-radius:13px 13px 0 0;min-height:42px;background:var(--card-heading-surface);color:var(--text)}
       .bcard-vision:not(.visionfit),.bcard-pulse{grid-row:auto;grid-column:auto}
       .boardgrid .navrow{/* Gaps keep neighboring items distinct without changing their order. Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. */gap:7px;min-height:44px;padding:5px 0;border-bottom-style:solid;font-size:.875rem;font-weight:400}
       .boardgrid .navrow .grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:0}
@@ -641,22 +618,20 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .meal-thumb::before{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Gradient stops and alpha values preserve the existing decorative contrast. Shadow offsets and opacity preserve the existing surface depth. */content:'';width:26px;height:26px;border:3px solid var(--card);border-radius:50%;background:radial-gradient(ellipse at 32% 35%,var(--sage) 0 25%,transparent 27%),radial-gradient(ellipse at 65% 65%,var(--butter) 0 29%,var(--peach) 31%);box-shadow:0 0 0 1px var(--line)}
       .meal-preview{flex-wrap:wrap}.meal-preview .tag{/* Borders separate surfaces and focus targets. Inner spacing keeps text and touch controls clear of edges. Flex ratios preserve the existing balance between content and controls. Type sizes preserve the existing reading hierarchy. Letter spacing preserves the established wordmark and heading proportions. */background:transparent;border:0;padding:0;text-align:left!important;flex:1!important;font-size:.875rem;text-transform:none;letter-spacing:0}
       .meal-preview>.grow{/* Flex ratios preserve the existing balance between content and controls. Spacing leaves breathing room between neighboring content. */flex:1 1 calc(100% - 50px)!important;margin-left:43px}
-      .calrow{/* Gaps keep neighboring items distinct without changing their order. Type sizes preserve the existing reading hierarchy. */flex-wrap:wrap;gap:5px;font-size:.875rem}.calrow .grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:100px}.calday-lbl{/* Flex ratios preserve the existing balance between content and controls. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */flex-basis:48px;border-radius:5px;background:var(--sky);padding:2px 4px}
-      .boardgrid> :nth-child(7) .litem{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Type sizes preserve the existing reading hierarchy. Gradient stops and alpha values preserve the existing decorative contrast. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Spacing leaves breathing room between neighboring content. */gap:6px;padding:6px 0;font-size:.875rem;background:var(--card2);border:0;border-radius:6px;margin:4px 0}
-      .boardgrid> :nth-child(7) .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:120px}
-      .boardgrid> :nth-child(7) .litem>.muted{/* Type sizes preserve the existing reading hierarchy. */font-size:.75rem}
+      .calrow{/* Gaps keep neighboring items distinct without changing their order. Type sizes preserve the existing reading hierarchy. */flex-wrap:wrap;gap:5px;font-size:.875rem}.calrow .grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:100px}.calday-lbl{/* Flex ratios preserve the existing balance between content and controls. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */flex-basis:48px;border-radius:5px;background:var(--card2);padding:2px 4px}
+      .boardgrid>.bcard-sync .litem{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Type sizes preserve the existing reading hierarchy. Gradient stops and alpha values preserve the existing decorative contrast. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Spacing leaves breathing room between neighboring content. */gap:6px;padding:6px 0;font-size:.875rem;background:var(--card2);border:0;border-radius:6px;margin:4px 0}
+      .boardgrid>.bcard-sync .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:120px}
+      .boardgrid>.bcard-sync .litem>.muted{/* Type sizes preserve the existing reading hierarchy. */font-size:.75rem}
       .pulses{/* Gaps keep neighboring items distinct without changing their order. *//* Section contract. Purpose: Gaps keep neighboring items distinct without changing their order.
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */flex-wrap:nowrap;gap:3px}.pulse{/* Widths preserve the existing artwork proportions and available reading space. Flex ratios preserve the existing balance between content and controls. */min-width:0;flex:1}.pulse .ringwrap{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:64px;height:64px}.pulse svg{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:100%;height:100%}.pulse .ringlbl{/* Type sizes preserve the existing reading hierarchy. */font-size:.7rem}.pulse .ringnote{/* Type sizes preserve the existing reading hierarchy. */font-size:.75rem;text-align:center}
-      @media(min-width:1000px){.boardgrid{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:repeat(4,minmax(0,1fr))}.boardgrid> :nth-child(-n+4){/* Heights preserve artwork proportions and touch-control space. */min-height:310px}.boardgrid> :nth-child(n+5){/* Heights preserve artwork proportions and touch-control space. */min-height:330px}}
-      @media(min-width:760px) and (max-width:999px){.boardgrid{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:1fr 1fr}.brandwrap{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1 / -1}.viewer{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-row:2;grid-column:1}.device-menu{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-row:2;grid-column:2;justify-self:end}.prov{/* Grid counts and track sizes preserve the existing responsive card arrangement. Widths preserve the existing artwork proportions and available reading space. */grid-row:3;grid-column:1 / -1;max-width:100%;justify-self:stretch;text-align:center}}
-      @media(max-width:759px){.topbar{/* Grid counts and track sizes preserve the existing responsive card arrangement. Inner spacing keeps text and touch controls clear of edges. */grid-template-columns:minmax(0,1fr) auto;padding:14px}.brandwrap{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1 / -1;grid-row:1}.brand{/* Type sizes preserve the existing reading hierarchy. */font-size:1.8rem}.brand small{/* Type sizes preserve the existing reading hierarchy. */font-size:.53rem}.brandwrap .logo{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:44px;height:44px}.viewer{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-row:2;grid-column:1}.device-menu{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-row:2;grid-column:2}.prov{/* Grid counts and track sizes preserve the existing responsive card arrangement. Widths preserve the existing artwork proportions and available reading space. */grid-row:3;grid-column:1 / -1;max-width:100%;text-align:center}.boardgrid{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:minmax(0,1fr)}.meal-preview{display:flex}.pulse .ringlbl{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}}
+      @media(min-width:1000px){.boardgrid{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:repeat(4,minmax(0,1fr))}.boardgrid>:is(.bcard-clock,.bcard-vision,.bcard-routines,.bcard-responsibilities,.bcard-meals){/* Heights preserve artwork proportions and touch-control space. */min-height:310px}.boardgrid>:is(.bcard-calendar,.bcard-faith,.bcard-sync,.bcard-pulse,#messagesCard){/* Heights preserve artwork proportions and touch-control space. */min-height:330px}}
+      @media(min-width:760px) and (max-width:999px){.boardgrid{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:repeat(2,minmax(0,1fr))}.setup-header{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:1fr 1fr}.brandwrap{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1 / -1}.prov{/* Grid counts and track sizes preserve the existing responsive card arrangement. Widths preserve the existing artwork proportions and available reading space. */grid-row:3;grid-column:1 / -1;max-width:100%;justify-self:stretch;text-align:center}}
+      @media(max-width:759px){.setup-header{/* Grid counts and track sizes preserve the existing responsive card arrangement. Inner spacing keeps text and touch controls clear of edges. */grid-template-columns:minmax(0,1fr) auto;padding:14px}.brandwrap{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1 / -1;grid-row:1}.brand{/* Type sizes preserve the existing reading hierarchy. */font-size:1.8rem}.brand small{/* Type sizes preserve the existing reading hierarchy. */font-size:.53rem}.brandwrap .logo{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:44px;height:44px}.prov{/* Grid counts and track sizes preserve the existing responsive card arrangement. Widths preserve the existing artwork proportions and available reading space. */grid-row:3;grid-column:1 / -1;max-width:100%;text-align:center}.boardgrid{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:minmax(0,1fr)}.meal-preview{display:flex}.pulse .ringlbl{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}}
 
-      header.top{backdrop-filter:none;-webkit-backdrop-filter:none}
-      .topbar{/* Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. */padding-bottom:10px;min-height:114px}
-      .device-menu{/* Offsets align decoration and overlays with their owning surface. */position:absolute;left:18px;bottom:4px}
-      .topbar .viewer{/* Spacing leaves breathing room between neighboring content. */align-self:start;margin-top:6px}
+      header.setup-shell{backdrop-filter:none;-webkit-backdrop-filter:none}
+      .setup-header{/* Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. */padding-bottom:10px;min-height:114px}
       .boardgrid>.bcard-vision{/* Inner spacing keeps text and touch controls clear of edges. *//* Section contract. Purpose: Inner spacing keeps text and touch controls clear of edges.
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
@@ -670,39 +645,38 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .meal-preview>.grow{/* Grid counts and track sizes preserve the existing responsive card arrangement. Spacing leaves breathing room between neighboring content. */grid-column:2!important;grid-row:2!important;margin:0!important}.meal-preview>.chev{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:3!important;grid-row:1 / 3!important}
       .boardgrid .card-actions button{/* Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. */padding:5px 8px;font-weight:500}
       .boardgrid .calrow .dot{display:none}.boardgrid .calrow .grow{/* Flex ratios preserve the existing balance between content and controls. */flex:1 1 90px}.boardgrid .calrow>.muted{/* Type sizes preserve the existing reading hierarchy. */font-size:.75rem}
-      .boardgrid> :nth-child(7) .litem>.muted{display:none}
-      .boardgrid> :nth-child(8)>p.muted{/* Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. */font-size:.75rem;line-height:1.3}
-      @media(min-width:1000px){.boardgrid> :nth-child(-n+4){/* Heights preserve artwork proportions and touch-control space. */min-height:285px}.boardgrid> :nth-child(n+5){/* Heights preserve artwork proportions and touch-control space. */min-height:310px}.boardgrid> :nth-child(6) .litem{/* Type sizes preserve the existing reading hierarchy. Inner spacing keeps text and touch controls clear of edges. */font-size:.8rem;padding:6px 0}.boardgrid> :nth-child(6) .navrow .muted{display:none}}
-      @media(max-width:999px){.device-menu{position:relative;left:auto;bottom:auto}.topbar .viewer{/* Spacing leaves breathing room between neighboring content. */align-self:center;margin:0}}
+      .boardgrid>.bcard-sync .litem>.muted{display:none}
+      .boardgrid>.bcard-pulse>p.muted{/* Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. */font-size:.75rem;line-height:1.3}
+      @media(min-width:1000px){.boardgrid>:is(.bcard-clock,.bcard-vision,.bcard-routines,.bcard-responsibilities,.bcard-meals){/* Heights preserve artwork proportions and touch-control space. */min-height:285px}.boardgrid>:is(.bcard-calendar,.bcard-faith,.bcard-sync,.bcard-pulse,#messagesCard){/* Heights preserve artwork proportions and touch-control space. */min-height:310px}.boardgrid>.bcard-faith .litem{/* Type sizes preserve the existing reading hierarchy. Inner spacing keeps text and touch controls clear of edges. */font-size:.8rem;padding:6px 0}.boardgrid>.bcard-faith .navrow .muted{display:none}}
 
       .board-notices{/* Spacing leaves breathing room between neighboring content. */margin-top:18px}
       .boardgrid>*>p.muted:first-of-type{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. Line heights preserve legibility and the established card density. */font-size:.75rem;margin:0 0 5px;line-height:1.3}
       .boardgrid .bcard-vision>.frame{display:none}
       .boardgrid .vision-landscape{/* Heights preserve artwork proportions and touch-control space. */height:100px}
       .boardgrid .bcard-vision>div:last-child{/* Spacing leaves breathing room between neighboring content. */margin-top:8px!important}
-      .boardgrid> :nth-child(7) .litem{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */margin:2px 0;padding:5px 0}
-      .boardgrid> :nth-child(7) .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:0}
-      .boardgrid> :nth-child(7)>p:nth-of-type(2){/* Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */font-weight:600;margin-bottom:6px}
+      .boardgrid>.bcard-sync .litem{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */margin:2px 0;padding:5px 0}
+      .boardgrid>.bcard-sync .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:0}
+      .boardgrid>.bcard-sync>p:nth-of-type(2){/* Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */font-weight:600;margin-bottom:6px}
       .boardgrid .calrow{/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. */min-height:44px;padding:4px 0;flex-wrap:nowrap}
       .boardgrid .calrow .grow{/* Widths preserve the existing artwork proportions and available reading space. Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Flex ratios preserve the existing balance between content and controls. */min-width:0;font-size:.8rem;font-weight:400;flex-basis:0}
       .boardgrid .calrow .grow .muted{display:none}
       .boardgrid .calday-lbl{/* Type sizes preserve the existing reading hierarchy. Flex ratios preserve the existing balance between content and controls. */font-size:.75rem;flex-basis:43px}
       .boardgrid .calrow>.muted{/* Flex ratios preserve the existing balance between content and controls. */flex:0 0 auto}
-      .boardgrid> :nth-child(6)>p:not(.muted){/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}
-      .boardgrid> :nth-child(6) .litem{/* Spacing leaves breathing room between neighboring content. */margin:4px 0}
-      .boardgrid> :nth-child(6) .navrow{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}
-      .boardgrid> :nth-child(6) .navrow .muted{display:none}
+      .boardgrid>.bcard-faith>p:not(.muted){/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}
+      .boardgrid>.bcard-faith .litem{/* Spacing leaves breathing room between neighboring content. */margin:4px 0}
+      .boardgrid>.bcard-faith .navrow{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}
+      .boardgrid>.bcard-faith .navrow .muted{display:none}
       .boardgrid .pulse .ringlbl{/* Type sizes preserve the existing reading hierarchy. */overflow-wrap:normal;font-size:.67rem}
-      @media(min-width:1000px){.boardgrid> :nth-child(-n+4){/* Heights preserve artwork proportions and touch-control space. */min-height:270px}.boardgrid> :nth-child(n+5){/* Heights preserve artwork proportions and touch-control space. */min-height:300px}.boardgrid> :nth-child(6)>p:not(.muted){/* Line heights preserve legibility and the established card density. */line-height:1.3}}
+      @media(min-width:1000px){.boardgrid>:is(.bcard-clock,.bcard-vision,.bcard-routines,.bcard-responsibilities,.bcard-meals){/* Heights preserve artwork proportions and touch-control space. */min-height:270px}.boardgrid>:is(.bcard-calendar,.bcard-faith,.bcard-sync,.bcard-pulse,#messagesCard){/* Heights preserve artwork proportions and touch-control space. */min-height:300px}.boardgrid>.bcard-faith>p:not(.muted){/* Line heights preserve legibility and the established card density. */line-height:1.3}}
 
       .boardgrid .vision-landscape{/* Heights preserve artwork proportions and touch-control space. */height:80px}
       .scripture-preview summary{/* Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. Type sizes preserve the existing reading hierarchy. Borders separate surfaces and focus targets. */display:flex;justify-content:space-between;align-items:center;padding:8px 0;min-height:44px;font-size:.875rem;cursor:pointer;border-bottom:1px solid var(--line)}
       .scripture-preview p{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem;color:var(--text)}
-      .boardgrid> :nth-child(5)>h3{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. */font:600 .875rem system-ui,sans-serif;margin:0 0 4px}
+      .boardgrid>.bcard-calendar>h3{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. */font:600 .875rem system-ui,sans-serif;margin:0 0 4px}
 
       .boardgrid .calday-lbl{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:52px;white-space:nowrap}
-      .boardgrid> :nth-child(6) .navrow .muted{display:none!important}
-      .boardgrid .meal-preview:last-child,.boardgrid> :nth-child(6)>.navrow:last-child{/* Borders separate surfaces and focus targets. */border-bottom:0}
+      .boardgrid>.bcard-faith .navrow .muted{display:none!important}
+      .boardgrid .meal-preview:last-child,.boardgrid>.bcard-faith>.navrow:last-child{/* Borders separate surfaces and focus targets. */border-bottom:0}
 
       /* Pass 9: same-origin photography and compact, readable tablet rhythm. *//* Section contract. Purpose: Pass 9: same-origin photography and compact, readable tablet rhythm.
 Flow: rules apply in source order, with later media rules overriding matching declarations.
@@ -723,13 +697,13 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .boardgrid>*>h2:first-child{/* Weights distinguish headings and controls from supporting text. */font-weight:400}
       .boardgrid .navrow strong,.boardgrid .calrow strong{/* Weights distinguish headings and controls from supporting text. */font-weight:600}
       .board-duties summary{/* Heights preserve artwork proportions and touch-control space. */min-height:44px}
-      @media(min-width:1000px){.boardgrid> :nth-child(-n+4){/* Heights preserve artwork proportions and touch-control space. */min-height:258px}.boardgrid> :nth-child(n+5){/* Heights preserve artwork proportions and touch-control space. */min-height:288px}}
+      @media(min-width:1000px){.boardgrid>:is(.bcard-clock,.bcard-vision,.bcard-routines,.bcard-responsibilities,.bcard-meals){/* Heights preserve artwork proportions and touch-control space. */min-height:258px}.boardgrid>:is(.bcard-calendar,.bcard-faith,.bcard-sync,.bcard-pulse,#messagesCard){/* Heights preserve artwork proportions and touch-control space. */min-height:288px}}
       .boardgrid>*>h2:first-child,.boardgrid .visionbanner>h2{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. */margin-bottom:8px;padding-block:7px;min-height:38px}
       .boardgrid .navrow{/* Line heights preserve legibility and the established card density. */line-height:1.3}
       .boardgrid .calrow .grow,.boardgrid .calrow>.muted,.boardgrid .calday-lbl,
       .boardgrid .pulse .ringlbl,.boardgrid .pulse .ringnote,
-      .boardgrid>*>p.muted:first-of-type,.boardgrid> :nth-child(8)>p.muted,
-      .boardgrid> :nth-child(6) .litem{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}
+      .boardgrid>*>p.muted:first-of-type,.boardgrid>.bcard-pulse>p.muted,
+      .boardgrid>.bcard-faith .litem{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}
       .boardgrid .pulse .ringlbl{/* Line heights preserve legibility and the established card density. */line-height:1.2}
       .boardgrid .pulse .ringnote{/* Line heights preserve legibility and the established card density. */line-height:1.25}
       nav.tabs button::before{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */content:''!important;width:27px;height:27px;background:currentColor;mask:var(--tab-art) center / contain no-repeat;-webkit-mask:var(--tab-art) center / contain no-repeat}
@@ -743,8 +717,8 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
-      .boardgrid>*>h2:first-child{/* Gaps keep neighboring items distinct without changing their order. Line heights preserve legibility and the established card density. Type sizes preserve the existing reading hierarchy. */display:flex;align-items:center;gap:7px;line-height:1.2;color:var(--ink);font-size:1.08rem}
-      .boardgrid>*>h2::before{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Flex ratios preserve the existing balance between content and controls. */content:"";width:22px;height:22px;flex:0 0 22px;background:currentColor;mask:var(--heading-art) center/contain no-repeat;-webkit-mask:var(--heading-art) center/contain no-repeat}
+      .boardgrid>*>h2:first-child{/* Gaps keep neighboring items distinct without changing their order. Line heights preserve legibility and the established card density. Type sizes preserve the existing reading hierarchy. */display:flex;align-items:center;gap:7px;line-height:1.2;color:var(--text);font-size:1.08rem;font-weight:600}
+      .boardgrid>*>h2::before{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Flex ratios preserve the existing balance between content and controls. */content:"";width:22px;height:22px;flex:0 0 22px;background:var(--ink);mask:var(--heading-art) center/contain no-repeat;-webkit-mask:var(--heading-art) center/contain no-repeat}
       .heading-vision{/* These dimensions preserve the established component proportions. */--heading-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%2019h18M5%2016a7%207%200%200%201%2014%200M12%203v3M3%208l2%202M21%208l-2%202M12%2016V7l6%202-6%202%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") }
       .heading-routines{/* These dimensions preserve the established component proportions. */--heading-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202v2M3%205l2%202M2%2012h2M20%2012h2M19%205l2-2M6%2019l-2%202M6%2012a6%206%200%201%201%2010%204M11%2019l3%203%207-8%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") }
       .heading-responsibilities{/* These dimensions preserve the established component proportions. */--heading-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8%2011a3%203%200%201%200%200-6%203%203%200%200%200%200%206ZM17%2010a2.5%202.5%200%201%200%200-5M2%2021v-4a5%205%200%200%201%2010%200v4ZM15%2013a5%205%200%200%201%207%204v4h-7%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") }
@@ -758,24 +732,20 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .boardgrid .fixed-count,.boardgrid .calrow>.muted{font-variant-numeric:tabular-nums;text-align:right}
       .boardgrid .meal-preview{/* Heights preserve artwork proportions and touch-control space. */min-height:56px}
       .boardgrid .card-actions{/* Spacing leaves breathing room between neighboring content. */margin-top:6px}
-      .boardgrid> :nth-child(7) .litem{/* Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */min-height:32px;margin:2px 0;padding:4px 6px;line-height:1.3}
-      .boardgrid> :nth-child(6) .faith-photo{/* Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. */height:40px;margin-top:4px;margin-bottom:0}
-      .boardgrid> :nth-child(6) .litem{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */margin:2px 0;padding:4px 0;line-height:1.3}
-      .boardgrid> :nth-child(6) .navrow{/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. */min-height:44px;padding:4px 0}
-      .boardgrid> :nth-child(6) .navrow .grow>.muted{/* Line heights preserve legibility and the established card density. Spacing leaves breathing room between neighboring content. */line-height:1.25;margin-top:2px}
-      .boardgrid> :nth-child(2)>p.muted,.boardgrid> :nth-child(3)>p.muted,.boardgrid> :nth-child(5)>p.muted:not(:first-of-type){/* Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */padding:8px 0;line-height:1.4}
+      .boardgrid>.bcard-sync .litem{/* Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */min-height:32px;margin:2px 0;padding:4px 6px;line-height:1.3}
+      .boardgrid>.bcard-faith .faith-photo{/* Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. */height:40px;margin-top:4px;margin-bottom:0}
+      .boardgrid>.bcard-faith .litem{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */margin:2px 0;padding:4px 0;line-height:1.3}
+      .boardgrid>.bcard-faith .navrow{/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. */min-height:44px;padding:4px 0}
+      .boardgrid>.bcard-faith .navrow .grow>.muted{/* Line heights preserve legibility and the established card density. Spacing leaves breathing room between neighboring content. */line-height:1.25;margin-top:2px}
+      .boardgrid>.bcard-routines>p.muted,.boardgrid>.bcard-responsibilities>p.muted,.boardgrid>.bcard-calendar>p.muted:not(:first-of-type){/* Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */padding:8px 0;line-height:1.4}
       @media(min-width:760px) and (max-width:999px){
-        .topbar{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. */grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px 20px;padding:12px 18px 8px;min-height:0}
+        .setup-header{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. */grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px 20px;padding:12px 18px 8px;min-height:0}
         .brandwrap{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1;grid-row:1;justify-content:flex-start}
         .brand{/* Type sizes preserve the existing reading hierarchy. */font-size:2rem}.brand small{/* Letter spacing preserves the established wordmark and heading proportions. */letter-spacing:.15em}
         .brandwrap .logo{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:46px;height:46px}
         .prov{/* Grid counts and track sizes preserve the existing responsive card arrangement. Inner spacing keeps text and touch controls clear of edges. Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. */grid-column:2;grid-row:1 / 3;text-align:left;max-width:none;padding:10px 12px;font-size:.875rem;line-height:1.3}
         .prov strong{/* Type sizes preserve the existing reading hierarchy. */font-size:.875rem}
-        .topbar .viewer{/* Grid counts and track sizes preserve the existing responsive card arrangement. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Heights preserve artwork proportions and touch-control space. */grid-column:1;grid-row:2;justify-self:start;margin:0;padding-right:84px;min-height:44px}
-        .device-menu{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:1;grid-row:2;justify-self:end;align-self:center}
-      }
-
-      body.onboarding .viewer,body.onboarding .device-menu,body.onboarding #tabs{display:none}
+      }body.onboarding #tabs{display:none}
       .wizard{/* Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. */max-width:650px;margin:40px auto 80px;padding:32px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow-wrap:anywhere}
       .wizard h1{/* These dimensions preserve the established component proportions. Line heights preserve legibility and the established card density. Spacing leaves breathing room between neighboring content. */font:2.25rem Georgia,serif;color:var(--ink);line-height:1.2;margin:12px 0 24px}
       .wizard h2{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. */font:1.3rem Georgia,serif;margin:0 0 8px}
@@ -796,7 +766,6 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
-      @media(min-width:1000px){.device-controls{/* Offsets align decoration and overlays with their owning surface. */left:0;right:auto}}
       #messagesCard>h2::before{/* These dimensions preserve the established component proportions. */--heading-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18v14H3z M3 5l9 8 9-8' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")}
       .message-copy{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. */font:1.35rem/1.4 Georgia,serif;overflow-wrap:anywhere;white-space:pre-line;margin:12px 0}
       .message-item{/* Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. */padding:10px 0;border-bottom:1px solid var(--line)}
@@ -848,7 +817,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         :root{--board-gutter:28px;--board-track-min:320px;--board-gap:14px;
           --board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");
         }
-        .wrap,.topbar,#syncNotice{max-width:none;padding-inline:var(--board-gutter)}
+        .wrap,#syncNotice{max-width:none;padding-inline:var(--board-gutter)}
         nav.tabs{left:0;transform:none;max-width:none;padding-inline:var(--board-gutter);border-radius:0}
         /* Leave 34px beside trace routes and 42px above cards to clear the corner nodes. */
         .boardgrid{
@@ -862,23 +831,35 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         }
         /* The inner rail sits 7px inside the outer frame, leaving a quiet double-line edge. */
         .boardgrid::after{inset:7px;transform:rotate(180deg);border-block:0;opacity:.75}
-        /* Spend forest once across the light header. Controls and the verse retain cream surfaces. */
-        [data-theme="light"] header.top{background:#46583f}
-        [data-theme="light"] .topbar .brand,[data-theme="light"] .topbar .brand small,[data-theme="light"] .viewer>label{color:#fdfbf7}
-        [data-theme="light"] .device-menu>summary{background:var(--card);color:var(--ink)}
-        [data-theme="light"] .topbar .logo-light{display:none}
-        [data-theme="light"] .topbar .logo-dark{display:block}
-        .topbar .leafsprig{display:none}
       }
-    </style>
+
+      /* More owns the persistent controls, so existing listeners and focus behavior survive navigation.
+         The setup header keeps its Pass 27 artwork and sizing. Tests: tools/verify/pass29.mjs. */
+      body:not(.onboarding) .setup-shell{display:none}
+      body:not(.onboarding) .wrap{padding-top:14px}
+      .viewer{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+      .viewer select{width:auto;flex:1;min-width:0}
+      .screen-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+      #moreControls{margin-bottom:20px}
+      #moreControlsHome[hidden]{display:none}
+      .board-compose{display:flex;justify-content:flex-end;margin:8px 0}
+      /* The existing compose action follows the cards so the first row starts at the top gutter. */
+      .board-clock{font-family:Georgia,serif;font-size:clamp(2.8rem,4vw,4rem);line-height:1.1;
+        font-variant-numeric:tabular-nums;letter-spacing:-.04em;white-space:nowrap;margin:8px 0 12px}
+      .board-clock-period{font-family:system-ui,sans-serif;font-size:1rem;letter-spacing:0;margin-left:8px}
+      .clock-date{font-weight:600;margin-bottom:14px}
+      .clock-verse{font:italic .875rem/1.5 Georgia,serif;margin:0;color:var(--text)}
+      .clock-verse cite{display:block;font:600 .875rem/1.5 system-ui,sans-serif;margin-top:6px}
+      .heading-clock{--heading-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='1.25'/%3E%3Cpath d='M12 6v6l4 2' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E")}
+</style>
   </head>
   <body>
     <!-- Section: top. Purpose: group related content and controls.
 Flow: read in document order; existing links and controls provide the next action.
 Invariants: keep heading order, labels, destinations, and artwork geometry.
 Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18.mjs.
---><header class="top" id="topbar">
-      <div class="topbar">
+--><header class="setup-shell">
+      <div class="setup-header">
         <div class="brandwrap">
           <svg class="leafsprig" width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><g fill="none" stroke="#98b08c" stroke-width="1.6" stroke-linecap="round"><path d="M4 48 C22 34 44 22 80 6"/><path d="M20 36 q-9 -2 -12 -10 q9 1 12 10"/><path d="M36 27 q-9 -3 -11 -12 q9 2 11 12"/><path d="M53 18 q-8 -4 -9 -13 q8 3 9 13"/></g></svg>
           <img class="logo logo-light" src="/assets/logo-icon-light.svg" width="54" height="54" alt="" />
@@ -888,24 +869,31 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
 
                 <span class="prov"><strong>Proverbs 31:27 (NIV)</strong>&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;</span>
         <div class="spacer"></div>
-        <div class="viewer">
-          <label for="viewerSel" style="margin:0">Show:</label>
-          <select id="viewerSel" aria-label="Show"></select>
-        </div>
-        <details class="device-menu"><summary>Device</summary><div class="device-controls">        <span id="trialPill"></span>
-        <button id="syncBtn" type="button" class="syncbtn" title="Family sync, tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.875rem">Sync off</span></button>
-        <button id="pinLockBtn" type="button" style="display:none" title="Parent controls lock, tap to lock or unlock">Locked</button>
-        <button id="privacyBtn" type="button">Privacy mode</button>
-        <button id="displayBtn" type="button">Display</button>
-        <button id="soundAlerts" type="button" role="switch" aria-checked="true">Sound alerts</button></div></details>
+
       </div>
+
+      <div class="traceband" aria-hidden="true"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c5a46d" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c5a46d"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg></div>
+    </header>
       <!-- Section: tabs. Purpose: group related content and controls.
 Flow: read in document order; existing links and controls provide the next action.
 Invariants: keep heading order, labels, destinations, and artwork geometry.
 Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18.mjs.
 --><nav class="tabs" id="tabs" aria-label="Sections"></nav>
-      <div class="traceband" aria-hidden="true"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false"><g fill="none" stroke="#c5a46d" stroke-width="1.5"><path d="M-4 10 H150 l12 -6 h140"/><path d="M336 12 H520 l12 -4 h150"/><path d="M716 4 H898 l12 6 h150"/><path d="M1094 6 H1204"/></g><g fill="#c5a46d"><circle cx="318" cy="4" r="2.6"/><circle cx="698" cy="8" r="2.6"/><circle cx="1076" cy="10" r="2.6"/></g></svg></div>
-    </header>
+    <!-- Keep these controls alive while moving them between More and this hidden parking place. -->
+    <div id="moreControlsHome" hidden><section id="moreControls" class="card" aria-labelledby="screenSettingsTitle">
+      <h2 id="screenSettingsTitle">Screen &amp; Settings</h2>
+        <div class="viewer">
+          <label for="viewerSel" style="margin:0">Show:</label>
+          <select id="viewerSel" aria-label="Show"></select>
+        </div>
+        <div class="screen-controls">        <span id="trialPill"></span>
+        <button id="syncBtn" type="button" class="syncbtn" title="Family sync, tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.875rem">Sync off</span></button>
+        <button id="pinLockBtn" type="button" style="display:none" title="Parent controls lock, tap to lock or unlock">Locked</button>
+        <button id="privacyBtn" type="button">Privacy mode</button>
+        <button id="displayBtn" type="button">Display</button>
+        <button id="soundAlerts" type="button" role="switch" aria-checked="true">Sound alerts</button></div>
+    </section></div>
+
 
     <div id="syncNotice" role="status"></div>
 
@@ -1038,7 +1026,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         v:1,
         people,
         license:{trialStart:T,unlocked:false,tier:'',owner:false,paymentLink:''},
-        settings:{householdName:'',zip:'',unit:'F',weatherFallback:'Check the sky together and dress for the day!',idleMode:'vision',wallpaper:'',displayCards:{vision:true,weather:true,feelings:true,duties:true,handover:true,coins:true},handoverHome:'Grandma Rose\u2019s house',setupStarted:false,setupDismissed:false,sleepTried:false,pinSalt:'',pinDigest:'',calFeeds:[]},
+        settings:{householdName:'',zip:'',unit:'F',weatherFallback:'Check the sky together and dress for the day!',idleMode:'vision',wallpaper:'',displayCards:{clock:true,vision:true,weather:true,feelings:true,duties:true,handover:true,coins:true},handoverHome:'Grandma Rose\u2019s house',setupStarted:false,setupDismissed:false,sleepTried:false,pinSalt:'',pinDigest:'',calFeeds:[]},
         vision:{
           framing:'Write the vision and make it plain. (Habakkuk 2:2)',
           mission:'Our family loves God, loves each other, and builds a home where everyone grows.',
@@ -1213,7 +1201,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Require both salt and digest so an incomplete PIN setting cannot gate the household. */function isPinSet(){ return !!(DB.settings&&DB.settings.pinDigest&&DB.settings.pinSalt); }
     /* Return whether the saved PIN still needs to be entered in this browser session. */function pinRequired(){ return isPinSet()&&!pinUnlocked; }
     /* Hash pin with salt so the readable PIN is never saved in the family document. */async function pinDigestFor(pin,salt){ return sha256hex(String(salt)+'::'+String(pin)); }
-    /* Reflect the session PIN state in the device menu so parents know whether controls are open. */function updatePinLockBtn(){
+    /* Reflect the session PIN state in More so parents know whether controls are open. */function updatePinLockBtn(){
       const b=$('#pinLockBtn'); if(!b) return;
       if(!isPinSet()){ b.style.display='none'; return; }
       b.style.display='';
@@ -1243,7 +1231,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       const closeThis=/* Close this PIN interaction and release its wait timer. */()=>{ stopWait(); pinDialogOpen=false; closeDlg(); };
       const waitLeft=/* Return the remaining retry delay so the pad cannot accept attempts too early. */()=>Math.max(0,Math.ceil((pinWaitUntil-Date.now())/1000/* PIN length or retry bound preserves the existing parent-access policy. */));
       openDlg(dlgHead('Parent PIN')+
-        '<p class="muted" style="margin:.2rem 0 0">Enter the 4-digit parent PIN. One good entry unlocks parent actions for the rest of this session, until the page reloads or you tap the lock in the header.</p>'+
+        '<p class="muted" style="margin:.2rem 0 0">Enter the 4-digit parent PIN. One good entry unlocks parent actions for the rest of this session, until the page reloads or you tap the lock in More.</p>'+
         '<div class="pindots" aria-hidden="true"><span class="pindot"></span><span class="pindot"></span><span class="pindot"></span><span class="pindot"></span></div>'+
         '<p id="pinErr" class="err" style="min-height:1.25em;text-align:center;margin:.3rem 0 0"></p>'+
         '<p id="pinWait" class="muted" style="text-align:center;margin:.2rem 0 0"></p>'+
@@ -1406,11 +1394,11 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       }else{
         pay.innerHTML='<button type="button" disabled style="background:transparent;color:var(--ink2);border-color:#cbbd93">Ask the seller for the payment link</button>';
       }
-      document.querySelectorAll('header.top, main#app').forEach(/* Apply this step to each item for showLock so all matching records or controls are handled. */el=>{el.style.pointerEvents='none';el.style.filter='blur(2px)';});
+      document.querySelectorAll('header.setup-shell, main#app').forEach(/* Apply this step to each item for showLock so all matching records or controls are handled. */el=>{el.style.pointerEvents='none';el.style.filter='blur(2px)';});
     }
     /* Release the license overlay and its rotation timer so the Board can be used again. */function hideLock(){
       $('#lockOverlay').classList.remove('show'); clearInterval(lockVisTimer);
-      document.querySelectorAll('header.top, main#app').forEach(/* Apply this step to each item for hideLock so all matching records or controls are handled. */el=>{el.style.pointerEvents='';el.style.filter='';});
+      document.querySelectorAll('header.setup-shell, main#app').forEach(/* Apply this step to each item for hideLock so all matching records or controls are handled. */el=>{el.style.pointerEvents='';el.style.filter='';});
     }
     $('#lockUnlockBtn').addEventListener('click',/* Handle this user action for this module; save the changed family records. */async()=>{
       const tier=await tryUnlock($('#lockCode').value);
@@ -1525,7 +1513,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const el=$('#syncStatusLine');
       if(el&&syncOn()){
         el.innerHTML=(syncState()==='pending'
-          ? '<span style="color:var(--gold);font-weight:800">● Sync pending</span>, your latest changes are saved on this device and will be sent at the next successful sync.'
+          ? '<span style="color:var(--ink);font-weight:800">● Sync pending</span>, your latest changes are saved on this device and will be sent at the next successful sync.'
           : '<span style="color:var(--good);font-weight:800">● Synced</span>, this device matches the family board as of the last sync.')+
           '<br>Last synced: '+esc(fmtSyncTime(syncCfg.lastSyncedAt))+' · Version '+syncCfg.version;
       }
@@ -2183,7 +2171,16 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       },{threshold:0});
       cards.forEach(/* Apply this step to each item for animateBoardEntry so all matching records or controls are handled. */card=>entryObserver.observe(card));
     }
+    /* Shell ownership.
+       Flow: park More controls before a screen replaces its markup, then reattach them in More.
+       Invariants: handlers bind once; setup alone owns the branded header; tabs remain fixed.
+       Tests: tools/verify/pass29.mjs covers navigation, settings, and the complete setup flow. */
+    const setupHeader=$('header.setup-shell');
+    /* Move persistent controls out of the view before its contents are replaced. */
+    function parkScreenControls(){ $('#moreControlsHome').append($('#moreControls')); }
     /* Paint the active view and shared controls from current state while keeping access gating consistent. */function render(){
+      parkScreenControls();
+      if(firstRun)document.body.prepend(setupHeader);else setupHeader.remove();
       applyAppearance(DB.settings.appearance);
       if(firstRun){renderSetupStep();return;}
       document.body.classList.remove('onboarding');
@@ -2222,6 +2219,32 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const u='°'+wxCache.unit, c=wxCache.cur;
       return '<span style="font-size:1.2rem">'+(WXICON[c.weather_code]||'🌡️')+'</span> <strong>'+Math.round(c.temperature_2m)+u+'</strong> '+(WXTXT[c.weather_code]||'')+' in '+esc(wxCache.place)+' · High '+Math.round(wxCache.daily.temperature_2m_max[0])+u+' / Low '+Math.round(wxCache.daily.temperature_2m_min[0])+u;
     }
+    /* Wall clock.
+       Flow: render local device time, then refresh only the clock every thirty seconds.
+       Invariants: no dialogs, focus changes, sync writes, or whole-board timer renders.
+       Tests: tools/verify/pass29.mjs fixes local time and advances the live interval. */
+    const BOARD_CLOCK_REFRESH_MS=30000;
+    const boardTimeFormat=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'});
+    const boardDateFormat=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    /* Format time parts separately so the hour is prominent and the period stays quiet. */
+    function boardTimeHTML(now){
+      return boardTimeFormat.formatToParts(now).map(part=>part.type==='dayPeriod'?'<span class="board-clock-period">'+esc(part.value)+'</span>':esc(part.value)).join('');
+    }
+    /* Return a display-only card using the same neutral title treatment as the other cards. */
+    function clockCardHTML(){
+      const now=new Date();
+      return '<section class="card bcard-clock" data-board-card="clock"><h2 class="heading-clock">Clock</h2>'+
+        '<div class="board-clock" id="boardClockTime" role="timer" aria-live="off">'+boardTimeHTML(now)+'</div>'+
+        '<div class="clock-date" id="boardClockDate">'+esc(boardDateFormat.format(now))+'</div>'+
+        '<blockquote class="clock-verse">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;<cite>Proverbs 31:27 (NIV)</cite></blockquote></section>';
+    }
+    /* Refresh only mounted clock text, including the date when the household crosses midnight. */
+    function refreshBoardClock(){
+      const time=$('#boardClockTime'),date=$('#boardClockDate');
+      if(!time||!date)return;
+      const now=new Date();time.innerHTML=boardTimeHTML(now);date.textContent=boardDateFormat.format(now);
+    }
+    setInterval(refreshBoardClock,BOARD_CLOCK_REFRESH_MS);
     /* Build the family Board in app from saved records, then wire its actions. */function vBoard(app){
       feedOccIndex=[];
       const T=todayStr(), cards=DB.settings.displayCards;
@@ -2276,9 +2299,27 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       let goalsPct=null;
       if(DB.vision.targets.length) goalsPct=Math.round(DB.vision.targets.reduce(/* Carry the running total through vBoard so its summary comes from the selected records. */(a,t)=>a+(t.goal?Math.min(100/* The scale converts a fraction into the existing percent or full-circle representation. */,t.cur/t.goal*100/* The scale converts a fraction into the existing percent or full-circle representation. */):0),0)/DB.vision.targets.length);
       else{ const pc=DB.vision.cards.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */c=>c.progress!=null&&c.progress!==''); if(pc.length) goalsPct=Math.round(pc.reduce(/* Carry the running total through vBoard so its summary comes from the selected records. */(a,c)=>a+ +c.progress,0)/pc.length); }
-      /* ---- the concept grid: eight cards in the dashboard concept's order ---- */
-      h+='<div class="row" style="justify-content:flex-end;margin:8px 0"><button type="button" data-message-compose>Send a message</button></div>';
+      /* Clock and Calendar lead the default wall board; existing cards keep their content. */
       h+='<div class="grid boardgrid">';
+      if(cards.clock)h+=clockCardHTML();
+      /* Calendar keeps its existing event markers and preview beside the new Clock. */
+      const wkEnd=addDays(T,6/* Six days plus today makes the inclusive seven-day summary window. */);
+      h+='<div class="card bcard-calendar" data-board-card="calendar"><h2 class="heading-calendar">Calendar</h2><p class="muted">Whole family</p><h3 style="margin-top:0">This Week</h3>';
+      const wkRows=[];
+      DB.events.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */e=>e.date>=T&&e.date<=wkEnd).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */e=>{
+        const p=person(e.person);
+        wkRows.push({date:e.date,t:e.time||'99:99',html:'<div class="calrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+'"></span><span class="calday-lbl">'+(e.date===T?'Today':DOWS[parseD(e.date).getDay()]+' '+parseD(e.date).getDate())+'</span><span class="grow"><strong>'+esc(e.title)+'</strong>'+(p?' <span class="muted">· '+esc(p.nickname||p.name)+'</span>':'')+'</span>'+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+'</div>'});
+      });
+      feedOccurrences(T,wkEnd,false).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */o=>{
+        const idx=feedOccIndex.length; feedOccIndex.push(o);
+        wkRows.push({date:o.date,t:o.allDay?'':(o.time||'99:99'),html:'<button type="button" class="calrow" data-feed-idx="'+idx+'"><span class="dot" style="background:'+o.color+'"></span><span class="calday-lbl">'+(o.date===T?'Today':DOWS[parseD(o.date).getDay()]+' '+parseD(o.date).getDate())+'</span><span class="grow" style="text-align:left"><strong>'+esc(o.title)+'</strong></span><span class="muted">'+(o.allDay?'All day':(o.time?esc(fmtTimeHM(o.time)):''))+'</span></button>'});
+      });
+      wkRows.sort(/* Compare two records for vBoard so their displayed or processed order is predictable. */(a,b)=> a.date.localeCompare(b.date)||String(a.t).localeCompare(String(b.t)));
+      if(!wkRows.length) h+='<p class="muted" style="margin:.3rem 0">Nothing on the calendar this week.</p><button type="button" data-empty-event>Add event</button>';
+      else{
+        wkRows.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */r=>{ h+=r.html; });
+      }
+      h+='<div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>3/* The existing preview limit keeps the summary short enough for its card. */?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
       /* 1 · Family Vision , tall, top-left, the sunrise wash */
       if(cards.vision){
         const V=DB.vision;
@@ -2294,7 +2335,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
           '<div class="vision-landscape" role="img" aria-label="Sunlit meadow and rolling hills"></div><div style="margin-top:14px"><button type="button" data-goto="vision" style="background:var(--card);color:var(--ink);border-color:var(--interactive-gold);border-radius:999px;padding:.5rem 1.1rem;font-weight:800">Our Goals ›</button></div></div>';
       }
       /* 2 · Daily Routines , today's routines with round checkboxes */
-      h+='<div class="card"><h2 class="heading-routines">Daily Routines</h2>';
+      h+='<div class="card bcard-routines" data-board-card="routines"><h2 class="heading-routines">Daily Routines</h2>';
       const visIds=new Set(visiblePeople().map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */p=>p.id));
       const visRoutines=dueRoutines.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>visIds.has(x.r.person));
       if(!visRoutines.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.routines.length?'Create your first routine to get started.':!DB.routines.some(/* Test whether a matching record exists for vBoard without changing the collection. */r=>visIds.has(r.person))?'No routines assigned to the selected person.':'No routines due today. Enjoy the clear day.')+'</p>'+(!DB.routines.length?'<button type="button" data-goto="routines">Create a routine</button>':'');
@@ -2304,7 +2345,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       });
       h+='<div style="margin-top:.5rem"><button type="button" class="small" data-goto="routines">View all routines ('+visRoutines.length+')</button></div></div>';
       /* 3 · Responsibilities , one progress row per person, from today's chores */
-      h+='<div class="card"><h2 class="heading-responsibilities">Responsibilities</h2>';
+      h+='<div class="card bcard-responsibilities" data-board-card="responsibilities"><h2 class="heading-responsibilities">Responsibilities</h2>';
       const respPeople=visiblePeople().map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */p=>{
         const mine=duePairs.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.person===p.id);
         return {p,total:mine.length,done:mine.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.done).length};
@@ -2328,32 +2369,14 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(cards.duties&&dutiesToday().length) h+='</details>';
       h+='<div class="card-actions"><button type="button" class="small" data-goto="chores">View all responsibilities ('+respPeople.length+' people)</button></div></div>';
       /* 4 · Meals , today's breakfast, lunch and dinner */
-      h+='<div class="card"><h2 class="heading-meals">Meals</h2><p class="muted">Whole family</p>';
+      h+='<div class="card bcard-meals" data-board-card="meals"><h2 class="heading-meals">Meals</h2><p class="muted">Whole family</p>';
       SLOTS.forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */([slot,label])=>{
         const m=mealAt(T,slot), cp=m.cook?person(m.cook):null;
         h+='<button type="button" class="navrow meal-preview" data-goto="meals"><img class="meal-thumb" src="/assets/meal-'+slot+'.webp" alt="" /><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.875rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
       });
       h+='</div>';
-      /* 5 · Calendar , this week, a coloured dot and day label per event */
-      const wkEnd=addDays(T,6/* Six days plus today makes the inclusive seven-day summary window. */);
-      h+='<div class="card"><h2 class="heading-calendar">Calendar</h2><p class="muted">Whole family</p><h3 style="margin-top:0">This Week</h3>';
-      const wkRows=[];
-      DB.events.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */e=>e.date>=T&&e.date<=wkEnd).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */e=>{
-        const p=person(e.person);
-        wkRows.push({date:e.date,t:e.time||'99:99',html:'<div class="calrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+'"></span><span class="calday-lbl">'+(e.date===T?'Today':DOWS[parseD(e.date).getDay()]+' '+parseD(e.date).getDate())+'</span><span class="grow"><strong>'+esc(e.title)+'</strong>'+(p?' <span class="muted">· '+esc(p.nickname||p.name)+'</span>':'')+'</span>'+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+'</div>'});
-      });
-      feedOccurrences(T,wkEnd,false).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */o=>{
-        const idx=feedOccIndex.length; feedOccIndex.push(o);
-        wkRows.push({date:o.date,t:o.allDay?'':(o.time||'99:99'),html:'<button type="button" class="calrow" data-feed-idx="'+idx+'"><span class="dot" style="background:'+o.color+'"></span><span class="calday-lbl">'+(o.date===T?'Today':DOWS[parseD(o.date).getDay()]+' '+parseD(o.date).getDate())+'</span><span class="grow" style="text-align:left"><strong>'+esc(o.title)+'</strong></span><span class="muted">'+(o.allDay?'All day':(o.time?esc(fmtTimeHM(o.time)):''))+'</span></button>'});
-      });
-      wkRows.sort(/* Compare two records for vBoard so their displayed or processed order is predictable. */(a,b)=> a.date.localeCompare(b.date)||String(a.t).localeCompare(String(b.t)));
-      if(!wkRows.length) h+='<p class="muted" style="margin:.3rem 0">Nothing on the calendar this week.</p><button type="button" data-empty-event>Add event</button>';
-      else{
-        wkRows.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */r=>{ h+=r.html; });
-      }
-      h+='<div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>3/* The existing preview limit keeps the summary short enough for its card. */?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
       /* 6 · Faith , the daily verse, the Sabbath state, and the family's faith rows */
-      h+='<div class="card"><h2 class="heading-faith">Faith</h2><p class="muted">Whole family</p>'+
+      h+='<div class="card bcard-faith" data-board-card="faith"><h2 class="heading-faith">Faith</h2><p class="muted">Whole family</p>'+
         '<img class="faith-photo" src="/assets/faith-card.webp" alt="" />'+
         '<details class="scripture-preview"><summary>Daily Scripture <span aria-hidden="true">›</span></summary>'+
         '<p style="font-family:Georgia,serif;font-style:italic;margin:.25rem 0 .1rem">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;</p>'+
@@ -2370,7 +2393,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         {label:'Plan the week',done:DB.events.some(/* Test whether a matching record exists for vBoard without changing the collection. */e=>e.date>=T&&e.date<=wkEnd),goto:'calendar'},
         {label:'Assign responsibilities',done:DB.chores.length>0||DB.duties.length>0,goto:'chores'}
       ];
-      h+='<div class="card"><h2 class="heading-sync">Family Sync</h2><p class="muted">Whole family</p><p class="muted">This Week’s Focus</p>'+focusRows.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
+      h+='<div class="card bcard-sync" data-board-card="sync"><h2 class="heading-sync">Family Sync</h2><p class="muted">Whole family</p><p class="muted">This Week’s Focus</p>'+focusRows.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
       /* 8 · Family Pulse , three rings from today's own numbers; a ring
          with nothing due and nothing recorded shows a muted no-data state */
       const pulseVals=[respPct,goalsPct,routinePct].filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */v=>v!=null);
@@ -2383,10 +2406,11 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       };
       const pulseNote=pulseAvg==null?'Nothing due or recorded yet today. The rings fill in as the day takes shape.':((respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':''));
       h+='<div class="card bcard-pulse"><h2 class="heading-pulse">Family Pulse</h2><p class="muted">Whole family. Responsibilities and routines are for today; goals show cumulative progress.</p><div class="pulses">'+
-        ring(respPct,'#63924e','Responsibilities')+ring(goalsPct,'#fbe8a8','Goals')+ring(routinePct,'#f5d8c7','Routines')+
+        ring(respPct,'var(--accent)','Responsibilities')+ring(goalsPct,'var(--accent)','Goals')+ring(routinePct,'var(--accent)','Routines')+
         '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.875rem">'+(pulseAvg!=null&&pulseAvg>=70/* The existing Pulse label marks 70 percent as On Track. */?'✓ ':'')+pulseStatus+'</span><span class="muted">'+pulseNote+'</span></div></div>';
       h+=messagesCardHTML();
       h+='</div>'; /* end concept grid */
+      h+='<div class="board-compose"><button type="button" data-message-compose>Send a message</button></div>';
       h+='<div class="board-notices">'+boardNotices+'<p class="muted">Show filters Daily Routines and Responsibilities. Calendar, goals, and Family Pulse cover the whole family.</p></div>';
       /* Use soon lists , surfaced only when an item is due within 3 days or overdue */
       DB.lists.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */l=>l.template==='usesoon'&&!l.priv).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */l=>{
@@ -2840,7 +2864,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       h+='<div class="card" style="margin-top:14px"><h2>'+fmtDateLong(calSel)+'</h2>';
       if(!evs.length&&!jobs.length&&!focc.length) h+='<p class="muted">Nothing here yet.</p><button type="button" data-empty-event>Add event</button>';
       evs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */e=>{const p=person(e.person);h+='<div class="personrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(e.title)+'</strong> '+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+(p?'<div class="tiny">For: '+esc(p.name)+'</div>':'')+(e.notes?'<div class="muted" style="white-space:pre-wrap">'+esc(e.notes)+'</div>':'')+'</div><button type="button" class="small" data-ev-edit="'+e.id+'">Edit</button><button type="button" class="small danger" data-ev-del="'+e.id+'">Delete</button></div>';});
-      jobs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */c=>{h+='<div class="personrow"><span class="dot" style="background:var(--gold);margin-top:.4rem"></span><div class="grow"><strong>'+esc(c.title)+'</strong> <span class="tag">Job</span><div class="tiny">'+c.people.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+' · '+c.coins+' coins</div></div></div>';});
+      jobs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */c=>{h+='<div class="personrow"><span class="dot" style="background:var(--ink);margin-top:.4rem"></span><div class="grow"><strong>'+esc(c.title)+'</strong> <span class="tag">Job</span><div class="tiny">'+c.people.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+' · '+c.coins+' coins</div></div></div>';});
       focc.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */o=>{ const idx=feedOccIndex.length; feedOccIndex.push(o);
         h+='<button type="button" class="titem" data-feed-idx="'+idx+'"><span class="dot" style="background:'+o.color+'"></span><span class="grow" style="text-align:left"><strong>'+esc(o.title)+'</strong>'+(o.allDay?' <span class="muted">All day</span>':(o.time?' <span class="muted">'+esc(fmtTimeHM(o.time))+'</span>':''))+(o.location?'<div class="tiny">'+esc(o.location)+'</div>':'')+'</span><span class="tag">'+esc(o.feedName)+'</span></button>'; });
       h+='<button type="button" class="primary" data-cal="add">+ Add event on this day</button></div>';
@@ -3940,6 +3964,10 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
 */
     /* Build the remaining navigation choices in app so less frequent tools remain reachable. */function vMore(app){
       const groups=[
+        ['Screen & Settings',[
+          ['display','Display','The week\u2019s weather and the big-screen display'],
+          ['settings','Settings','People, family sync, licence, and your data']
+        ]],
         ['Family',[
           ['routines','Routines','Step-by-step routines and streaks'],
           ['lists','Lists','Groceries and family lists, grouped by aisle'],
@@ -3958,19 +3986,17 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
           ['recipes','Recipes','The family recipe book'],
           ['money','Bills & Debts','Bills due and the debt payoff tracker'],
           ['helper','Helper','Turn pasted text into board drafts'+(DB.approvals.length?' · '+DB.approvals.length+' waiting for approval':'')]
-        ]],
-        ['Screen & Settings',[
-          ['display','Display','The week\u2019s weather and the big-screen display'],
-          ['settings','Settings','People, family sync, licence, and your data']
         ]]
       ];
       let h='<h1 class="secttl">More</h1><p class="sub">Everything else on the board, one tap away. The five tabs above stay put wherever you go.</p>';
+      h+='<div id="screenSettingsSlot"></div>';
       groups.forEach(/* Apply this step to each item for vMore so all matching records or controls are handled. */([gname,items])=>{
-        h+='<h2 class="moregroup">'+gname+'</h2><div class="mmenu">';
+        h+=(gname==='Screen & Settings'?'':'<h2 class="moregroup">'+gname+'</h2>')+'<div class="mmenu">';
         items.forEach(/* Apply this step to each item for vMore so all matching records or controls are handled. */([k,l,sub])=>{ h+='<button type="button" class="mitem" data-more-go="'+k+'"><span><strong>'+l+'</strong><span class="msub">'+sub+'</span></span>'+(k==='helper'&&DB.approvals.length?'<span class="tabbadge">'+DB.approvals.length+'</span>':'')+'<span class="chev">›</span></button>'; });
         h+='</div>';
       });
       app.innerHTML=h;
+      $('#screenSettingsSlot').append($('#moreControls'));
       app.querySelectorAll('[data-more-go]').forEach(/* Apply this step to each item for vMore so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vMore; update the active screen or draft. */()=>{view=b.dataset.moreGo;render();window.scrollTo({top:0});}));
     }
 
@@ -4105,8 +4131,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       h+='<button type="button" class="primary" id="pAdd">+ Add a person or pet</button>'+setGroupClose();
       /* parent controls (household PIN) */
       h+=setGroupOpen('pin','Parent controls', isPinSet()?'PIN set · parent actions ask for it':'No PIN set · parent actions are open')+
-        '<p class="muted">An optional 4-digit PIN for the grown-ups. When a PIN is set, the board asks for it before: opening Settings, giving or taking coins, changing anything in Discipline, and switching the "Show:" selector at the top to a parent or to Everyone.</p>'+
-        '<p class="muted">Everything else stays open, viewing the board, ticking chores, routines, meals and lists, and all everyday child-level use need no PIN. One good entry unlocks parent actions until the page reloads; the lock in the header shows whether parent controls are locked and locks them again with one tap.</p>'+
+        '<p class="muted">An optional 4-digit PIN for the grown-ups. When a PIN is set, the board asks for it before: opening Settings, giving or taking coins, changing anything in Discipline, and switching the "Show:" selector in More to a parent or to Everyone.</p>'+
+        '<p class="muted">Everything else stays open, viewing the board, ticking chores, routines, meals and lists, and all everyday child-level use need no PIN. One good entry unlocks parent actions until the page reloads; the lock in More shows whether parent controls are locked and locks them again with one tap.</p>'+
         '<p class="muted">The PIN itself is never stored, only a scrambled code made from it, and because that code lives in your board\u2019s settings, the same PIN works on every device your family syncs.</p>';
       if(isPinSet()){
         h+='<p><strong>A PIN is set</strong> for this household.</p><div class="row"><button type="button" id="pinChangeBtn">Change PIN</button><button type="button" class="danger" id="pinRemoveBtn">Remove PIN</button></div><p class="tiny">Removing the PIN asks you to enter the current one first.</p>';
@@ -4150,7 +4176,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<label>When the board sits idle, show…</label><select id="dpMode"><option value="vision"'+(S.idleMode==='vision'?' selected':'')+'>Vision rotation (mission → vision cards → clock)</option><option value="visiontoday"'+(S.idleMode==='visiontoday'?' selected':'')+'>Vision + today (vision rotation, plus today\u2019s schedule, dinner & shopping)</option><option value="privacy"'+(S.idleMode==='privacy'?' selected':'')+'>Privacy wallpaper + clock & weather</option><option value="clock"'+(S.idleMode==='clock'?' selected':'')+'>Clock only</option></select>'+
         '<label>Privacy wallpaper image URL (or leave empty to use a vision card)</label><input id="dpWall" value="'+escA(S.wallpaper)+'" placeholder="https://…">'+
         '<label>Cards on the home Board</label><div class="row">'+
-        [['vision','Vision banner'],['weather','Weather'],['duties','On duty today'],['feelings','Feelings check-in'],['coins','Coins summary'],['handover','Handover list']].map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */([k,l])=>'<label class="inline"><input type="checkbox" class="dpCard" value="'+k+'"'+(S.displayCards[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>'+
+        [['clock','Clock'],['vision','Vision banner'],['weather','Weather'],['duties','On duty today'],['feelings','Feelings check-in'],['coins','Coins summary'],['handover','Handover list']].map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */([k,l])=>'<label class="inline"><input type="checkbox" class="dpCard" value="'+k+'"'+(S.displayCards[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>'+
         '<div class="row" style="margin-top:.5rem"><button type="button" class="primary" id="dpSave">Save display settings</button><button type="button" id="dpPreview">Preview display now</button></div>'+setGroupClose();
       /* licence */
       const stL=licenseState();
