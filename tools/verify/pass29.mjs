@@ -32,7 +32,9 @@ function sourceProof(){
   }
   assert(!/topbar|device-menu|device-controls|header\.top/.test(CURRENT));
   const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n');
-  assert(!changed.some(path=>['index.html','start/index.html','help/index.html','whats-new/index.html','roadmap/index.html'].includes(path)));
+  /* Pass 35 owns the landing page change; its verifier pins that copy verbatim and guards the other
+     public pages against the pre-pass commit, so this guard keeps the remaining four pages. */
+  assert(!changed.some(path=>['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html'].includes(path)));
   return {setupLogicAndCopyIdentical:true,soundHandlerIdentical:true,removedShellReferences:0,otherPagesUntouched:true};
 }
 if(PHASE==='after')report.source=sourceProof();
