@@ -59,7 +59,8 @@ async function measure(page){
     /* Keep only stable layout fields in the JSON evidence. */
     function box(el){const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};}
     const grid=document.querySelector('.boardgrid'),menu=document.querySelector('nav.tabs');
-    const shellBottom=innerWidth>=1180?innerHeight:box(menu).top;
+    const rail=getComputedStyle(menu).flexDirection==='column';
+    const shellBottom=rail?innerHeight:box(menu).top;
     const cards=[...grid.children].map(el=>{
       const bounds=box(el);
       const escaped=[...el.querySelectorAll('*')].filter(child=>{
@@ -75,7 +76,7 @@ async function measure(page){
     });
     const rows=[];
     for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,cards:[]};rows.push(row);}row.cards.push(card);}
-    return {grid:box(grid),menu:box(menu),shellBottom,footerHeight:innerWidth>=1180?0:document.querySelector('.board-footer')?.getBoundingClientRect().height||0,gap:parseFloat(getComputedStyle(grid).rowGap),bottomGap:shellBottom-Math.max(...cards.map(card=>card.bottom)),horizontalOverflow:document.documentElement.scrollWidth>innerWidth,rows,cards};
+    return {grid:box(grid),menu:box(menu),shellBottom,footerHeight:rail?0:document.querySelector('.board-footer')?.getBoundingClientRect().height||0,gap:parseFloat(getComputedStyle(grid).rowGap),bottomGap:shellBottom-Math.max(...cards.map(card=>card.bottom)),horizontalOverflow:document.documentElement.scrollWidth>innerWidth,rows,cards};
   });
 }
 

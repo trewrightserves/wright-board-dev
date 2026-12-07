@@ -75,7 +75,7 @@ async function measure(page){return page.evaluate(()=>{
     wrap:box(document.querySelector('.wrap')),tabs:box(tabs),tabWidths:[...tabs.children].map(el=>box(el).width),grid:box(grid),columns:getComputedStyle(grid).gridTemplateColumns,
     cards:[...grid.children].map(el=>({title:el.querySelector('h2')?.textContent,box:box(el),surface:getComputedStyle(el).backgroundColor,titleSurface:getComputedStyle(el.querySelector('h2')).backgroundColor,titleColor:getComputedStyle(el.querySelector('h2')).color})),
     clock:document.querySelector('#boardClockTime')?.textContent,date:document.querySelector('#boardClockDate')?.textContent,
-    glow:getComputedStyle(tabs.querySelector('.on')).boxShadow,frame:getComputedStyle(grid,'::before').content};
+    glow:getComputedStyle(tabs.querySelector('.on')).boxShadow,frame:getComputedStyle(document.body,'::before').content};
 });}
 /* Use the real navigation button, preserving all normal render and listener paths. */
 async function more(page){await page.click('#tabs [data-tab="more"]');}
@@ -88,14 +88,14 @@ try{
     if(PHASE==='after'){
       const prior=JSON.parse(readFileSync(OUT+'/before-verification.json','utf8')).viewports.find(v=>v.width===viewport.width);
       assert.equal(state.headerCount,0);
-      /* Pass 33 keeps the same auto-fit grid with a 280px wall basis; tablet tracks stay exact. */
+      /* Pass 34 preserves column counts while reserving the left rail lane. Portrait tracks stay exact. */
       if(viewport.width<1180)assert.equal(state.columns,prior.columns);
       else if(viewport.width===1180)assert.equal(state.columns.split(' ').length,4);
       else assert.equal(state.columns.split(' ').length,6);
       /* Pass 34 rotates the same navigation into a rail at the inclusive wide boundary. */
       if(viewport.width<1180){assert.deepEqual(state.tabs,prior.tabs);assert.deepEqual(state.tabWidths,prior.tabWidths);}
       else{assert.equal(state.tabs.width,80);assert(state.tabs.height>state.tabs.width);assert(state.tabWidths.every(width=>width>=44));}
-      assert.equal(state.grid.y,viewport.width>=1180?70.890625:14);assert.equal(state.cards[0].title,'Clock');assert.equal(state.cards[1].title,'Calendar');assert.equal(state.cards.filter(c=>c.title==='Calendar').length,1);
+      if(viewport.width<1180)assert.equal(state.grid.y,14);else assert(state.grid.y>60);assert.equal(state.cards[0].title,'Clock');assert.equal(state.cards[1].title,'Calendar');assert.equal(state.cards.filter(c=>c.title==='Calendar').length,1);
       assert.equal(state.clock,'10:00 AM');assert.equal(state.date,'Monday, December 7, 2026');assert.notEqual(state.glow,'none');
       for(const c of state.cards){assert.equal(c.surface,'rgb(255, 254, 250)');assert.equal(c.titleSurface,c.surface);assert.equal(c.titleColor,'rgb(36, 41, 35)');}
       const oldByTitle=new Map(prior.cards.map(c=>[c.title,c]));

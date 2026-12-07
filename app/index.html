@@ -841,6 +841,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
          Tests: tools/verify/pass28.mjs compares all card boxes and content at both tablet sizes.
          Glow uses the champagne family only as light, with no repeating motion or icon-control halo. */
       :root{
+        --board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");
         --action-glow:0 0 0 1px rgba(197,164,109,.24),0 0 10px rgba(197,164,109,.28),0 3px 18px rgba(197,164,109,.22);
       }
       button.primary,nav.tabs button.on{box-shadow:var(--action-glow)}
@@ -854,9 +855,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
          beyond the tablet; larger walls gain columns at a readable 320px basis.
          Corner SVG coordinates describe decorative trace routes, not content dimensions. */
       @media(width > 1180px){
-        :root{--board-gutter:28px;--board-track-min:320px;--board-gap:14px;
-          --board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");
-        }
+        :root{--board-gutter:28px;--board-track-min:320px;--board-gap:14px}
         .wrap,#syncNotice{max-width:none;padding-inline:var(--board-gutter)}
         nav.tabs{left:0;transform:none;max-width:none;padding-inline:var(--board-gutter);border-radius:0}
         /* Leave 34px beside trace routes and 42px above cards to clear the corner nodes. */
@@ -968,11 +967,11 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
          Tests: pass34 checks both palettes, every route, resize boundaries and wall card containment.
          The rail lane includes trace clearance; remaining width belongs to the existing content. */
       @media(min-width:1180px){
-        :root{--board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");--shell-rail-width:80px;--shell-rail-left:34px;--shell-content-left:128px;--shell-edge:14px}
+        :root{--shell-rail-width:80px;--shell-rail-left:34px;--shell-content-left:128px;--shell-edge:14px;--shell-trace-width:112px}
         body:not(.onboarding)::before,body:not(.onboarding)::after{
           content:'';position:fixed;inset:var(--shell-edge);z-index:-1;pointer-events:none;
           border:1px solid rgba(197,164,109,.42);border-radius:24px;
-          background:var(--board-corner) left top / 280px 300px no-repeat;
+          background:var(--board-corner) left top / var(--shell-trace-width) 300px no-repeat;
         }
         body:not(.onboarding)::after{inset:21px;transform:rotate(180deg);border-block:0;opacity:.75}
         body:not(.onboarding) .wrap,body:not(.onboarding) #syncNotice{
@@ -986,12 +985,14 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
           border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 12px rgba(70,88,63,.06);
         }
         body:not(.onboarding) nav.tabs button{width:100%;min-height:72px;flex-shrink:0}
+        body:not(.onboarding) nav.tabs button.on:hover{background:var(--sage);color:var(--ink)}
         /* The circuit frame belongs to the shell, enclosing the rail and every section. */
         .boardgrid::before,.boardgrid::after{content:none}
         .boardgrid{padding-bottom:var(--shell-edge)}
         .wrap:has(.boardgrid){padding-bottom:0}
         /* Retain all footer text above the grid so cards can fill to the lower frame edge. */
         .board-footer{padding-top:0}
+        .boardgrid .pulse .ringlbl{overflow-wrap:anywhere}
       }
       @media(width > 1180px){
         :root{--board-track-min:260px}
