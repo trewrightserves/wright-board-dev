@@ -3,6 +3,7 @@ Major parts: page metadata, responsive styles, accessible page content, and the 
 Run: serve the repository root locally and open /app/.
 QA: tools/verify/strip-comments.mjs checks this file against the Pass 18 snapshot.
 Behavior checks: tools/verify/pass18.mjs and tools/verify/pass29.mjs on port 8128.
+Pass 31: tools/verify/pass31.mjs measures day columns, durations, shared events and legacy rendering.
 Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
@@ -266,6 +267,40 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .calday .n{/* Weights distinguish headings and controls from supporting text. Type sizes preserve the existing reading hierarchy. */font-weight:800;font-size:.875rem}
       .calday .ev{/* Type sizes preserve the existing reading hierarchy. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Spacing leaves breathing room between neighboring content. */font-size:.875rem;border-radius:4px;color:var(--text);padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .calday .more{/* Type sizes preserve the existing reading hierarchy. These dimensions preserve the established component proportions. */font-size:.875rem;color:var(--ink2)}
+      /* Day calendar: one shared clock keeps gaps and collisions comparable across people.
+         The hour scale is set by DAY_HOUR_PX; the smallest duration still has a 44px target.
+         Only phones scroll the columns. Sticky names and clock labels retain orientation.
+         Tests: tools/verify/pass31.mjs measures actual blocks and responsive bounds. */
+      .event-stripe{position:relative}
+      .event-stripe::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--event-stripe)}
+      .day-shell{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+      .day-scroll{overflow:auto;max-height:65vh;min-height:360px;scrollbar-gutter:stable;isolation:isolate}
+      .day-grid{--day-gutter-width:72px;display:grid;grid-template-columns:var(--day-gutter-width) repeat(var(--day-people),minmax(0,1fr));position:relative}
+      .day-name,.day-strip-label{padding:12px 8px;min-width:0;overflow-wrap:anywhere;border-bottom:1px solid var(--line);background:var(--card)}
+      .day-name{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;border-left:1px solid var(--line);font-weight:800}
+      .day-corner{position:sticky;left:0;z-index:4;font-size:.875rem;color:var(--ink2)}
+      .day-strip-label{font-size:.875rem;color:var(--ink2);left:0;z-index:4}
+      .day-untimed{padding:8px;min-width:0;border-left:1px solid var(--line);border-bottom:1px solid var(--line);max-height:180px;overflow-y:auto} /* Bound busy strips so the clock remains reachable. */
+      .day-untimed,.day-strip-label{position:sticky;top:var(--day-header-height);z-index:3;background:var(--card)}
+      .day-strip-label{z-index:4} /* Keep the phone's shared clock gutter over horizontally scrolling plans. */
+      .day-strip-event{width:100%;text-align:left;padding:8px 10px;margin-bottom:4px;border-left:4px solid var(--person-color);font-size:.875rem;overflow-wrap:anywhere}
+      .day-strip-event strong,.day-block strong{display:block}
+      .day-timeline{position:relative;height:var(--day-height);border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--day-hour))}
+      .day-gutter{position:sticky;left:0;z-index:2;height:var(--day-height);background:var(--card);color:var(--ink2);font-size:.875rem}
+      .day-hour{position:absolute;right:6px;line-height:1;transform:translateY(6px)}
+      .day-hour:last-child{transform:translateY(-100%)}
+      .day-block{position:absolute;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;min-height:0;min-width:0;margin:0;padding:5px 8px;border:1px solid var(--line);border-left:4px solid var(--person-color);border-radius:8px;background:color-mix(in srgb,var(--person-color) 9%,var(--card));color:var(--text);font-size:.875rem;line-height:1.2;overflow:auto;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+      .day-block span{display:block;margin-top:3px;color:var(--ink2)}
+      .day-open{padding:12px 8px;color:var(--ink2);font-size:.875rem}
+      .day-note{margin:10px 0;font-size:.875rem;color:var(--ink2)}
+      .day-phone-hint{display:none}
+      .event-people{border:0;padding:0;margin:8px 0}
+      .event-people legend{font-weight:700}
+      .event-people .row{gap:4px 16px}
+      @media(max-width:600px){
+        .day-grid{min-width:calc(var(--day-gutter-width) + var(--day-people) * 132px)}
+        .day-phone-hint{display:block}
+      }
       /* calendar person filter chips + connected calendar feeds *//* Section contract. Purpose: calendar person filter chips + connected calendar feeds
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
@@ -1130,6 +1165,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     let justMe=false;
     let calCursor=(/* Provide the deferred step for this module so it runs at the caller's chosen time. */()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)})();
     let calMode='month';
+    const calDayScroll=new Map(); // Session-only positions let editing return to the same part of each day.
     let calSel=todayStr();
     let calPersonFilter='all';   /* session-only: Calendar person filter chips ('all' | personId) */
     let weekStart=addDays(todayStr(),-parseD(todayStr()).getDay());
@@ -2321,7 +2357,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const wkRows=[];
       DB.events.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */e=>e.date>=T&&e.date<=wkEnd).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */e=>{
         const p=person(e.person);
-        wkRows.push({date:e.date,t:e.time||'99:99',html:'<div class="calrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+'"></span><span class="calday-lbl">'+(e.date===T?'Today':DOWS[parseD(e.date).getDay()]+' '+parseD(e.date).getDate())+'</span><span class="grow"><strong>'+esc(e.title)+'</strong>'+(p?' <span class="muted">· '+esc(p.nickname||p.name)+'</span>':'')+'</span>'+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+'</div>'});
+        wkRows.push({date:e.date,t:e.time||'99:99',everyone:eventEveryone(e),html:'<div'+(eventStripe(e)?' class="calrow event-stripe" style="--event-stripe:'+escA(eventStripe(e))+'"':' class="calrow"')+'><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+'"></span><span class="calday-lbl">'+(e.date===T?'Today':DOWS[parseD(e.date).getDay()]+' '+parseD(e.date).getDate())+'</span><span class="grow"><strong>'+esc(e.title)+'</strong>'+(eventEveryone(e)?' <span class="muted">· Everyone</span>':p?' <span class="muted">· '+esc(eventPeople(e).length>1?eventPeopleLabel(e):p.nickname||p.name)+'</span>':'')+'</span>'+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+'</div>'});
       });
       feedOccurrences(T,wkEnd,false).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */o=>{
         const idx=feedOccIndex.length; feedOccIndex.push(o);
@@ -2330,7 +2366,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       wkRows.sort(/* Compare two records for vBoard so their displayed or processed order is predictable. */(a,b)=> a.date.localeCompare(b.date)||String(a.t).localeCompare(String(b.t)));
       if(!wkRows.length) h+='<p class="muted" style="margin:.3rem 0">Nothing on the calendar this week.</p><button type="button" data-empty-event>Add event</button>';
       else{
-        wkRows.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */r=>{ h+=r.html; });
+        wkRows.slice().sort((a,b)=>Number(!!b.everyone)-Number(!!a.everyone)).slice(0,BOARD_CALENDAR_PREVIEW_LIMIT).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */r=>{ h+=r.html; });
       }
       h+='<div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>3/* The existing preview limit keeps the summary short enough for its card. */?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
       /* 1 · Family Vision , tall, top-left, the sunrise wash */
@@ -2832,21 +2868,116 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       return c.people.indexOf(calPersonFilter)>=0;
     }
 
+    /* Day layout and membership. Build presentation records without changing saved events.
+       Flow: resolve people, split connected overlap groups into lanes, then place on one clock.
+       Invariants: primary person keeps its old meaning; missing duration is a read-time default.
+       Everyone means an explicit people set containing the entire current household.
+       Tests: tools/verify/pass31.mjs covers legacy documents, geometry, forms and captures. */
+    const DAY_START_HOUR=5;
+    const DAY_END_HOUR=22;
+    const DEFAULT_EVENT_MINS=60;
+    const EVENT_DURATION_CHOICES=[15,30,45,60,90,120,180];
+    const MINUTES_PER_HOUR=60;
+    const DAY_HOUR_PX=176; // A 15 minute event gets the design system's 44px touch height.
+    const DAY_LANE_GAP_PX=4;
+    const EVENT_STRIPE_STEP_PX=6;
+    const BOARD_CALENDAR_PREVIEW_LIMIT=3;
+    /* Resolve the full explicit set, falling back to the primary only for older records. */
+    function eventPeople(e){return [...new Set(Array.isArray(e.people)&&e.people.length?e.people:(e.person?[e.person]:[]))];}
+    /* Infer Everyone only for explicit sets, so legacy unassigned events retain their meaning. */
+    function eventEveryone(e){return Array.isArray(e.people)&&DB.people.length>0&&DB.people.every(p=>e.people.includes(p.id));}
+    /* Keep shared events visible when any participating person is selected. */
+    function calEventMatch(e){return e.people?.length?calPersonFilter==='all'||e.people.includes(calPersonFilter):calPersonMatch(e.person);}
+    /* Return readable assignment text without changing the primary used by existing readers. */
+    function eventPeopleLabel(e){return eventEveryone(e)?'Everyone':eventPeople(e).map(id=>person(id)?.name).filter(Boolean).join(', ');}
+    /* Derive a thin color stripe from people, never from a calendar category. */
+    function eventStripe(e){
+      const colors=eventPeople(e).map(id=>person(id)?.color).filter(Boolean);
+      if(colors.length<2)return '';
+      return 'repeating-linear-gradient(135deg,'+colors.map((c,i)=>c+' '+i*EVENT_STRIPE_STEP_PX+'px '+(i+1)*EVENT_STRIPE_STEP_PX+'px').join(',')+')';
+    }
+    /* Keep every single-person element's markup unchanged on existing calendar surfaces. */
+    function eventStripeAttrs(e){const stripe=eventStripe(e);return stripe?' style="--event-stripe:'+escA(stripe)+'"':'';}
+    /* Read valid durations without materializing defaults into old household documents. */
+    function eventMinutes(e){return Number.isFinite(e.mins)&&e.mins>0?e.mins:DEFAULT_EVENT_MINS;}
+    /* Convert local HH:MM values to clock minutes; absent or invalid times stay untimed. */
+    function dayStartMinutes(e){
+      if(e.allDay||!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||''))return null;
+      const [h,m]=e.time.split(':').map(Number);return h*MINUTES_PER_HOUR+m;
+    }
+    /* Give each connected collision group its own lane count, so chains never obscure events. */
+    function dayEventLanes(events){
+      const sorted=events.map(e=>({e,start:dayStartMinutes(e),end:dayStartMinutes(e)+eventMinutes(e)})).sort((a,b)=>a.start-b.start||a.end-b.end);
+      let group=[],groupEnd=0;
+      /* Release lane widths only after the entire collision chain is known. */
+      function finish(){const count=Math.max(1,...group.map(item=>item.lane+1));group.forEach(item=>item.lanes=count);group=[];}
+      for(const item of sorted){
+        if(group.length&&item.start>=groupEnd)finish();
+        const used=new Set(group.filter(other=>other.end>item.start).map(other=>other.lane));
+        let lane=0;while(used.has(lane))lane++;item.lane=lane;
+        group.push(item);groupEnd=Math.max(...group.map(other=>other.end));
+      }
+      finish();return sorted;
+    }
+    /* Render a clickable timed block or strip item, retaining read-only connected-feed detail. */
+    function dayEventHTML(e,placement=''){
+      const stripe=eventStripe(e),p=person(e.person),color=p?.color||'var(--line)';
+      const action=e.dayFeedIndex!=null?'data-feed-idx="'+e.dayFeedIndex+'"':'data-ev-edit="'+escA(e.id)+'"';
+      const label=eventEveryone(e)?'Everyone':e.dayFeedIndex!=null?e.feedName:'';
+      const time=dayStartMinutes(e)!==null?fmtTimeHM(e.time)+' · '+eventMinutes(e)+' min':e.allDay?'All day':'Any time';
+      const detail=dayStartMinutes(e)!==null||e.allDay?time+(label?' · '+label:''):label;
+      return '<button type="button" class="'+(placement?'day-block':'day-strip-event')+(stripe?' event-stripe':'')+'" '+action+' data-day-event="'+escA(e.id||'feed-'+e.dayFeedIndex)+'" aria-label="'+escA(e.title+', '+(label||eventPeopleLabel(e)||'Household')+', '+time)+'" style="--person-color:'+escA(color)+';'+(stripe?'--event-stripe:'+escA(stripe)+';':'')+placement+'"><strong>'+esc(e.title)+'</strong>'+(detail?'<span>'+esc(detail)+'</span>':'')+'</button>';
+    }
+    /* Build all household columns, including empty days. Out-of-hours events stay reachable in the strip. */
+    function dayCalendarHTML(){
+      const start=DAY_START_HOUR*MINUTES_PER_HOUR,end=DAY_END_HOUR*MINUTES_PER_HOUR;
+      const events=DB.events.filter(e=>e.date===calSel).slice();
+      feedOccurrences(calSel,calSel,false).forEach(o=>{const idx=feedOccIndex.length;feedOccIndex.push(o);events.push({...o,dayFeedIndex:idx});});
+      const people=DB.people;
+      if(!people.length)return '<div class="card"><p>Add household people to see their schedules side by side.</p><button type="button" data-cal="people">Add people</button></div>';
+      /* Shared untimed records use each column, like shared timed records, without writing assignments. */
+      const belongs=(e,p)=>!eventPeople(e).length||eventPeople(e).includes(p.id);
+      const inGrid=e=>{const t=dayStartMinutes(e);return t!==null&&t<end&&t+eventMinutes(e)>start;};
+      let h='<p class="day-note">Whole family · One column each, with room to see the gaps. Times run from 5:00 to 22:00.</p><p class="day-note day-phone-hint">Swipe across for every person. Scroll down for later hours.</p>';
+      h+='<div class="day-shell"><div class="day-scroll" tabindex="0" role="region" aria-label="Household day schedule"><div class="day-grid" style="--day-people:'+people.length+';--day-hour:'+DAY_HOUR_PX+'px;--day-height:'+(DAY_END_HOUR-DAY_START_HOUR)*DAY_HOUR_PX+'px">';
+      h+='<div class="day-name day-corner">Time</div>'+people.map(p=>'<div class="day-name" data-day-person="'+escA(p.id)+'"><span class="dot" style="background:'+escA(p.color)+'"></span>'+esc(p.name)+'</div>').join('');
+      h+='<div class="day-strip-label">All day<br>Any time</div>';
+      people.forEach(p=>{
+        const untimed=events.filter(e=>belongs(e,p)&&!inGrid(e));
+        const jobs=DB.chores.filter(c=>(c.date===calSel||c.days?.includes(parseD(calSel).getDay()))&&(!c.people?.length||c.people.includes(p.id)));
+        h+='<div class="day-untimed" data-day-strip="'+escA(p.id)+'">'+untimed.map(e=>dayEventHTML(e)).join('')+jobs.map(c=>'<div class="tiny">Job: '+esc(c.title)+'</div>').join('')+(!untimed.length&&!jobs.length?'<span class="tiny">No untimed plans</span>':'')+'</div>';
+      });
+      h+='<div class="day-gutter">';
+      for(let hour=DAY_START_HOUR;hour<=DAY_END_HOUR;hour++)h+='<span class="day-hour" style="top:'+(hour-DAY_START_HOUR)*DAY_HOUR_PX+'px">'+hour+':00</span>';
+      h+='</div>';
+      people.forEach(p=>{
+        const timed=events.filter(e=>belongs(e,p)&&inGrid(e));
+        h+='<div class="day-timeline" data-day-column="'+escA(p.id)+'">'+(!timed.length?'<div class="day-open">Open day</div>':'');
+        dayEventLanes(timed).forEach(item=>{
+          const top=(Math.max(start,item.start)-start)/MINUTES_PER_HOUR*DAY_HOUR_PX;
+          const height=(Math.min(end,item.end)-Math.max(start,item.start))/MINUTES_PER_HOUR*DAY_HOUR_PX;
+          const width=100/item.lanes;
+          h+=dayEventHTML(item.e,'top:'+top+'px;height:'+height+'px;left:calc('+item.lane*width+'% + '+DAY_LANE_GAP_PX/2+'px);width:calc('+width+'% - '+DAY_LANE_GAP_PX+'px)');
+        });
+        h+='</div>';
+      });
+      return h+'</div></div></div><p class="day-note">Tap a plan to open it. Connected calendars stay read-only. Plans outside these hours appear above the clock.</p>';
+    }
+
     /* =============== CALENDAR =============== *//* Module: CALENDAR.
 Purpose: Combine family events, chores, and feed occurrences in a filtered date view.
-Flow: Build the selected month or week, show day details, and bind date, event, and feed controls.
+Flow: Keep Month and Week summaries, add per-person Day columns, then bind date, event and feed controls.
 Invariants: Preserve the person filter, read-only feed detail, and feed-form drafts across renders.
-Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this section.
-Coverage: Pass 18 is an integration regression check, not a dedicated test of every action here.
+Tests: tools/verify/pass31.mjs covers this calendar, with Pass 18 as a sync regression.
 */
     /* Build the calendar in app with family and feed events, then bind date and feed controls. */function vCalendar(app){
       feedOccIndex=[];
       let h='<h1 class="secttl">Calendar</h1><p class="sub">Events and dated jobs together, in each person\u2019s colour. Tap a day to see and add.</p>';
       h+='<div class="row" style="margin-bottom:10px"><button type="button" data-cal="prev">‹ Prev</button><strong class="grow" style="text-align:center;font-size:1.1rem">'+calTitle()+'</strong><button type="button" data-cal="next">Next ›</button>'+
-        '<button type="button" data-cal="mode" class="'+(calMode==='month'?'':'primary')+'">Week</button><button type="button" data-cal="mode2" class="'+(calMode==='month'?'primary':'')+'">Month</button>'+
-        '<button type="button" class="primary" data-cal="add">+ Add event</button></div>';
+        '<button type="button" data-cal="mode" class="'+(calMode==='week'?'primary':'')+'">Week</button><button type="button" data-cal="mode2" class="'+(calMode==='month'?'primary':'')+'">Month</button>'+
+        '<button type="button" data-cal="day" class="'+(calMode==='day'?'primary':'')+'">Day</button><button type="button" data-cal="today">Today</button><button type="button" class="primary" data-cal="add">+ Add event</button></div>';
       /* person filter chips , filter our events/chores and feed events alike */
-      h+='<div class="row" style="margin-bottom:10px" role="group" aria-label="Filter by person"><span class="tiny" style="font-weight:800">PERSON:</span>'+
+      if(calMode!=='day')h+='<div class="row" style="margin-bottom:10px" role="group" aria-label="Filter by person"><span class="tiny" style="font-weight:800">PERSON:</span>'+
         '<button type="button" class="pchip'+(calPersonFilter==='all'?' on':'')+'" data-pfilter="all">Everyone</button>'+
         DB.people.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */p=>'<button type="button" class="pchip'+(calPersonFilter===p.id?' on':'')+'" data-pfilter="'+p.id+'"><span class="dot" style="background:'+p.color+'"></span>'+esc(p.nickname||p.name)+'</button>').join('')+'</div>';
       if(calMode==='month'){
@@ -2858,30 +2989,35 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
           const ds=y+'-'+pad(m)+'-'+pad(d);
           const evs=calItems(ds);
           h+='<button type="button" class="calday'+(ds===todayStr()?' today':'')+(ds===calSel?' sel':'')+'" aria-label="'+esc(fmtDateLong(ds))+'" data-day="'+ds+'"><span class="n">'+d+'</span>'+
-            evs.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */e=>'<div class="ev" style="border-left:3px solid '+(e.color||'var(--trace)')+';background:var(--card2)">'+esc(e.title)+'</div>').join('')+
+            evs.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */e=>'<div class="ev'+(e.stripe?' event-stripe':'')+'" style="'+(e.stripe?'--event-stripe:'+escA(e.stripe)+';':'')+'border-left:3px solid '+(e.color||'var(--trace)')+';background:var(--card2)">'+esc(e.title)+'</div>').join('')+
             (evs.length>3/* Only three preview rows fit before the existing view-all action is needed. */?'<div class="more">+'+(evs.length-3/* Only three preview rows fit before the existing view-all action is needed. */)+' more</div>':'')+'</button>';
         }
         h+='</div>';
+      }else if(calMode==='day'){
+        h+=dayCalendarHTML();
       }else{
         h+='<div class="weekrow">';
         for(let i=0;i<7/* Calendar or time units preserve the existing date and duration arithmetic. */;i++){
           const ds=addDays(weekStart,i), evs=calItems(ds);
           h+='<div class="card" style="padding:8px"><strong>'+DOWS[parseD(ds).getDay()]+' '+parseD(ds).getDate()+'</strong>'+
-            (evs.length?evs.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */e=>'<div class="ev" style="border-left:3px solid '+(e.color||'var(--trace)')+';background:var(--card2);color:var(--text);border-radius:4px;padding:1px 4px;font-size:.875rem;margin-top:3px">'+esc(e.title)+'</div>').join(''):'<div class="tiny">None</div>')+
+            (evs.length?evs.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */e=>'<div class="ev'+(e.stripe?' event-stripe':'')+'" style="'+(e.stripe?'--event-stripe:'+escA(e.stripe)+';':'')+'border-left:3px solid '+(e.color||'var(--trace)')+';background:var(--card2);color:var(--text);border-radius:4px;padding:1px 4px;font-size:.875rem;margin-top:3px">'+esc(e.title)+'</div>').join(''):'<div class="tiny">None</div>')+
             '<button type="button" class="small" style="margin-top:6px" data-day="'+ds+'">Open</button></div>';
         }
         h+='</div>';
       }
+      /* The day grid already opens the editor; keep the existing selected-day agenda for Month and Week. */
+      if(calMode!=='day'){
       /* selected day detail */
-      const evs=DB.events.filter(/* Keep matching records for vCalendar so the next step uses only the intended subset. */e=>e.date===calSel&&calPersonMatch(e.person)), jobs=DB.chores.filter(/* Keep matching records for vCalendar so the next step uses only the intended subset. */c=>(c.date===calSel||(c.days&&c.days.length&&c.days.includes(parseD(calSel).getDay())))&&calChoreMatch(c));
+      const evs=DB.events.filter(/* Keep matching records for vCalendar so the next step uses only the intended subset. */e=>e.date===calSel&&calEventMatch(e)), jobs=DB.chores.filter(/* Keep matching records for vCalendar so the next step uses only the intended subset. */c=>(c.date===calSel||(c.days&&c.days.length&&c.days.includes(parseD(calSel).getDay())))&&calChoreMatch(c));
       const focc=feedOccurrences(calSel,calSel,true);
       h+='<div class="card" style="margin-top:14px"><h2>'+fmtDateLong(calSel)+'</h2>';
       if(!evs.length&&!jobs.length&&!focc.length) h+='<p class="muted">Nothing here yet.</p><button type="button" data-empty-event>Add event</button>';
-      evs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */e=>{const p=person(e.person);h+='<div class="personrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(e.title)+'</strong> '+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+(p?'<div class="tiny">For: '+esc(p.name)+'</div>':'')+(e.notes?'<div class="muted" style="white-space:pre-wrap">'+esc(e.notes)+'</div>':'')+'</div><button type="button" class="small" data-ev-edit="'+e.id+'">Edit</button><button type="button" class="small danger" data-ev-del="'+e.id+'">Delete</button></div>';});
+      evs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */e=>{const p=person(e.person);h+='<div class="personrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(e.title)+'</strong> '+(e.time?'<span class="muted">'+esc(e.time)+'</span>':'')+(p?'<div class="tiny'+(eventStripe(e)?' event-stripe':'')+'"'+eventStripeAttrs(e)+'>For: '+esc(eventPeopleLabel(e))+'</div>':'')+(e.notes?'<div class="muted" style="white-space:pre-wrap">'+esc(e.notes)+'</div>':'')+'</div><button type="button" class="small" data-ev-edit="'+e.id+'">Edit</button><button type="button" class="small danger" data-ev-del="'+e.id+'">Delete</button></div>';});
       jobs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */c=>{h+='<div class="personrow"><span class="dot" style="background:var(--ink);margin-top:.4rem"></span><div class="grow"><strong>'+esc(c.title)+'</strong> <span class="tag">Job</span><div class="tiny">'+c.people.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+' · '+c.coins+' coins</div></div></div>';});
       focc.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */o=>{ const idx=feedOccIndex.length; feedOccIndex.push(o);
         h+='<button type="button" class="titem" data-feed-idx="'+idx+'"><span class="dot" style="background:'+o.color+'"></span><span class="grow" style="text-align:left"><strong>'+esc(o.title)+'</strong>'+(o.allDay?' <span class="muted">All day</span>':(o.time?' <span class="muted">'+esc(fmtTimeHM(o.time))+'</span>':''))+(o.location?'<div class="tiny">'+esc(o.location)+'</div>':'')+'</span><span class="tag">'+esc(o.feedName)+'</span></button>'; });
       h+='<button type="button" class="primary" data-cal="add">+ Add event on this day</button></div>';
+      }
       /* connected calendars */
       const feeds=calFeeds();
       h+='<div class="card" style="margin-top:14px"><h2>Connected calendars</h2><p class="muted">Bring in a calendar from somewhere else, Google Calendar\u2019s \u201cSecret address in iCal format\u201d, an Outlook published ICS link, an iCloud public calendar, or a school or club feed like TeamSnap. Its events appear here and on today\u2019s Board in the feed\u2019s colour, marked with its name, and stay read-only, changes happen in that calendar. The feed list syncs with your family board; each device fetches its own copy of the events.</p>';
@@ -2896,14 +3032,25 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<p id="feedErr" class="err"></p>'+
         '<div class="row"><button type="button" class="primary" id="feedAdd">Add calendar</button></div></div>';
       app.innerHTML=h;
-      app.querySelectorAll('[data-day]').forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vCalendar; update the active screen or draft. */()=>{calSel=b.dataset.day;render();}));
+      if(calMode==='day'&&app.querySelector('.day-grid')){
+        const grid=app.querySelector('.day-grid'),scroll=app.querySelector('.day-scroll'),date=calSel;
+        /* Measure the real header so wrapped names cannot put announcements over the column labels. */
+        grid.style.setProperty('--day-header-height',grid.querySelector('.day-name').getBoundingClientRect().height+'px');
+        scroll.scrollTop=calDayScroll.get(date)||0;
+        scroll.addEventListener('scroll',()=>calDayScroll.set(date,scroll.scrollTop),{passive:true});
+      }
+      app.querySelectorAll('[data-day]').forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vCalendar; update the active screen or draft. */()=>{calSel=b.dataset.day;if(calMode==='month')calMode='day';render();}));
       app.querySelectorAll('[data-cal]').forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vCalendar; update the active screen or draft. */()=>{
         const a=b.dataset.cal;
         if(a==='prev'||a==='next'){const n=a==='next'?1:-1;
           if(calMode==='month'){const [y,m]=calCursor.split('-').map(Number);const d=new Date(y,m-1+n,1);calCursor=d.getFullYear()+'-'+pad(d.getMonth()+1);}
+          else if(calMode==='day'){calSel=addDays(calSel,n);calCursor=calSel.slice(0,7);}
           else weekStart=addDays(weekStart,7/* Calendar or time units preserve the existing date and duration arithmetic. */*n);
           render();}
         if(a==='mode'){calMode='week';render();} if(a==='mode2'){calMode='month';render();}
+        if(a==='day'){calMode='day';render();}
+        if(a==='people'){view='settings';settingsOpen.people=true;render();}
+        if(a==='today'){calSel=todayStr();calCursor=calSel.slice(0,7);weekStart=addDays(calSel,-parseD(calSel).getDay());render();}
         if(a==='add') eventDialog(null,calSel);
       }));
       app.querySelectorAll('[data-ev-edit]').forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vCalendar; update the active screen or draft. */()=>eventDialog(DB.events.find(/* Find the matching record for vCalendar; an absent match leaves the caller to handle missing data. */e=>e.id===b.dataset.evEdit),calSel)));
@@ -2953,41 +3100,79 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       maybeFetchFeedsOnCalOpen();
     }
     /* Return the heading for the selected calendar mode and date range. */function calTitle(){
+      if(calMode==='day')return fmtDateLong(calSel);
       if(calMode==='week') return 'Week of '+fmtDate(weekStart);
       const [y,m]=calCursor.split('-').map(Number);
       return new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});
     }
     /* Collect calendar items for date key ds so month and day views share the same records. */function calItems(ds){
       const out=[];
-      DB.events.filter(/* Keep matching records for calItems so the next step uses only the intended subset. */e=>e.date===ds&&calPersonMatch(e.person)).forEach(/* Apply this step to each item for calItems so all matching records or controls are handled. */e=>{const p=person(e.person);out.push({title:e.title+(e.time?' '+e.time:''),color:p?p.color:'#a8842f'});});
+      DB.events.filter(/* Keep matching records for calItems so the next step uses only the intended subset. */e=>e.date===ds&&calEventMatch(e)).forEach(/* Apply this step to each item for calItems so all matching records or controls are handled. */e=>{const p=person(e.person);out.push({title:e.title+(e.time?' '+e.time:'')+(eventEveryone(e)?' · Everyone':''),color:p?p.color:'#a8842f',stripe:eventStripe(e),everyone:eventEveryone(e)});});
       DB.chores.filter(/* Keep matching records for calItems so the next step uses only the intended subset. */c=>(c.date===ds||(c.days&&c.days.length&&c.days.includes(parseD(ds).getDay())))&&calChoreMatch(c)).forEach(/* Apply this step to each item for calItems so all matching records or controls are handled. */c=>out.push({title:'🧺 '+c.title,color:'#c39a3f'}));
       feedOccurrences(ds,ds,true).forEach(/* Apply this step to each item for calItems so all matching records or controls are handled. */o=>out.push({title:o.title,color:o.color,feed:true}));
-      return out;
+      return out.sort((a,b)=>Number(!!b.everyone)-Number(!!a.everyone));
     }
-    /* Edit ev or create an event using datePreset; save only after the form has valid essentials. */function eventDialog(ev,datePreset){
+    /* Edit the additive fields only after a deliberate choice, preserving legacy event shapes. */
+    function eventDialog(ev,datePreset){
       const isNew=!ev; ev=ev||{title:'',date:datePreset||todayStr(),time:'',person:'',notes:''};
       const hasNotes=!!(ev.notes&&String(ev.notes).trim());
+      const selected=new Set(eventPeople(ev));
+      let primaryId=ev.person||'',peopleTouched=false,durationTouched=false;
+      const initialEveryone=eventEveryone(ev),duration=eventMinutes(ev);
+      const durationChoices=EVENT_DURATION_CHOICES.includes(duration)?EVENT_DURATION_CHOICES:[...EVENT_DURATION_CHOICES,duration].sort((a,b)=>a-b);
       openDlg(dlgHead(isNew?'Add event':'Edit event')+
-        '<label>Title</label><input id="evTitle" value="'+escA(ev.title)+'">'+
-        '<div class="row"><div class="grow"><label>Date</label><input type="date" id="evDate" value="'+ev.date+'"></div><div class="grow"><label>Time (optional)</label><input type="time" id="evTime" value="'+escA(ev.time||'')+'"></div></div>'+
-        '<label>Who is it for?</label><select id="evPerson">'+personOptions(ev.person,true)+'</select>'+
+        '<label for="evTitle">Title</label><input id="evTitle" value="'+escA(ev.title)+'">'+
+        '<div class="row"><div class="grow"><label for="evDate">Date</label><input type="date" id="evDate" value="'+ev.date+'"></div><div class="grow"><label for="evTime">Time (optional)</label><input type="time" id="evTime" value="'+escA(ev.time||'')+'"></div></div>'+
+        '<div id="evDuration"'+(!ev.time?' hidden':'')+'><label for="evMins">Duration</label><select id="evMins">'+durationChoices.map(mins=>'<option value="'+mins+'"'+(mins===duration?' selected':'')+'>'+mins+' minutes</option>').join('')+'</select></div>'+
+        '<label for="evPerson">Who is it for? (primary person)</label><select id="evPerson"><option value="">No primary person</option>'+personOptions(ev.person,false)+'<option value="__everyone"'+(initialEveryone?' selected':'')+'>Everyone</option></select>'+
+        '<fieldset class="event-people"><legend>Also include</legend><div class="row">'+DB.people.map(p=>'<label class="inline"><input type="checkbox" class="evAlso" value="'+escA(p.id)+'"'+(selected.has(p.id)?' checked':'')+'><span class="dot" style="background:'+escA(p.color)+'"></span>'+esc(p.name)+'</label>').join('')+'</div><p class="tiny">The primary person stays selected. Everyone includes the whole household.</p></fieldset>'+
         '<details class="moreopts"'+(hasNotes?' open':'')+'><summary>More options</summary>'+
-        '<label>Notes, as long as you need, no limit</label><textarea id="evNotes">'+esc(ev.notes||'')+'</textarea></details>'+
+        '<label for="evNotes">Notes, as long as you need, no limit</label><textarea id="evNotes">'+esc(ev.notes||'')+'</textarea></details>'+
         '<p id="evWarn" class="err"></p>'+
         '<div class="row" style="margin-top:10px"><button type="button" class="primary grow" id="evSave">'+(isNew?'Add event':'Save changes')+'</button></div>');
-      const check=/* Keep the submit state aligned with required event fields so incomplete forms cannot save. */()=>{
+      /* Keep one primary for old readers while showing the complete set to this form. */
+      function paintPeople(){
+        $$('#dlgBody .evAlso').forEach(input=>{input.checked=selected.has(input.value);input.disabled=input.value===primaryId;});
+      }
+      paintPeople();
+      $('#evPerson').addEventListener('change',()=>{
+        peopleTouched=true;
+        const value=$('#evPerson').value;
+        if(value==='__everyone'){
+          DB.people.forEach(p=>selected.add(p.id));primaryId=primaryId||DB.people[0]?.id||'';
+        }else{
+          if(selected.size<=1)selected.clear();
+          primaryId=value;if(value)selected.add(value);else selected.clear();
+        }
+        paintPeople();
+      });
+      $$('#dlgBody .evAlso').forEach(input=>input.addEventListener('change',()=>{
+        peopleTouched=true;
+        if(input.checked)selected.add(input.value);else selected.delete(input.value);
+        primaryId=primaryId||[...selected][0]||'';selected.add(primaryId);selected.delete('');
+        $('#evPerson').value=primaryId;paintPeople();
+      }));
+      $('#evTime').addEventListener('input',()=>{durationTouched=true;$('#evDuration').hidden=!$('#evTime').value;});
+      $('#evMins').addEventListener('change',()=>{durationTouched=true;});
+      const check=/* Warn about duplicates without preventing an intentional second event. */()=>{
         const t=$('#evTitle').value.trim(), d=$('#evDate').value;
-        const dup=DB.events.find(/* Find the matching record for check; an absent match leaves the caller to handle missing data. */e=>e.id!==(ev&&ev.id)&&e.title.trim().toLowerCase()===t.toLowerCase()&&e.date===d);
+        const dup=DB.events.find(e=>e.id!==ev.id&&e.title.trim().toLowerCase()===t.toLowerCase()&&e.date===d);
         $('#evWarn').textContent=(t&&dup)?'Heads up: "'+dup.title+'" is already on '+fmtDate(d)+'. Saving will add a second one, tap save again only if that is what you want.':'';
         return dup;
       };
       $('#evTitle').addEventListener('input',check); $('#evDate').addEventListener('change',check);
       let warned=false;
-      $('#evSave').addEventListener('click',/* Handle this user action for eventDialog; save the changed family records. */()=>{
+      $('#evSave').addEventListener('click',()=>{
         const dup=check();
         if(dup&&!warned){warned=true;$('#evWarn').textContent+=' (Tap Save once more to add it anyway.)';return;}
-        const data={title:$('#evTitle').value.trim(),date:$('#evDate').value,time:$('#evTime').value,person:$('#evPerson').value,notes:$('#evNotes').value};
+        const data={title:$('#evTitle').value.trim(),date:$('#evDate').value,time:$('#evTime').value,person:primaryId,notes:$('#evNotes').value};
         if(!data.title){$('#evWarn').textContent='Give the event a title first.';return;}
+        if(!data.date){$('#evWarn').textContent='Choose a date first.';return;}
+        if(data.time&&(isNew||durationTouched))data.mins=+$('#evMins').value;
+        /* An untouched legacy form never gains either optional property. */
+        if(peopleTouched&&selected.size>1)data.people=[primaryId,...selected].filter((id,i,ids)=>id&&ids.indexOf(id)===i);
+        if(peopleTouched&&selected.size<=1)delete ev.people;
+        if(durationTouched&&!data.time)delete ev.mins;
         if(isNew) DB.events.push(Object.assign({id:uid()},data)); else Object.assign(ev,data);
         save(); closeDlg(); calSel=data.date; render();
       });
