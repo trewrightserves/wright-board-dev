@@ -2,7 +2,8 @@
 Major parts: page metadata, responsive styles, accessible page content, and the in-page application script.
 Run: serve the repository root locally and open /app/.
 QA: tools/verify/strip-comments.mjs checks this file against the Pass 18 snapshot.
-Behavior checks: tools/verify/pass18.mjs with a local server on port 8118.
+Behavior checks: tools/verify/pass18.mjs on port 8118; tools/verify/pass28.mjs on port 8128.
+Pass 28 adds wide circuit framing, static action glow, and device-local sound/fullscreen control.
 --><!doctype html>
 <html lang="en">
   <head>
@@ -824,6 +825,51 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .brandwrap .logo-dark{display:none}
       [data-theme="dark"] .brandwrap .logo-light{display:none}
       [data-theme="dark"] .brandwrap .logo-dark{display:block}
+
+      /* Pass 28: Warm Circuit wall board.
+         Flow: shared static glow first; full framing only beyond the tablet canvas.
+         Invariants: tablet geometry, card order, labels, and pinned text colors stay intact.
+         Tests: tools/verify/pass28.mjs compares all card boxes and content at both tablet sizes.
+         Glow uses the champagne family only as light, with no repeating motion or icon-control halo. */
+      :root{
+        --action-glow:0 0 0 1px rgba(197,164,109,.24),0 0 10px rgba(197,164,109,.28),0 3px 18px rgba(197,164,109,.22);
+      }
+      button.primary,nav.tabs button.on{box-shadow:var(--action-glow)}
+      /* A visible state accompanies the switch semantics without changing its stable label. */
+      #soundAlerts{display:flex;align-items:center;justify-content:space-between;gap:14px}
+      #soundAlerts::after{content:'On';font-size:.875rem;color:var(--text)}
+      #soundAlerts[aria-checked="false"]::after{content:'Off'}
+
+      /* Wide board breakpoint: strictly above 1180px preserves the landscape tablet exactly.
+         The 28px shell gutter doubles the existing 14px rhythm. Keep four tracks just
+         beyond the tablet; larger walls gain columns at a readable 320px basis.
+         Corner SVG coordinates describe decorative trace routes, not content dimensions. */
+      @media(width > 1180px){
+        :root{--board-gutter:28px;--board-track-min:320px;--board-gap:14px;
+          --board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .wrap,.topbar,#syncNotice{max-width:none;padding-inline:var(--board-gutter)}
+        nav.tabs{left:0;transform:none;max-width:none;padding-inline:var(--board-gutter);border-radius:0}
+        /* Leave 34px beside trace routes and 42px above cards to clear the corner nodes. */
+        .boardgrid{
+          position:relative;isolation:isolate;padding:42px 34px 34px;gap:var(--board-gap);
+          grid-template-columns:repeat(auto-fit,minmax(min(var(--board-track-min),calc((100% - 3 * var(--board-gap)) / 4)),1fr));
+        }
+        .boardgrid::before,.boardgrid::after{
+          content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+          border:1px solid rgba(197,164,109,.42);border-radius:24px;
+          background:var(--board-corner) left top / 280px 300px no-repeat;
+        }
+        /* The inner rail sits 7px inside the outer frame, leaving a quiet double-line edge. */
+        .boardgrid::after{inset:7px;transform:rotate(180deg);border-block:0;opacity:.75}
+        /* Spend forest once across the light header. Controls and the verse retain cream surfaces. */
+        [data-theme="light"] header.top{background:#46583f}
+        [data-theme="light"] .topbar .brand,[data-theme="light"] .topbar .brand small,[data-theme="light"] .viewer>label{color:#fdfbf7}
+        [data-theme="light"] .device-menu>summary{background:var(--card);color:var(--ink)}
+        [data-theme="light"] .topbar .logo-light{display:none}
+        [data-theme="light"] .topbar .logo-dark{display:block}
+        .topbar .leafsprig{display:none}
+      }
     </style>
   </head>
   <body>
@@ -850,7 +896,8 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
         <button id="syncBtn" type="button" class="syncbtn" title="Family sync, tap to open sync settings"><span class="syncdot off" id="syncDot"></span><span id="syncLbl" style="font-size:.875rem">Sync off</span></button>
         <button id="pinLockBtn" type="button" style="display:none" title="Parent controls lock, tap to lock or unlock">Locked</button>
         <button id="privacyBtn" type="button">Privacy mode</button>
-        <button id="displayBtn" type="button">Display</button></div></details>
+        <button id="displayBtn" type="button">Display</button>
+        <button id="soundAlerts" type="button" role="switch" aria-checked="true">Sound alerts</button></div></details>
       </div>
       <!-- Section: tabs. Purpose: group related content and controls.
 Flow: read in document order; existing links and controls provide the next action.
@@ -4320,6 +4367,23 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     const MESSAGE_DISPLAY_CHECK_MS=1000;
     /* Give each quiet note ten seconds before rotating to the next. */
     const MESSAGE_NOTE_ROTATION_MS=10000;
+    /* Device sound preference.
+       Flow: restore locally, then persist and request fullscreen directly within each switch click.
+       Invariants: no shared document change; old devices keep chimes on; fullscreen never runs at boot.
+       Tests: tools/verify/pass28.mjs checks both directions, reload, audio, denial, and missing APIs. */
+    const SOUND_ALERTS_KEY='wb-sound-alerts-v1';
+    let soundAlertsEnabled=true;
+    try{soundAlertsEnabled=localStorage.getItem(SOUND_ALERTS_KEY)!=='off';}catch(e){}
+    const soundAlertsControl=$('#soundAlerts');
+    soundAlertsControl.setAttribute('aria-checked',String(soundAlertsEnabled));
+    /* Keep fullscreen in the toggle gesture so a browser can accept it; refusal never blocks sound choice. */
+    function toggleSoundAlerts(){
+      soundAlertsEnabled=!soundAlertsEnabled;
+      soundAlertsControl.setAttribute('aria-checked',String(soundAlertsEnabled));
+      try{localStorage.setItem(SOUND_ALERTS_KEY,soundAlertsEnabled?'on':'off');}catch(e){}
+      try{document.documentElement.requestFullscreen?.()?.catch(/* Embedded screens can refuse fullscreen without breaking this switch. */()=>{});}catch(e){}
+    }
+    soundAlertsControl.addEventListener('click',toggleSoundAlerts);
     let messageNoteIdx=0, messageAudio=null, messageSoundId='', messageSoundAt=0;
     const MESSAGE_PRESETS=["Dinner's ready","Leaving now","On my way home","Quiet please, baby is sleeping","Come downstairs"];
     /* Return message m's receipt list or an empty list for older message records. */function messageSeen(m){return Array.isArray(m.seen)?m.seen:[];}
@@ -4352,8 +4416,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     }
     document.addEventListener('pointerdown',unlockMessageAudio,{passive:true});
     document.addEventListener('keydown',unlockMessageAudio,{passive:true});
-    /* Play a short two-tone cue; return whether playback was scheduled so the caller can track re-chime timing. */function messageChime(){
-      if(!messageAudio||messageAudio.state!=='running')return false;
+    /* Respect this device's sound choice before scheduling tones; false leaves existing re-chime timing untouched. */function messageChime(){
+      if(!soundAlertsEnabled||!messageAudio||messageAudio.state!=='running')return false;
       try{[660/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */,880/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */].forEach(/* Apply this step to each item for messageChime so all matching records or controls are handled. */(hz,i)=>{const o=messageAudio.createOscillator(),g=messageAudio.createGain(),t=messageAudio.currentTime+i*.18/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */,t+.02/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */);g.gain.exponentialRampToValueAtTime(.001/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */,t+.65/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */);o.connect(g);g.connect(messageAudio.destination);o.start(t);o.stop(t+.7/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */);});return true;}catch(e){return false;}
     }
     /* Show the oldest pending announcement over Display; return whether a message owns the display and track successful chimes. */function paintMessageDisplay(){
