@@ -280,6 +280,8 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */
+      /* History corrections add a touch target; wrapping preserves the phone reading width. */
+      .coin-history{flex-wrap:wrap}.coin-history>.grow{flex:1 1 10rem;min-width:0}
       .litem{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. */display:flex;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px dashed var(--line)}
       .litem input[type=checkbox]{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:1.4rem;height:1.4rem;min-height:44px}
       .litem.done span{/* Opacity keeps decoration quieter than the family content. */text-decoration:line-through;opacity:.6}
@@ -1151,6 +1153,17 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     const parents=/* Return parent records so parent-only controls can name the right people. */()=>DB.people.filter(/* Keep matching records for parents so the next step uses only the intended subset. */p=>p.role==='parent');
     const kids=/* Return household members except pets so human actions cannot be assigned to a pet. */()=>DB.people.filter(/* Keep matching records for kids so the next step uses only the intended subset. */p=>p.role!=='pet');
     const balance=/* Sum ledger deltas for pid so coin totals always come from the recorded history. */pid=>DB.ledger.filter(/* Keep matching records for balance so the next step uses only the intended subset. */l=>l.person===pid).reduce(/* Carry the running total through balance so its summary comes from the selected records. */(a,l)=>a+l.delta,0);
+    /* Coin synthesis. Derive every coin total and linked target from history without cached fields.
+       Positive corrections count as earnings too; negative entries never subtract lifetime.
+       Tests: tools/verify/pass30.mjs covers totals, migration, and all three goal surfaces. */
+    /* Sum only positive deltas for pid so spending and take-aways cannot lower lifetime. */
+    const lifetime=pid=>DB.ledger.reduce(/* Include this person's earnings, including positive corrections. */(total,entry)=>total+(entry.person===pid&&entry.delta>0?entry.delta:0),0);
+    /* Sum the ledger directly so family earnings retain history even if a person is later removed. */
+    const familyLifetime=()=>DB.ledger.reduce(/* Count every positive family entry once. */(total,entry)=>total+Math.max(0,entry.delta),0);
+    /* Keep manual targets unchanged unless the household explicitly links them to coins. */
+    const targetCur=t=>t.link==='coins'?familyLifetime():t.cur;
+    /* A correcting entry is the sole reversal marker, so the original record stays untouched. */
+    const isReversed=id=>DB.ledger.some(/* Resolve reversal links across the complete history, not just visible rows. */entry=>entry.revOf===id);
     /* Apply the current viewer choice so person-specific views show only the chosen records. */function visiblePeople(){
       if(viewer==='all') return DB.people;
       return DB.people.filter(/* Keep matching records for visiblePeople so the next step uses only the intended subset. */p=>p.id===viewer);
@@ -2297,7 +2310,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const stepsTotal=dueRoutines.reduce(/* Carry the running total through vBoard so its summary comes from the selected records. */(a,x)=>a+x.totalSteps,0), stepsDone=dueRoutines.reduce(/* Carry the running total through vBoard so its summary comes from the selected records. */(a,x)=>a+x.doneSteps,0);
       const routinePct=stepsTotal?Math.round(stepsDone/stepsTotal*100/* The scale converts a fraction into the existing percent or full-circle representation. */):null;
       let goalsPct=null;
-      if(DB.vision.targets.length) goalsPct=Math.round(DB.vision.targets.reduce(/* Carry the running total through vBoard so its summary comes from the selected records. */(a,t)=>a+(t.goal?Math.min(100/* The scale converts a fraction into the existing percent or full-circle representation. */,t.cur/t.goal*100/* The scale converts a fraction into the existing percent or full-circle representation. */):0),0)/DB.vision.targets.length);
+      if(DB.vision.targets.length) goalsPct=Math.round(DB.vision.targets.reduce(/* Carry the running total through vBoard so its summary comes from the selected records. */(a,t)=>a+(t.goal?Math.min(100/* The scale converts a fraction into the existing percent or full-circle representation. */,targetCur(t)/t.goal*100/* The scale converts a fraction into the existing percent or full-circle representation. */):0),0)/DB.vision.targets.length);
       else{ const pc=DB.vision.cards.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */c=>c.progress!=null&&c.progress!==''); if(pc.length) goalsPct=Math.round(pc.reduce(/* Carry the running total through vBoard so its summary comes from the selected records. */(a,c)=>a+ +c.progress,0)/pc.length); }
       /* Clock and Calendar lead the default wall board; existing cards keep their content. */
       h+='<div class="grid boardgrid">';
@@ -2332,7 +2345,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         h+='<div class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2 class="heading-vision">Family Vision</h2><p class="muted">Whole family</p>'+
           '<div class="frame" style="margin-top:.35rem">'+previewText(V.framing)+'</div>'+
           '<p class="vision-mission">'+previewText(V.mission||'Write your family mission…')+'</p>'+
-          '<div class="vision-landscape" role="img" aria-label="Sunlit meadow and rolling hills"></div><div style="margin-top:14px"><button type="button" data-goto="vision" style="background:var(--card);color:var(--ink);border-color:var(--interactive-gold);border-radius:999px;padding:.5rem 1.1rem;font-weight:800">Our Goals ›</button></div></div>';
+          '<div class="vision-landscape" role="img" aria-label="Sunlit meadow and rolling hills"></div>'+
+          V.targets.slice(0,BOARD_TARGET_PREVIEW_LIMIT).map(/* Bound the wall preview while sharing the exact Vision progress calculation. */t=>targetProgressHTML(t)).join('')+'<div style="margin-top:14px"><button type="button" data-goto="vision" style="background:var(--card);color:var(--ink);border-color:var(--interactive-gold);border-radius:999px;padding:.5rem 1.1rem;font-weight:800">Our Goals ›</button></div></div>';
       }
       /* 2 · Daily Routines , today's routines with round checkboxes */
       h+='<div class="card bcard-routines" data-board-card="routines"><h2 class="heading-routines">Daily Routines</h2>';
@@ -2388,7 +2402,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       /* 7 · Family Sync , this week's focus, read off the board's own activity */
       const weekAgo=addDays(T,-6/* Six days plus today makes the inclusive seven-day summary window. */);
       const focusRows=[
-        {label:'Review goals',done:DB.vision.targets.some(/* Test whether a matching record exists for vBoard without changing the collection. */t=>t.cur>0)||DB.vision.cards.some(/* Test whether a matching record exists for vBoard without changing the collection. */c=>c.progress!=null&&c.progress!==''&&+c.progress>0),goto:'vision'},
+        {label:'Review goals',done:DB.vision.targets.some(/* Test whether a matching record exists for vBoard without changing the collection. */t=>targetCur(t)>0)||DB.vision.cards.some(/* Test whether a matching record exists for vBoard without changing the collection. */c=>c.progress!=null&&c.progress!==''&&+c.progress>0),goto:'vision'},
         {label:'Celebrate wins',done:DB.ledger.some(/* Test whether a matching record exists for vBoard without changing the collection. */l=>l.delta>0&&l.date>=weekAgo&&l.date<=T),goto:'coins'},
         {label:'Plan the week',done:DB.events.some(/* Test whether a matching record exists for vBoard without changing the collection. */e=>e.date>=T&&e.date<=wkEnd),goto:'calendar'},
         {label:'Assign responsibilities',done:DB.chores.length>0||DB.duties.length>0,goto:'chores'}
@@ -2985,6 +2999,27 @@ Invariants: Per-person work requires people; shared work keeps its current compl
 Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this section.
 Coverage: Pass 18 is an integration regression check, not a dedicated test of every action here.
 */
+    /* Coin ladder. Keep custom amounts and saved edits; only an untouched new form follows its kind.
+       Flow: schedule changes choose a default until the first input or chip interaction.
+       Tests: tools/verify/pass30.mjs exercises create, date changes, manual amounts, and edits. */
+    const CHORE_COIN_PICKS=[0,1,2,5,10,20];
+    const STANDING_CHORE_COINS=1, DATED_JOB_COINS=5;
+    /* Share labelled input and accessible quick picks between creation and editing. */
+    function choreCoinsHTML(prefix,value){
+      return '<label for="'+prefix+'Coins">Coins earned</label><input type="number" id="'+prefix+'Coins" value="'+value+'" min="0">'+
+        '<div class="row" role="group" aria-label="Coins earned" id="'+prefix+'CoinPicks">'+CHORE_COIN_PICKS.map(/* Keep the full ladder visible alongside the custom input. */amount=>'<button type="button" class="small" data-coin-pick="'+amount+'" aria-pressed="'+(amount===value)+'">'+amount+'</button>').join('')+'</div>';
+    }
+    /* Return a schedule callback; touched is local to this form and never becomes family data. */
+    function wireChoreCoins(prefix,onChange,isNew){
+      const input=$('#'+prefix+'Coins'), chips=$$('#'+prefix+'CoinPicks [data-coin-pick]');
+      let touched=false;
+      /* Show selection through both pressed state and the existing primary action treatment. */
+      const paint=()=>chips.forEach(/* Custom values intentionally select no preset. */chip=>{const selected=input.value!==''&&+input.value===+chip.dataset.coinPick;chip.setAttribute('aria-pressed',String(selected));chip.classList.toggle('primary',selected);});
+      input.addEventListener('input',/* A typed value, including zero or an empty draft, belongs to the user from now on. */()=>{touched=true;paint();onChange();});
+      chips.forEach(/* A quick pick has the same ownership rule as typing. */chip=>chip.addEventListener('click',/* Keep summaries and selected state in step with the free input. */()=>{input.value=chip.dataset.coinPick;touched=true;paint();onChange();}));
+      paint();
+      return /* Date selection changes defaults only on untouched new forms; clearing it restores standing kind. */sched=>{if(isNew&&!touched)input.value=sched.date?DATED_JOB_COINS:STANDING_CHORE_COINS;paint();onChange(sched);};
+    }
     /* Build chores in app and bind creation, completion, and editing actions. */function vChores(app){
       const T=todayStr();
       let h='<h1 class="secttl">Chores & Jobs</h1><p class="sub">No title length limits here. "Together" means one shared job; "Separate checklist for each person" means every person ticks their own copy, and ticking never resets anyone else.</p>';
@@ -2995,7 +3030,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<label>How is it shared?</label><select id="chMode"><option value="together">Together, one shared job</option><option value="each">Separate checklist for each person</option></select>'+
         scheduleControlHTML('ch',{})+
         '<details class="moreopts"><summary>More options</summary>'+
-        '<label>Coins earned</label><input type="number" id="chCoins" value="2" min="0"></details>'+
+        choreCoinsHTML('ch',STANDING_CHORE_COINS)+'</details>'+
         '<p class="choresummary" id="chSummary"></p>'+
         '<p id="chErr" class="err"></p><button type="button" class="primary" id="chAdd">Add chore</button></div>';
       h+='<div class="grid cols2" style="margin-top:14px">';
@@ -3017,9 +3052,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       app.innerHTML=h;
       app.querySelectorAll('[data-suggest]').forEach(/* Apply this step to each item for vChores so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vChores; update the active screen or draft. */()=>{const t=$('#chTitle'); if(t){t.value=b.dataset.suggest; t.focus();}}));
       const updChSummary=/* Refresh the new-chore preview using sched so assignment and coin choices are clear before saving. */(sched)=>{const who=$$('.chWho').filter(/* Keep matching records for updChSummary so the next step uses only the intended subset. */x=>x.checked).map(/* Return one derived value per item for updChSummary so stored records can be presented or summarized. */x=>x.value); const coins=Math.max(0,parseInt(($('#chCoins')||{}).value||'0',10/* Field width, base, or position follows the existing date, text, or identifier format. */)); const el=$('#chSummary'); if(el) el.textContent=choreSummaryText('ch',sched||readSchedule('ch'),who,coins);};
-      wireSchedule('ch',updChSummary);
+      wireSchedule('ch',wireChoreCoins('ch',updChSummary,true));
       $$('.chWho').forEach(/* Apply this step to each item for vChores so all matching records or controls are handled. */c=>c.addEventListener('change',/* Handle this user action for vChores; update the active screen or draft. */()=>updChSummary()));
-      const chCoinsEl=$('#chCoins'); if(chCoinsEl) chCoinsEl.addEventListener('input',/* Handle this user action for vChores; update the active screen or draft. */()=>updChSummary());
       updChSummary();
       $('#chAdd').addEventListener('click',/* Handle this user action for vChores; save the changed family records. */()=>{
         const title=$('#chTitle').value.trim();
@@ -3048,7 +3082,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
 
     /* Edit chore c in a dialog while preserving its schedule and assignment rules. */function choreDialog(c){
       if(!c)return;
-      const adv=c.coins!==2/* Two coins is the existing simple-form default; other values open the advanced choice. */;
+      const adv=c.coins!==STANDING_CHORE_COINS;
       openDlg(dlgHead('Edit chore or job')+
         '<div class="row" style="margin-bottom:.1rem">'+CHORE_SUGGESTIONS.map(/* Return one derived value per item for choreDialog so stored records can be presented or summarized. */s=>'<button type="button" class="small sugchip" data-cesuggest="'+s+'">'+s+'</button>').join('')+'</div>'+
         '<label style="margin-top:.2rem">Title</label><input id="ceTitle" value="'+escA(c.title)+'">'+
@@ -3056,15 +3090,14 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<label>How is it shared?</label><select id="ceMode"><option value="together"'+(c.mode==='together'?' selected':'')+'>Together, one shared job</option><option value="each"'+(c.mode==='each'?' selected':'')+'>Separate checklist for each person</option></select>'+
         scheduleControlHTML('ce',c)+
         '<details class="moreopts"'+(adv?' open':'')+'><summary>More options</summary>'+
-        '<label>Coins earned</label><input type="number" id="ceCoins" value="'+c.coins+'" min="0"></details>'+
+        choreCoinsHTML('ce',c.coins)+'</details>'+
         '<p class="choresummary" id="ceSummary"></p>'+
         '<p id="ceErr" class="err"></p>'+
         '<div class="row" style="margin-top:10px"><button type="button" class="primary grow" id="ceSave">Save changes</button></div>');
       $$('#dlgBody [data-cesuggest]').forEach(/* Apply this step to each item for choreDialog so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for choreDialog; update the active screen or draft. */()=>{const t=$('#ceTitle'); if(t){t.value=b.dataset.cesuggest; t.focus();}}));
       const updCeSummary=/* Refresh the edited-chore preview using sched so the saved result is predictable. */(sched)=>{const who=$$('.ceWho').filter(/* Keep matching records for updCeSummary so the next step uses only the intended subset. */x=>x.checked).map(/* Return one derived value per item for updCeSummary so stored records can be presented or summarized. */x=>x.value); const coins=Math.max(0,parseInt(($('#ceCoins')||{}).value||'0',10/* Field width, base, or position follows the existing date, text, or identifier format. */)); const el=$('#ceSummary'); if(el) el.textContent=choreSummaryText('ce',sched||readSchedule('ce'),who,coins);};
-      wireSchedule('ce',updCeSummary);
+      wireSchedule('ce',wireChoreCoins('ce',updCeSummary,false));
       $$('.ceWho').forEach(/* Apply this step to each item for choreDialog so all matching records or controls are handled. */cb=>cb.addEventListener('change',/* Handle this user action for choreDialog; update the active screen or draft. */()=>updCeSummary()));
-      const ceCoinsEl=$('#ceCoins'); if(ceCoinsEl) ceCoinsEl.addEventListener('input',/* Handle this user action for choreDialog; update the active screen or draft. */()=>updCeSummary());
       updCeSummary();
       $('#ceSave').addEventListener('click',/* Handle this user action for choreDialog; save the changed family records. */()=>{
         const title=$('#ceTitle').value.trim();
@@ -3187,8 +3220,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       let h='<h1 class="secttl">Coins & Rewards</h1><p class="sub">Coins are earned from chores. Pin one reward as your goal and watch the bar fill.</p>';
       h+='<div class="grid cols3 cols2">';
       DB.people.filter(/* Keep matching records for vCoins so the next step uses only the intended subset. */p=>p.role!=='pet').forEach(/* Apply this step to each item for vCoins so all matching records or controls are handled. */p=>{
-        h+='<div class="card"><div class="row">'+avatarHTML(p)+'<h3 class="grow" style="margin:0">'+esc(p.nickname||p.name)+'</h3></div>'+
-          '<div class="coinbal"><span class="coin">●</span> '+balance(p.id)+' <span class="muted" style="font-size:1rem">coins</span></div>'+pinnedProgressHTML(p)+'</div>';
+        h+='<div class="card" data-coin-person="'+p.id+'"><div class="row">'+avatarHTML(p)+'<h3 class="grow" style="margin:0">'+esc(p.nickname||p.name)+'</h3></div>'+
+          '<div class="coinbal"><span class="coin">●</span> '+balance(p.id)+' <span class="muted" style="font-size:1rem">coins</span></div><p class="muted" style="margin:.2rem 0 .6rem">'+lifetime(p.id)+' earned so far</p>'+pinnedProgressHTML(p)+'</div>';
       });
       h+='</div>';
       /* shop */
@@ -3215,9 +3248,47 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       h+='<div class="card" style="margin-top:14px"><h2>History</h2>';
       const led=[...DB.ledger].sort(/* Compare two records for vCoins so their displayed or processed order is predictable. */(a,b)=>b.date.localeCompare(a.date)||0).slice(0,40/* Field width, base, or position follows the existing date, text, or identifier format. */);
       if(!led.length) h+='<p class="muted">Nothing yet, finished chores will land here.</p>';
-      led.forEach(/* Apply this step to each item for vCoins so all matching records or controls are handled. */l=>{const p=person(l.person); h+='<div class="litem"><span class="dot" style="background:'+(p?p.color:'#999')+'"></span><span class="grow">'+esc(l.reason)+'</span><span class="tiny">'+fmtDate(l.date)+'</span><strong style="color:'+(l.delta>=0?'var(--ink)':'var(--bad)')+'">'+(l.delta>=0?'+':'')+l.delta+'</strong></div>';});
+      led.forEach(/* Keep history append-only; only eligible originals offer a correcting action. */entry=>{
+        const p=person(entry.person), reversed=isReversed(entry.id);
+        h+='<div class="litem coin-history" data-ledger-id="'+entry.id+'"><span class="dot" style="background:'+(p?p.color:'#999')+'"></span><span class="grow">'+esc(entry.reason)+'<span class="tiny" style="display:block">'+esc(p?p.name:'Family member')+'</span></span><span class="tiny">'+fmtDate(entry.date)+'</span><strong style="color:'+(entry.delta>=0?'var(--ink)':'var(--bad)')+'">'+(entry.delta>=0?'+':'')+entry.delta+'</strong>'+
+          (reversed?'<span class="tiny muted">Reversed</span>':entry.revOf?'':'<button type="button" class="small" data-coin-reverse="'+entry.id+'">Reverse</button>')+'</div>';
+      });
       h+='</div>';
       app.innerHTML=h; wireCoins(app);
+    }
+    /* Coin confirmations use the app dialog and append-only history.
+       Recheck current records on confirmation because Family Sync can refresh an open dialog.
+       Tests: tools/verify/pass30.mjs proves cancellation, single writes, PIN, and stale confirmation guards. */
+    /* Show the full purchase math before running the existing redemption and celebration. */
+    function redeemDialog(pid,rid){
+      const p=person(pid),r=DB.rewards.find(/* The reward may have been removed since rendering. */reward=>reward.id===rid);
+      if(!p||!r||balance(pid)<r.cost)return;
+      const cost=r.cost, name=r.name, available=balance(pid);
+      openDlg(dlgHead('Redeem reward')+'<p id="redeemMath">'+esc(p.name+' buys '+name+"? That's "+cost+' coins out of '+available+' coins.')+'</p><div class="row"><button type="button" class="primary" id="coinBuy">Buy it</button><button type="button" id="coinCancel">Not now</button></div>');
+      $('#coinCancel').addEventListener('click',closeDlg);
+      $('#coinBuy').addEventListener('click',/* A one-shot listener prevents duplicate buys; changed math requires a fresh confirmation. */()=>{
+        const current=DB.rewards.find(/* Sync may replace reward objects while this dialog is open. */reward=>reward.id===rid);
+        if(!person(pid)||!current){closeDlg();render();return;}
+        if(current.cost!==cost||current.name!==name||balance(pid)!==available){closeDlg();render();redeemDialog(pid,rid);return;}
+        closeDlg();
+        addCoins(pid,-r.cost,'Redeemed: '+r.name); save();
+        celebrate('Reward redeemed!',p.name+' earned "'+r.name+'", enjoy every minute!','🎁'); render();
+      },{once:true});
+    }
+    /* Append an opposite delta linked to an eligible original, without mutating either history record. */
+    function reverseCoinDialog(id){
+      const entry=DB.ledger.find(/* Use a stable id so sync replacement cannot bypass reversal eligibility. */item=>item.id===id);
+      if(!entry||entry.revOf||isReversed(id))return;
+      const p=person(entry.person), signed=(entry.delta>=0?'+':'')+entry.delta;
+      openDlg(dlgHead('Reverse entry')+'<p>'+esc('Reverse this? '+signed+' for '+(p?p.name:'Family member')+': '+entry.reason+'. A correcting entry will be added; the original stays in the history.')+'</p><div class="row"><button type="button" class="primary" id="coinReverseConfirm">Reverse</button><button type="button" id="coinCancel">Not now</button></div>');
+      $('#coinCancel').addEventListener('click',closeDlg);
+      $('#coinReverseConfirm').addEventListener('click',/* Recheck the gate and link at the write boundary to reject stale or repeated confirmations. */()=>withPin(/* Only a new correcting record is persisted. */()=>{
+        const original=DB.ledger.find(/* Sync may have replaced the document since confirmation opened. */item=>item.id===id);
+        if(original&&!original.revOf&&!isReversed(id)){
+          DB.ledger.push({id:uid(),person:original.person,delta:-original.delta,reason:'Reversal: '+original.reason,date:todayStr(),revOf:id});save();
+        }
+        closeDlg();render();
+      }),{once:true});
     }
     /* Return behavior and privilege controls from the saved discipline records. */function disciplineHTML(){
       const T=todayStr();
@@ -3252,12 +3323,10 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       const add=$('#rwAdd'); if(add)add.addEventListener('click',/* Handle this user action for wireCoins; save the changed family records. */()=>{const n=$('#rwName').value.trim(); if(!n)return; DB.rewards.push({id:uid(),name:n,cost:Math.max(1,parseInt($('#rwCost').value||'1',10/* Field width, base, or position follows the existing date, text, or identifier format. */))});save();render();});
       app.querySelectorAll('[data-rw-del]').forEach(/* Apply this step to each item for wireCoins so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for wireCoins; save the changed family records. */()=>{DB.rewards=DB.rewards.filter(/* Keep matching records for wireCoins so the next step uses only the intended subset. */r=>r.id!==b.dataset.rwDel);DB.people.forEach(/* Apply this step to each item for wireCoins so all matching records or controls are handled. */p=>{if(p.pinnedReward===b.dataset.rwDel)p.pinnedReward='';});save();render();}));
       app.querySelectorAll('[data-pin]').forEach(/* Apply this step to each item for wireCoins so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for wireCoins; save the changed family records. */()=>{const [pid,rid]=b.dataset.pin.split(':');const p=person(pid); if(p){p.pinnedReward=p.pinnedReward===rid?'':rid;save();render();}}));
-      app.querySelectorAll('[data-redeem]').forEach(/* Apply this step to each item for wireCoins so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for wireCoins; save the changed family records. */()=>{
-        const [pid,rid]=b.dataset.redeem.split(':'); const p=person(pid), r=DB.rewards.find(/* Find the matching record for wireCoins; an absent match leaves the caller to handle missing data. */x=>x.id===rid);
-        if(!p||!r||balance(pid)<r.cost)return;
-        addCoins(pid,-r.cost,'Redeemed: '+r.name); save();
-        celebrate('Reward redeemed!',p.name+' earned "'+r.name+'", enjoy every minute!','🎁'); render();
+      app.querySelectorAll('[data-redeem]').forEach(/* Defer ledger writes until the household confirms the displayed math. */button=>button.addEventListener('click',/* Resolve the current reward rather than trusting rendered amounts. */()=>{
+        const [pid,rid]=button.dataset.redeem.split(':');redeemDialog(pid,rid);
       }));
+      app.querySelectorAll('[data-coin-reverse]').forEach(/* Corrections use the same session PIN gate as parent adjustments. */button=>button.addEventListener('click',/* The dialog opens only after the parent gate succeeds. */()=>withPin(/* Resolve eligibility again after a potentially deferred PIN entry. */()=>reverseCoinDialog(button.dataset.coinReverse))));
       const give=$('#adjGive'), take=$('#adjTake');
       const adj=/* Apply a signed parent adjustment; sign chooses addition or subtraction and the change enters the ledger. */sign=>{const pid=$('#adjPerson').value, amt=Math.max(1,parseInt($('#adjAmt').value||'0',10/* Field width, base, or position follows the existing date, text, or identifier format. */)), why=$('#adjWhy').value.trim()||(sign>0?'Parent bonus':'Parent adjustment');
         addCoins(pid,sign*amt,why); save(); render();};
@@ -3699,6 +3768,31 @@ Invariants: Preserve cleared-state meaning and the existing target and card reco
 Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this section.
 Coverage: Pass 18 is an integration regression check, not a dedicated test of every action here.
 */
+    /* Target progress is shared by the Vision editor, Board preview, and Pulse's targetCur reads.
+       Manual cur remains saved while linked so unlinking restores the household's previous progress.
+       Tests: tools/verify/pass30.mjs compares all three surfaces and old documents. */
+    const BOARD_TARGET_PREVIEW_LIMIT=3;
+    const TARGET_PERCENT_SCALE=100;
+    /* Render the same effective amount and progress bar on either target surface. */
+    function targetProgressHTML(t,editable=false){
+      const cur=targetCur(t),pct=t.goal?Math.min(TARGET_PERCENT_SCALE,Math.round(cur/t.goal*TARGET_PERCENT_SCALE)):0;
+      return '<div data-target-id="'+t.id+'" style="margin:.6rem 0"><div class="row"><strong class="grow">'+esc(t.name)+'</strong><span class="muted">'+cur+' / '+t.goal+' '+esc(t.unit||'')+(t.link==='coins'?' <span class="tiny">from coins</span>':'')+'</span>'+
+        (editable?((t.link==='coins'?'':'<button type="button" class="small" data-tg-minus="'+t.id+'">−</button><button type="button" class="small" data-tg-plus="'+t.id+'">+</button>')+'<button type="button" class="small" data-tg-edit="'+t.id+'">Edit</button><button type="button" class="small danger" data-tg-del="'+t.id+'">✕</button>'):'')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+    }
+    /* Edit a target without copying derived coin earnings into its stored manual current value. */
+    function targetDialog(t){
+      openDlg(dlgHead('Edit target')+'<label for="teName">Target</label><input id="teName" value="'+escA(t.name)+'"><label for="teGoal">Goal</label><input id="teGoal" type="number" min="1" value="'+t.goal+'"><label for="teUnit">Unit</label><input id="teUnit" value="'+escA(t.unit||'')+'">'+
+        '<label class="inline"><input id="teCoins" type="checkbox"'+(t.link==='coins'?' checked':'')+'> Count coins automatically</label><div id="teManual"><label for="teCur">Current</label><input id="teCur" type="number" min="0" value="'+t.cur+'"></div><p class="muted" id="teDerived">'+familyLifetime()+' from coins</p><button type="button" class="primary" id="teSave">Save target</button>');
+      /* Keep manual editing out of the linked state without discarding its saved fallback. */
+      const paint=()=>{const linked=$('#teCoins').checked;$('#teManual').hidden=linked;$('#teDerived').hidden=!linked;};
+      $('#teCoins').addEventListener('change',paint);paint();
+      $('#teSave').addEventListener('click',/* Persist only authored target settings; derived progress never becomes data. */()=>{
+        const name=$('#teName').value.trim();if(!name)return;
+        t.name=name;t.goal=Math.max(1,parseInt($('#teGoal').value||'1',10));t.unit=$('#teUnit').value.trim();
+        if($('#teCoins').checked)t.link='coins';else{delete t.link;t.cur=Math.max(0,parseInt($('#teCur').value||'0',10));}
+        save();closeDlg();render();
+      });
+    }
     /* Build the family vision in app and bind edits to mission, targets, and cards. */function vVision(app){
       const V=DB.vision;
       let h='<h1 class="secttl">Vision</h1><p class="sub">What this house is working toward, on the wall, in the sleep rotation, in front of the kids every day. Every word here is yours to change.</p>';
@@ -3712,9 +3806,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<button type="button" class="primary" id="vsSave">Save words</button> <span id="vsMsg" class="okmsg"></span></div>';
       /* targets */
       h+='<div class="card" style="margin-top:14px"><h2>Yearly targets</h2>';
-      V.targets.forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */t=>{const pct=t.goal?Math.min(100/* The scale converts a fraction into the existing percent or full-circle representation. */,Math.round(t.cur/t.goal*100/* The scale converts a fraction into the existing percent or full-circle representation. */)):0;
-        h+='<div style="margin:.6rem 0"><div class="row"><strong class="grow">'+esc(t.name)+'</strong><span class="muted">'+t.cur+' / '+t.goal+' '+esc(t.unit||'')+'</span><button type="button" class="small" data-tg-minus="'+t.id+'">−</button><button type="button" class="small" data-tg-plus="'+t.id+'">+</button><button type="button" class="small danger" data-tg-del="'+t.id+'">✕</button></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';});
-      h+='<div class="row" style="margin-top:.5rem"><input id="tgName" class="grow" placeholder="New target"><input id="tgGoal" type="number" value="10" min="1" style="max-width:6rem"><input id="tgUnit" placeholder="unit" style="max-width:8rem"><button type="button" id="tgAdd">Add target</button></div></div>';
+      V.targets.forEach(/* Share the effective value with the wall card instead of maintaining a second formula. */t=>{h+=targetProgressHTML(t,true);});
+      h+='<div class="row" style="margin-top:.5rem"><input id="tgName" class="grow" placeholder="New target"><input id="tgGoal" type="number" value="10" min="1" style="max-width:6rem"><input id="tgUnit" placeholder="unit" style="max-width:8rem"><button type="button" id="tgAdd">Add target</button></div><label class="inline"><input id="tgCoins" type="checkbox"> Count coins automatically</label></div>';
       /* cards */
       h+='<div class="row" style="margin-top:16px"><h2 class="grow" style="font-size:1.25rem">Vision board</h2><button type="button" class="primary" id="vcAdd">+ Add card</button></div><div class="grid cols3 cols2">';
       V.cards.forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */(c,i)=>{
@@ -3727,9 +3820,10 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       if(!V.cards.length) h+='<div class="empty" style="margin-top:12px">Your vision board is blank and ready. Add the first card, a garden, a goal, a place, a promise.</div>';
       app.innerHTML=h;
       $('#vsSave').addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{V.framing=$('#vsFrame').value;V.mission=$('#vsMission').value.trim();V.statement=$('#vsStatement').value.trim();V.values=$('#vsValues').value.split('\n').map(/* Return one derived value per item for vVision so stored records can be presented or summarized. */s=>s.trim()).filter(Boolean);save();$('#vsMsg').textContent='Saved.';setTimeout(render,600/* Milliseconds preserve the existing wait or refresh cadence. */);});
-      $('#tgAdd').addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{const n=$('#tgName').value.trim(); if(!n)return; V.targets.push({id:uid(),name:n,cur:0,goal:Math.max(1,parseInt($('#tgGoal').value||'1',10/* Field width, base, or position follows the existing date, text, or identifier format. */)),unit:$('#tgUnit').value.trim()});save();render();});
-      app.querySelectorAll('[data-tg-plus]').forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{const t=V.targets.find(/* Find the matching record for vVision; an absent match leaves the caller to handle missing data. */x=>x.id===b.dataset.tgPlus); if(t){t.cur++;save();render();}}));
-      app.querySelectorAll('[data-tg-minus]').forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{const t=V.targets.find(/* Find the matching record for vVision; an absent match leaves the caller to handle missing data. */x=>x.id===b.dataset.tgMinus); if(t){t.cur=Math.max(0,t.cur-1);save();render();}}));
+      $('#tgAdd').addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{const n=$('#tgName').value.trim(); if(!n)return; V.targets.push({id:uid(),name:n,cur:0,goal:Math.max(1,parseInt($('#tgGoal').value||'1',10/* Field width, base, or position follows the existing date, text, or identifier format. */)),unit:$('#tgUnit').value.trim(),...($('#tgCoins').checked?{link:'coins'}:{})});save();render();});
+      app.querySelectorAll('[data-tg-edit]').forEach(/* Editing is explicit so saved manual targets never auto-link on load. */button=>button.addEventListener('click',/* Resolve the selected saved target. */()=>{const target=V.targets.find(/* Keep ids stable across all target surfaces. */item=>item.id===button.dataset.tgEdit);if(target)targetDialog(target);}));
+      app.querySelectorAll('[data-tg-plus]').forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{const t=V.targets.find(/* Find the matching record for vVision; an absent match leaves the caller to handle missing data. */x=>x.id===b.dataset.tgPlus); if(t&&t.link!=='coins'){t.cur++;save();render();}}));
+      app.querySelectorAll('[data-tg-minus]').forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{const t=V.targets.find(/* Find the matching record for vVision; an absent match leaves the caller to handle missing data. */x=>x.id===b.dataset.tgMinus); if(t&&t.link!=='coins'){t.cur=Math.max(0,t.cur-1);save();render();}}));
       app.querySelectorAll('[data-tg-del]').forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{V.targets=V.targets.filter(/* Keep matching records for vVision so the next step uses only the intended subset. */x=>x.id!==b.dataset.tgDel);save();render();}));
       $('#vcAdd').addEventListener('click',/* Handle this user action for vVision; update the active screen or draft. */()=>visionCardDialog(null));
       app.querySelectorAll('[data-vc-edit]').forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vVision; update the active screen or draft. */()=>visionCardDialog(V.cards.find(/* Find the matching record for vVision; an absent match leaves the caller to handle missing data. */c=>c.id===b.dataset.vcEdit))));
