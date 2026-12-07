@@ -4,6 +4,7 @@ Run: serve the repository root locally and open /app/.
 QA: tools/verify/strip-comments.mjs checks this file against the Pass 18 snapshot.
 Behavior checks: tools/verify/pass18.mjs and tools/verify/pass29.mjs on port 8128.
 Pass 31: tools/verify/pass31.mjs measures day columns, durations, shared events and legacy rendering.
+Pass 32: tools/verify/pass32.mjs checks Board fill, equal rows, content growth and phone heights.
 Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
@@ -888,6 +889,62 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .clock-verse{font:italic .875rem/1.5 Georgia,serif;margin:0;color:var(--text)}
       .clock-verse cite{display:block;font:600 .875rem/1.5 system-ui,sans-serif;margin-top:6px}
       .heading-clock{--heading-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='1.25'/%3E%3Cpath d='M12 6v6l4 2' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E")}
+      /* Board minimum fill.
+         Flow: use the measured menu boundary, stretch auto rows, then anchor card footers.
+         Invariants: content sets the minimum track size; phone and other screens keep natural sizing.
+         Tests: tools/verify/pass32.mjs compares shells, long content, themes and visibility settings.
+         The wide bottom inset matches its 14px grid gap; top and side trace clearances stay intact. */
+      @media(min-width:760px){
+        .boardgrid{min-height:var(--board-fill-min,auto);align-items:stretch;align-content:stretch;grid-auto-rows:auto}
+        .boardgrid>.card,.boardgrid>.visionbanner{display:flex;flex-direction:column}
+        /* Prevent flex shrinking from clipping headings, artwork, controls or long previews. */
+        .boardgrid>.card>*,.boardgrid>.visionbanner>*{flex-shrink:0}
+        .boardgrid>.card>button:not(.navrow):not(.titem){align-self:flex-start}
+        .boardgrid>*>.card-actions,
+        .boardgrid>.bcard-routines>div:last-child,
+        .boardgrid>.bcard-vision>div:last-child{margin-top:auto!important;padding-top:6px}
+        .boardgrid .clock-verse{margin-top:auto}
+        .boardgrid>.bcard-pulse>.row:last-child{margin-top:auto!important;padding-top:8px}
+        /* Flex margins do not collapse; retain the original single gap between goal previews. */
+        .boardgrid>.bcard-vision>[data-target-id]{margin-bottom:0!important}
+        /* Keep each meal's photo and labels together while spacing the complete previews. */
+        .boardgrid>.bcard-meals>.navrow{margin-block:auto}
+        /* Repeated previews share spare room without changing their order or touch minimums. */
+        .boardgrid>.bcard-calendar>.calrow,
+        .boardgrid>.bcard-routines>.navrow,
+        .boardgrid>.bcard-sync>.litem{flex-grow:1}
+      }
+      @media(width > 1180px){.boardgrid{padding-bottom:var(--board-gap)}}
+      /* Pass 33: one-screen Board composition.
+         Flow: retain Pass 32 stretch tracks, share row space evenly, compact only Board interiors.
+         Invariants: natural min-content growth, readable secondary type, 44px actions, no clipping.
+         Tests: tools/verify/pass33.mjs measures page bounds and every visible card descendant.
+         The 280px wall basis admits six columns at 1920px, keeping the full default set in two rows. */
+      .boardgrid>.bcard-focus .litem{gap:6px;padding:6px 0;font-size:.875rem;background:var(--card2);border:0;border-radius:6px;margin:4px 0}
+      .boardgrid>.bcard-focus .litem>.muted{display:none}
+      @media(min-width:1000px){
+        .boardgrid{grid-auto-rows:minmax(min-content,1fr)}
+        .boardgrid>.card,.boardgrid>.visionbanner{min-height:0;padding:12px}
+        .boardgrid>*>h2:first-child{margin:-12px -12px 8px;padding:8px 12px;min-height:44px}
+        .boardgrid>*>p.muted{margin:0 0 6px}
+        .boardgrid>.bcard-focus>.litem{flex-grow:1}
+        .boardgrid .vision-landscape{height:48px;margin-top:6px}
+        .boardgrid .faith-photo{height:64px}
+        .boardgrid .navrow{padding-block:4px;min-height:44px}
+        .boardgrid .board-context{font-size:.875rem;line-height:1.35}
+        .boardgrid .board-context p{margin:6px 0}
+        .boardgrid .board-notices{margin:0}
+        .boardgrid .board-notices .secttl{font-size:1rem;margin:6px 0}
+        .boardgrid .board-setup>div{margin-top:6px!important}
+        .boardgrid .board-context .verseline{font-size:.875rem}
+        .boardgrid .board-context .footer-note{font-size:.875rem;text-align:left;margin:6px 0 0}
+        .boardgrid .board-context .traceband{margin:6px 0;height:8px}
+        .boardgrid>.board-aux{margin-top:0!important}
+        .boardgrid .board-compose{margin-top:auto;padding-top:6px;margin-bottom:0}
+        /* The moved compose action remains available beside the existing Messages action. */
+        .wrap:has(.boardgrid){padding-bottom:0}
+      }
+      @media(width > 1180px){:root{--board-track-min:280px}}
 </style>
   </head>
   <body>
@@ -1063,7 +1120,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         v:1,
         people,
         license:{trialStart:T,unlocked:false,tier:'',owner:false,paymentLink:''},
-        settings:{householdName:'',zip:'',unit:'F',weatherFallback:'Check the sky together and dress for the day!',idleMode:'vision',wallpaper:'',displayCards:{clock:true,vision:true,weather:true,feelings:true,duties:true,handover:true,coins:true},handoverHome:'Grandma Rose\u2019s house',setupStarted:false,setupDismissed:false,sleepTried:false,pinSalt:'',pinDigest:'',calFeeds:[]},
+        settings:{householdName:'',zip:'',unit:'F',weatherFallback:'Check the sky together and dress for the day!',idleMode:'vision',wallpaper:'',displayCards:{clock:true,focus:true,vision:true,weather:true,feelings:true,duties:true,handover:true,coins:true},handoverHome:'Grandma Rose\u2019s house',setupStarted:false,setupDismissed:false,sleepTried:false,pinSalt:'',pinDigest:'',calFeeds:[]},
         vision:{
           framing:'Write the vision and make it plain. (Habakkuk 2:2)',
           mission:'Our family loves God, loves each other, and builds a home where everyone grows.',
@@ -1559,6 +1616,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     }
     /* Refresh sync indicators and timestamps so a background request does not rebuild Settings. */function refreshSyncCardBits(){
       updateSyncDot();
+      const boardStatus=$('[data-board-sync-status]');
+      if(boardStatus)boardStatus.textContent=syncState()==='synced'?'Synced':syncState()==='pending'?'Sync pending':'Sync off';
       const el=$('#syncStatusLine');
       if(el&&syncOn()){
         el.innerHTML=(syncState()==='pending'
@@ -2294,6 +2353,44 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const now=new Date();time.innerHTML=boardTimeHTML(now);date.textContent=boardDateFormat.format(now);
     }
     setInterval(refreshBoardClock,BOARD_CLOCK_REFRESH_MS);
+    /* Board fill boundary.
+       Flow: measure the fixed menu and the grid's document position after render or resize.
+       Invariants: minimum height only; scrolling cannot change it; no storage or other-view edits.
+       Tests: tools/verify/pass32.mjs covers viewport changes, long content and menu clearance. */
+    const BOARD_COMPACT_MIN_WIDTH=1000;
+    let boardPlacements=[];
+    /* Keep all supplementary Board content in the card grid on landscape screens.
+       Flow: remember original slots, move existing nodes, restore them on a phone or portrait tablet.
+       Invariants: no cloned controls, lost listeners, data writes, hidden content or section changes.
+       Tests: pass33 checks resizing, phone flow, auxiliary content and real handover interactions. */
+    function arrangeBoardContent(){
+      const app=$('#app'),grid=app.querySelector('.boardgrid');if(!grid)return;
+      if(!boardPlacements.length||!app.contains(boardPlacements[0].slot)){
+        boardPlacements=[...app.querySelectorAll(':scope > .board-compose, :scope > .board-notices, :scope > .board-setup, :scope > .card, :scope > .traceband, :scope > .verseline, :scope > .footer-note')].map(/* Remember each natural-flow position before moving its existing node. */node=>{
+          const slot=document.createComment('Board natural-flow slot');node.before(slot);
+          return {node,slot};
+        });
+      }
+      const compact=innerWidth>=BOARD_COMPACT_MIN_WIDTH;
+      for(const {node,slot}of boardPlacements){
+        if(compact){
+          const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):grid.querySelector('.board-context');
+          node.classList.toggle('board-aux',node.matches('.card'));
+          if(node.parentElement!==target)target.append(node);
+        }else{node.classList.remove('board-aux');slot.after(node);}
+      }
+    }
+    /* Refresh a mounted Board's minimum fill using actual shell geometry, including sync notices. */
+    function refreshBoardFill(){
+      const grid=$('.boardgrid');if(!grid)return;
+      arrangeBoardContent();
+      const gridTop=grid.getBoundingClientRect().top+window.scrollY;
+      const availableHeight=Math.max(0,$('#tabs').getBoundingClientRect().top-gridTop);
+      grid.style.setProperty('--board-fill-min',availableHeight+'px');
+    }
+    const boardFillObserver=new ResizeObserver(refreshBoardFill);
+    boardFillObserver.observe($('#tabs'));boardFillObserver.observe($('#syncNotice'));
+    window.addEventListener('resize',refreshBoardFill);
     /* Build the family Board in app from saved records, then wire its actions. */function vBoard(app){
       feedOccIndex=[];
       const T=todayStr(), cards=DB.settings.displayCards;
@@ -2435,7 +2532,10 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         '<button type="button" class="navrow" data-goto="lists"><span class="grow" style="text-align:left">Prayer List</span><span class="chev" aria-hidden="true">›</span></button>'+
         '<button type="button" class="navrow" data-goto="vision"><span class="grow" style="text-align:left">Family Devotional'+(DB.vision.framing?'<span class="muted" style="display:block;font-size:.875rem;font-weight:400">'+esc(DB.vision.framing.length>180/* Field width, base, or position follows the existing date, text, or identifier format. */?DB.vision.framing.slice(0,180/* Field width, base, or position follows the existing date, text, or identifier format. */)+'…':DB.vision.framing)+'</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>'+
         '</div>';
-      /* 7 · Family Sync , this week's focus, read off the board's own activity */
+      /* Family Sync retains household context; Focus reads the same saved activity as before.
+         Flow: render Sync, then its independently hideable Focus sibling.
+         Invariants: no new checklist data or migration writes; marks remain derived.
+         Tests: tools/verify/pass33.mjs compares legacy marks through save and reload. */
       const weekAgo=addDays(T,-6/* Six days plus today makes the inclusive seven-day summary window. */);
       const focusRows=[
         {label:'Review goals',done:DB.vision.targets.some(/* Test whether a matching record exists for vBoard without changing the collection. */t=>targetCur(t)>0)||DB.vision.cards.some(/* Test whether a matching record exists for vBoard without changing the collection. */c=>c.progress!=null&&c.progress!==''&&+c.progress>0),goto:'vision'},
@@ -2443,7 +2543,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         {label:'Plan the week',done:DB.events.some(/* Test whether a matching record exists for vBoard without changing the collection. */e=>e.date>=T&&e.date<=wkEnd),goto:'calendar'},
         {label:'Assign responsibilities',done:DB.chores.length>0||DB.duties.length>0,goto:'chores'}
       ];
-      h+='<div class="card bcard-sync" data-board-card="sync"><h2 class="heading-sync">Family Sync</h2><p class="muted">Whole family</p><p class="muted">This Week’s Focus</p>'+focusRows.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
+      h+='<div class="card bcard-sync" data-board-card="sync"><h2 class="heading-sync">Family Sync</h2><p class="muted">Whole family</p><p data-board-sync-status>'+ (syncState()==='synced'?'Synced':syncState()==='pending'?'Sync pending':'Sync off')+'</p><div class="board-context"></div></div>';
+      if(cards.focus)h+='<div class="card bcard-focus" data-board-card="focus"><h2 class="heading-sync">This Week\'s Focus</h2><p class="muted">Whole family</p>'+focusRows.map(/* Present the existing derived marks without introducing a second state store. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
       /* 8 · Family Pulse , three rings from today's own numbers; a ring
          with nothing due and nothing recorded shows a muted no-data state */
       const pulseVals=[respPct,goalsPct,routinePct].filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */v=>v!=null);
@@ -2471,7 +2572,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       });
       const lowMeds=DB.meds.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */m=>medIsLow(m));
       if(lowMeds.length) h+='<section class="card" style="margin-top:14px"><h2>Medication reminders</h2><p class="muted">Whole family</p>'+lowMeds.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
-      h+=getStartedHTML;
+      h+='<div class="board-setup">'+getStartedHTML+'</div>';
       /* Feelings check-in , evenings only (from 5 PM); always available in Habits */
       if(cards.feelings&&new Date().getHours()>=17/* The Board adds feelings at 5 PM so the check-in belongs to the evening. */){
         h+='<div class="card" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Whole family</p><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
@@ -2490,7 +2591,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       h+='<div class="traceband foot" aria-hidden="true">'+TRACE_SVG+'</div><p class="verseline">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>';
       h+='<p class="footer-note">MotherBoard · Founders Edition, '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only, family sync is off.')+' Download a backup any time from Settings.</p>';
-      app.innerHTML=h; wireBoard(app); wireMessages(app);
+      app.innerHTML=h; arrangeBoardContent(); refreshBoardFill(); wireBoard(app); wireMessages(app);
     }
     /* Update Board extras when asynchronous data arrives without forcing navigation. */function renderBoardExtras(){
       const line=$('#wxLineSlot'); if(line) line.innerHTML=weatherLineHTML();
@@ -4455,7 +4556,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<label>When the board sits idle, show…</label><select id="dpMode"><option value="vision"'+(S.idleMode==='vision'?' selected':'')+'>Vision rotation (mission → vision cards → clock)</option><option value="visiontoday"'+(S.idleMode==='visiontoday'?' selected':'')+'>Vision + today (vision rotation, plus today\u2019s schedule, dinner & shopping)</option><option value="privacy"'+(S.idleMode==='privacy'?' selected':'')+'>Privacy wallpaper + clock & weather</option><option value="clock"'+(S.idleMode==='clock'?' selected':'')+'>Clock only</option></select>'+
         '<label>Privacy wallpaper image URL (or leave empty to use a vision card)</label><input id="dpWall" value="'+escA(S.wallpaper)+'" placeholder="https://…">'+
         '<label>Cards on the home Board</label><div class="row">'+
-        [['clock','Clock'],['vision','Vision banner'],['weather','Weather'],['duties','On duty today'],['feelings','Feelings check-in'],['coins','Coins summary'],['handover','Handover list']].map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */([k,l])=>'<label class="inline"><input type="checkbox" class="dpCard" value="'+k+'"'+(S.displayCards[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>'+
+        [['clock','Clock'],['focus',"This Week's Focus"],['vision','Vision banner'],['weather','Weather'],['duties','On duty today'],['feelings','Feelings check-in'],['coins','Coins summary'],['handover','Handover list']].map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */([k,l])=>'<label class="inline"><input type="checkbox" class="dpCard" value="'+k+'"'+(S.displayCards[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>'+
         '<div class="row" style="margin-top:.5rem"><button type="button" class="primary" id="dpSave">Save display settings</button><button type="button" id="dpPreview">Preview display now</button></div>'+setGroupClose();
       /* licence */
       const stL=licenseState();

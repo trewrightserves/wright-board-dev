@@ -1,3 +1,7 @@
+<!-- MotherBoard design system.
+Parts: palette, typography, responsive layout, branding, motion, states and code standards.
+Use: apply these rules to app changes; verify Board geometry with tools/verify/pass32.mjs.
+-->
 # MotherBoard design system
 
 The recipe every build and review works from. Source of record: Ketera's concept sheets (Dec 1-2, 2026) and the live Founders Edition build. Pass 29 updates the app wall board to the headerless neutral direction requested by Tré and Ketera on Dec 7, 2026. If code and this file disagree, this file wins and the code gets fixed.
@@ -57,7 +61,7 @@ Dark action text: #1D2B16; the trial pill shares the neutral card surface and cr
 
 ## Layout
 
-- Board grid (Pass 7, Bible page 2): 4 columns x 2 rows at 1000px and up, 2 columns on portrait tablet, single column on phone. TABLET IS THE PRIMARY SURFACE: verify 834x1112 and 1180x820 first, desktop second, phone as the fold-down. Tracks are minmax(0,1fr); cards size to their content (align-items:start), never stretch to the tallest neighbor.
+- Board grid (Pass 32): retain the existing four columns on landscape tablet, two on portrait tablet, single column on phone, and Pass 28 auto-fit wall columns. TABLET IS THE PRIMARY SURFACE: verify 834x1112 and 1180x820 first, desktop second, phone as the fold-down. Tracks are minmax(0,1fr). At 760px and wider, cards stretch equally within each row and auto rows distribute spare height down to the bottom menu. Content remains the minimum: long cards grow and the Board scrolls. Phone cards retain natural heights. Bottom actions anchor within stretched shells; section screens and setup retain their layouts.
 - Cards: 16px padding, 18px radius, one subtle shared shadow. Card previews are bounded (about 3 routines or people, 4 events) with a "View all (N)" action.
 - App shell: the Board and every section are headerless, with a standard top gutter. More contains Show, trial status, Family Sync, PIN lock, Privacy mode, Display, and Sound alerts. Setup retains its existing branded header. Tabs are 44px minimum, five predictable columns. Pass 28 wide tracks, full-width tabs, trace frame, and glow remain.
 - Every interactive target is at least 44 by 44px. No sideways scrolling at any width: long words and URLs wrap (overflow-wrap:anywhere), flexible text slots carry min-width:0.
