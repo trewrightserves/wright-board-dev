@@ -115,8 +115,8 @@ try{
     await page.evaluate(()=>{viewer='sam';DB.rewards=DB.rewards.filter(reward=>reward.id==='movie');});
     await route(page,'coins');
     /* Fixed navigation overlays content; scroll only enough to keep the corrected row above it. */
-    await page.evaluate(clearance=>{const row=document.querySelector('[data-ledger-id="a-take"]').getBoundingClientRect(),nav=document.querySelector('#tabs').getBoundingClientRect();window.scrollBy(0,Math.max(0,row.bottom-nav.top+clearance));},CAPTURE_NAV_CLEARANCE_PX);
-    const visible=await page.$eval('[data-ledger-id="a-take"]',el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<document.querySelector('#tabs').getBoundingClientRect().top;});
+    await page.evaluate(clearance=>{const row=document.querySelector('[data-ledger-id="a-take"]').getBoundingClientRect(),nav=document.querySelector('#tabs').getBoundingClientRect();window.scrollBy(0,Math.max(0,row.bottom-(innerWidth>=1180?innerHeight:nav.top)+clearance));},CAPTURE_NAV_CLEARANCE_PX);
+    const visible=await page.$eval('[data-ledger-id="a-take"]',el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<(innerWidth>=1180?innerHeight:document.querySelector('#tabs').getBoundingClientRect().top);});
     assert.equal(visible,true,'The reversed row must be visible together with lifetime and balance');
     await shot(page,'coins',viewport);
     await page.evaluate(rewards=>{viewer='all';DB.rewards=rewards;},fixture.rewards);

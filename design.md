@@ -1,6 +1,6 @@
 <!-- MotherBoard design system.
 Parts: palette, typography, responsive layout, branding, motion, states and code standards.
-Use: apply these rules to app changes; verify Board geometry with tools/verify/pass32.mjs.
+Use: apply these rules to app changes; verify Board geometry with tools/verify/pass32.mjs and tools/verify/pass33.mjs.
 -->
 # MotherBoard design system
 
@@ -56,12 +56,12 @@ Dark action text: #1D2B16; the trial pill shares the neutral card surface and cr
 
 - Display and headings: Georgia, serif. Body: system sans.
 - Body text 16px. Useful supporting copy about 14px; tiny uppercase labels are for nonessential labels only.
-- Card titles are real h2 headings, one size across all eight Board cards.
+- Card titles are real h2 headings, one size across all Board cards.
 - No em dashes in user-facing copy.
 
 ## Layout
 
-- Board grid (Pass 32): retain the existing four columns on landscape tablet, two on portrait tablet, single column on phone, and Pass 28 auto-fit wall columns. TABLET IS THE PRIMARY SURFACE: verify 834x1112 and 1180x820 first, desktop second, phone as the fold-down. Tracks are minmax(0,1fr). At 760px and wider, cards stretch equally within each row and auto rows distribute spare height down to the bottom menu. Content remains the minimum: long cards grow and the Board scrolls. Phone cards retain natural heights. Bottom actions anchor within stretched shells; section screens and setup retain their layouts.
+- Board grid (Pass 33, built on Pass 32): retain four columns on landscape tablet, two on portrait tablet, one on phone, and the existing auto-fit wall grid. The wall track basis is 280px, admitting six columns at 1920px and eight at 2560px. At 760px and wider, cards stretch equally within each row. Wall rows share spare height evenly, reserving the actual footer and bottom menu. At 1000px and wider, tighten Board padding to 12px, keep actions at least 44px, use existing 14px secondary type, and cap the already bounded goal preview at two complete goals. Our Goals retains every goal. At 1920px and wider, the default evening check-in gains a two-track card and a 240px auto-fit basis; content-sized rows share spare height so every feeling action remains readable. Move existing auxiliary cards into the grid, notices and setup into Family Sync, and the extra compose action into Messages. The verse and data note share a compact footer. On phone and portrait tablet, those existing nodes return to their natural flow. Content remains the minimum: long data and expanded details grow the page instead of clipping. The complete default landscape tablet still scrolls; record the measured overflow in each pass. Section screens and setup retain their layouts.
 - Cards: 16px padding, 18px radius, one subtle shared shadow. Card previews are bounded (about 3 routines or people, 4 events) with a "View all (N)" action.
 - App shell: the Board and every section are headerless, with a standard top gutter. More contains Show, trial status, Family Sync, PIN lock, Privacy mode, Display, and Sound alerts. Setup retains its existing branded header. Tabs are 44px minimum, five predictable columns. Pass 28 wide tracks, full-width tabs, trace frame, and glow remain.
 - Every interactive target is at least 44 by 44px. No sideways scrolling at any width: long words and URLs wrap (overflow-wrap:anywhere), flexible text slots carry min-width:0.
@@ -70,7 +70,7 @@ Dark action text: #1D2B16; the trial pill shares the neutral card surface and cr
 
 - Logo is Concept A, Circuit Heart Home (logo of record, chosen Dec 4, 2026): sage house, gold circuit traces with exactly four nodes, converging on a solid gold heart. Lockup line: FAMILY OPERATING SYSTEM. Production file: assets/logo-a.svg. Header and lock screen.
 - Proverbs 31:27 appears on the Clock card under its full date, in the setup header, the Faith card, the lock screen, and the Board foot. It is part of the design, not decoration to be pruned.
-- Default Board cards, in order: Clock, Calendar, Family Vision, Daily Routines, Responsibilities, Meals, Faith, Family Sync, Family Pulse, Messages. Clock is display-only, uses device-local time, refreshes at least every thirty seconds, and defaults to shown in display-card preferences. Family Sync is the card's name.
+- Default Board cards, in order: Clock, Calendar, Family Vision, Daily Routines, Responsibilities, Meals, Faith, Family Sync, This Week's Focus, Family Pulse, Messages. Focus defaults to shown through the same read-time display-card merge as Clock. Its four marks continue to derive from saved goals, ledger, events, chores and duties. Clock is display-only, uses device-local time, refreshes at least every thirty seconds, and defaults to shown in display-card preferences. Family Sync is the card's name.
 - Gold circuit-trace divider under the header and above the footer.
 
 ## Motion (DesignCode rules, adopted Dec 3, 2026)

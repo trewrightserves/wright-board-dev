@@ -87,12 +87,22 @@ try{
     await seed(page,fixture);await settle(page);const state=await measure(page);assert.equal(state.overflow,false);
     if(PHASE==='after'){
       const prior=JSON.parse(readFileSync(OUT+'/before-verification.json','utf8')).viewports.find(v=>v.width===viewport.width);
-      assert.equal(state.headerCount,0);assert.equal(state.columns,prior.columns);assert.deepEqual(state.tabs,prior.tabs);assert.deepEqual(state.tabWidths,prior.tabWidths);
-      assert.equal(state.grid.y,14);assert.equal(state.cards[0].title,'Clock');assert.equal(state.cards[1].title,'Calendar');assert.equal(state.cards.filter(c=>c.title==='Calendar').length,1);
+      assert.equal(state.headerCount,0);
+      /* Pass 33 keeps the same auto-fit grid with a 280px wall basis; tablet tracks stay exact. */
+      if(viewport.width<1180)assert.equal(state.columns,prior.columns);
+      else if(viewport.width===1180)assert.equal(state.columns.split(' ').length,4);
+      else assert.equal(state.columns.split(' ').length,6);
+      /* Pass 34 rotates the same navigation into a rail at the inclusive wide boundary. */
+      if(viewport.width<1180){assert.deepEqual(state.tabs,prior.tabs);assert.deepEqual(state.tabWidths,prior.tabWidths);}
+      else{assert.equal(state.tabs.width,80);assert(state.tabs.height>state.tabs.width);assert(state.tabWidths.every(width=>width>=44));}
+      assert.equal(state.grid.y,viewport.width>=1180?70.890625:14);assert.equal(state.cards[0].title,'Clock');assert.equal(state.cards[1].title,'Calendar');assert.equal(state.cards.filter(c=>c.title==='Calendar').length,1);
       assert.equal(state.clock,'10:00 AM');assert.equal(state.date,'Monday, December 7, 2026');assert.notEqual(state.glow,'none');
       for(const c of state.cards){assert.equal(c.surface,'rgb(255, 254, 250)');assert.equal(c.titleSurface,c.surface);assert.equal(c.titleColor,'rgb(36, 41, 35)');}
       const oldByTitle=new Map(prior.cards.map(c=>[c.title,c]));
-      for(const c of state.cards.filter(c=>c.title!=='Clock'))assert.equal(c.box.width,oldByTitle.get(c.title).box.width);
+      for(const c of state.cards.filter(c=>oldByTitle.has(c.title)&&c.title!=='Clock')){
+        if(viewport.width<1180)assert.equal(c.box.width,oldByTitle.get(c.title).box.width);
+        else assert(Math.abs(c.box.width-state.cards[0].box.width)<1,'Wall tracks share width within browser pixel rounding');
+      }
       if(viewport.width>1180)assert.notEqual(state.frame,'none');
     }
     await page.screenshot({path:`${OUT}/${PHASE}-${viewport.width}x${viewport.height}.png`});report.viewports.push({...viewport,...state});await context.close();

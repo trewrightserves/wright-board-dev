@@ -5,6 +5,8 @@ QA: tools/verify/strip-comments.mjs checks this file against the Pass 18 snapsho
 Behavior checks: tools/verify/pass18.mjs and tools/verify/pass29.mjs on port 8128.
 Pass 31: tools/verify/pass31.mjs measures day columns, durations, shared events and legacy rendering.
 Pass 32: tools/verify/pass32.mjs checks Board fill, equal rows, content growth and phone heights.
+Pass 33: tools/verify/pass33.mjs proves full-page wall fit, saved Focus marks and display preferences.
+Pass 34: tools/verify/pass34.mjs proves responsive shell navigation and full-height wide Board fit.
 Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
@@ -657,9 +659,9 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .meal-preview{flex-wrap:wrap}.meal-preview .tag{/* Borders separate surfaces and focus targets. Inner spacing keeps text and touch controls clear of edges. Flex ratios preserve the existing balance between content and controls. Type sizes preserve the existing reading hierarchy. Letter spacing preserves the established wordmark and heading proportions. */background:transparent;border:0;padding:0;text-align:left!important;flex:1!important;font-size:.875rem;text-transform:none;letter-spacing:0}
       .meal-preview>.grow{/* Flex ratios preserve the existing balance between content and controls. Spacing leaves breathing room between neighboring content. */flex:1 1 calc(100% - 50px)!important;margin-left:43px}
       .calrow{/* Gaps keep neighboring items distinct without changing their order. Type sizes preserve the existing reading hierarchy. */flex-wrap:wrap;gap:5px;font-size:.875rem}.calrow .grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:100px}.calday-lbl{/* Flex ratios preserve the existing balance between content and controls. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */flex-basis:48px;border-radius:5px;background:var(--card2);padding:2px 4px}
-      .boardgrid>.bcard-sync .litem{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Type sizes preserve the existing reading hierarchy. Gradient stops and alpha values preserve the existing decorative contrast. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Spacing leaves breathing room between neighboring content. */gap:6px;padding:6px 0;font-size:.875rem;background:var(--card2);border:0;border-radius:6px;margin:4px 0}
-      .boardgrid>.bcard-sync .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:120px}
-      .boardgrid>.bcard-sync .litem>.muted{/* Type sizes preserve the existing reading hierarchy. */font-size:.75rem}
+      .boardgrid>.bcard-focus .litem{/* Gaps keep neighboring items distinct without changing their order. Inner spacing keeps text and touch controls clear of edges. Type sizes preserve the existing reading hierarchy. Gradient stops and alpha values preserve the existing decorative contrast. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Spacing leaves breathing room between neighboring content. */gap:6px;padding:6px 0;font-size:.875rem;background:var(--card2);border:0;border-radius:6px;margin:4px 0}
+      .boardgrid>.bcard-focus .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:120px}
+      .boardgrid>.bcard-focus .litem>.muted{/* Type sizes preserve the existing reading hierarchy. */font-size:.75rem}
       .pulses{/* Gaps keep neighboring items distinct without changing their order. *//* Section contract. Purpose: Gaps keep neighboring items distinct without changing their order.
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
@@ -683,7 +685,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .meal-preview>.grow{/* Grid counts and track sizes preserve the existing responsive card arrangement. Spacing leaves breathing room between neighboring content. */grid-column:2!important;grid-row:2!important;margin:0!important}.meal-preview>.chev{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-column:3!important;grid-row:1 / 3!important}
       .boardgrid .card-actions button{/* Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. */padding:5px 8px;font-weight:500}
       .boardgrid .calrow .dot{display:none}.boardgrid .calrow .grow{/* Flex ratios preserve the existing balance between content and controls. */flex:1 1 90px}.boardgrid .calrow>.muted{/* Type sizes preserve the existing reading hierarchy. */font-size:.75rem}
-      .boardgrid>.bcard-sync .litem>.muted{display:none}
+      .boardgrid>.bcard-focus .litem>.muted{display:none}
       .boardgrid>.bcard-pulse>p.muted{/* Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. */font-size:.75rem;line-height:1.3}
       @media(min-width:1000px){.boardgrid>:is(.bcard-clock,.bcard-vision,.bcard-routines,.bcard-responsibilities,.bcard-meals){/* Heights preserve artwork proportions and touch-control space. */min-height:285px}.boardgrid>:is(.bcard-calendar,.bcard-faith,.bcard-sync,.bcard-pulse,#messagesCard){/* Heights preserve artwork proportions and touch-control space. */min-height:310px}.boardgrid>.bcard-faith .litem{/* Type sizes preserve the existing reading hierarchy. Inner spacing keeps text and touch controls clear of edges. */font-size:.8rem;padding:6px 0}.boardgrid>.bcard-faith .navrow .muted{display:none}}
 
@@ -692,8 +694,8 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .boardgrid .bcard-vision>.frame{display:none}
       .boardgrid .vision-landscape{/* Heights preserve artwork proportions and touch-control space. */height:100px}
       .boardgrid .bcard-vision>div:last-child{/* Spacing leaves breathing room between neighboring content. */margin-top:8px!important}
-      .boardgrid>.bcard-sync .litem{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */margin:2px 0;padding:5px 0}
-      .boardgrid>.bcard-sync .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:0}
+      .boardgrid>.bcard-focus .litem{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. */margin:2px 0;padding:5px 0}
+      .boardgrid>.bcard-focus .litem>.grow{/* Flex ratios preserve the existing balance between content and controls. */flex-basis:0}
       .boardgrid>.bcard-sync>p:nth-of-type(2){/* Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */font-weight:600;margin-bottom:6px}
       .boardgrid .calrow{/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. */min-height:44px;padding:4px 0;flex-wrap:nowrap}
       .boardgrid .calrow .grow{/* Widths preserve the existing artwork proportions and available reading space. Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Flex ratios preserve the existing balance between content and controls. */min-width:0;font-size:.8rem;font-weight:400;flex-basis:0}
@@ -770,7 +772,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .boardgrid .fixed-count,.boardgrid .calrow>.muted{font-variant-numeric:tabular-nums;text-align:right}
       .boardgrid .meal-preview{/* Heights preserve artwork proportions and touch-control space. */min-height:56px}
       .boardgrid .card-actions{/* Spacing leaves breathing room between neighboring content. */margin-top:6px}
-      .boardgrid>.bcard-sync .litem{/* Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */min-height:32px;margin:2px 0;padding:4px 6px;line-height:1.3}
+      .boardgrid>.bcard-focus .litem{/* Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */min-height:32px;margin:2px 0;padding:4px 6px;line-height:1.3}
       .boardgrid>.bcard-faith .faith-photo{/* Heights preserve artwork proportions and touch-control space. Spacing leaves breathing room between neighboring content. */height:40px;margin-top:4px;margin-bottom:0}
       .boardgrid>.bcard-faith .litem{/* Spacing leaves breathing room between neighboring content. Inner spacing keeps text and touch controls clear of edges. Line heights preserve legibility and the established card density. */margin:2px 0;padding:4px 0;line-height:1.3}
       .boardgrid>.bcard-faith .navrow{/* Heights preserve artwork proportions and touch-control space. Inner spacing keeps text and touch controls clear of edges. */min-height:44px;padding:4px 0}
@@ -912,7 +914,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         /* Repeated previews share spare room without changing their order or touch minimums. */
         .boardgrid>.bcard-calendar>.calrow,
         .boardgrid>.bcard-routines>.navrow,
-        .boardgrid>.bcard-sync>.litem{flex-grow:1}
+        .boardgrid>.bcard-focus>.litem{flex-grow:1}
       }
       @media(width > 1180px){.boardgrid{padding-bottom:var(--board-gap)}}
       /* Pass 33: one-screen Board composition.
@@ -920,31 +922,81 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
          Invariants: natural min-content growth, readable secondary type, 44px actions, no clipping.
          Tests: tools/verify/pass33.mjs measures page bounds and every visible card descendant.
          The 280px wall basis admits six columns at 1920px, keeping the full default set in two rows. */
-      .boardgrid>.bcard-focus .litem{gap:6px;padding:6px 0;font-size:.875rem;background:var(--card2);border:0;border-radius:6px;margin:4px 0}
-      .boardgrid>.bcard-focus .litem>.muted{display:none}
       @media(min-width:1000px){
-        .boardgrid{grid-auto-rows:minmax(min-content,1fr)}
+        .boardgrid{grid-auto-rows:auto}
         .boardgrid>.card,.boardgrid>.visionbanner{min-height:0;padding:12px}
         .boardgrid>*>h2:first-child{margin:-12px -12px 8px;padding:8px 12px;min-height:44px}
         .boardgrid>*>p.muted{margin:0 0 6px}
-        .boardgrid>.bcard-focus>.litem{flex-grow:1}
         .boardgrid .vision-landscape{height:48px;margin-top:6px}
-        .boardgrid .faith-photo{height:64px}
+        .boardgrid>.bcard-vision>[data-target-id]{margin-top:6px!important;font-size:.875rem}
+        .boardgrid>.bcard-vision>[data-target-id]>.row{display:grid;grid-template-columns:1fr;gap:2px;line-height:1.3}
+        /* Landscape previews show two complete goals; Our Goals still opens every saved goal.
+           This tightens the existing three-goal cap without shortening any authored text. */
+        .boardgrid>.bcard-vision>[data-target-id]~[data-target-id]~[data-target-id]{display:none}
+        .boardgrid>.bcard-vision .vision-mission{font-size:.875rem;line-height:1.35}
+        .boardgrid .faith-photo{height:40px}
         .boardgrid .navrow{padding-block:4px;min-height:44px}
+        /* Narrow evening tracks wrap complete action labels and ring captions instead of overflowing. */
+        .boardgrid .card-actions>button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
         .boardgrid .board-context{font-size:.875rem;line-height:1.35}
         .boardgrid .board-context p{margin:6px 0}
         .boardgrid .board-notices{margin:0}
         .boardgrid .board-notices .secttl{font-size:1rem;margin:6px 0}
         .boardgrid .board-setup>div{margin-top:6px!important}
-        .boardgrid .board-context .verseline{font-size:.875rem}
-        .boardgrid .board-context .footer-note{font-size:.875rem;text-align:left;margin:6px 0 0}
-        .boardgrid .board-context .traceband{margin:6px 0;height:8px}
         .boardgrid>.board-aux{margin-top:0!important}
+        /* Auxiliary cards originally had plain headings, so they need no unset icon mask. */
+        .boardgrid>.board-aux>h2::before{content:none}
         .boardgrid .board-compose{margin-top:auto;padding-top:6px;margin-bottom:0}
         /* The moved compose action remains available beside the existing Messages action. */
-        .wrap:has(.boardgrid){padding-bottom:0}
+        .wrap:has(.boardgrid){padding-bottom:var(--board-menu-height,90px)}
+        .boardgrid>.board-aux label.inline{margin-block:0;padding:0;font-size:.875rem}
+        .board-footer{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 0 10px;font-size:.875rem}
+        .board-footer>.traceband{grid-column:1 / -1;margin:0;height:8px}
+        .board-footer>.verseline,.board-footer>.footer-note{font-size:.875rem;margin:0;line-height:1.35;text-align:left}
       }
-      @media(width > 1180px){:root{--board-track-min:280px}}
+      @media(width > 1180px){:root{--board-track-min:280px}.boardgrid{grid-auto-rows:minmax(min-content,1fr)}}
+      /* The default evening check-in needs two tracks for its six readable feeling actions.
+         A 240px basis adds a seventh track at 1920px, keeping that extra card in two rows. */
+      @media(min-width:1920px){
+        .boardgrid:has(.bcard-feelings){--board-track-min:240px;grid-auto-rows:auto}
+        .boardgrid>.bcard-feelings{grid-column:span 2}
+        .boardgrid:has(.bcard-feelings) .pulse .ringlbl{overflow-wrap:anywhere}
+      }
+      /* Pass 34: responsive navigation shell.
+         Flow: reuse the five fixed tabs as a left rail inside the wide circuit frame.
+         Invariants: the setup shell and sub-1180px geometry stay intact; sections retain their layouts.
+         Tests: pass34 checks both palettes, every route, resize boundaries and wall card containment.
+         The rail lane includes trace clearance; remaining width belongs to the existing content. */
+      @media(min-width:1180px){
+        :root{--board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23c5a46d' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23fdfbf7' stroke='%23c5a46d' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");--shell-rail-width:80px;--shell-rail-left:34px;--shell-content-left:128px;--shell-edge:14px}
+        body:not(.onboarding)::before,body:not(.onboarding)::after{
+          content:'';position:fixed;inset:var(--shell-edge);z-index:-1;pointer-events:none;
+          border:1px solid rgba(197,164,109,.42);border-radius:24px;
+          background:var(--board-corner) left top / 280px 300px no-repeat;
+        }
+        body:not(.onboarding)::after{inset:21px;transform:rotate(180deg);border-block:0;opacity:.75}
+        body:not(.onboarding) .wrap,body:not(.onboarding) #syncNotice{
+          max-width:none;margin-left:var(--shell-content-left);margin-right:0;
+        }
+        body:not(.onboarding) .wrap{padding-bottom:0}
+        body:not(.onboarding) nav.tabs{
+          top:42px;bottom:28px;left:var(--shell-rail-left);transform:none;
+          width:var(--shell-rail-width);max-width:none;margin:0;padding:8px 4px;
+          display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:12px;
+          border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 12px rgba(70,88,63,.06);
+        }
+        body:not(.onboarding) nav.tabs button{width:100%;min-height:72px;flex-shrink:0}
+        /* The circuit frame belongs to the shell, enclosing the rail and every section. */
+        .boardgrid::before,.boardgrid::after{content:none}
+        .boardgrid{padding-bottom:var(--shell-edge)}
+        .wrap:has(.boardgrid){padding-bottom:0}
+        /* Retain all footer text above the grid so cards can fill to the lower frame edge. */
+        .board-footer{padding-top:0}
+      }
+      @media(width > 1180px){
+        :root{--board-track-min:260px}
+        .boardgrid:has(.bcard-feelings){--board-track-min:224px}
+      }
 </style>
   </head>
   <body>
@@ -2354,10 +2406,11 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     }
     setInterval(refreshBoardClock,BOARD_CLOCK_REFRESH_MS);
     /* Board fill boundary.
-       Flow: measure the fixed menu and the grid's document position after render or resize.
+       Flow: measure the responsive shell boundary and the grid's document position after render or resize.
        Invariants: minimum height only; scrolling cannot change it; no storage or other-view edits.
        Tests: tools/verify/pass32.mjs covers viewport changes, long content and menu clearance. */
     const BOARD_COMPACT_MIN_WIDTH=1000;
+    const SHELL_WIDE_MIN_WIDTH=1180;
     let boardPlacements=[];
     /* Keep all supplementary Board content in the card grid on landscape screens.
        Flow: remember original slots, move existing nodes, restore them on a phone or portrait tablet.
@@ -2372,20 +2425,32 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         });
       }
       const compact=innerWidth>=BOARD_COMPACT_MIN_WIDTH;
+      let footer=app.querySelector(':scope > .board-footer');
+      if(compact&&!footer){footer=document.createElement('div');footer.className='board-footer';app.append(footer);}
       for(const {node,slot}of boardPlacements){
         if(compact){
-          const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):grid.querySelector('.board-context');
+          const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):node.matches('.traceband,.verseline,.footer-note')?footer:grid.querySelector('.board-context');
           node.classList.toggle('board-aux',node.matches('.card'));
           if(node.parentElement!==target)target.append(node);
         }else{node.classList.remove('board-aux');slot.after(node);}
       }
+      if(compact){
+        if(innerWidth>=SHELL_WIDE_MIN_WIDTH)grid.before(footer);else app.append(footer);
+      }else footer?.remove();
     }
     /* Refresh a mounted Board's minimum fill using actual shell geometry, including sync notices. */
     function refreshBoardFill(){
       const grid=$('.boardgrid');if(!grid)return;
       arrangeBoardContent();
+      const wide=innerWidth>=SHELL_WIDE_MIN_WIDTH;
+      const menu=$('#tabs').getBoundingClientRect();
+      const menuHeight=wide?0:menu.height;
+      grid.closest('.wrap').style.setProperty('--board-menu-height',menuHeight+'px');
       const gridTop=grid.getBoundingClientRect().top+window.scrollY;
-      const availableHeight=Math.max(0,$('#tabs').getBoundingClientRect().top-gridTop);
+      const footer=$('.board-footer');
+      const footerHeight=footer&&!wide?footer.getBoundingClientRect().height:0;
+      const contentBottom=wide?innerHeight:menu.top;
+      const availableHeight=Math.max(0,contentBottom-gridTop-footerHeight);
       grid.style.setProperty('--board-fill-min',availableHeight+'px');
     }
     const boardFillObserver=new ResizeObserver(refreshBoardFill);
@@ -2575,7 +2640,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       h+='<div class="board-setup">'+getStartedHTML+'</div>';
       /* Feelings check-in , evenings only (from 5 PM); always available in Habits */
       if(cards.feelings&&new Date().getHours()>=17/* The Board adds feelings at 5 PM so the check-in belongs to the evening. */){
-        h+='<div class="card" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Whole family</p><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
+        h+='<div class="card bcard-feelings" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Whole family</p><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
         DB.people.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */p=>p.role==='child').forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */p=>{
           const f=DB.feelings.find(/* Find the matching record for vBoard; an absent match leaves the caller to handle missing data. */x=>x.person===p.id&&x.date===T);
           h+='<div class="row" style="margin:.4rem 0">'+avatarHTML(p,'sm')+'<strong class="grow" style="flex:1 1 6rem">'+esc(p.nickname||p.name)+'</strong>'+
@@ -2591,7 +2656,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       h+='<div class="traceband foot" aria-hidden="true">'+TRACE_SVG+'</div><p class="verseline">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>';
       h+='<p class="footer-note">MotherBoard · Founders Edition, '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only, family sync is off.')+' Download a backup any time from Settings.</p>';
-      app.innerHTML=h; arrangeBoardContent(); refreshBoardFill(); wireBoard(app); wireMessages(app);
+      app.innerHTML=h; refreshBoardFill(); wireBoard(app); wireMessages(app);
     }
     /* Update Board extras when asynchronous data arrives without forcing navigation. */function renderBoardExtras(){
       const line=$('#wxLineSlot'); if(line) line.innerHTML=weatherLineHTML();
