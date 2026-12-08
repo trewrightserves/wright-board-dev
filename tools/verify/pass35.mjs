@@ -22,7 +22,9 @@ const COPY={
   '.positioning-statement':'Everything has a place. Everyone has a part. Every day has a purpose.',
   '.ownership-note':'Use the devices you already own. Pay once. No subscription required.'
 };
-const PROTECTED_FILES=['app/index.html','start/index.html','help/index.html','whats-new/index.html','roadmap/index.html'];
+/* Pass 36 intentionally changes the app. Its verifier owns Board behavior; the four public
+   companion pages remain pinned to the landing-copy baseline. */
+const PROTECTED_FILES=['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html'];
 const VIEWPORTS=[{width:1920,height:1080},{width:1180,height:820},{width:390,height:844}];
 const FOREST='rgb(70, 88, 63)';
 const WARM_WHITE='rgb(253, 251, 247)';

@@ -7,6 +7,7 @@ Pass 31: tools/verify/pass31.mjs measures day columns, durations, shared events 
 Pass 32: tools/verify/pass32.mjs checks Board fill, equal rows, content growth and phone heights.
 Pass 33: tools/verify/pass33.mjs proves full-page wall fit, saved Focus marks and display preferences.
 Pass 34: tools/verify/pass34.mjs proves responsive shell navigation and full-height wide Board fit.
+Pass 36: tools/verify/pass36.mjs proves pointer arranging, shared order, defaults and shuffled fit.
 Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
@@ -998,6 +999,31 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         :root{--board-track-min:260px}
         .boardgrid:has(.bcard-feelings){--board-track-min:224px}
       }
+      /* Pass 36: sage grips and gold landing edges make the Arrange state explicit.
+         Flow: add controls only in Arrange mode; keep normal card interiors and layout untouched.
+         Invariants: touch scrolling works outside grips, actions remain 44px, phone cards grow naturally.
+         Tests: pass36 covers both themes, all target sizes and shuffled wall containment. */
+      .arrange-bar{display:flex;align-items:center;gap:12px;margin:12px 0}
+      .arrange-bar .muted{display:block;font-size:.875rem}
+      .arrange-bar [role="status"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .boardgrid.arranging>[data-board-card]{position:relative;border:1px dashed var(--accent);outline-offset:-3px}
+      .arrange-tools{display:flex;gap:6px;align-items:center;margin:0 0 8px;flex-shrink:0}
+      .arrange-tools button{min-width:44px;min-height:44px;padding:6px 10px;border-radius:10px;font-size:1rem}
+      .arrange-tools .arrange-grip{flex:1;min-width:0;white-space:normal;font-size:.875rem;line-height:1.2;touch-action:none;cursor:grab;background:var(--sage);color:var(--ink);font-weight:600}
+      .arrange-grip span{font-size:1.4rem;vertical-align:middle}
+      .arrange-dragging{opacity:.55}
+      .arrange-dragging .arrange-grip{cursor:grabbing}
+      .boardgrid>.arrange-target{outline:3px solid var(--gold);outline-offset:-3px}
+      .arrange-target::after{content:attr(data-drop-label);position:absolute;inset:auto 6px 6px;background:var(--sage);color:var(--ink);border:2px solid var(--gold);border-radius:8px;padding:6px;font-size:.875rem;font-weight:600;pointer-events:none}
+      .boardgrid.arranging>*>h2{display:none}
+      @media(min-width:1000px){.arrange-tools{margin:-12px -12px 8px;padding:0 6px;background:var(--sage);border-radius:12px 12px 0 0}}
+      /* A shuffle can put the two tallest evening cards in separate rows. Tighten only notice gaps. */
+      @media(min-width:1920px){
+        .boardgrid[data-custom-order]:has(.bcard-feelings) .board-context p{margin:2px 0!important}
+        .boardgrid[data-custom-order]:has(.bcard-feelings) .board-context .samplebanner{margin-bottom:6px}
+        .boardgrid[data-custom-order]:has(.bcard-feelings) .board-context .secttl{margin-block:3px}
+      }
+      @media(max-width:999px){.arrange-bar{position:sticky;top:0;z-index:4;background:var(--bg)}.boardgrid.arranging>.card,.boardgrid:has(>.board-ordered-aux)>.card{margin-top:0!important}}
 </style>
   </head>
   <body>
@@ -1148,6 +1174,8 @@ Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this 
 Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and sync interactions.
 */
     const LSKEY=APPEARANCE_STORAGE_KEY;
+    /* Shipped display order includes conditional cards so hiding never removes their position. */
+    const DEFAULT_BOARD_CARD_ORDER=Object.freeze(['clock','calendar','vision','routines','responsibilities','meals','faith','sync','focus','pulse','messages','medication','feelings','handover']);
     /* Build a fresh fictional household so the example never borrows real family information. */function seedData(){
       const T=todayStr();
       const P=/* Build one fictional person; care is optional caregiver guidance and the returned record gets a new id. */(name,nick,role,age,color,care)=>({id:uid(),name,nickname:nick,role,age,color,avatar:'',care:care||'',pinnedReward:''});
@@ -1173,7 +1201,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         v:1,
         people,
         license:{trialStart:T,unlocked:false,tier:'',owner:false,paymentLink:''},
-        settings:{householdName:'',zip:'',unit:'F',weatherFallback:'Check the sky together and dress for the day!',idleMode:'vision',wallpaper:'',displayCards:{clock:true,focus:true,vision:true,weather:true,feelings:true,duties:true,handover:true,coins:true},handoverHome:'Grandma Rose\u2019s house',setupStarted:false,setupDismissed:false,sleepTried:false,pinSalt:'',pinDigest:'',calFeeds:[]},
+        settings:{cardOrder:[...DEFAULT_BOARD_CARD_ORDER],householdName:'',zip:'',unit:'F',weatherFallback:'Check the sky together and dress for the day!',idleMode:'vision',wallpaper:'',displayCards:{clock:true,focus:true,vision:true,weather:true,feelings:true,duties:true,handover:true,coins:true},handoverHome:'Grandma Rose\u2019s house',setupStarted:false,setupDismissed:false,sleepTried:false,pinSalt:'',pinDigest:'',calFeeds:[]},
         vision:{
           framing:'Write the vision and make it plain. (Habakkuk 2:2)',
           mission:'Our family loves God, loves each other, and builds a home where everyone grows.',
@@ -1259,7 +1287,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       try{localStorage.setItem(LSKEY,JSON.stringify(DB));}catch(e){}
       try{ scheduleSyncPush(); }catch(e){}
     }
-    save();
+    /* Reading an older household must not write newly merged defaults to storage. */
+    applyAppearance(DB.settings.appearance);
     /* Keep Follow device live without changing the family's stored choice. */
     appearanceDevice.addEventListener('change',/* Re-resolve the active household choice when the device palette changes. */()=>applyAppearance(DB.settings.appearance));
 
@@ -2341,6 +2370,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     function parkScreenControls(){ $('#moreControlsHome').append($('#moreControls')); }
     /* Paint the active view and shared controls from current state while keeping access gating consistent. */function render(){
       parkScreenControls();
+      if(view!=='board')boardArranging=false;
       if(firstRun)document.body.prepend(setupHeader);else setupHeader.remove();
       applyAppearance(DB.settings.appearance);
       if(firstRun){renderSetupStep();return;}
@@ -2413,6 +2443,112 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     const BOARD_COMPACT_MIN_WIDTH=1000;
     const SHELL_WIDE_MIN_WIDTH=1180;
     let boardPlacements=[];
+    /* Pass 36: shared Board card arrangement.
+       Flow: normalize saved ids, reorder existing nodes, then save only explicit moves or reset.
+       Invariants: hidden ids retain their slots; transient drag state stays outside Family Sync.
+       Tests: pass36 covers real pointer input, fallback controls, storage, sync and shuffled fit. */
+    let boardArranging=false;
+    const BOARD_DRAG_SCROLL_EDGE_PX=72;
+    const BOARD_DRAG_SCROLL_STEP_PX=18;
+    /* Include each existing use-soon list at its shipped position before medication reminders. */
+    function defaultBoardCardOrder(){
+      const order=[...DEFAULT_BOARD_CARD_ORDER];
+      const lists=DB.lists.filter(/* Private lists never appear on the Board. */list=>list.template==='usesoon'&&!list.priv).map(/* Give multiple conditional previews stable individual ids. */list=>'usesoon:'+list.id);
+      order.splice(order.indexOf('medication'),0,...lists);return order;
+    }
+    /* Supply missing ids and reject duplicates or unknown ids without mutating the loaded document. */
+    function boardCardOrder(){
+      const defaults=defaultBoardCardOrder(),saved=DB.settings.cardOrder;
+      /* A merged shipped default also includes any conditional list previews in their original slots. */
+      if(JSON.stringify(saved)===JSON.stringify(DEFAULT_BOARD_CARD_ORDER))return defaults;
+      return [...new Set([...(Array.isArray(saved)?saved:[]),...defaults])].filter(/* Keep only current display-card ids, including cards temporarily hidden or not due. */id=>defaults.includes(id));
+    }
+    /* Preserve the shipped natural phone layout until the family chooses a different sequence. */
+    function isDefaultBoardOrder(){return JSON.stringify(boardCardOrder())===JSON.stringify(defaultBoardCardOrder());}
+    /* Move existing card nodes in DOM order so visual, keyboard and screen-reader sequences agree. */
+    function applyBoardCardOrder(grid){
+      const order=boardCardOrder();
+      const cards=[...grid.children].sort(/* Compare display positions without changing household content. */(a,b)=>order.indexOf(a.dataset.boardCard)-order.indexOf(b.dataset.boardCard));
+      if(cards.some(/* Avoid ResizeObserver churn when order is already correct. */(card,index)=>card!==grid.children[index])){
+        const focused=document.activeElement;grid.append(...cards);
+        if(grid.contains(focused))focused.focus({preventScroll:true});
+      }
+    }
+    /* Insert at the visible destination while retaining all hidden ids in the full stored sequence. */
+    function moveBoardCard(id,targetId){
+      const order=boardCardOrder(),from=order.indexOf(id),to=order.indexOf(targetId);
+      if(from<0||to<0||from===to)return;
+      order.splice(from,1);order.splice(to,0,id);DB.settings.cardOrder=order;save();
+      const grid=$('.boardgrid');applyBoardCardOrder(grid);updateBoardMoveButtons(grid);
+      const status=$('#arrangeStatus');if(status)status.textContent=grid.querySelector('[data-board-card="'+CSS.escape(id)+'"] h2').textContent+' moved.';
+      refreshBoardFill();
+    }
+    /* Disable boundary arrows against the currently visible sequence; hidden cards keep their slots. */
+    function updateBoardMoveButtons(grid){
+      const cards=[...grid.children];
+      cards.forEach(/* Keep the fallback's physical order and accessible names aligned after every move. */(card,index)=>{
+        const earlier=card.querySelector('[data-move-earlier]'),later=card.querySelector('[data-move-later]');
+        if(earlier)earlier.disabled=index===0;if(later)later.disabled=index===cards.length-1;
+      });
+    }
+    /* Attach Arrange-only controls while making all normal card content inert to taps and keys. */
+    function wireBoardArrange(app){
+      if(!boardArranging)return;
+      const grid=app.querySelector('.boardgrid');grid.classList.add('arranging');
+      for(const card of grid.children){
+        const title=card.querySelector('h2').textContent;
+        for(const child of card.children)child.inert=true;
+        card.insertAdjacentHTML('afterbegin','<div class="arrange-tools"><button type="button" class="arrange-grip" aria-label="'+escA('Drag '+title)+'"><span aria-hidden="true">⠿</span> '+esc(title)+'</button><button type="button" data-move-earlier aria-label="'+escA('Move '+title+' earlier')+'" title="Move earlier">↑</button><button type="button" data-move-later aria-label="'+escA('Move '+title+' later')+'" title="Move later">↓</button></div>');
+      }
+      updateBoardMoveButtons(grid);
+      /* Block synthetic and label-triggered actions too; Arrange controls are the only active card actions. */
+      grid.addEventListener('click',/* Stop normal card handlers before they receive an event. */event=>{if(!event.target.closest('.arrange-tools')){event.preventDefault();event.stopImmediatePropagation();}},true);
+      grid.addEventListener('click',/* Move to the neighboring visible card with the same insertion path as dragging. */event=>{
+        const button=event.target.closest('[data-move-earlier],[data-move-later]');if(!button)return;
+        const card=button.closest('[data-board-card]'),cards=[...grid.children],index=cards.indexOf(card);
+        const target=cards[index+(button.hasAttribute('data-move-earlier')?-1:1)];
+        if(target)moveBoardCard(card.dataset.boardCard,target.dataset.boardCard);
+      });
+      $('#arrangeDone').onclick=/* Exit without an extra write; each deliberate move was already saved. */()=>{boardArranging=false;render();window.scrollTo(0,0);};
+      let drag=null,scrollFrame=0;
+      /* Mark the actual insertion destination under the pointer without reflowing during a gesture. */
+      function locateDrop(){
+        if(!drag)return;
+        const target=document.elementsFromPoint(drag.x,drag.y).map(/* Resolve nested headings and tools to their card shell. */node=>node.closest('[data-board-card]')).find(/* Only cards in this Board may receive a drop. */node=>node&&node.parentElement===grid&&node!==drag.card);
+        grid.querySelector('.arrange-target')?.classList.remove('arrange-target');drag.target=target||null;
+        if(target){
+          const cards=[...grid.children],after=cards.indexOf(drag.card)<cards.indexOf(target);
+          target.dataset.dropLabel='Drop '+(after?'after':'before')+' '+target.querySelector('h2').textContent;target.classList.add('arrange-target');
+        }
+      }
+      /* Continue edge scrolling on touch screens while a captured pointer pauses near an edge. */
+      function scrollDrag(){
+        if(!drag)return;
+        if(!grid.isConnected){drag=null;return;}
+        const step=drag.y<BOARD_DRAG_SCROLL_EDGE_PX?-BOARD_DRAG_SCROLL_STEP_PX:drag.y>innerHeight-BOARD_DRAG_SCROLL_EDGE_PX?BOARD_DRAG_SCROLL_STEP_PX:0;
+        if(step){window.scrollBy(0,step);locateDrop();}scrollFrame=requestAnimationFrame(scrollDrag);
+      }
+      grid.addEventListener('pointerdown',/* Capture only the grip so the rest of a phone Board still scrolls normally. */event=>{
+        const grip=event.target.closest('.arrange-grip');if(!grip||event.button!==0||!event.isPrimary)return;
+        event.preventDefault();const card=grip.closest('[data-board-card]');
+        drag={card,grip,pointerId:event.pointerId,x:event.clientX,y:event.clientY,target:null};
+        grip.setPointerCapture(event.pointerId);card.classList.add('arrange-dragging');scrollFrame=requestAnimationFrame(scrollDrag);
+      });
+      grid.addEventListener('pointermove',/* Update the live landing treatment for mouse, pen and touch alike. */event=>{
+        if(!drag||event.pointerId!==drag.pointerId)return;
+        drag.x=event.clientX;drag.y=event.clientY;locateDrop();
+      });
+      /* Release capture and transient styling; cancellation never changes the household document. */
+      function finishDrag(event){
+        if(!drag||event.pointerId!==drag.pointerId)return;
+        const {card,grip,pointerId,target}=drag;drag=null;cancelAnimationFrame(scrollFrame);
+        card.classList.remove('arrange-dragging');grid.querySelector('.arrange-target')?.classList.remove('arrange-target');
+        if(grip.hasPointerCapture(pointerId))grip.releasePointerCapture(pointerId);
+        if(event.type==='pointerup'&&target)moveBoardCard(card.dataset.boardCard,target.dataset.boardCard);
+      }
+      grid.addEventListener('pointerup',finishDrag);grid.addEventListener('pointercancel',finishDrag);grid.addEventListener('lostpointercapture',finishDrag);
+    }
+
     /* Keep all supplementary Board content in the card grid on landscape screens.
        Flow: remember original slots, move existing nodes, restore them on a phone or portrait tablet.
        Invariants: no cloned controls, lost listeners, data writes, hidden content or section changes.
@@ -2426,6 +2562,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         });
       }
       const compact=innerWidth>=BOARD_COMPACT_MIN_WIDTH;
+      const orderedPhone=boardArranging||!isDefaultBoardOrder();
       let footer=app.querySelector(':scope > .board-footer');
       if(compact&&!footer){footer=document.createElement('div');footer.className='board-footer';app.append(footer);}
       for(const {node,slot}of boardPlacements){
@@ -2433,11 +2570,13 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
           const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):node.matches('.traceband,.verseline,.footer-note')?footer:grid.querySelector('.board-context');
           node.classList.toggle('board-aux',node.matches('.card'));
           if(node.parentElement!==target)target.append(node);
-        }else{node.classList.remove('board-aux');slot.after(node);}
+        }else{node.classList.remove('board-aux');node.classList.toggle('board-ordered-aux',orderedPhone&&!!node.dataset.boardCard);if(orderedPhone&&node.dataset.boardCard)grid.append(node);else slot.after(node);}
       }
       if(compact){
         if(innerWidth>=SHELL_WIDE_MIN_WIDTH)grid.before(footer);else app.append(footer);
       }else footer?.remove();
+      grid.toggleAttribute('data-custom-order',!isDefaultBoardOrder());
+      applyBoardCardOrder(grid);
     }
     /* Refresh a mounted Board's minimum fill using actual shell geometry, including sync notices. */
     function refreshBoardFill(){
@@ -2541,7 +2680,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
            what it holds (framing line, invitation, Our Goals button) */
         const previewText=/* Return safe short preview text so long content cannot take over the card. */value=>{const text=String(value||'');return esc(text.length>180/* Field width, base, or position follows the existing date, text, or identifier format. */?text.slice(0,180/* Field width, base, or position follows the existing date, text, or identifier format. */)+'…':text);};
         const visionFull=!!(V.mission&&V.statement&&vc);
-        h+='<div class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2 class="heading-vision">Family Vision</h2><p class="muted">Whole family</p>'+
+        h+='<div data-board-card="vision" class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2 class="heading-vision">Family Vision</h2><p class="muted">Whole family</p>'+
           '<div class="frame" style="margin-top:.35rem">'+previewText(V.framing)+'</div>'+
           '<p class="vision-mission">'+previewText(V.mission||'Write your family mission…')+'</p>'+
           '<div class="vision-landscape" role="img" aria-label="Sunlit meadow and rolling hills"></div>'+
@@ -2622,7 +2761,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" opacity=".18"/><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 38 38)"/></svg><span class="ringpct">'+pct+'%</span></div><span class="ringlbl">'+label+'</span></div>';
       };
       const pulseNote=pulseAvg==null?'Nothing due or recorded yet today. The rings fill in as the day takes shape.':((respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':''));
-      h+='<div class="card bcard-pulse"><h2 class="heading-pulse">Family Pulse</h2><p class="muted">Whole family. Responsibilities and routines are for today; goals show cumulative progress.</p><div class="pulses">'+
+      h+='<div class="card bcard-pulse" data-board-card="pulse"><h2 class="heading-pulse">Family Pulse</h2><p class="muted">Whole family. Responsibilities and routines are for today; goals show cumulative progress.</p><div class="pulses">'+
         ring(respPct,'var(--accent)','Responsibilities')+ring(goalsPct,'var(--accent)','Goals')+ring(routinePct,'var(--accent)','Routines')+
         '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.875rem">'+(pulseAvg!=null&&pulseAvg>=70/* The existing Pulse label marks 70 percent as On Track. */?'✓ ':'')+pulseStatus+'</span><span class="muted">'+pulseNote+'</span></div></div>';
       h+=messagesCardHTML();
@@ -2633,15 +2772,15 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       DB.lists.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */l=>l.template==='usesoon'&&!l.priv).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */l=>{
         const urg=useSoonUrgentItems(l,T);
         if(!urg.length) return;
-        h+='<div class="card" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">'+esc(l.name)+'</h2><span class="tag warn">Use soon</span></div><p class="muted">Whole family</p>'+
+        h+='<div class="card" data-board-card="usesoon:'+escA(l.id)+'" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">'+esc(l.name)+'</h2><span class="tag warn">Use soon</span></div><p class="muted">Whole family</p>'+
           urg.slice(0,5/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */i=>{const st=useSoonStatus(i.useBy,T); return '<div class="litem"><span class="grow">'+esc(i.text)+'</span><span class="tag warn">'+esc(st.label)+' · '+esc(fmtDate(i.useBy))+'</span></div>';}).join('')+'</div>';
       });
       const lowMeds=DB.meds.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */m=>medIsLow(m));
-      if(lowMeds.length) h+='<section class="card" style="margin-top:14px"><h2>Medication reminders</h2><p class="muted">Whole family</p>'+lowMeds.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
+      if(lowMeds.length) h+='<section class="card" data-board-card="medication" style="margin-top:14px"><h2>Medication reminders</h2><p class="muted">Whole family</p>'+lowMeds.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
       h+='<div class="board-setup">'+getStartedHTML+'</div>';
       /* Feelings check-in , evenings only (from 5 PM); always available in Habits */
       if(cards.feelings&&new Date().getHours()>=17/* The Board adds feelings at 5 PM so the check-in belongs to the evening. */){
-        h+='<div class="card bcard-feelings" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Whole family</p><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
+        h+='<div class="card bcard-feelings" data-board-card="feelings" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Whole family</p><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
         DB.people.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */p=>p.role==='child').forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */p=>{
           const f=DB.feelings.find(/* Find the matching record for vBoard; an absent match leaves the caller to handle missing data. */x=>x.person===p.id&&x.date===T);
           h+='<div class="row" style="margin:.4rem 0">'+avatarHTML(p,'sm')+'<strong class="grow" style="flex:1 1 6rem">'+esc(p.nickname||p.name)+'</strong>'+
@@ -2651,13 +2790,15 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       /* Handover , only when it has items */
       if(cards.handover&&DB.handover.length){
-        h+='<div class="card" style="margin-top:14px"><h2>Two-homes handover list</h2><p class="muted">Whole family</p><p class="muted">What travels to '+esc(DB.settings.handoverHome||'the other home')+', check things off as they go in the bag.</p>'+
+        h+='<div class="card" data-board-card="handover" style="margin-top:14px"><h2>Two-homes handover list</h2><p class="muted">Whole family</p><p class="muted">What travels to '+esc(DB.settings.handoverHome||'the other home')+', check things off as they go in the bag.</p>'+
           DB.handover.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */x=>'<label class="inline"><input type="checkbox" data-hand="'+x.id+'"'+(x.done?' checked':'')+'> <span'+(x.done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(x.text)+'</span></label>').join('')+
           '<div class="row" style="margin-top:.4rem"><input id="handNew" class="grow" placeholder="Add something that travels…"><button type="button" data-act="handadd">Add</button></div></div>';
       }
       h+='<div class="traceband foot" aria-hidden="true">'+TRACE_SVG+'</div><p class="verseline">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>';
       h+='<p class="footer-note">MotherBoard · Founders Edition, '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only, family sync is off.')+' Download a backup any time from Settings.</p>';
-      app.innerHTML=h; refreshBoardFill(); wireBoard(app); wireMessages(app);
+      app.innerHTML=h;
+      if(boardArranging)app.insertAdjacentHTML('afterbegin','<div class="arrange-bar"><div class="grow"><strong>Arrange cards</strong><span class="muted">Drag a grip or use the arrows.</span></div><button type="button" class="primary" id="arrangeDone">Done</button><span class="sr-only" id="arrangeStatus" role="status" aria-live="polite"></span></div>');
+      refreshBoardFill(); wireBoard(app); wireMessages(app); wireBoardArrange(app);
     }
     /* Update Board extras when asynchronous data arrives without forcing navigation. */function renderBoardExtras(){
       const line=$('#wxLineSlot'); if(line) line.innerHTML=weatherLineHTML();
@@ -2713,7 +2854,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const ha=app.querySelector('[data-act="handadd"]');
       if(ha) ha.addEventListener('click',/* Handle this user action for wireHandover; save the changed family records. */()=>{const v=$('#handNew').value.trim(); if(v){DB.handover.push({id:uid(),text:v,done:false});save();render();}});
     }
-    setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */()=>{ if(view==='board'&&DB.vision.cards.length>1){ const ae=document.activeElement; if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return; boardCardIdx++; if($('.visionbanner')) render(); } },BOARD_VISION_ROTATION_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
+    setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */()=>{ if(view==='board'&&!boardArranging&&DB.vision.cards.length>1){ const ae=document.activeElement; if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return; boardCardIdx++; if($('.visionbanner')) render(); } },BOARD_VISION_ROTATION_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
 
     /* =============== CONNECTED CALENDARS (iCal feeds) ===============
        Feed DEFINITIONS live in settings.calFeeds , {id, name, url, color,
@@ -4623,6 +4764,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<label>Privacy wallpaper image URL (or leave empty to use a vision card)</label><input id="dpWall" value="'+escA(S.wallpaper)+'" placeholder="https://…">'+
         '<label>Cards on the home Board</label><div class="row">'+
         [['clock','Clock'],['focus',"This Week's Focus"],['vision','Vision banner'],['weather','Weather'],['duties','On duty today'],['feelings','Feelings check-in'],['coins','Coins summary'],['handover','Handover list']].map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */([k,l])=>'<label class="inline"><input type="checkbox" class="dpCard" value="'+k+'"'+(S.displayCards[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>'+
+        '<div class="row" id="cardArrangementControls" style="margin-top:.5rem"><button type="button" id="arrangeCards">Arrange cards</button><button type="button" id="resetCardOrder">Reset card order</button></div>'+
         '<div class="row" style="margin-top:.5rem"><button type="button" class="primary" id="dpSave">Save display settings</button><button type="button" id="dpPreview">Preview display now</button></div>'+setGroupClose();
       /* licence */
       const stL=licenseState();
@@ -4782,6 +4924,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       $('#wxSave').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{S.zip=$('#wxZip').value.trim();S.weatherFallback=$('#wxFb').value.trim();S.unit=$('#wxUnit').checked?'C':'F';save();wxCache=null;$('#wxMsg').textContent='Saved, fetching…';loadWeather().then(/* Continue wireSettings after the asynchronous result is ready. */()=>{$('#wxMsg').textContent=wxErr?'Saved, but the forecast didn\u2019t load, your fallback line will show instead.':'Saved and loaded.';});});
       $('#dpSave').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{S.idleMode=$('#dpMode').value;S.wallpaper=$('#dpWall').value.trim();
         $$('.dpCard').forEach(/* Apply this step to each item for wireSettings so all matching records or controls are handled. */c=>S.displayCards[c.value]=c.checked); save(); render();});
+      $('#arrangeCards').addEventListener('click',/* Enter arranging without changing the household until a card is moved. */()=>{boardArranging=true;view='board';render();window.scrollTo(0,0);$('#arrangeDone').focus({preventScroll:true});});
+      $('#resetCardOrder').addEventListener('click',/* Restore the shipped sequence, including positions of hidden cards. */()=>{S.cardOrder=defaultBoardCardOrder();save();$('#resetCardOrder').textContent='Card order reset';});
       $('#dpPreview').addEventListener('click',/* Handle this user action for wireSettings; update the active screen or draft. */()=>{S.idleMode=$('#dpMode').value; openDisplay(S.idleMode);});
       $('#vsClear').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{
         const btn=$('#vsClear');
@@ -4866,7 +5010,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     /* Return the composer action, rotating notes, and today's acknowledged announcements for the Board. */function messagesCardHTML(){
       const notes=DB.messages.filter(/* Keep matching records for messagesCardHTML so the next step uses only the intended subset. */m=>m.kind==='note').slice().sort(/* Compare two records for messagesCardHTML so their displayed or processed order is predictable. */(a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
       const history=DB.messages.filter(/* Keep matching records for messagesCardHTML so the next step uses only the intended subset. */m=>m.kind==='announce'&&messageSeen(m).length&&new Date(m.createdAt).toDateString()===new Date().toDateString()).slice().reverse();
-      return '<section class="card" id="messagesCard"><h2>Messages</h2><p class="muted">A little closer, on every open family screen.</p><button type="button" class="primary" id="sendMessage">Send a message</button><div id="messageNotes">'+(notes.length?messageItem(notes[messageNoteIdx%notes.length]):'<p class="muted" style="margin-top:16px">Leave a gentle note or call everyone together.</p>')+'</div>'+pendingMessages().map(messageItem).join('')+(history.length?'<details><summary>Today’s history · '+history.length+'</summary>'+history.map(messageItem).join('')+'</details>':'')+'</section>';
+      return '<section class="card" id="messagesCard" data-board-card="messages"><h2>Messages</h2><p class="muted">A little closer, on every open family screen.</p><button type="button" class="primary" id="sendMessage">Send a message</button><div id="messageNotes">'+(notes.length?messageItem(notes[messageNoteIdx%notes.length]):'<p class="muted" style="margin-top:16px">Leave a gentle note or call everyone together.</p>')+'</div>'+pendingMessages().map(messageItem).join('')+(history.length?'<details><summary>Today’s history · '+history.length+'</summary>'+history.map(messageItem).join('')+'</details>':'')+'</section>';
     }
     /* Bind compose and acknowledgment controls within root after message markup is inserted. */function wireMessages(root){root.querySelectorAll('#sendMessage,[data-message-compose]').forEach(/* Apply this step to each item for wireMessages so all matching records or controls are handled. */b=>b.onclick=openMessageComposer);root.querySelectorAll('[data-message-ack]').forEach(/* Apply this step to each item for wireMessages so all matching records or controls are handled. */b=>b.onclick=/* Handle this user action for wireMessages; update the active screen or draft. */()=>ackMessage(b.dataset.messageAck));}
     /* Save a message change and request a prompt sync; defer briefly if a request is already busy. */function pushMessageChange(){save();clearTimeout(syncTimer);if(syncOn()){if(syncBusy)syncTimer=setTimeout(/* Defer this update for pushMessageChange so feedback or pending work follows the intended delay. */()=>syncPush(SYNC_REQUEST_TIMEOUT_MS/* Milliseconds preserve the existing wait or refresh cadence. */),MESSAGE_SYNC_RETRY_MS/* Milliseconds preserve the existing wait or refresh cadence. */);else syncPush(SYNC_REQUEST_TIMEOUT_MS/* Milliseconds preserve the existing wait or refresh cadence. */);}}

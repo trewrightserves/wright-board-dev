@@ -101,3 +101,12 @@ Tré leads this team and walks the code himself; QA audits it. Code is written t
 - Magic numbers (poll intervals, limits, sizes) become named constants, or carry a comment saying why that value.
 - No commented-out dead code is left behind. No em dashes in comments or UI copy.
 - A clarity-only pass proves behavior is unchanged: strip the comments from before and after and the remaining code must be identical, and the existing verification must still pass.
+
+
+## Card arrangement (Pass 36)
+
+More > Screen & Settings > Display & idle screen exposes Arrange cards and Reset card order beside the visibility choices. Arrange mode replaces each card heading with a sage grip and 44px earlier/later buttons, uses dashed forest edges, and marks the current insertion destination with a gold outline and a before/after label. Normal card contents are inert until Done. The phone toolbar stays reachable while scrolling, and only grips capture touch gestures, preserving ordinary page scrolling elsewhere.
+
+The household document stores the full sequence in `settings.cardOrder`. Seed defaults and the existing settings merge supply the shipped sequence without migration writes. Hidden and conditional ids retain positions; use-soon list previews have stable per-list ids. Explicit moves and Reset use the existing save and Family Sync paths. DOM order follows saved order on wall, tablet and phone. Default phone geometry remains unchanged; a custom phone order brings auxiliary cards into the same natural single-column grid. Existing cards, actions, the wide rail and the minimum-fill measurements remain in place. Shuffled evening layouts tighten only Family Sync notice margins when the two tallest cards fall in different rows.
+
+`tools/verify/pass36.mjs` exercises real mouse and touch pointers, cancellation, both fallback arrows, inert actions, Done, reload, hide/reshow, Reset, actual mocked Family Sync transport, responsive resize and complete shuffled card containment in light and dark. It captures the requested four light screenshots and numeric geometry.
