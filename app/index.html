@@ -8,6 +8,7 @@ Pass 32: tools/verify/pass32.mjs checks Board fill, equal rows, content growth a
 Pass 33: tools/verify/pass33.mjs proves full-page wall fit, saved Focus marks and display preferences.
 Pass 34: tools/verify/pass34.mjs proves responsive shell navigation and full-height wide Board fit.
 Pass 36: tools/verify/pass36.mjs proves pointer arranging, shared order, defaults and shuffled fit.
+Pass 37: tools/verify/pass37.mjs proves local device roles, queued takeovers, receipts and replay protection.
 Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
@@ -812,15 +813,18 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .message-item{/* Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. */padding:10px 0;border-bottom:1px solid var(--line)}
       .message-presets{/* Gaps keep neighboring items distinct without changing their order. Spacing leaves breathing room between neighboring content. */display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
       .message-presets button{/* Type sizes preserve the existing reading hierarchy. Heights preserve artwork proportions and touch-control space. */font-size:.875rem;min-height:44px}
+      /* Device delivery surfaces preserve the board underneath and use person colour only as a marker. */
+      #thisDevice{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;max-width:640px}
+      #deviceDisplayNameRow[hidden]{display:none}
+      #messageTakeover{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:clamp(24px,5vw,80px);background:var(--bg);color:var(--ink);overflow:auto}
+      #messageTakeover[open]{display:flex;align-items:center;justify-content:center}
+      #messageTakeover::backdrop{background:var(--bg)}
+      #messageTakeover .message-announcement{width:min(1100px,100%);text-align:center}
+      #messageTakeover .message-copy{font-size:clamp(2rem,5vw,5rem);line-height:1.25}
+      #takeoverSender{font-size:clamp(1.3rem,2.5vw,2.5rem);display:flex;align-items:center;justify-content:center;gap:16px}
+      .message-person-dot{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--person-color,var(--accent));flex:none}
       #messageUrgentRow[hidden]{display:none}
       #messageText{/* Heights preserve artwork proportions and touch-control space. */min-height:100px;resize:vertical}
-      #displayOverlay.message-active{/* Inner spacing keeps text and touch controls clear of edges. *//* Section contract. Purpose: Inner spacing keeps text and touch controls clear of edges.
-Flow: rules apply in source order, with later media rules overriding matching declarations.
-Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
-Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */background:var(--bg);color:var(--ink);padding:80px 24px 64px;overflow:auto}
-      #displayOverlay.message-active .sleepclock{color:var(--ink)}
-      #displayOverlay.message-active .above{/* Widths preserve the existing artwork proportions and available reading space. Flex ratios preserve the existing balance between content and controls. */width:min(900px,100%);text-align:center;flex-shrink:0}
-      #displayOverlay.message-active .exitrow{display:none}
       .message-announcement{/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. */background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,64px);box-shadow:var(--shadow)}
       .message-announcement .message-copy{/* Type sizes preserve the existing reading hierarchy. */font-size:clamp(1.6rem,3.3vw,3rem)}
       .message-announcement button{/* Heights preserve artwork proportions and touch-control space. Widths preserve the existing artwork proportions and available reading space. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */min-height:72px;min-width:220px;font-size:1.5rem;margin-top:20px}
@@ -1065,8 +1069,11 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
         <button id="privacyBtn" type="button">Privacy mode</button>
         <button id="displayBtn" type="button">Display</button>
         <button id="soundAlerts" type="button" role="switch" aria-checked="true">Sound alerts</button></div>
+      <section id="thisDevice" aria-labelledby="thisDeviceTitle"></section>
     </section></div>
 
+    <!-- Message delivery uses the top layer so Arrange and open forms remain underneath. -->
+    <dialog id="messageTakeover" aria-labelledby="takeoverSender" aria-describedby="takeoverText"></dialog>
 
     <div id="syncNotice" role="status"></div>
 
@@ -1739,21 +1746,22 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
        BEFORE anything is replaced. Returns true when a backup was written. */
     function applyServerDoc(doc,version,updatedAt){
       const backedUp=backupLocalDocIfDiverged();
-      // Carry only new messages and acknowledgments over a whole-board conflict.
+      // Carry new messages, acknowledgments and cancellations over a whole-board conflict.
       // Other household fields keep the existing backup-first conflict behavior.
       let baseMessages=[];
       try{baseMessages=JSON.parse(lastSyncedDoc||'{}').messages||[];}catch(e){}
-      const messageEdits=DB.messages.filter(/* Keep matching records for applyServerDoc so the next step uses only the intended subset. */m=>{const base=baseMessages.find(/* Find the matching record for applyServerDoc; an absent match leaves the caller to handle missing data. */b=>b.id===m.id);return !base||JSON.stringify(base.seen||[])!==JSON.stringify(m.seen||[]);});
+      const messageEdits=DB.messages.filter(/* Keep matching records for applyServerDoc so the next step uses only the intended subset. */m=>{const base=baseMessages.find(/* Find the matching record for applyServerDoc; an absent match leaves the caller to handle missing data. */b=>b.id===m.id);return !base||JSON.stringify(base.seen||[])!==JSON.stringify(m.seen||[])||!!base.stopped!==!!m.stopped;});
       syncSuppress=true;
       try{
         DB=migrate(doc);
         applyAppearance(DB.settings.appearance);
         const serverSnapshot=JSON.stringify(DB);
-        messageEdits.forEach(/* Apply this step to each item for applyServerDoc so all matching records or controls are handled. */m=>{const remote=DB.messages.find(/* Find the matching record for applyServerDoc; an absent match leaves the caller to handle missing data. */x=>x.id===m.id);if(!remote)DB.messages.push(m);else{const receipts=remote.seen||[];(m.seen||[]).forEach(/* Apply this step to each item for applyServerDoc so all matching records or controls are handled. */x=>{if(!receipts.some(/* Test whether a matching record exists for applyServerDoc without changing the collection. */r=>r.by===x.by&&r.at===x.at))receipts.push(x);});remote.seen=receipts;}});
+        messageEdits.forEach(/* Apply this step to each item for applyServerDoc so all matching records or controls are handled. */m=>{const remote=DB.messages.find(/* Find the matching record for applyServerDoc; an absent match leaves the caller to handle missing data. */x=>x.id===m.id);if(!remote)DB.messages.push(m);else{const receipts=remote.seen||[];(m.seen||[]).forEach(/* Apply this step to each item for applyServerDoc so all matching records or controls are handled. */x=>{if(!receipts.some(/* Test whether a matching record exists for applyServerDoc without changing the collection. */r=>(r.device||r.by)===(x.device||x.by)&&r.at===x.at))receipts.push(x);});if(receipts.length)remote.seen=receipts;if(m.stopped)remote.stopped=true;}});
         try{ localStorage.setItem(LSKEY,JSON.stringify(DB)); }catch(e){}
         setLastSyncedDoc(serverSnapshot);
         if(syncCfg){ syncCfg.version=Number(version||0); syncCfg.lastSyncedAt=updatedAt||new Date().toISOString(); syncCfg.pending=false; persistSyncCfg(); }
       }finally{ syncSuppress=false; }
+      refreshMessageDelivery();
       if(JSON.stringify(DB)!==lastSyncedDoc)scheduleSyncPush();
       return backedUp;
     }
@@ -1862,7 +1870,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
        a pull over unsynced local changes goes through the backup + notice
        path inside syncPull/applyServerDoc. */
     var syncPollTimer=null;
-    /* Replace the polling loop; skip hidden or busy screens and use a faster cadence while Display is open. */function startSyncPolling(){
+    /* Replace the polling loop; skip hidden or busy screens and use a faster cadence on shared screens or while Display is open. */function startSyncPolling(){
       clearInterval(syncPollTimer);
       syncPollTimer=setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */async()=>{
         if(!syncOn()||syncBusy||document.hidden) return;
@@ -1871,7 +1879,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
           if(res==='applied'){ render(); if($('#displayOverlay').classList.contains('show')) paintDisplay(); }
           else if(res==='current'&&syncCfg.pending) await syncPush(SYNC_POLL_TIMEOUT_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
         }catch(e){}
-      },$('#displayOverlay').classList.contains('show')?DISPLAY_SYNC_POLL_INTERVAL_MS/* The existing preview limit keeps the summary short enough for its card. */:SYNC_POLL_INTERVAL_MS/* The existing preview limit keeps the summary short enough for its card. */);
+      },(devicePreferences.role==='display'||$('#displayOverlay').classList.contains('show'))?DISPLAY_SYNC_POLL_INTERVAL_MS/* The existing preview limit keeps the summary short enough for its card. */:SYNC_POLL_INTERVAL_MS/* The existing preview limit keeps the summary short enough for its card. */);
     }
     /* Mark local work pending and debounce its upload so a burst of edits shares one request. */function scheduleSyncPush(){
       if(syncSuppress||!syncOn()) return;
@@ -1953,7 +1961,7 @@ Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this 
 Coverage: Pass 18 is an integration regression check, not a dedicated test of every action here.
 */
     const TABS=[['board','Board'],['calendar','Calendar'],['chores','Chores'],['meals','Meals'],['more','More']];
-    const MORE_VIEWS=['routines','coins','lists','medicine','habits','vision','recipes','money','discipline','helper','handover','care','play','display','settings'];
+    const MORE_VIEWS=['routines','coins','lists','medicine','habits','vision','recipes','money','discipline','helper','handover','care','play','messages','display','settings'];
     /* Build navigation from the active view so the selected tab stays aligned with the page. */function renderTabs(){
       const active=(view==='more'||MORE_VIEWS.indexOf(view)>=0)?'more':view;
       const pending=Array.isArray(DB.approvals)?DB.approvals.length:0;
@@ -2370,6 +2378,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     function parkScreenControls(){ $('#moreControlsHome').append($('#moreControls')); }
     /* Paint the active view and shared controls from current state while keeping access gating consistent. */function render(){
       parkScreenControls();
+      refreshMessageDelivery();
       if(view!=='board')boardArranging=false;
       if(firstRun)document.body.prepend(setupHeader);else setupHeader.remove();
       applyAppearance(DB.settings.appearance);
@@ -2395,7 +2404,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         if(licenseState()==='expired') showLock();
         return;
       }
-      const fn={board:vBoard,calendar:vCalendar,chores:vChores,routines:vRoutines,coins:vCoins,meals:vMeals,recipes:vRecipes,lists:vLists,medicine:vMedicine,habits:vHabits,health:vHabits,vision:vVision,money:vMoney,discipline:vDiscipline,helper:vHelper,handover:vHandover,care:vCare,play:vPlay,display:vDisplay,more:vMore,settings:vSettings}[view]||vBoard;
+      const fn={board:vBoard,calendar:vCalendar,chores:vChores,routines:vRoutines,coins:vCoins,meals:vMeals,recipes:vRecipes,lists:vLists,medicine:vMedicine,habits:vHabits,health:vHabits,vision:vVision,money:vMoney,discipline:vDiscipline,helper:vHelper,handover:vHandover,care:vCare,play:vPlay,display:vDisplay,messages:vMessages,more:vMore,settings:vSettings}[view]||vBoard;
       app.innerHTML=''; fn(app);
       if(entering&&view==='board') animateBoardEntry(app);
       if(MORE_VIEWS.indexOf(view)>=0){
@@ -4556,6 +4565,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
           ['settings','Settings','People, family sync, licence, and your data']
         ]],
         ['Family',[
+          ['messages','Messages','Send a message and see which screens have seen it'],
           ['routines','Routines','Step-by-step routines and streaks'],
           ['lists','Lists','Groceries and family lists, grouped by aisle'],
           ['medicine','Medicine','Daily medicine check-offs'],
@@ -4584,6 +4594,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       });
       app.innerHTML=h;
       $('#screenSettingsSlot').append($('#moreControls'));
+      renderThisDevice();
       app.querySelectorAll('[data-more-go]').forEach(/* Apply this step to each item for vMore so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vMore; update the active screen or draft. */()=>{view=b.dataset.moreGo;render();window.scrollTo({top:0});}));
     }
 
@@ -4977,9 +4988,9 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     const MESSAGE_SYNC_RETRY_MS=500;
     /* Keep composed messages short enough for the family display. */
     const MESSAGE_TEXT_LIMIT=140;
-    /* Repeat an urgent announcement only after thirty seconds without acknowledgment. */
-    const URGENT_MESSAGE_RECHIME_MS=30000;
-    /* Check pending announcements once a second so urgent re-chimes can become due. */
+    /* Repeat an urgent announcement every twenty seconds until this screen acknowledges it. */
+    const URGENT_MESSAGE_RECHIME_MS=20000;
+    /* Reconcile live arrivals and cancellations each second without repainting the Board. */
     const MESSAGE_DISPLAY_CHECK_MS=1000;
     /* Give each quiet note ten seconds before rotating to the next. */
     const MESSAGE_NOTE_ROTATION_MS=10000;
@@ -5000,32 +5011,109 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       try{document.documentElement.requestFullscreen?.()?.catch(/* Embedded screens can refuse fullscreen without breaking this switch. */()=>{});}catch(e){}
     }
     soundAlertsControl.addEventListener('click',toggleSoundAlerts);
-    let messageNoteIdx=0, messageAudio=null, messageSoundId='', messageSoundAt=0;
-    const MESSAGE_PRESETS=["Dinner's ready","Leaving now","On my way home","Quiet please, baby is sleeping","Come downstairs"];
+    let messageNoteIdx=0, messageAudio=null;
+    const MESSAGE_PRESETS=['Dinner is ready','Come downstairs, please','Call me when you see this','On my way home','Five minutes to tidy up'];
+    /* Module: per-device message delivery.
+       Purpose: keep screen roles, identity and presentation history outside the family document.
+       Flow: observe new ids, queue eligible announcements, show once, and persist explicit receipts.
+       Invariants: personal devices never take over; boot eligibility expires after fifteen minutes.
+       Tests: tools/verify/pass37.mjs exercises local settings, queues, reload and sync conflicts. */
+    const DEVICE_PREFERENCES_KEY='wb-device-preferences-v1';
+    const PRESENTED_MESSAGES_KEY='wb-presented-messages-v1';
+    const ACKNOWLEDGED_MESSAGES_KEY='wb-acknowledged-messages-v1';
+    const MESSAGE_LOAD_WINDOW_MS=15*60*1000;
+    const DEVICE_DISPLAY_NAME_LIMIT=80;
+    let devicePreferences={role:'personal',displayName:'Shared screen',sender:''};
+    let presentedMessageIds=new Set(),acknowledgedMessageIds=new Set();
+    try{const saved=JSON.parse(localStorage.getItem(DEVICE_PREFERENCES_KEY));if(saved)devicePreferences={role:saved.role==='display'?'display':'personal',displayName:String(saved.displayName||'Shared screen'),sender:String(saved.sender||'')};}catch(e){}
+    try{const ids=JSON.parse(localStorage.getItem(PRESENTED_MESSAGES_KEY));if(Array.isArray(ids))presentedMessageIds=new Set(ids.filter(/* Ignore malformed local history entries. */id=>typeof id==='string'));}catch(e){}
+    try{const ids=JSON.parse(localStorage.getItem(ACKNOWLEDGED_MESSAGES_KEY));if(Array.isArray(ids))acknowledgedMessageIds=new Set(ids.filter(/* Restore only message identifiers from this device's acknowledgment history. */id=>typeof id==='string'));}catch(e){}
+    let observedMessageIds=new Set(),messageQueue=[],activeMessageId='',messageRepeatTimer=null,messageDeliveryReady=false;
+    /* Store preferences on this browser only; changing them must never call the household save path. */
+    function persistDevicePreferences(){try{localStorage.setItem(DEVICE_PREFERENCES_KEY,JSON.stringify(devicePreferences));}catch(e){}}
+    /* Offer every household person while retaining the existing author name stored in messages. */
+    function messageSenderOptions(){return '<option value="">Choose your name</option>'+kids().map(/* Render names safely without changing the board viewer. */p=>'<option value="'+escA(p.id)+'"'+(devicePreferences.sender===p.id?' selected':'')+'>'+esc(p.nickname||p.name)+'</option>').join('');}
+    /* Render the local controls inside More > Screen & Settings, without a household write. */
+    function renderThisDevice(){
+      $('#thisDevice').innerHTML='<h3 id="thisDeviceTitle">This device</h3><label for="deviceRole">Device role</label><select id="deviceRole"><option value="personal">Personal</option><option value="display">Display (shared screen)</option></select><div id="deviceDisplayNameRow"><label for="deviceDisplayName">Display name</label><input id="deviceDisplayName" maxlength="'+DEVICE_DISPLAY_NAME_LIMIT+'"></div><label for="deviceSender">Sending as</label><select id="deviceSender">'+messageSenderOptions()+'</select><p class="muted">These choices stay on this device.</p>';
+      $('#deviceRole').value=devicePreferences.role;$('#deviceDisplayName').value=devicePreferences.displayName;
+      $('#deviceDisplayNameRow').hidden=devicePreferences.role!=='display';
+      $('#deviceRole').onchange=/* Apply the role immediately, including closing a current takeover when returning to personal. */()=>{devicePreferences.role=$('#deviceRole').value;persistDevicePreferences();startSyncPolling();$('#deviceDisplayNameRow').hidden=devicePreferences.role!=='display';refreshMessageDelivery();};
+      $('#deviceDisplayName').onchange=/* Remember a readable screen name locally even when the input is cleared. */()=>{devicePreferences.displayName=$('#deviceDisplayName').value.trim()||'Shared screen';$('#deviceDisplayName').value=devicePreferences.displayName;persistDevicePreferences();};
+      $('#deviceSender').onchange=/* Remember the sender without changing the household or viewer. */()=>{devicePreferences.sender=$('#deviceSender').value;persistDevicePreferences();};
+    }
+    /* Use local identity because two physical screens may share a display name or rename themselves. */
+    function messageSeenHere(m){return acknowledgedMessageIds.has(m.id)||messageSeen(m).some(/* Legacy person receipts acknowledged the announcement globally before device roles existed. */receipt=>!!receipt.by&&!receipt.device);}
+    /* Resolve existing name authors and person ids, using Family for records without an author. */
+    function messageAuthor(m){const p=m.from?DB.people.find(/* Legacy messages store a name, so support that alongside an id. */p=>p.id===m.from||p.name===m.from||p.nickname===m.from):null;return {name:p?(p.nickname||p.name):(m.from||'Family'),color:p?.color||'var(--accent)'};}
+    /* Release repeat sound before any dismissal, role change or stopped-message sync. */
+    function clearMessageRepeat(){clearInterval(messageRepeatTimer);messageRepeatTimer=null;}
+    /* Observe arrivals and present eligible messages once, keeping the queue oldest first. */
+    function refreshMessageDelivery(loading=false){
+      if(!messageDeliveryReady||firstRun||exampleSession)return false;
+      for(const m of DB.messages){
+        if(!observedMessageIds.has(m.id)&&devicePreferences.role==='display'&&m.kind!=='note'&&!m.stopped&&!messageSeenHere(m)&&!presentedMessageIds.has(m.id)&&(!loading||(Date.now()-new Date(m.createdAt).getTime()>=0&&Date.now()-new Date(m.createdAt).getTime()<=MESSAGE_LOAD_WINDOW_MS)))messageQueue.push(m.id);
+        observedMessageIds.add(m.id);
+      }
+      /* A stopped or removed message leaves both the active view and queue at the next document read. */
+      const eligible=/* Check shared cancellation and this screen's receipt without mutating old records. */id=>{const m=DB.messages.find(/* Resolve a queued id against the latest synced document. */m=>m.id===id);return m&&!m.stopped&&!messageSeenHere(m);};
+      messageQueue=messageQueue.filter(eligible).sort(/* Deliver arrivals in their authored order. */(a,b)=>new Date(DB.messages.find(/* Resolve the first queued timestamp. */m=>m.id===a).createdAt)-new Date(DB.messages.find(/* Resolve the second queued timestamp. */m=>m.id===b).createdAt));
+      const overlay=$('#messageTakeover');
+      if(devicePreferences.role!=='display'||licenseState()==='expired'){messageQueue=[];activeMessageId='';clearMessageRepeat();if(overlay.open)overlay.close();return false;}
+      if(activeMessageId&&!eligible(activeMessageId)){activeMessageId='';clearMessageRepeat();if(overlay.open)overlay.close();}
+      if(!activeMessageId&&messageQueue.length){
+        activeMessageId=messageQueue.shift();presentedMessageIds.add(activeMessageId);
+        try{localStorage.setItem(PRESENTED_MESSAGES_KEY,JSON.stringify([...presentedMessageIds]));}catch(e){}
+        const m=DB.messages.find(/* Read the selected announcement from the current household. */m=>m.id===activeMessageId),author=messageAuthor(m);
+        overlay.innerHTML='<section class="message-announcement"><h1 id="takeoverSender"><span class="message-person-dot"></span><span>'+esc(author.name)+(m.urgent?' · Urgent':'')+'</span></h1><p class="message-copy" id="takeoverText">'+esc(m.text)+'</p><button type="button" class="primary" id="displayMessageAck">Got it</button></section>';
+        overlay.querySelector('.message-person-dot').style.setProperty('--person-color',author.color);
+        $('#displayMessageAck').onclick=/* Acknowledgment is a quick touch and never asks for a parent PIN. */()=>ackMessage(activeMessageId);
+        overlay.showModal();messageChime();clearMessageRepeat();
+        if(m.urgent)messageRepeatTimer=setInterval(/* Recheck cancellation before every repeated tone. */()=>{refreshMessageDelivery();if(activeMessageId===m.id)messageChime();},URGENT_MESSAGE_RECHIME_MS);
+      }
+      return !!activeMessageId;
+    }
+    $('#messageTakeover').addEventListener('cancel',/* Keep one clear acknowledgment action on the shared screen. */event=>event.preventDefault());
     /* Return message m's receipt list or an empty list for older message records. */function messageSeen(m){return Array.isArray(m.seen)?m.seen:[];}
-    /* Return unacknowledged announcements oldest first so every screen presents the same next message. */function pendingMessages(){return DB.messages.filter(/* Keep matching records for pendingMessages so the next step uses only the intended subset. */m=>m.kind==='announce'&&!messageSeen(m).length).sort(/* Compare two records for pendingMessages so their displayed or processed order is predictable. */(a,b)=>new Date(a.createdAt)-new Date(b.createdAt));}
+    /* Keep unacknowledged announcements oldest first in the existing Board list. */function pendingMessages(){return DB.messages.filter(/* Keep matching records for pendingMessages so the next step uses only the intended subset. */m=>m.kind!=='note'&&!messageSeen(m).length).sort(/* Compare two records for pendingMessages so their displayed or processed order is predictable. */(a,b)=>new Date(a.createdAt)-new Date(b.createdAt));}
     /* Format timestamp at for message history and receipts. */function messageTime(at){return new Date(at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
-    /* Return readable acknowledgment details for m, distinguishing quiet notes from pending announcements. */function messageReceipt(m){const seen=messageSeen(m);return seen.length?seen.map(/* Return one derived value per item for messageReceipt so stored records can be presented or summarized. */x=>'Seen · '+x.by+' · '+messageTime(x.at)).join(' / '):(m.kind==='note'?'Gentle note':'Waiting for Got it');}
-    /* Return escaped message markup for m with an acknowledgment action only when needed. */function messageItem(m){return '<div class="message-item"><div class="tiny">'+esc(m.from)+' · '+esc(messageTime(m.createdAt))+(m.urgent?' · Urgent':'')+'</div><p class="message-copy">'+esc(m.text)+'</p><p class="muted">'+esc(messageReceipt(m))+'</p>'+(m.kind==='announce'&&!messageSeen(m).length?'<button type="button" data-message-ack="'+escA(m.id)+'">Got it</button>':'')+'</div>';}
+    /* Read new and legacy receipt formats without adding fields to older messages. */function messageReceipt(m){const seen=messageSeen(m);return seen.length?seen.map(/* Return one derived value per item for messageReceipt so stored records can be presented or summarized. */x=>'Seen on '+(x.device||x.by||'Shared screen')+', '+messageTime(x.at)).join(' / '):'Not seen yet';}
+    /* Render delivery state and permit cancellation from personal devices only. */
+    function messageItem(m){return '<div class="message-item"><div class="tiny">'+esc(messageAuthor(m).name)+' · '+esc(messageTime(m.createdAt))+(m.urgent?' · Urgent':'')+(m.stopped?' · Stopped':'')+'</div><p class="message-copy">'+esc(m.text)+'</p><p class="muted">'+esc(messageReceipt(m))+'</p>'+(devicePreferences.role==='personal'&&!m.stopped?'<button type="button" data-message-stop="'+escA(m.id)+'">Stop showing</button>':'')+'</div>';}
     /* Return the composer action, rotating notes, and today's acknowledged announcements for the Board. */function messagesCardHTML(){
       const notes=DB.messages.filter(/* Keep matching records for messagesCardHTML so the next step uses only the intended subset. */m=>m.kind==='note').slice().sort(/* Compare two records for messagesCardHTML so their displayed or processed order is predictable. */(a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
-      const history=DB.messages.filter(/* Keep matching records for messagesCardHTML so the next step uses only the intended subset. */m=>m.kind==='announce'&&messageSeen(m).length&&new Date(m.createdAt).toDateString()===new Date().toDateString()).slice().reverse();
+      const history=DB.messages.filter(/* Keep matching records for messagesCardHTML so the next step uses only the intended subset. */m=>m.kind!=='note'&&messageSeen(m).length&&new Date(m.createdAt).toDateString()===new Date().toDateString()).slice().reverse();
       return '<section class="card" id="messagesCard" data-board-card="messages"><h2>Messages</h2><p class="muted">A little closer, on every open family screen.</p><button type="button" class="primary" id="sendMessage">Send a message</button><div id="messageNotes">'+(notes.length?messageItem(notes[messageNoteIdx%notes.length]):'<p class="muted" style="margin-top:16px">Leave a gentle note or call everyone together.</p>')+'</div>'+pendingMessages().map(messageItem).join('')+(history.length?'<details><summary>Today’s history · '+history.length+'</summary>'+history.map(messageItem).join('')+'</details>':'')+'</section>';
     }
-    /* Bind compose and acknowledgment controls within root after message markup is inserted. */function wireMessages(root){root.querySelectorAll('#sendMessage,[data-message-compose]').forEach(/* Apply this step to each item for wireMessages so all matching records or controls are handled. */b=>b.onclick=openMessageComposer);root.querySelectorAll('[data-message-ack]').forEach(/* Apply this step to each item for wireMessages so all matching records or controls are handled. */b=>b.onclick=/* Handle this user action for wireMessages; update the active screen or draft. */()=>ackMessage(b.dataset.messageAck));}
+    /* Show the complete sent list using the same delivery lines and controls as the Board card. */
+    function vMessages(app){
+      const messages=DB.messages.slice().sort(/* Put the latest sent message first in history. */(a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+      app.innerHTML='<h1 class="secttl">Messages</h1><p class="sub">Send a word to your shared screens.</p><section class="card"><button type="button" class="primary" data-message-compose>Send a message</button>'+messages.map(messageItem).join('')+(messages.length?'':'<p class="muted">No messages yet.</p>')+'</section>';wireMessages(app);
+    }
+    /* Bind compose and cancellation controls after message markup is inserted. */function wireMessages(root){root.querySelectorAll('#sendMessage,[data-message-compose]').forEach(/* Apply this step to each item for wireMessages so all matching records or controls are handled. */b=>b.onclick=openMessageComposer);root.querySelectorAll('[data-message-stop]').forEach(/* Apply this step to each item for wireMessages so all matching records or controls are handled. */b=>b.onclick=/* Handle this user action for wireMessages; update the active screen or draft. */()=>stopMessage(b.dataset.messageStop));}
     /* Save a message change and request a prompt sync; defer briefly if a request is already busy. */function pushMessageChange(){save();clearTimeout(syncTimer);if(syncOn()){if(syncBusy)syncTimer=setTimeout(/* Defer this update for pushMessageChange so feedback or pending work follows the intended delay. */()=>syncPush(SYNC_REQUEST_TIMEOUT_MS/* Milliseconds preserve the existing wait or refresh cadence. */),MESSAGE_SYNC_RETRY_MS/* Milliseconds preserve the existing wait or refresh cadence. */);else syncPush(SYNC_REQUEST_TIMEOUT_MS/* Milliseconds preserve the existing wait or refresh cadence. */);}}
     /* Open a message form, keep its character count current, and save a validated family announcement or note. */function openMessageComposer(){
-      openDlg(dlgHead('Send a message')+'<form id="messageForm"><label for="messageFrom">From</label><select id="messageFrom" required><option value="">Choose your name</option>'+kids().map(/* Return one derived value per item for openMessageComposer so stored records can be presented or summarized. */p=>'<option value="'+escA(p.id)+'"'+(viewer===p.id?' selected':'')+'>'+esc(p.nickname||p.name)+'</option>').join('')+'</select><div class="message-presets">'+MESSAGE_PRESETS.map(/* Return one derived value per item for openMessageComposer so stored records can be presented or summarized. */(t,i)=>'<button type="button" data-message-preset="'+i+'">'+esc(t)+'</button>').join('')+'</div><label for="messageText">Your message</label><textarea id="messageText" required maxlength="'+MESSAGE_TEXT_LIMIT+'" placeholder="A few words for your family"></textarea><p class="tiny" id="messageCount">0 / '+MESSAGE_TEXT_LIMIT+'</p><label for="messageKind">Send as</label><select id="messageKind"><option value="announce">Announce, with a chime</option><option value="note">Note, gentle and quiet</option></select><label class="inline" id="messageUrgentRow"><input type="checkbox" id="messageUrgent"> Urgent, chime every 30 seconds until Got it</label><p class="muted">'+(syncOn()?'Sent to your family’s open screens through Family Sync.':'Family Sync is off. This message will stay on this device until you connect.')+'</p><button type="submit" class="primary">Send message</button></form>');
+      openDlg(dlgHead('Send a message')+'<form id="messageForm"><label for="messageFrom">Sending as</label><select id="messageFrom" required>'+messageSenderOptions()+'</select><div class="message-presets">'+MESSAGE_PRESETS.map(/* Return one derived value per item for openMessageComposer so stored records can be presented or summarized. */(t,i)=>'<button type="button" data-message-preset="'+i+'">'+esc(t)+'</button>').join('')+'</div><label for="messageText">Your message</label><textarea id="messageText" required maxlength="'+MESSAGE_TEXT_LIMIT+'" placeholder="A few words for your family"></textarea><p class="tiny" id="messageCount">0 / '+MESSAGE_TEXT_LIMIT+'</p><label for="messageKind">Send as</label><select id="messageKind"><option value="announce">Announce, with a chime</option><option value="note">Note, gentle and quiet</option></select><label class="inline" id="messageUrgentRow"><input type="checkbox" id="messageUrgent"> Urgent: keep chiming until someone taps Got it</label><p class="muted">'+(syncOn()?'Sent to your family’s open screens through Family Sync.':'Family Sync is off. This message will stay on this device until you connect.')+'</p><button type="submit" class="primary">Send message</button></form>');
       const text=$('#messageText'),count=/* Show the current message length so the sender can stay inside the shared message limit. */()=>$('#messageCount').textContent=text.value.length+' / '+MESSAGE_TEXT_LIMIT;
+      $('#messageFrom').onchange=/* Keep composer identity local to this device. */()=>{devicePreferences.sender=$('#messageFrom').value;persistDevicePreferences();};
       text.oninput=count;$$('[data-message-preset]').forEach(/* Apply this step to each item for openMessageComposer so all matching records or controls are handled. */b=>b.onclick=/* Handle this user action for openMessageComposer; update the active screen or draft. */()=>{text.value=MESSAGE_PRESETS[+b.dataset.messagePreset];count();text.focus();});
       $('#messageKind').onchange=/* Handle this user action for openMessageComposer; update the active screen or draft. */()=>{$('#messageUrgentRow').hidden=$('#messageKind').value==='note';};
       $('#messageForm').onsubmit=/* Handle this user action for openMessageComposer; update the active screen or draft. */e=>{e.preventDefault();const p=person($('#messageFrom').value),value=text.value.trim();if(!p||!value)return;const kind=$('#messageKind').value;DB.messages.push({id:uid(),from:p.nickname||p.name,text:value.slice(0,MESSAGE_TEXT_LIMIT/* A short message must fit the shared family display. */),createdAt:new Date().toISOString(),kind,urgent:kind==='announce'&&$('#messageUrgent').checked,seen:[]});pushMessageChange();closeDlg();render();};
     }
-    /* Record a receipt for message id once, then save and sync it so other screens stop announcing it. */function ackMessage(id){
-      if(licenseState()==='expired')return;
-      const m=DB.messages.find(/* Find the matching record for ackMessage; an absent match leaves the caller to handle missing data. */m=>m.id===id);if(!m||messageSeen(m).length)return;
-      const p=person(viewer);m.seen=[{by:p?(p.nickname||p.name):'Family screen',at:new Date().toISOString()}];
-      pushMessageChange();render();if($('#displayOverlay').classList.contains('show'))paintDisplay();
+    /* Append this display's receipt through the normal save path and advance its queue. */
+    function ackMessage(id){
+      if(licenseState()==='expired'||devicePreferences.role!=='display')return;
+      const m=DB.messages.find(/* Locate the active message without changing unrelated records. */m=>m.id===id);if(!m||m.stopped||messageSeenHere(m))return;
+      acknowledgedMessageIds.add(m.id);
+      try{localStorage.setItem(ACKNOWLEDGED_MESSAGES_KEY,JSON.stringify([...acknowledgedMessageIds]));}catch(e){}
+      m.seen=[...messageSeen(m),{device:devicePreferences.displayName,at:new Date().toISOString()}];
+      pushMessageChange();refreshMessageDelivery();render();
+    }
+    /* Stop future presentation on every screen using the existing household save and sync path. */
+    function stopMessage(id){
+      if(devicePreferences.role!=='personal')return;
+      const m=DB.messages.find(/* Locate the sender's cancellation target. */m=>m.id===id);if(!m||m.stopped)return;
+      m.stopped=true;pushMessageChange();refreshMessageDelivery();render();
     }
     /* Create or resume audio after user interaction so later announcements can chime when the browser permits. */function unlockMessageAudio(){
       try{if(!messageAudio)messageAudio=new (window.AudioContext||window.webkitAudioContext)();if(messageAudio.state==='suspended')messageAudio.resume().catch(/* Contain this optional failure for unlockMessageAudio so it does not interrupt the remaining interaction. */()=>{});}catch(e){}
@@ -5036,21 +5124,10 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(!soundAlertsEnabled||!messageAudio||messageAudio.state!=='running')return false;
       try{[660/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */,880/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */].forEach(/* Apply this step to each item for messageChime so all matching records or controls are handled. */(hz,i)=>{const o=messageAudio.createOscillator(),g=messageAudio.createGain(),t=messageAudio.currentTime+i*.18/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */,t+.02/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */);g.gain.exponentialRampToValueAtTime(.001/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */,t+.65/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */);o.connect(g);g.connect(messageAudio.destination);o.start(t);o.stop(t+.7/* Audio timing, frequency, or gain keeps the existing gentle two-tone cue. */);});return true;}catch(e){return false;}
     }
-    /* Show the oldest pending announcement over Display; return whether a message owns the display and track successful chimes. */function paintMessageDisplay(){
-      const ov=$('#displayOverlay'),m=pendingMessages()[0];ov.classList.toggle('message-active',!!m);
-      if(!m){messageSoundId='';delete ov.dataset.messageId;return false;}
-      $('#dispWall').style.display='none';$('#dispHint').style.display='none';$('#dispExit').innerHTML='';$('#dispClock').textContent=new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
-      if(ov.dataset.messageId!==m.id||ov.dataset.messageSabbath!==String(isSabbath())||!$('#displayMessageAck')){
-      ov.dataset.messageSabbath=String(isSabbath());
-      ov.dataset.messageId=m.id;
-      $('#dispContent').innerHTML='<section class="message-announcement" role="region" aria-label="Family announcement">'+(isSabbath()?'<div class="banner-sabbath">🕯️ Sabbath rest. Put the work down and enjoy each other.</div>':'')+'<p>'+esc(m.from)+' says'+(m.urgent?' · Urgent':'')+'</p><p class="message-copy">'+esc(m.text)+'</p><button type="button" class="primary" id="displayMessageAck">Got it</button><p class="tiny">'+(!messageAudio||messageAudio.state!=='running'?'Tap once on this screen to enable sound.':'A little word for the whole family.')+'</p></section>';
-      $('#displayMessageAck').onclick=/* Handle this user action for paintMessageDisplay; update the active screen or draft. */e=>{e.stopPropagation();ackMessage(m.id);};
-      }
-      if(messageSoundId!==m.id||(m.urgent&&Date.now()-messageSoundAt>=URGENT_MESSAGE_RECHIME_MS/* Milliseconds preserve the existing wait or refresh cadence. */)){if(messageChime()){messageSoundId=m.id;messageSoundAt=Date.now();}}
-      return true;
-    }
-    setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */()=>{if($('#displayOverlay').classList.contains('show')&&licenseState()!=='expired'&&pendingMessages().length)paintMessageDisplay();},MESSAGE_DISPLAY_CHECK_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
-    setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */()=>{const slot=$('#messageNotes');if(!slot||$('#dlg').open)return;const notes=DB.messages.filter(/* Keep matching records for this module so the next step uses only the intended subset. */m=>m.kind==='note').slice().sort(/* Compare two records for this module so their displayed or processed order is predictable. */(a,b)=>new Date(b.createdAt)-new Date(a.createdAt));if(notes.length>1){messageNoteIdx++;slot.innerHTML=messageItem(notes[messageNoteIdx%notes.length]);}},MESSAGE_NOTE_ROTATION_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
+    /* Keep the idle display's existing priority hook while delivery owns a separate top-layer surface. */
+    function paintMessageDisplay(){return refreshMessageDelivery();}
+    setInterval(/* Observe local arrivals and enforce cancellation even while another section is open. */()=>refreshMessageDelivery(),MESSAGE_DISPLAY_CHECK_MS);
+    setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */()=>{const slot=$('#messageNotes');if(!slot||$('#dlg').open)return;const notes=DB.messages.filter(/* Keep matching records for this module so the next step uses only the intended subset. */m=>m.kind==='note').slice().sort(/* Compare two records for this module so their displayed or processed order is predictable. */(a,b)=>new Date(b.createdAt)-new Date(a.createdAt));if(notes.length>1){messageNoteIdx++;slot.innerHTML=messageItem(notes[messageNoteIdx%notes.length]);wireMessages(slot);}},MESSAGE_NOTE_ROTATION_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
 
     /* =============== DISPLAY / PRIVACY overlays =============== *//* Module: DISPLAY / PRIVACY overlays.
 Purpose: Rotate idle content while allowing messages and the license gate to take priority.
@@ -5081,7 +5158,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
        tap-to-advance: a tap never steps the rotation, it always leaves.
        The exit-row buttons call closeDisplay too; the guard inside
        closeDisplay makes the bubbled second call a no-op. */
-    $('#displayOverlay').addEventListener('click',/* Handle this user action for this module; update the active screen or draft. */()=>{ if(pendingMessages().length&&licenseState()!=='expired'){paintMessageDisplay();return;} closeDisplay(); });
+    $('#displayOverlay').addEventListener('click',/* Handle this user action for this module; update the active screen or draft. */()=>{ if(activeMessageId&&licenseState()!=='expired'){paintMessageDisplay();return;} closeDisplay(); });
     /* The default shopping list for previews: the family's grocery/shopping
        list by the same convention the rest of the app uses, skipping private
        lists (they stay off display screens). */
@@ -5144,7 +5221,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     /* idle auto-display after 3 minutes untouched */
     let lastTouch=Date.now();
     ['pointerdown','keydown','touchstart'].forEach(/* Apply this step to each item for this module so all matching records or controls are handled. */ev=>document.addEventListener(ev,/* Handle this user action for this module; update the active screen or draft. */()=>{lastTouch=Date.now();},{passive:true}));
-    setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */()=>{ if(!firstRun&&Date.now()-lastTouch>IDLE_DISPLAY_AFTER_MS/* Milliseconds preserve the existing wait or refresh cadence. */&&licenseState()!=='expired'&&!$('#displayOverlay').classList.contains('show')) openDisplay(DB.settings.idleMode); },IDLE_CHECK_INTERVAL_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
+    setInterval(/* Refresh this module on its timer; the guards in this callback decide whether work is due. */()=>{ if(!firstRun&&Date.now()-lastTouch>IDLE_DISPLAY_AFTER_MS/* Milliseconds preserve the existing wait or refresh cadence. */&&licenseState()!=='expired'&&!activeMessageId&&!$('#displayOverlay').classList.contains('show')) openDisplay(DB.settings.idleMode); },IDLE_CHECK_INTERVAL_MS/* Milliseconds preserve the existing wait or refresh cadence. */);
 
     /* =============== init =============== *//* Module: init.
 Purpose: Resume the saved household and connect persistent controls.
@@ -5162,8 +5239,9 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     updatePinLockBtn();
     updateSyncDot();
     (/* Provide the deferred step for this module so it runs at the caller's chosen time. */async()=>{
-      if(firstRun){render();return;}
+      if(firstRun){messageDeliveryReady=true;render();return;}
       if(syncOn()){ try{ await syncOnOpen(); }catch(e){} }
+      messageDeliveryReady=true;refreshMessageDelivery(true);
       startSyncPolling();
       render();
       refreshAllFeeds().then(/* Continue this module after the asynchronous result is ready. */()=>{ if(view==='board'||view==='calendar') render(); });

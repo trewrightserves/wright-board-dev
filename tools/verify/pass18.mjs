@@ -1,7 +1,7 @@
 /* Family Messages integration regression.
    Parts: isolated sync transport, two devices, display chimes, conflicts, and captures.
    Run: serve on localhost:8118, then node tools/verify/pass18.mjs.
-   Invariants: fictional data, intercepted service writes, existing message behavior.
+   Invariants: fictional data, intercepted service writes, message behavior, with Pass 37 display roles and per-screen receipts.
    Pass 29 opens More before Display because Device controls moved there. */
 import puppeteer from 'puppeteer-core';
 import assert from 'node:assert/strict';
@@ -16,13 +16,13 @@ try{
  await a.evaluate(()=>{const legacy=JSON.parse(JSON.stringify(DB));delete legacy.messages;const migrated=migrate(legacy);if(migrated.messages.length||JSON.stringify(migrated.people)!==JSON.stringify(legacy.people))throw Error('migration');});
  const shared=await a.evaluate(()=>DB);server={version:1,updatedAt:new Date().toISOString(),doc:shared};
  for(const p of [a,b])await p.evaluate(doc=>{DB=migrate(doc);syncCfg={code:'test-family-only',version:1,pending:false};persistSyncCfg();setLastSyncedDoc(JSON.stringify(DB));startSyncPolling();render();window.chimes=0;const real=messageChime;messageChime=()=>{const played=real();if(played)window.chimes++;return played;};},shared);
- await b.bringToFront();await b.click('#tabs [data-tab="more"]');await b.click('#displayBtn');await b.waitForFunction(()=>$('#displayOverlay').classList.contains('show'),{timeout:2000}).catch(async e=>{console.log('display debug',await b.evaluate(()=>({display:$('#displayOverlay').className,controlsInMore:!!$('#app #moreControls'),audio:messageAudio?.state})),errors);throw e;});await b.waitForFunction(()=>messageAudio?.state==='running');
+ await b.bringToFront();await b.click('#tabs [data-tab="more"]');await b.select('#deviceRole','display');await b.click('#displayBtn');await b.waitForFunction(()=>$('#displayOverlay').classList.contains('show'),{timeout:2000}).catch(async e=>{console.log('display debug',await b.evaluate(()=>({display:$('#displayOverlay').className,controlsInMore:!!$('#app #moreControls'),audio:messageAudio?.state})),errors);throw e;});await b.waitForFunction(()=>messageAudio?.state==='running');
  await a.$eval('#sendMessage',e=>e.scrollIntoView({block:'center'}));await a.click('#sendMessage');await a.select('#messageFrom',shared.people[0].id);await a.click('[data-message-preset="0"]');await a.click('#messageUrgent');await a.click('#messageForm button[type=submit]');
  await b.bringToFront();assert.equal(await a.evaluate(()=>viewer),'all');const start=Date.now();await b.waitForSelector('#displayMessageAck',{timeout:18000}).catch(async e=>{console.log({server,gets,puts,errors,b:await b.evaluate(()=>({hidden:document.hidden,display:$('#displayOverlay').className,syncCfg,messages:DB.messages})),a:await a.evaluate(()=>({dialog:$('#dlg').open,messages:DB.messages}))});throw e;});assert(Date.now()-start<16500);await b.waitForFunction(()=>chimes===1);
  await b.screenshot({path:'assets/pass18/display-1180.png'});
  await b.waitForFunction(()=>chimes===2,{timeout:32000});
- await b.click('#displayMessageAck');await b.waitForFunction(()=>!pendingMessages().length);await a.evaluate(async()=>{await syncPull();render();});assert.match(await a.$eval('#messagesCard',e=>e.textContent),/Seen · Family screen/);
- const stopped=await b.evaluate(()=>chimes);await b.evaluate(()=>{messageSoundAt=0;paintDisplay();});assert.equal(await b.evaluate(()=>chimes),stopped);
+ await b.click('#displayMessageAck');await b.waitForFunction(()=>!pendingMessages().length);await a.evaluate(async()=>{await syncPull();render();});assert.match(await a.$eval('#messagesCard',e=>e.textContent),/Seen on Shared screen,/);
+ const stopped=await b.evaluate(()=>chimes);await b.evaluate(()=>{paintDisplay();});assert.equal(await b.evaluate(()=>chimes),stopped);
  // Race two sends against the same version and ensure browser-side reconciliation retries.
  await a.evaluate(()=>{DB.messages.push({id:'race-a',from:'Alex',text:'Leaving now',createdAt:new Date().toISOString(),kind:'note',urgent:false,seen:[]});pushMessageChange();});
  await b.evaluate(()=>{DB.messages.push({id:'race-b',from:'Jordan',text:'On my way home',createdAt:new Date().toISOString(),kind:'note',urgent:false,seen:[]});pushMessageChange();});

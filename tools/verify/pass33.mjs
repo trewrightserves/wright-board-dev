@@ -138,7 +138,8 @@ try{
   report.sections=[];
   for(const name of ['more','calendar','chores','routines','coins','meals','recipes','lists','medicine','habits','vision','money','discipline','helper','handover','care','play','display']){
     await page.setViewport(VIEWPORTS[2]);await old.page.setViewport(VIEWPORTS[2]);await seed(page,fixture);await seed(old.page,fixture);await route(page,name);await route(old.page,name);
-    const markup=await page.$eval('#app',el=>el.innerHTML),prior=await old.page.$eval('#app',el=>el.innerHTML);assert.equal(markup,prior,name+' markup unchanged');report.sections.push(name);
+    /* Ignore only Pass 37's new local controls and Messages entry when comparing historical More. */
+    const markup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;}),prior=await old.page.$eval('#app',el=>el.innerHTML);assert.equal(markup,prior,name+' markup unchanged');report.sections.push(name);
   }
   /* The default evening check-in must fit too, with every feeling action still operable. */
   await page.evaluate(time=>{const DayDate=Date;window.Date=class extends DayDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new DayDate(time).getTime();}};},FIXED_EVENING_TIME);

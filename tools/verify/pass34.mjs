@@ -144,9 +144,9 @@ try{
     for(const name of sections){
       await route(page,name);await route(old.page,name);const proof=await shell(page);
       const active=['calendar','chores','meals'].includes(name)?name:'more';checkShell(proof,active);
-      /* Pass 36 intentionally adds only the two card-order controls in Settings. Compare every other node exactly. */
-      const currentMarkup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);copy.querySelector('#cardArrangementControls')?.remove();return copy.innerHTML;});
-      assert.equal(currentMarkup,await old.page.$eval('#app',el=>el.innerHTML),name+' retains existing section markup apart from Pass 36 order controls');
+      /* Exclude only the requested Pass 36 order controls and Pass 37 device controls and Messages link. */
+      const currentMarkup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);copy.querySelector('#cardArrangementControls')?.remove();const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;});
+      assert.equal(currentMarkup,await old.page.$eval('#app',el=>el.innerHTML),name+' retains existing section markup apart from Pass 36 order controls and Pass 37 local delivery controls');
       report.sections.push({theme,width:viewport.width,route:name,overflow:proof.overflow,bottomPadding:proof.bottomPadding});
     }
   }
