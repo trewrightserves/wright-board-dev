@@ -4,25 +4,44 @@ Use: apply these rules to app changes; verify Board geometry with tools/verify/p
 -->
 # MotherBoard design system
 
-The recipe every build and review works from. Source of record: Ketera's concept sheets (Dec 1-2, 2026) and the live Founders Edition build. Pass 29 updates the app wall board to the headerless neutral direction requested by Tré and Ketera on Dec 7, 2026. If code and this file disagree, this file wins and the code gets fixed.
+The recipe every build and review works from. On Dec 10, 2026, Tre ruled that Ketera's Figma Make draft is the Bible for this light visual pass. It supersedes the former Light and Airy mock target and the earlier light palette. The source is her draft only, with no competitor brand or trade dress adopted. Existing behavior and layout remain the live Founders Edition baseline. If code and this file disagree, this file wins and the code gets fixed.
 
-## Palette (pinned)
+## Light palette (Ketera Bible, Pass 38)
 
-- Warm White #FDFBF7 (page background, light)
-- Sky Blue #DCECF5 (legacy artwork and public-page decoration)
-- Butter Yellow #FBE8A8 (legacy artwork and content highlights)
-- Soft Peach #F5D8C7 (legacy artwork)
-- Champagne Gold #C5A46D (logo nodes, decorative fills and fine lines)
-- Muted Sage #98B08C (decorative detail: traces, borders and fills)
-- Deep Forest #46583F (headings, wordmark, action accent)
-- Warm Charcoal #242923 (pinned text neutral: body copy, notes and lists)
-- Interactive Gold / Bronze #8F6D32 (light-mode gold controls and focus indicators)
+- Cream `#f6f3ec`: page background.
+- Paper `#fffefa`: cards and public surfaces.
+- Ink `#23332b`: body copy, headings, ordinary controls and small icons.
+- Sage `#566f5c`: supporting text and decorative sage detail.
+- Sage-dark `#405947`: actions, links and accent labels.
+- Line `#e4e4dc`: separators; card border `#e0e1da`.
+- Nav `#f2f1eb`: secondary surface.
+- Soft card shadow: `0 8px 26px rgba(54,62,54,0.045)` where card shadows already exist.
+- Cards: 16px radius in light, heading corners 15px inside their one-pixel border. Existing small controls and pills keep their silhouettes. Ordinary light buttons use 10px corners; light dialogs use 18px. No target dimensions change.
+- Terracotta `#b37b52` and champagne `#c5a46d`: decoration and restrained traces only.
+
+App token judgment: `--ink` serves headings, ordinary button/input labels, small icons and selection indicators, so it maps to Bible ink, as does `--text`. `--ink2` uses sage, not Bible muted. `--accent`, `--accent-deep`, `--accent2` and `--tagink` use sage-dark. The existing `--sage` is a pale fill behind dark labels, so it uses `#e4ece4`; `--bible-sage` names the Bible sage without making those fills unreadable. Secondary surfaces use nav. Existing decorative pastel variables use blue reward `#edf4f8`, peach reward `#fbf1e7`, and pale yellow `#f7f0d9`; no person data colors or event assignments change. Further event chip and reward styling waits for existing structures that support it safely.
+
+Bible event tones are reserved for existing event-chip structures that can adopt them without changing person colors or scripts:
+
+| Tone | Surface | Border | Text |
+| --- | --- | --- | --- |
+| Blue | `#e5f0f8` | `#83afd1` | `#315b76` |
+| Orange | `#f8ead7` | `#d7a461` | `#765126` |
+| Purple | `#f1e5ef` | `#bf8fb3` | `#65465f` |
+| Sage | `#e4ece4` | `#7e9e83` | `#48604d` |
+| Yellow | `#f7f0d9` | `#d8bc62` | `#6c5b26` |
+
+Reward surfaces: peach `#fbf1e7`, sage `#edf3eb`, blue `#edf4f8`. Full category assignments and chip geometry are deferred; existing pills remain pills in Pass 38.
 
 ### Hard text-color rule
 
-Champagne Gold #C5A46D and muted sage are decoration, traces, borders and fills only. Never use either for text or small icons. Readable light-mode labels use Deep Forest #46583F or Warm Charcoal #242923; long-form body copy, notes and lists use Warm Charcoal. Gold-colored interactive elements in light mode use Bronze #8F6D32; decorative gold stays #C5A46D. Verse words use readable ink; their traces stay gold. Dark text uses cream ink; dark primary labels use #1D2B16, never white.
+Ink on cream is 11.99:1 and on paper 13.17:1. Sage-dark on cream is 6.92:1; sage is 4.96:1 on cream and 5.44:1 on paper. Paper on sage-dark is 7.60:1. Keep primary light actions sage-dark with light labels. Pale sage fills retain dark ink.
 
-App accent rule: warm white cards use charcoal titles and forest or charcoal icons. Forest is the action accent. Category header bands share the card surface. Color identifies people through their existing avatars, dots, and event markers. Champagne remains in circuit traces, action glow, and the logo. Existing content photography and routine step icons keep their colors. Primary buttons use the deep forest fill in light mode so white text clears contrast. Nothing else gets a new color without a design note.
+Bible muted `#778078` reaches only 3.68:1 on cream and 4.05:1 on paper, so do not use it for small essential text. App supporting copy uses sage or ink. Public reading pages retain darker `#5f6a58` supporting text; start retains its existing darker supporting colors. Terracotta reaches 3.23:1 on cream and 3.54:1 on paper: never body text, small icons, or a button fill under light text. Champagne stays decorative. App focus indicators retain accessible bronze `#8f6d32`; landing focus indicators use sage-dark through their existing accent variable. People colors, content photography, logo artwork and semantic status colors remain unchanged.
+
+### Circuitry dosage
+
+Higher-reasoning reviews advised zero circuitry inside the Figma masters. Tre explicitly requested the circuitry feel in the live app, so the live exception is subtle, static, empty-space and readability-first. Reuse the existing app frame and corner SVG only, with warm terracotta strokes at reduced opacity in the reserved side lanes, clear of icons and labels. Retain gold brand traces and a quieter gold action glow. No new DOM, motion or trace geometry; pointer-events remain none and reduced-motion rules stay intact. Landing and start receive no circuitry. Existing public reading-page traces stay decorative gold. The pinned dark artwork and frame stay unchanged.
 
 ### Dark palette (pinned)
 
@@ -50,20 +69,20 @@ The app defaults to Light. Households can choose Light, Dark, or Follow device i
 - `--tagink`: `#c4e0aa`
 - `--shadow`: `0 2px 8px rgba(0,0,0,.18)`
 
-Dark action text: #1D2B16; the trial pill shares the neutral card surface and cream text. Dark warning surfaces (tags, paused states, sample and trial banners): #4A3A10, text #FFD970, border #8A6D1F where present. Sabbath banner: #4D421F to #463A1A, text #F3DF9E. The active tab badge uses `--ink`. Shared logo and chart colors retain their existing values in both modes. Success uses teal #76B9A4, separated from the pale green #C4E0AA primary fill; completed controls also carry a check mark. Dark `--text` is cream #F4EFDC; light `--text` is charcoal #242923. `--interactive-gold` is #8F6D32 in light and cream #F4EFDC in dark. `--accent2` uses readable forest/cream ink; gold remains a decorative trace token.
+Dark action text: #1D2B16; the trial pill shares the neutral card surface and cream text. Dark warning surfaces (tags, paused states, sample and trial banners): #4A3A10, text #FFD970, border #8A6D1F where present. Sabbath banner: #4D421F to #463A1A, text #F3DF9E. The active tab badge uses `--ink`. Shared logo and chart colors retain their existing values in both modes. Success uses teal #76B9A4, separated from the pale green #C4E0AA primary fill; completed controls also carry a check mark. Dark `--text` is cream #F4EFDC; light `--text` is ink #23332B. `--interactive-gold` is #8F6D32 in light and cream #F4EFDC in dark. `--accent2` uses readable sage-dark/cream ink; gold remains a decorative trace token.
 
 ## Type
 
-- Display and headings: Georgia, serif. Body: system sans.
-- Body text 16px. Useful supporting copy about 14px; tiny uppercase labels are for nonessential labels only.
+- Display and headings: Georgia, serif. Body: existing Avenir Next/system sans stacks, including the existing system stack on start. DM Sans and Fraunces are deferred. No Google Fonts, external font dependency or @font-face in Pass 38.
+- App body text 16px; public pages retain their existing reading sizes. Useful supporting copy about 14px; tiny uppercase labels are for nonessential labels only.
 - Card titles are real h2 headings, one size across all Board cards.
 - No em dashes in user-facing copy.
 
 ## Layout
 
-- Board grid (Pass 33, built on Pass 32): retain four columns on landscape tablet, two on portrait tablet, one on phone, and the existing auto-fit wall grid. Pass 34 uses a 260px wall track basis after reserving the rail lane, retaining six columns at 1920px and eight at 2560px. At 760px and wider, cards stretch equally within each row. Wall rows share spare height evenly to the viewport bottom with a 14px final inset. Wide Boards place the preserved verse/data footer above the grid. Below 1180px, reserve the actual bottom menu and retain the Pass 33 footer flow. At 1000px and wider, tighten Board padding to 12px, keep actions at least 44px, use existing 14px secondary type, and cap the already bounded goal preview at two complete goals. Our Goals retains every goal. At 1920px and wider, the default evening check-in gains a two-track card and a 224px auto-fit basis under the rail; content-sized rows share spare height so every feeling action remains readable. Move existing auxiliary cards into the grid, notices and setup into Family Sync, and the extra compose action into Messages. The verse and data note share a compact footer. On phone and portrait tablet, those existing nodes return to their natural flow. Content remains the minimum: long data and expanded details grow the page instead of clipping. The complete default landscape tablet still scrolls; record the measured overflow in each pass. Section screens and setup retain their layouts.
-- Cards: 16px padding, 18px radius, one subtle shared shadow. Card previews are bounded (about 3 routines or people, 4 events) with a "View all (N)" action.
-- App shell: the Board and every section are headerless, with a standard top gutter. More contains Show, trial status, Family Sync, PIN lock, Privacy mode, Display, and Sound alerts. Setup retains its existing branded header. Below 1180px, tabs retain the five-column bottom bar and existing geometry. At 1180px and wider, the same five buttons form an 80px left icon rail with labels underneath and 72px minimum targets. The rail and every section sit inside the shared gold circuit frame. The content lane starts at 128px, uses the remaining width, and reserves no bottom menu height. Frame traces stay within the side lanes, clear of icons and labels. Active pills retain the saved palette, including during hover. Setup keeps its own shell. Pass 28 glow remains.
+- Board grid (Pass 33, built on Pass 32): retain four columns on landscape tablet, two on portrait tablet, one on phone, and the existing auto-fit wall grid. Pass 34 uses a 260px wall track basis after reserving the rail lane, retaining six columns at 1920px and eight at 2560px. At 760px and wider, cards stretch equally within each row. Wall rows share spare height evenly to the viewport bottom with a 14px final inset. Wide Boards place the preserved verse/data footer above the grid. Below 1180px, reserve the actual bottom menu and retain the Pass 33 footer flow. At 1000px and wider, tighten Board padding to 12px, keep actions at least 44px, use existing 14px secondary type, and cap the already bounded goal preview at two complete goals. Our Goals retains every goal. At 1920px and wider, the default evening check-in gains a two-track card and a 224px auto-fit basis under the rail; content-sized rows share spare height so every feeling action remains readable. Move existing auxiliary cards into the grid, notices and setup into Family Sync, and the extra compose action into Messages. The verse and data note share a compact footer. On phone and portrait tablet, those existing nodes return to their natural flow. Content remains the minimum: long data and expanded details grow the page instead of clipping. The complete default landscape tablet still scrolls; record the measured overflow in each pass. Pass 38 does not change grid rows, card minimum heights, overflow, breakpoints or page scroll. Request 35 in-card scrolling remains a separate later pass. Section screens and setup retain their layouts.
+- Cards: existing 16px section padding and 12px Board padding, 16px light radius, one subtle shared shadow. Card previews are bounded (about 3 routines or people, 4 events) with a "View all (N)" action.
+- App shell: the Board and every section are headerless, with a standard top gutter. More contains Show, trial status, Family Sync, PIN lock, Privacy mode, Display, and Sound alerts. Setup retains its existing branded header. Below 1180px, tabs retain the five-column bottom bar and existing geometry. At 1180px and wider, the same five buttons form an 80px left icon rail with labels underneath and 72px minimum targets. The rail and every section sit inside the shared restrained warm circuit frame. The content lane starts at 128px, uses the remaining width, and reserves no bottom menu height. Frame traces stay within the side lanes, clear of icons and labels. Active pills retain readable pale sage and ink in light, including during hover; the pinned dark colors remain unchanged. Setup keeps its own shell. The existing action glow remains at a quieter light dosage.
 - Every interactive target is at least 44 by 44px. No sideways scrolling at any width: long words and URLs wrap (overflow-wrap:anywhere), flexible text slots carry min-width:0.
 
 ## Brand marks
@@ -86,9 +105,11 @@ Dark action text: #1D2B16; the trial pill shares the neutral card surface and cr
 - Family Pulse rings with no basis that day show a neutral dash and "No data today," never a false 0% or 100%. Goals with nothing recorded say "No goals recorded."
 - Cards filtered by the Show selector say so; household cards label themselves "Whole family."
 
-## Restraint (Pass 6)
+## Restraint (Pass 38)
 
-Warm White leads the light board. App card titles share the warm white surface in light mode and the pinned pine-slate card surface with cream type in dark mode. No category tint bands remain. Existing people colors and content art are preserved. Menus and vision tiles use neutral surfaces; personal tile colors remain small edge accents. Leaf ornament is faint, static and subordinate. Functional controls prefer words or simple marks; family-authored content and celebrations may retain emoji. Preserve logo, verse and circuit traces.
+Cream leads the light board with paper cards, ink titles and readable icons. App card titles share the card surface in both palettes. No category tint bands return. Existing people colors and content art are preserved. Public feature tiles and setup cards use paper surfaces; personal tile colors remain small edge accents. Leaf ornament stays static and subordinate. Functional controls prefer words or simple marks; family-authored content and celebrations may retain emoji. Preserve logo, verse and the restrained existing circuit traces. Dark colors remain pinned exactly; shared radius inheritance may affect dark cards, while their explicit Board radii remain intact.
+
+Ketera walkthrough marks and a detailed design walkthrough remain deferred. This pass applies the supplied Bible tokens to existing live surfaces; it does not claim a full layout or typography match to her draft.
 
 ## Code standards (Tré, Dec 5, 2026: applies to ALL code, every pass)
 

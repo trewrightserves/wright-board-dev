@@ -42,18 +42,20 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
 */
       /* Public help stays light on every device; verified in tools/verify/pass20.mjs. */
       :root {/* These dimensions preserve the established component proportions. */
-        --bg: #FDFBF7;
-        --surface: #ffffff;
-        --surface-2: #e8eddd;
-        --ink: #242923;
+        --bg: #f6f3ec;
+        --sage: #566f5c;
+        --card-border: #e0e1da;
+        --surface: #fffefa;
+        --surface-2: #f2f1eb;
+        --ink: #23332b;
         --ink-soft: #5f6a58;
-        --line: #e7e4d9;
-        --accent: #46583F;
-        --accent-ink: #46583F;
-        --accent-soft: #e8eddd;
+        --line: #e4e4dc;
+        --accent: #405947;
+        --accent-ink: #405947;
+        --accent-soft: #f2f1eb;
         --gold: #C5A46D;
         --gold-soft: #FBE8A8;
-        --slot-bg: #ffffff;
+        --slot-bg: #fffefa;
         color-scheme: light;
       }
 
@@ -339,7 +341,12 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
 Flow: size only this image. Invariants: preserve the help content and destinations.
 Tests: local route and viewport review. The fourteen-rem cap keeps the tall art balanced on phones. */
       .brand-lockup{--brand-lockup-max-width:14rem;display:block;width:var(--brand-lockup-max-width);max-width:100%;height:auto}
-    </style>
+
+      /* Pass 38 retains darker supporting ink because Bible muted fails small-text contrast.
+         Flow: surface finish only. Tests: pass38 route capture and unchanged markup proof. */
+      .board-link{border-radius:10px}
+      section.helper,nav.toc-mobile{border-color:var(--card-border);border-radius:16px}
+</style>
   </head>
   <body>
     <div class="wrap">

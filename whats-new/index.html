@@ -39,18 +39,20 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
       Tests: local routes at tablet, desktop, and phone widths under both device themes.
       Sizes preserve Help proportions; zero values reset browser spacing. */
       :root {
-        --bg: #FDFBF7;
-        --surface: #ffffff;
-        --surface-2: #e8eddd;
-        --ink: #242923;
+        --bg: #f6f3ec;
+        --sage: #566f5c;
+        --card-border: #e0e1da;
+        --surface: #fffefa;
+        --surface-2: #f2f1eb;
+        --ink: #23332b;
         --ink-soft: #5f6a58;
-        --line: #e7e4d9;
-        --accent: #46583F;
-        --accent-ink: #46583F;
-        --accent-soft: #e8eddd;
+        --line: #e4e4dc;
+        --accent: #405947;
+        --accent-ink: #405947;
+        --accent-soft: #f2f1eb;
         --gold: #C5A46D;
         --gold-soft: #FBE8A8;
-        --slot-bg: #ffffff;
+        --slot-bg: #fffefa;
         color-scheme: light;
       }
       * { box-sizing: border-box; }
@@ -180,7 +182,11 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
         min-width: var(--link-target);
         min-height: var(--link-target);
       }
-    </style>
+
+      /* Pass 38 retains darker supporting ink because Bible muted fails small-text contrast.
+         Flow: surface finish only. Tests: pass38 route capture and unchanged markup proof. */
+      .board-link{border-radius:10px}
+</style>
   </head>
   <body>
     <div class="wrap">

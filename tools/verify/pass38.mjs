@@ -1,0 +1,95 @@
+/* MotherBoard Pass 38 visual verification.
+   Parts: fixed fictional fixture, local request boundary, paired captures, tokens and navigation.
+   Run: serve this repo at 127.0.0.1:8128; node tools/verify/pass38.mjs [output directory] [--capture].
+   Capture mode records the unmodified palette; default mode also requires the Bible light tokens.
+   Invariants: sandboxed headless Mac Chrome, no payment/code entry, no outside service traffic. */
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,existsSync,writeFileSync} from 'node:fs';
+import puppeteer from 'puppeteer-core';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+
+/* Capture light first, then the pinned dark dashboard, using one persisted pre-edit fixture.
+   Flow: local pages, board sizes, real navigation, wizard start, then expired-access surface.
+   Evidence: screenshot manifest and verification.json. Overflow is measured, never hidden. */
+const BASE='http://127.0.0.1:8128';
+const OUT=process.argv[2]||new URL('./out/pass38-after/',import.meta.url).pathname;
+const CAPTURE=process.argv.includes('--capture');
+const FIXTURE=new URL('./out/pass38-before/fixture.json',import.meta.url);
+const FIXED_TIME='2026-12-10T16:00:00Z',SETTLE_MS=800;
+const VIEWPORTS=[{width:1180,height:820},{width:834,height:1112},{width:1920,height:1080},{width:390,height:844}];
+const report={mode:CAPTURE?'capture':'verify',screenshots:[],measurements:[],checks:[],pageErrors:[],blockedExternalRequests:[],externalRequestsSent:0};
+mkdirSync(OUT,{recursive:true});
+const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});
+/* Open a clean local profile; intercept every request outside the repo before it can leave. */
+async function profile(path){
+  const context=await browser.createBrowserContext(),page=await context.newPage();
+  await page.setViewport(VIEWPORTS[0]);await page.emulateTimezone('America/Chicago');
+  await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'light'}]);
+  await page.evaluateOnNewDocument(time=>{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new RealDate(time).getTime();}};},FIXED_TIME);
+  page.on('pageerror',error=>report.pageErrors.push(error.message));
+  await page.setRequestInterception(true);page.on('request',request=>{const url=new URL(request.url());if(url.origin===BASE||['data:','blob:'].includes(url.protocol))return request.continue();report.blockedExternalRequests.push(url.origin+url.pathname);return request.respond({status:200,contentType:'application/json',body:'{}'});});
+  await page.goto(BASE+path,{waitUntil:'networkidle0'});return page;
+}
+/* Finish images and existing entry transitions before comparing screenshots. */
+async function settle(page){await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));});await new Promise(resolve=>setTimeout(resolve,SETTLE_MS));}
+/* Seed only the shipped fictional example, with credentials and Family Sync absent. */
+async function seed(page,fixture,theme='light'){await page.evaluate(({fixture,theme})=>{DB=migrate(structuredClone(fixture));DB.settings.appearance=theme;firstRun=false;exampleSession=null;setupDismissed=true;syncCfg=null;persistSyncCfg();viewer='all';view='board';lastTouch=Date.now();save();render();window.scrollTo(0,0);},{fixture,theme});}
+/* Save a viewport image plus honest document geometry and computed surface evidence. */
+async function capture(page,name){
+  await settle(page);const file=name+'.png';await page.screenshot({path:OUT+'/'+file});report.screenshots.push(file);
+  const state=await page.evaluate(()=>{const root=getComputedStyle(document.documentElement),card=document.querySelector('.boardgrid>.card'),read=name=>root.getPropertyValue(name).trim();return {width:innerWidth,height:innerHeight,documentHeight:document.documentElement.scrollHeight,verticalOverflow:Math.max(0,document.documentElement.scrollHeight-innerHeight),scrollWidth:document.documentElement.scrollWidth,tokens:{bg:read('--bg')||read('--warm'),paper:read('--card')||read('--surface')||read('--paper'),ink:read('--ink')||read('--charcoal'),accent:read('--accent-deep')||read('--accent')||read('--forest'),sage:read('--bible-sage')||read('--sage')},cardRadius:card?getComputedStyle(card).borderRadius:null,cardBackground:card?getComputedStyle(card).backgroundColor:null,cardBorder:card?getComputedStyle(card).borderColor:null,bodyColor:getComputedStyle(document.body).color};});
+  report.measurements.push({name,...state});assert.equal(state.scrollWidth,state.width,name+' has no horizontal overflow');return state;
+}
+/* Compare raw source outside the sole style block, including scripts, markup and copy bytes.
+   Also pin the original dark token block and reject new external font declarations. */
+function sourceBoundary(){
+  const files=['index.html','app/index.html','start/index.html','help/index.html','whats-new/index.html','roadmap/index.html'];
+  return files.map(file=>{
+    const prior=execFileSync('git',['show','52a5fcdca552acdce1c53bc74ddb016f795550ce:'+file],{encoding:'utf8'}),current=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
+    const pattern=/<style>[\s\S]*?<\/style>/g;
+    assert.equal([...prior.matchAll(pattern)].length,1);assert.equal([...current.matchAll(pattern)].length,1);
+    assert.equal(current.replace(pattern,'<style></style>'),prior.replace(pattern,'<style></style>'),file+' unchanged markup, scripts and copy');
+    assert(!current.match(pattern)[0].includes('@font-face'));
+    if(file==='app/index.html'){
+      const dark=/\[data-theme="dark"\]\{[^}]*\}/;
+      assert.equal(current.match(dark)[0],prior.match(dark)[0],'Pinned dark declarations byte-identical');
+    }
+    const digest=createHash('sha256').update(current.replace(pattern,'<style></style>')).digest('hex');
+    return {file,outsideStyleIdentical:true,outsideStyleSha256:digest};
+  });
+}
+try{
+  report.sourceBoundary=sourceBoundary();
+  const page=await profile('/app/');
+  const fixture=existsSync(FIXTURE)?JSON.parse(readFileSync(FIXTURE,'utf8')):await page.evaluate(()=>{const data=seedData();data.license.unlocked=true;data.settings.setupDismissed=true;data.settings.appearance='light';data.messages=[{id:'pass38-note',from:'Family',text:'Library books are beside the door.',kind:'note',createdAt:new Date().toISOString()}];return data;});
+  writeFileSync(OUT+'/fixture.json',JSON.stringify(fixture,null,2));
+  for(const viewport of VIEWPORTS){await page.setViewport(viewport);await seed(page,fixture);const state=await capture(page,`app-dashboard-light-${viewport.width}x${viewport.height}`);if(!CAPTURE){assert.deepEqual([state.tokens.bg,state.tokens.paper,state.tokens.ink,state.tokens.accent],['#f6f3ec','#fffefa','#23332b','#405947']);assert.equal(state.cardRadius,'16px');assert.equal(state.cardBackground,'rgb(255, 254, 250)');assert.equal(state.cardBorder,'rgb(224, 225, 218)');const corners=await page.$$eval('.boardgrid>*>h2:first-child',nodes=>nodes.map(el=>getComputedStyle(el).borderTopLeftRadius));assert(corners.every(value=>value==='15px'),'Headings fit inside 16px card corners');}}
+  for(const viewport of VIEWPORTS.slice(0,2)){
+    await page.setViewport(viewport);await seed(page,fixture);
+    for(const tab of ['calendar','chores','more']){await page.click(`#tabs [data-tab="${tab}"]`);assert.equal(await page.evaluate(()=>view),tab);if(tab!=='more')await capture(page,`app-${tab}-light-${viewport.width}x${viewport.height}`);}
+    await page.click('[data-more-go="coins"]');assert.equal(await page.evaluate(()=>view),'coins');await capture(page,`app-rewards-light-${viewport.width}x${viewport.height}`);
+    await page.click('#tabs [data-tab="more"]');await page.click('[data-more-go="messages"]');assert.equal(await page.evaluate(()=>view),'messages');await capture(page,`app-messages-light-${viewport.width}x${viewport.height}`);
+    await page.click('#tabs [data-tab="more"]');await page.click('[data-more-go="settings"]');assert.equal(await page.evaluate(()=>view),'settings');await capture(page,`app-settings-light-${viewport.width}x${viewport.height}`);
+  }
+  report.selectedTabHover=[];
+  for(const viewport of VIEWPORTS){
+    await page.setViewport(viewport);await seed(page,fixture);await page.click('#tabs [data-tab="calendar"]');await page.hover('#tabs [data-tab="calendar"]');
+    const selected=await page.$eval('#tabs button.on',el=>({width:innerWidth,color:getComputedStyle(el).color,background:getComputedStyle(el).backgroundColor}));
+    report.selectedTabHover.push(selected);
+    if(!CAPTURE){assert.equal(selected.color,'rgb(35, 51, 43)');assert.equal(selected.background,'rgb(228, 236, 228)');}
+    await page.mouse.move(0,0);
+  }
+  report.checks.push('Real Calendar, Chores, More, Rewards, Messages and Settings navigation at both tablet sizes');
+  report.checks.push('Selected light tabs retain pale sage and ink on hover at all four widths');
+  for(const [name,path] of [['landing','/'],['start','/start/'],['help','/help/'],['whats-new','/whats-new/'],['roadmap','/roadmap/']]){const publicPage=await profile(path);const state=await capture(publicPage,`${name}-light-1180x820`);if(!CAPTURE)assert.deepEqual([state.tokens.bg,state.tokens.paper,state.tokens.ink,state.tokens.accent],['#f6f3ec','#fffefa','#23332b','#405947']);await publicPage.close();}
+  const wizard=await profile('/app/');assert(await wizard.$('#suNext'));await capture(wizard,'app-wizard-light-1180x820');await wizard.click('#suNext');assert.match(await wizard.$eval('#wizardTitle',el=>el.textContent),/screen/i);report.checks.push('Wizard opens and Start advances without creating a household');await wizard.close();
+  await page.setViewport(VIEWPORTS[0]);await seed(page,fixture,'dark');const dark=await capture(page,'app-dashboard-dark-1180x820');assert.deepEqual([dark.tokens.bg,dark.tokens.paper,dark.tokens.ink,dark.tokens.accent],['#131e1e','#1e302e','#f4efdc','#c4e0aa']);
+  await seed(page,fixture);await page.evaluate(()=>{boardArranging=true;render();});
+  report.arrangeBorder=await page.$eval('.boardgrid.arranging>[data-board-card]',el=>({color:getComputedStyle(el).borderColor,style:getComputedStyle(el).borderStyle}));
+  assert.equal(report.arrangeBorder.color,CAPTURE?'rgb(70, 88, 63)':'rgb(64, 89, 71)');assert.equal(report.arrangeBorder.style,'dashed');
+  await page.evaluate(()=>{boardArranging=false;render();});report.checks.push('Arrange retains its dashed action-accent edge');
+  await seed(page,fixture);await page.evaluate(()=>{DB.license.unlocked=false;DB.license.trialStart='2026-11-01';render();showLock();});assert(await page.$eval('#lockOverlay',el=>el.classList.contains('show')));await capture(page,'app-trial-unlock-light-1180x820');report.checks.push('Expired trial surface captured without code entry or payment action');
+  assert.deepEqual(report.pageErrors,[]);assert(report.blockedExternalRequests.every(url=>url==='https://studio.mothering.app/api/embed/bundle.js'),'Only the existing Help embed may request an intercepted service');assert.equal(report.externalRequestsSent,0);report.result='PASS';
+  writeFileSync(OUT+'/verification.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+}catch(error){report.result='FAIL';report.failure=error.stack;writeFileSync(OUT+'/verification.json',JSON.stringify(report,null,2));throw error;}finally{await browser.close();}

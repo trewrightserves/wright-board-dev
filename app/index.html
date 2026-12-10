@@ -66,17 +66,18 @@ inline sizes preserve the original artwork and card proportions. Zero resets bro
 Tests: comment equivalence in tools/verify/strip-comments.mjs; Board viewports in tools/verify/pass18.mjs.
 */
       /* Warm neutral surfaces keep family members as the source of color.
-         Forest marks actions; champagne stays in the logo, traces, and glow. */
+         Sage-dark marks light actions; champagne stays in the logo, traces, and glow. */
       :root{/* These dimensions preserve the established component proportions. */
-        --bg:#fdfbf7; --bg2:#f4efe1; --card:#fffefa; --card2:#faf5e8;
-        --ink:#46583f; --ink2:#46583f; --text:#242923; --interactive-gold:#8f6d32; --line:#e6dcc2;
-        --accent:#46583f; --accent-deep:#46583f; --accent2:#46583f; --good:#63924e; --bad:#bc5a38;
+        --bg:#f6f3ec; --bg2:#f2f1eb; --card:#fffefa; --card2:#f2f1eb;
+        --ink:#23332b; --ink2:#566f5c; --text:#23332b; --interactive-gold:#8f6d32; --line:#e4e4dc;
+        --accent:#405947; --accent-deep:#405947; --accent2:#405947; --good:#63924e; --bad:#bc5a38;
         --gold:#c5a46d; --trace:#c5a46d;
-        --sage:#e4ecdb; --sky:#dcecf5; --butter:#fbe8a8; --peach:#f5d8c7; --rose:#f5d8c7;
-        --tagink:#46583f;
-        --shadow:0 2px 8px rgba(101,90,40,.07);
-        --radius:18px;
+        --sage:#e4ece4; --sky:#edf4f8; --butter:#f7f0d9; --peach:#fbf1e7; --rose:#fbf1e7;
+        --tagink:#405947;
+        --shadow:0 8px 26px rgba(54,62,54,.045);
+        --radius:16px;
         --card-heading-surface:var(--card);
+        --bible-sage:#566f5c;
         color-scheme:light;
       }
       /* Household dark palette. Purpose: retain the pinned palette behind the saved choice.
@@ -1028,6 +1029,37 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         .boardgrid[data-custom-order]:has(.bcard-feelings) .board-context .secttl{margin-block:3px}
       }
       @media(max-width:999px){.arrange-bar{position:sticky;top:0;z-index:4;background:var(--bg)}.boardgrid.arranging>.card,.boardgrid:has(>.board-ordered-aux)>.card{margin-top:0!important}}
+
+      /* Pass 38 light finish. Ink serves headings, icons and ordinary control labels.
+         Sage-dark marks actions; pale sage keeps dark labels readable on selected pills.
+         Flow: visual overrides only. Keep every grid, scroll and motion rule intact.
+         Tests: pass38 paired captures, computed tokens, and historical geometry suites. */
+      :root:not([data-theme="dark"]){
+        --card-border:#e0e1da;
+        --board-corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3Cg fill='none' stroke='%23b37b52' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 272V176l8-8V44l22-22h178l12-12h42M20 232v-44l-8-8V50l30-30h112M26 128V56l22-22h130'/%3E%3C/g%3E%3Cg fill='%23f6f3ec' stroke='%23b37b52' stroke-width='1.5'%3E%3Ccircle cx='6' cy='272' r='3'/%3E%3Ccircle cx='20' cy='232' r='3'/%3E%3Ccircle cx='26' cy='128' r='3'/%3E%3Ccircle cx='178' cy='34' r='3'/%3E%3Ccircle cx='268' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        --action-glow:0 0 0 1px rgba(197,164,109,.16),0 0 10px rgba(197,164,109,.12),0 3px 18px rgba(197,164,109,.10);
+      }
+      :root:not([data-theme="dark"]) :is(.card,.visionbanner,.vcard,.setgroup,.wizard,.day-shell,.visionstrip){border-color:var(--card-border)}
+      :root:not([data-theme="dark"]) :is(.boardgrid>.card,.boardgrid>.visionbanner,.wizard,.day-shell){border-radius:var(--radius)}
+      /* Headings sit inside the one-pixel card border, so their radius is one pixel smaller. */
+      :root:not([data-theme="dark"]) :is(.card>h2:first-child,.boardgrid>*>h2:first-child,.boardgrid .visionbanner>h2){border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
+      :root:not([data-theme="dark"]) button{border-radius:10px}
+      /* Existing pills, row actions and circular controls retain their own silhouettes. */
+      :root:not([data-theme="dark"]) :is(.pchip,.sugchip,.feelbtn,.syncbtn,.boardgrid .card-actions button,.bcard-vision button){border-radius:999px}
+      :root:not([data-theme="dark"]) :is(.navrow,.calrow,.setrow){border-radius:0}
+      :root:not([data-theme="dark"]) .feedswatch{border-radius:50%}
+      :root:not([data-theme="dark"]) .mmenu .mitem{border-radius:var(--radius)}
+      :root:not([data-theme="dark"]) :is(.hcell,.day-block){border-radius:8px}
+      /* Arrange keeps its strong state edge instead of inheriting the quiet card border. */
+      :root:not([data-theme="dark"]) .boardgrid.arranging>[data-board-card]{border-color:var(--accent)}
+      /* Selected tabs keep the pale fill during hover on phones and portrait tablets too. */
+      :root:not([data-theme="dark"]) nav.tabs button.on:hover{background:var(--sage);color:var(--ink)}
+      :root:not([data-theme="dark"]) dialog{border-radius:18px}
+      /* Reuse only the empty side lanes. Warm traces stay below the reading hierarchy. */
+      @media(min-width:1180px){
+        :root:not([data-theme="dark"]) body:not(.onboarding)::before,
+        :root:not([data-theme="dark"]) body:not(.onboarding)::after{border-color:rgba(179,123,82,.22);opacity:.48}
+      }
 </style>
   </head>
   <body>

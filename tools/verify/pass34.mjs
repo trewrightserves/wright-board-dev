@@ -91,6 +91,17 @@ async function shell(page){return page.evaluate(()=>{
       icon:getComputedStyle(el,'::before').maskImage,iconWidth:getComputedStyle(el,'::before').width,
       color:getComputedStyle(el).color,background:getComputedStyle(el).backgroundColor}))};
 });}
+/* Pass 38 intentionally remaps only the two historical light navigation colors.
+   Keep exact geometry, icons, markup and every dark color compared to the original source. */
+function bibleNavigationColor(value,theme='light'){
+  if(theme==='dark')return value;
+  const replacements={'rgb(228, 236, 219)':'rgb(228, 236, 228)','rgb(70, 88, 63)':'rgb(35, 51, 43)'};
+  return replacements[value]||value;
+}
+/* Apply the explicit light palette delta to a historical shell without removing any evidence fields. */
+function bibleHistoricalShell(state){
+  return {...state,buttons:state.buttons.map(button=>({...button,color:bibleNavigationColor(button.color),background:bibleNavigationColor(button.background)}))};
+}
 /* Prove the rail and bottom bar are mutually exclusive layouts of the same five buttons. */
 function checkShell(state,active){
   assert.equal(state.count,1);assert(state.visible);assert(!state.overflow);
@@ -129,7 +140,7 @@ try{
     if(viewport.width>=1920)checkWall(state,DAYTIME_CARD_COUNT);
     await old.page.setViewport(viewport);await seed(old.page,themed);await page.mouse.move(0,0);await old.page.mouse.move(0,0);
     const priorNavigation=await shell(old.page),selected=(await shell(page)).buttons.find(button=>button.active),priorSelected=priorNavigation.buttons.find(button=>button.active);
-    assert.equal(selected.background,priorSelected.background);assert.equal(selected.color,priorSelected.color);
+    assert.equal(selected.background,bibleNavigationColor(priorSelected.background,theme));assert.equal(selected.color,bibleNavigationColor(priorSelected.color,theme));
     assert.deepEqual(navigation.buttons.map(button=>button.icon),priorNavigation.buttons.map(button=>button.icon));
     report.measurements.push({theme,...state});report.navigation.push({theme,...navigation});
     if(theme==='light')await page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
@@ -150,12 +161,12 @@ try{
       report.sections.push({theme,width:viewport.width,route:name,overflow:proof.overflow,bottomPadding:proof.bottomPadding});
     }
   }
-  report.checks.push('All four viewports in light and dark: one menu, five unchanged icons/labels, real navigation, existing active palette, all More sub-screens, no horizontal overflow');
+  report.checks.push('All four viewports in light and dark: one menu, five unchanged icons/labels, real navigation, explicitly remapped light palette and exact dark palette, all More sub-screens, no horizontal overflow');
   /* Exact phone rectangles and card heights compare against the completed Pass 33 source. */
   await page.setViewport(VIEWPORTS[3]);await old.page.setViewport(VIEWPORTS[3]);await seed(page,fixture);await seed(old.page,fixture);await settle(page);await settle(old.page);
   await page.mouse.move(0,0);await old.page.mouse.move(0,0);
-  assert.deepEqual(await shell(page),await shell(old.page));assert.deepEqual(await geometry(page),await geometry(old.page));
-  report.checks.push('390x844 shell and complete Board geometry exactly equal Pass 33');
+  assert.deepEqual(await shell(page),bibleHistoricalShell(await shell(old.page)));assert.deepEqual(await geometry(page),await geometry(old.page));
+  report.checks.push('390x844 shell and complete Board geometry equal Pass 33 apart from the two explicit light navigation colors');
   /* Resize a mounted Board across the inclusive threshold without a render call. */
   report.resizes=[];
   for(const viewport of [{width:1179,height:820},VIEWPORTS[2],VIEWPORTS[0],VIEWPORTS[3],VIEWPORTS[1]]){
@@ -171,8 +182,12 @@ try{
     const after=await page.$eval('.setup-shell',el=>({html:el.innerHTML,rect:el.getBoundingClientRect().toJSON()}));assert.deepEqual(after,before);
     assert.equal(await page.$eval('#tabs',el=>el.checkVisibility()),false);report.setup.push({width:viewport.width,identical:true});
   }
-  /* Evening adds the existing feelings card; it must retain the same full-page fit. */
-  await page.evaluate(time=>{const DayDate=Date;window.Date=class extends DayDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new DayDate(time).getTime();}};},FIXED_EVENING_TIME);
+  /* Evening adds the existing feelings card; it must retain the same full-page fit.
+     Refresh activity through the app's own pointer listener right after the test clock jump.
+     Why: jumping seven hours without activity looks like seven idle hours, so the real idle
+     overlay opens and covers the feelings button. A person arriving in the evening would
+     have touched the board, and this keeps the fixture honest without changing app behavior. */
+  await page.evaluate(time=>{const DayDate=Date;window.Date=class extends DayDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new DayDate(time).getTime();}};document.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));},FIXED_EVENING_TIME);
   for(const theme of ['light','dark'])for(const viewport of VIEWPORTS.slice(0,2)){
     await page.setViewport(viewport);const themed=structuredClone(fixture);themed.settings.appearance=theme;await seed(page,themed);await settle(page);
     const state=await geometry(page);checkWall(state,EVENING_CARD_COUNT);report.evening.push({theme,...state});

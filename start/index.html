@@ -44,8 +44,8 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
   /* Public front door stays light on every device; verified in tools/verify/pass20.mjs. */
   :root{/* These dimensions preserve the established component proportions. */
     color-scheme:light;
-    --warm:#FDFBF7; --forest:#46583F; --charcoal:#242923; --gold:#C5A46D;
-    --bronze:#8F6D32; --sage:#98B08C; --sky:#DCECF5; --butter:#FBE8A8; --peach:#F5D8C7;
+    --warm:#f6f3ec;--paper:#fffefa;--line:#e4e4dc;--card-border:#e0e1da;--shadow:0 8px 26px rgba(54,62,54,.045); --forest:#405947; --charcoal:#23332b; --gold:#C5A46D;
+    --bronze:#405947; --sage:#566f5c; --sky:#edf4f8; --butter:#f7f0d9; --peach:#fbf1e7;
   }
   *{box-sizing:border-box}
   body{/* Spacing leaves breathing room between neighboring content. Line heights preserve legibility and the established card density. */margin:0;background:var(--warm);color:var(--charcoal);
@@ -59,8 +59,8 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
   .verse{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */color:#5a6656;font-style:italic;font-size:.95rem;margin:12px 0 0}
   .steps{/* Grid counts and track sizes preserve the existing responsive card arrangement. Gaps keep neighboring items distinct without changing their order. Spacing leaves breathing room between neighboring content. */display:grid;grid-template-columns:1fr;gap:14px;margin:28px 0 8px}
   @media (min-width:760px){.steps{/* Grid counts and track sizes preserve the existing responsive card arrangement. */grid-template-columns:1fr 1fr 1fr}}
-  .step{/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Shadow offsets and opacity preserve the existing surface depth. */background:#fff;border:1px solid #e7e0cd;border-radius:16px;padding:20px 18px;
-    box-shadow:0 8px 24px rgba(70,88,63,.07)}
+  .step{/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Shadow offsets and opacity preserve the existing surface depth. */background:var(--paper);border:1px solid var(--card-border);border-radius:16px;padding:20px 18px;
+    box-shadow:var(--shadow)}
   .step .n{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. Line heights preserve legibility and the established card density. Corner radii keep related controls and cards visually consistent. Weights distinguish headings and controls from supporting text. Spacing leaves breathing room between neighboring content. */display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;
     background:var(--forest);color:#fff;font-weight:700;margin-bottom:10px}
   .step h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-family:Georgia,serif;color:var(--forest);font-size:1.15rem;margin:.1em 0 .35em}
@@ -70,7 +70,7 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
   .cta a{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */display:inline-block;background:var(--forest);color:#fff;text-decoration:none;
     font-size:1.15rem;font-weight:700;padding:16px 38px;border-radius:12px;min-height:56px}
   .cta p{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */color:#5a6656;font-size:.92rem;margin:12px 0 0}
-  .note{/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Spacing leaves breathing room between neighboring content. */background:#fff;border:1px solid #e7e0cd;border-radius:16px;padding:18px 20px;margin-top:22px}
+  .note{/* Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Inner spacing keeps text and touch controls clear of edges. Spacing leaves breathing room between neighboring content. */background:var(--paper);border:1px solid var(--card-border);border-radius:16px;padding:18px 20px;margin-top:22px}
   .note h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-family:Georgia,serif;color:var(--forest);font-size:1.1rem;margin:.1em 0 .3em}
   .note p{/* Spacing leaves breathing room between neighboring content. Type sizes preserve the existing reading hierarchy. */margin:.2em 0;font-size:.97rem}
   .note a{/* Weights distinguish headings and controls from supporting text. */color:var(--bronze);font-weight:600}
@@ -81,6 +81,11 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
 Flow: size only this image. Invariants: preserve the setup heading, links, and verse.
 Tests: local route and viewport review. The fourteen-rem cap balances the tall art on phones; the bottom gap matches the former mark. */
   .brand-lockup{--brand-lockup-max-width:14rem;display:block;width:var(--brand-lockup-max-width);max-width:100%;height:auto;margin:0 auto 8px}
+
+/* Pass 38 keeps the setup steps on paper so the instruction copy leads.
+   Invariants: preserve the step grid, artwork and links. Tests: pass38 public capture. */
+.step.s1,.step.s2,.step.s3{background:var(--paper)}
+.cta a{border-radius:10px}
 </style>
 </head>
 <body>
