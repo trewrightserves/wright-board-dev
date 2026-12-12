@@ -112,7 +112,8 @@ async function geometry(page){return page.evaluate(()=>{
 /* Require natural phone flow and every wall card, descendant and action to stay contained. */
 function contained(state,wall=false){
   assert.equal(state.scrollWidth,state.width,'No horizontal overflow');
-  assert.equal(state.navigation.length,5);for(const button of state.navigation){assert(button.visible);assert(button.width>=MIN_ACTION_PX&&button.height>=MIN_ACTION_PX);assert(button.left>=0&&button.right<=state.width&&button.top>=0&&button.bottom<=state.height);}
+  /* Pass 39 promotes the real Rewards view into the shared menu. */
+  assert.equal(state.navigation.length,6);for(const button of state.navigation){assert(button.visible);assert(button.width>=MIN_ACTION_PX&&button.height>=MIN_ACTION_PX);assert(button.left>=0&&button.right<=state.width&&button.top>=0&&button.bottom<=state.height);}
   for(const card of state.cards){assert(!card.overflow,card.id+' scroll bounds');assert.deepEqual(card.escaped,[],card.id+' descendant containment');
     for(const action of card.actions){assert(action.height>=MIN_ACTION_PX-TOLERANCE_PX,card.id+' action height');assert(action.width>=MIN_ACTION_PX-TOLERANCE_PX,card.id+' action width');}}
   if(wall){assert.equal(state.scrollHeight,state.height,'Shuffled Board fits exactly one screen');assert(Math.abs(state.bottomClearance-WALL_INSET_PX)<=TOLERANCE_PX);}

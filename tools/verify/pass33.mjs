@@ -4,6 +4,8 @@
    Invariants: fictional data only, intercepted optional services, sandboxed headless Chrome.
    Evidence: light-mode screenshots, fixture.json and verification.json with measured page heights. */
 import assert from 'node:assert/strict';
+/* Pass 39 compares historical cards under the same approved local typography and explicit presentation delta. */
+import {historicalPresentation} from './pass39-historical.mjs';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import puppeteer from 'puppeteer-core';
@@ -13,7 +15,7 @@ import puppeteer from 'puppeteer-core';
    Invariants: no real household or service writes. Tests: this module. */
 const BASE='http://127.0.0.1:8128';
 const OUT=process.argv[2]||new URL('./out/pass33/',import.meta.url).pathname;
-const PRIOR=execFileSync('git',['show','ed2185f:app/index.html'],{encoding:'utf8'});
+const PRIOR=historicalPresentation(execFileSync('git',['show','ed2185f:app/index.html'],{encoding:'utf8'}));
 const CURRENT=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8');
 const FIXED_DAY_TIME='2026-12-07T16:00:00Z';
 const FIXED_EVENING_TIME='2026-12-07T23:00:00Z';

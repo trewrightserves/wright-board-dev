@@ -4,10 +4,11 @@
    Capture mode records the unmodified palette; default mode also requires the Bible light tokens.
    Invariants: sandboxed headless Mac Chrome, no payment/code entry, no outside service traffic. */
 import assert from 'node:assert/strict';
+/* Pass 39 adds approved local type and explicit brand/navigation deltas to historical comparisons. */
+import {historicalPresentation} from './pass39-historical.mjs';
 import {mkdirSync,readFileSync,existsSync,writeFileSync} from 'node:fs';
 import puppeteer from 'puppeteer-core';
 import {execFileSync} from 'node:child_process';
-import {createHash} from 'node:crypto';
 
 /* Capture light first, then the pinned dark dashboard, using one persisted pre-edit fixture.
    Flow: local pages, board sizes, real navigation, wizard start, then expired-access surface.
@@ -41,24 +42,35 @@ async function capture(page,name){
   const state=await page.evaluate(()=>{const root=getComputedStyle(document.documentElement),card=document.querySelector('.boardgrid>.card'),read=name=>root.getPropertyValue(name).trim();return {width:innerWidth,height:innerHeight,documentHeight:document.documentElement.scrollHeight,verticalOverflow:Math.max(0,document.documentElement.scrollHeight-innerHeight),scrollWidth:document.documentElement.scrollWidth,tokens:{bg:read('--bg')||read('--warm'),paper:read('--card')||read('--surface')||read('--paper'),ink:read('--ink')||read('--charcoal'),accent:read('--accent-deep')||read('--accent')||read('--forest'),sage:read('--bible-sage')||read('--sage')},cardRadius:card?getComputedStyle(card).borderRadius:null,cardBackground:card?getComputedStyle(card).backgroundColor:null,cardBorder:card?getComputedStyle(card).borderColor:null,bodyColor:getComputedStyle(document.body).color};});
   report.measurements.push({name,...state});assert.equal(state.scrollWidth,state.width,name+' has no horizontal overflow');return state;
 }
-/* Compare raw source outside the sole style block, including scripts, markup and copy bytes.
-   Also pin the original dark token block and reject new external font declarations. */
+/* Pass 39 replaces the CSS-only guard with exact behavior-token and public-content boundaries.
+   Why: this pass intentionally changes landing markup, setup artwork, navigation and local fonts.
+   Invariants: every other app token, pinned dark declaration and reading-page content stays exact. */
 function sourceBoundary(){
-  const files=['index.html','app/index.html','start/index.html','help/index.html','whats-new/index.html','roadmap/index.html'];
-  return files.map(file=>{
-    const prior=execFileSync('git',['show','52a5fcdca552acdce1c53bc74ddb016f795550ce:'+file],{encoding:'utf8'}),current=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
-    const pattern=/<style>[\s\S]*?<\/style>/g;
-    assert.equal([...prior.matchAll(pattern)].length,1);assert.equal([...current.matchAll(pattern)].length,1);
-    assert.equal(current.replace(pattern,'<style></style>'),prior.replace(pattern,'<style></style>'),file+' unchanged markup, scripts and copy');
-    assert(!current.match(pattern)[0].includes('@font-face'));
-    if(file==='app/index.html'){
-      const dark=/\[data-theme="dark"\]\{[^}]*\}/;
-      assert.equal(current.match(dark)[0],prior.match(dark)[0],'Pinned dark declarations byte-identical');
-    }
-    const digest=createHash('sha256').update(current.replace(pattern,'<style></style>')).digest('hex');
-    return {file,outsideStyleIdentical:true,outsideStyleSha256:digest};
-  });
+  const prior=execFileSync('git',['show','763aa3c7039248e1fd9059c9c418247ea51eb13e:app/index.html'],{encoding:'utf8'});
+  const current=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8');
+  let expected=historicalPresentation(prior)
+    .replace("['meals','Meals'],['more','More']","['meals','Meals'],['coins','Rewards'],['more','More']")
+    .replace('SHELL_WIDE_MIN_WIDTH=1180','SHELL_WIDE_MIN_WIDTH=1280')
+    .replace('const menuHeight=wide?0:menu.height;','const menuHeight=wide?0:innerHeight-menu.top;');
+  /* Acorn tokens preserve string values and regular expressions while ignoring purpose comments. */
+  const tokenizer=`const fs=require('node:fs'),acorn=require('internal/deps/acorn/acorn/dist/acorn');const html=fs.readFileSync(0,'utf8');const scripts=[...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/g)].filter(m=>!m[0].includes('application/ld+json'));console.log(JSON.stringify(scripts.map(m=>[...acorn.tokenizer(m[1],{ecmaVersion:'latest'})].map(t=>({type:t.type.label,value:t.value})))));`;
+  const tokens=html=>execFileSync(process.execPath,['--expose-internals','-e',tokenizer],{input:html,encoding:'utf8',maxBuffer:8*1024*1024});
+  assert.equal(tokens(current),tokens(expected),'Only approved app behavior tokens changed');
+  const dark=/\[data-theme="dark"\]\{[^}]*\}/;
+  assert.equal(current.match(dark)[0],prior.match(dark)[0],'Pinned dark declarations byte-identical');
+  const proofs=[{file:'app/index.html',explicitBehaviorDeltaOnly:true,pinnedDarkIdentical:true}];
+  for(const file of ['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html']){
+    let before=execFileSync('git',['show','763aa3c7039248e1fd9059c9c418247ea51eb13e:'+file],{encoding:'utf8'});
+    const after=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
+    before=before.replace(/<link rel="icon" type="image\/svg\+xml" href="\/favicon.svg"\s*\/?>/,'<link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">\n<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg">').replaceAll('Georgia,','Fraunces,Georgia,').replaceAll('Circuit Heart Home logo on Warm White.','MotherBoard B house board with a gold heart on cream.')
+      .replace(/<img class="brand-lockup"[^>]*>/g,'<span class="brand-b"><img src="/assets/motherboard-b-nav.svg" width="48" height="48" alt=""><span>MotherBoard<small>Family Operating System</small></span></span>');
+    /* The sole new dated entry is bounded; all older release content stays byte-identical. */
+    const normalize=html=>html.replace(/<style>[\s\S]*?<\/style>/g,'<style></style>').replace(/<!-- PASS39 ENTRY START -->[\s\S]*?<!-- PASS39 ENTRY END -->\n/g,'');
+    assert.equal(normalize(after),normalize(before),file+' preserves content outside approved brand and dated entry');proofs.push({file,contentBoundary:true});
+  }
+  return proofs;
 }
+
 try{
   report.sourceBoundary=sourceBoundary();
   const page=await profile('/app/');
@@ -68,8 +80,10 @@ try{
   for(const viewport of VIEWPORTS.slice(0,2)){
     await page.setViewport(viewport);await seed(page,fixture);
     for(const tab of ['calendar','chores','more']){await page.click(`#tabs [data-tab="${tab}"]`);assert.equal(await page.evaluate(()=>view),tab);if(tab!=='more')await capture(page,`app-${tab}-light-${viewport.width}x${viewport.height}`);}
-    await page.click('[data-more-go="coins"]');assert.equal(await page.evaluate(()=>view),'coins');await capture(page,`app-rewards-light-${viewport.width}x${viewport.height}`);
-    await page.click('#tabs [data-tab="more"]');await page.click('[data-more-go="messages"]');assert.equal(await page.evaluate(()=>view),'messages');await capture(page,`app-messages-light-${viewport.width}x${viewport.height}`);
+    /* Pass 39 makes Rewards a direct real destination. */
+    await page.click('#tabs [data-tab="coins"]');assert.equal(await page.evaluate(()=>view),'coins');await capture(page,`app-rewards-light-${viewport.width}x${viewport.height}`);
+    await page.click('#tabs [data-tab="more"]');/* Center the existing door above the floating menu before the physical click. */
+    await page.$eval('[data-more-go="messages"]',el=>el.scrollIntoView({block:'center',behavior:'instant'}));await page.click('[data-more-go="messages"]');assert.equal(await page.evaluate(()=>view),'messages');await capture(page,`app-messages-light-${viewport.width}x${viewport.height}`);
     await page.click('#tabs [data-tab="more"]');await page.click('[data-more-go="settings"]');assert.equal(await page.evaluate(()=>view),'settings');await capture(page,`app-settings-light-${viewport.width}x${viewport.height}`);
   }
   report.selectedTabHover=[];

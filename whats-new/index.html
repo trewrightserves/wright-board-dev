@@ -9,7 +9,8 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>What's New | MotherBoard</title>
     <!-- Page discovery and sharing. Keep this summary aligned with the public page.
@@ -25,13 +26,13 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+    <meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="What's New | MotherBoard">
     <meta name="twitter:description" content="What has shipped lately, in plain words. Everything here is live in MotherBoard now.">
     <meta name="twitter:url" content="https://mothering.app/whats-new/">
     <meta name="twitter:image" content="https://mothering.app/assets/og-card.png">
-    <meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. Circuit Heart Home logo on Warm White.">
+    <meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
     <style>
       /* Styles: public reading pages follow the Help front door.
       Flow: pinned tokens, base type, header, traces, content, then footer.
@@ -71,7 +72,7 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
         -webkit-font-smoothing: antialiased;
       }
       h1, h2, h3 {
-        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-family: Fraunces,Georgia, "Iowan Old Style", "Times New Roman", serif;
         font-weight: 600;
         line-height: 1.25;
         color: var(--accent-ink);
@@ -186,6 +187,15 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
       /* Pass 38 retains darker supporting ink because Bible muted fails small-text contrast.
          Flow: surface finish only. Tests: pass38 route capture and unchanged markup proof. */
       .board-link{border-radius:10px}
+
+/* Pass 39 typography. Local OFL Fraunces keeps display text available without a service request.
+   Flow: swap from the established serif fallback after local fonts load. Body type stays system sans.
+   Invariants: no smaller essential text or external fonts. Tests: pass39 viewport containment. */
+@font-face{font-family:Fraunces;src:url('/assets/fonts/Fraunces.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url('/assets/fonts/Fraunces-Italic.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+/* Brand chip stays distinct on the existing light page; words remain real text. */
+.brand-b{display:inline-flex;align-items:center;gap:10px;font:600 27px/1.1 Fraunces,Georgia,serif;color:var(--ink,var(--forest));text-align:left}
+.brand-b img{display:block;width:48px;height:48px;flex:none}.brand-b small{display:block;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-top:4px}
 </style>
   </head>
   <body>
@@ -196,7 +206,7 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
       <header class="site">
         <div class="brand">
           <div>
-            <h1><img class="brand-lockup" src="/assets/logo-lockup-light.svg" alt="MotherBoard, Family Operating System" width="1000" height="915"></h1>
+            <h1><span class="brand-b"><img src="/assets/motherboard-b-nav.svg" width="48" height="48" alt=""><span>MotherBoard<small>Family Operating System</small></span></span></h1>
             <p>What's New</p>
             <p class="verse">"She looketh well to the ways of her household." (Proverbs 31:27)</p>
           </div>
@@ -229,6 +239,10 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
         Tests: exact-copy checks and local route review. -->
         <section>
           <h2>December 2026</h2>
+<!-- PASS39 ENTRY START -->
+          <h3>A new look for the shared board</h3>
+          <p>MotherBoard has a new gold heart logo, a floating menu and a Rewards tab. Event times now read AM/PM, and the new front door shows how the shared board works.</p>
+<!-- PASS39 ENTRY END -->
           <h3>Family Messages</h3>
           <p>Send a message from any screen in the house. Announcements take over the family display with a gentle chime, and urgent ones chime again until someone taps Got it.</p>
           <h3>Your board, your look</h3>

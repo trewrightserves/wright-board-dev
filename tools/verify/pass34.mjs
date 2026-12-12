@@ -4,6 +4,8 @@
    Invariants: fictional data only, intercepted optional services, sandboxed headless Chrome.
    Evidence: light-mode screenshots, fixture.json and verification.json with measured page heights. */
 import assert from 'node:assert/strict';
+/* Pass 39 compares historical cards under the same approved local typography and explicit presentation delta. */
+import {historicalPresentation} from './pass39-historical.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import puppeteer from 'puppeteer-core';
@@ -13,10 +15,11 @@ import puppeteer from 'puppeteer-core';
    Invariants: no real household or service writes. Tests: this module. */
 const BASE='http://127.0.0.1:8128';
 const OUT=process.argv[2]||'/Users/trewright/Applications/Custom_Apps/pass34-shots';
-const PRIOR=execFileSync('git',['show','9d76648:app/index.html'],{encoding:'utf8'});
+const PRIOR=historicalPresentation(execFileSync('git',['show','9d76648:app/index.html'],{encoding:'utf8'}));
 const FIXED_DAY_TIME='2026-12-07T16:00:00Z';
 const FIXED_EVENING_TIME='2026-12-07T23:00:00Z';
-const WIDE_MIN_WIDTH=1180;
+// Pass 39 moves only the floating shell threshold; tablet cards remain content-sized.
+const WIDE_MIN_WIDTH=1280;
 const DAYTIME_CARD_COUNT=12; // Eleven main cards plus the existing sample handover list.
 const EVENING_CARD_COUNT=13; // The evening feelings check-in adds one two-track card.
 const VIEWPORTS=[{width:1920,height:1080},{width:2560,height:1440},{width:1180,height:820},{width:390,height:844}];
@@ -67,7 +70,7 @@ async function geometry(page){return page.evaluate(()=>{
     return {title:el.querySelector('h2').textContent,...bounds,escaped,overflow:el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1,actions,previewFlex};
   });
   for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,heights:[]};rows.push(row);}row.heights.push(card.height);}
-  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:innerWidth>=1180?innerHeight:box(menu).top,bottomClearance:(innerWidth>=1180?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
+  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:innerWidth>=1280?innerHeight:box(menu).top,bottomClearance:(innerWidth>=1280?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
 });}
 /* Require every shown descendant to fit; long data may expand the page instead of being clipped. */
 function contained(state){
@@ -98,15 +101,11 @@ function bibleNavigationColor(value,theme='light'){
   const replacements={'rgb(228, 236, 219)':'rgb(228, 236, 228)','rgb(70, 88, 63)':'rgb(35, 51, 43)'};
   return replacements[value]||value;
 }
-/* Apply the explicit light palette delta to a historical shell without removing any evidence fields. */
-function bibleHistoricalShell(state){
-  return {...state,buttons:state.buttons.map(button=>({...button,color:bibleNavigationColor(button.color),background:bibleNavigationColor(button.background)}))};
-}
-/* Prove the rail and bottom bar are mutually exclusive layouts of the same five buttons. */
+/* Prove the rail and bottom bar are mutually exclusive layouts of the same six buttons. */
 function checkShell(state,active){
   assert.equal(state.count,1);assert(state.visible);assert(!state.overflow);
-  assert.deepEqual(state.buttons.map(button=>button.route),['board','calendar','chores','meals','more']);
-  assert.deepEqual(state.buttons.map(button=>button.label),['Board','Calendar','Chores','Meals','More']);
+  assert.deepEqual(state.buttons.map(button=>button.route),['board','calendar','chores','meals','coins','more']);
+  assert.deepEqual(state.buttons.map(button=>button.label),['Board','Calendar','Chores','Meals','Rewards','More']);
   assert.deepEqual(state.buttons.filter(button=>button.active).map(button=>button.route),[active]);
   if(state.width>=WIDE_MIN_WIDTH){const selected=state.buttons.find(button=>button.active);assert.notEqual(selected.color,selected.background,'Rail label contrasts with its active pill, including hover');}
   for(const button of state.buttons){assert(button.width>=MIN_ACTION_PX);assert(button.height>=MIN_ACTION_PX);assert.notEqual(button.icon,'none');assert.equal(button.iconWidth,'27px');}
@@ -116,7 +115,8 @@ function checkShell(state,active){
     assert.equal(state.bottomPadding,'0px');assert.notEqual(state.frame,'none');
     for(let index=1;index<state.buttons.length;index++)assert(state.buttons[index].y>=state.buttons[index-1].bottom);
   }else{
-    assert.equal(state.menu.width,state.width);assert.equal(state.menu.bottom,state.height);
+    /* Pass 39 floats the same bottom menu with a real gap. */
+    assert(state.menu.width<state.width);assert(state.menu.x>0);assert(state.menu.bottom<=state.height-14);
     for(const button of state.buttons)assert.equal(button.y,state.buttons[0].y);
   }
 }
@@ -141,7 +141,8 @@ try{
     await old.page.setViewport(viewport);await seed(old.page,themed);await page.mouse.move(0,0);await old.page.mouse.move(0,0);
     const priorNavigation=await shell(old.page),selected=(await shell(page)).buttons.find(button=>button.active),priorSelected=priorNavigation.buttons.find(button=>button.active);
     assert.equal(selected.background,bibleNavigationColor(priorSelected.background,theme));assert.equal(selected.color,bibleNavigationColor(priorSelected.color,theme));
-    assert.deepEqual(navigation.buttons.map(button=>button.icon),priorNavigation.buttons.map(button=>button.icon));
+    /* Existing route art stays byte-identical; the new Rewards star has its own explicit asset guard in pass39. */
+    assert.deepEqual(navigation.buttons.filter(button=>button.route!=='coins').map(button=>button.icon),priorNavigation.buttons.map(button=>button.icon));
     report.measurements.push({theme,...state});report.navigation.push({theme,...navigation});
     if(theme==='light')await page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
     /* Tap every destination through its existing listener and verify its active state. */
@@ -154,26 +155,29 @@ try{
     await old.page.setViewport(viewport);await seed(old.page,themed);
     for(const name of sections){
       await route(page,name);await route(old.page,name);const proof=await shell(page);
-      const active=['calendar','chores','meals'].includes(name)?name:'more';checkShell(proof,active);
+      const active=['calendar','chores','meals','coins'].includes(name)?name:'more';checkShell(proof,active);
       /* Exclude only the requested Pass 36 order controls and Pass 37 device controls and Messages link. */
       const currentMarkup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);copy.querySelector('#cardArrangementControls')?.remove();const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;});
       assert.equal(currentMarkup,await old.page.$eval('#app',el=>el.innerHTML),name+' retains existing section markup apart from Pass 36 order controls and Pass 37 local delivery controls');
       report.sections.push({theme,width:viewport.width,route:name,overflow:proof.overflow,bottomPadding:proof.bottomPadding});
     }
   }
-  report.checks.push('All four viewports in light and dark: one menu, five unchanged icons/labels, real navigation, explicitly remapped light palette and exact dark palette, all More sub-screens, no horizontal overflow');
+  report.checks.push('All four viewports in light and dark: one menu, six real tabs and five unchanged icons, real navigation, explicitly remapped light palette and exact dark palette, all More sub-screens, no horizontal overflow');
   /* Exact phone rectangles and card heights compare against the completed Pass 33 source. */
   await page.setViewport(VIEWPORTS[3]);await old.page.setViewport(VIEWPORTS[3]);await seed(page,fixture);await seed(old.page,fixture);await settle(page);await settle(old.page);
   await page.mouse.move(0,0);await old.page.mouse.move(0,0);
-  assert.deepEqual(await shell(page),bibleHistoricalShell(await shell(old.page)));assert.deepEqual(await geometry(page),await geometry(old.page));
-  report.checks.push('390x844 shell and complete Board geometry equal Pass 33 apart from the two explicit light navigation colors');
+  /* The floating six-tab menu intentionally changes shell rectangles and available fill.
+     Compare every complete phone card under matched typography and retain full containment. */
+  checkShell(await shell(page),'board');const phoneNow=await geometry(page),phonePrior=await geometry(old.page);contained(phoneNow);
+  assert.deepEqual(phoneNow.cards.map(({title,height,escaped,overflow})=>({title,height,escaped,overflow})),phonePrior.cards.map(({title,height,escaped,overflow})=>({title,height,escaped,overflow})));
+  report.checks.push('390x844 complete card heights equal Pass 33 under matched Fraunces; floating six-tab shell and containment measured');
   /* Resize a mounted Board across the inclusive threshold without a render call. */
   report.resizes=[];
-  for(const viewport of [{width:1179,height:820},VIEWPORTS[2],VIEWPORTS[0],VIEWPORTS[3],VIEWPORTS[1]]){
+  for(const viewport of [{width:1279,height:820},{width:1280,height:820},VIEWPORTS[2],VIEWPORTS[0],VIEWPORTS[3],VIEWPORTS[1]]){
     await page.setViewport(viewport);await settle(page);const state=await geometry(page);contained(state);checkShell(await shell(page),'board');
     if(viewport.width>=1920)checkWall(state,DAYTIME_CARD_COUNT);report.resizes.push({width:viewport.width,bottomClearance:state.bottomClearance,scrollHeight:state.scrollHeight});
   }
-  report.checks.push('Mounted resize switches at exactly 1180px, restores footer position and reserves no phantom menu height');
+  report.checks.push('Mounted resize switches at exactly 1280px, restores footer position and reserves no phantom menu height');
   /* Preserve the original setup shell at each requested size. */
   report.setup=[];
   for(const viewport of VIEWPORTS){

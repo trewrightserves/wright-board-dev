@@ -1,0 +1,26 @@
+<!-- MotherBoard B, inline. Classes: .mb-heart (heart group, pulse scale and brightness), .mb-glow (radial halo, pulse opacity), .mb-nodes (gold nodes, optional warm sync). Set transform-box: fill-box and transform-origin: center on .mb-heart and .mb-glow. Reduced motion: no animation, heart and glow stay lit at rest opacity. Gradient ids are prefixed, rename the prefix if two copies share a page. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MotherBoard house board with a gold lit heart">
+<title>MotherBoard house board with a gold lit heart</title>
+<defs>
+<linearGradient id="mbn-board" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#516b58"/><stop offset=".5" stop-color="#3d5545"/>
+<stop offset="1" stop-color="#293b30"/></linearGradient>
+<linearGradient id="mbn-chip" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#31473a"/><stop offset="1" stop-color="#1b2921"/></linearGradient>
+<linearGradient id="mbn-gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f0dcb0"/><stop offset=".5" stop-color="#cda873"/>
+<stop offset="1" stop-color="#a9824f"/></linearGradient>
+<linearGradient id="mbn-glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="rgba(232,242,234,.55)"/>
+<stop offset=".45" stop-color="rgba(232,242,234,.20)"/>
+<stop offset="1" stop-color="rgba(232,242,234,.06)"/></linearGradient>
+<radialGradient id="mbn-heart" cx=".5" cy=".34" r=".82">
+<stop offset="0" stop-color="#f7e3b8"/><stop offset=".52" stop-color="#cda873"/>
+<stop offset="1" stop-color="#a9824f"/></radialGradient>
+<radialGradient id="mbn-glow">
+<stop offset="0" stop-color="rgba(247,227,184,.66)"/>
+<stop offset=".62" stop-color="rgba(205,168,115,.26)"/>
+<stop offset="1" stop-color="rgba(205,168,115,0)"/></radialGradient>
+</defs>
+<path d="M46 18L46 8Q46 6 48 6L52 6Q54 6 54 8L54 24Z" fill="#26382d"/><path d="M32 3L61 25Q63 27 61.5 29Q60.5 31 58 31L55 31L55 57Q55 61 51 61L13 61Q9 61 9 57L9 31L6 31Q3.5 31 2.5 29Q1 27 3 25Z" fill="#3d5545"/><path d="M48 8.5L52 8.5L52 17L48 14Z" fill="#c08a63"/><g fill="none" stroke="#cda873" stroke-width="1.9" stroke-linecap="round"><path d="M32 27L32 19.5M26.5 27L26.5 22M37.5 27L37.5 22M21 34L14.5 34M21 42L15.5 42M43 34L49.5 34M43 42L48.5 42M32 49L32 55.5M26.5 49L26.5 53.5M37.5 49L37.5 53.5"/></g><g class="mb-nodes" fill="#f7e3b8"><circle cx="32" cy="18" r="2"/><circle cx="13" cy="34" r="2"/><circle cx="51" cy="34" r="2"/><circle cx="32" cy="57" r="2"/></g><rect x="21" y="27" width="22" height="22" rx="6" fill="#26382d" stroke="#cda873" stroke-width="2.2"/><circle class="mb-glow" cx="32" cy="38" r="9.5" fill="url(#mbn-glow)"/><g class="mb-heart"><path d="M50 90C20 68 0 52 0 30C0 12 12 0 26 0C38 0 47 7 50 18C53 7 62 0 74 0C88 0 100 12 100 30C100 52 80 68 50 90Z" transform="translate(23.8 31.5) scale(0.1650)" fill="#cda873"/></g><path d="M8 27L32 8L56 27" fill="none" stroke="#cda873" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

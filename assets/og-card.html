@@ -12,16 +12,21 @@ Keep the pinned light palette and exact tagline. Check: view the exported image 
 The centered lockup keeps the mark and words clear when the preview is reduced. */
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 1200px; height: 630px; }
-body { background: #FDFBF7; color: #46583F; }
+body { background: #f6f3ec; color: #23332b; }
 main { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px; }
 img { width: 176px; height: 176px; }
-h1 { margin: 12px 0 20px; font: bold 88px/1.1 Georgia, serif; letter-spacing: -3px; }
+h1 { margin: 12px 0 20px; font: bold 88px/1.1 Fraunces,Georgia, serif; letter-spacing: -3px; }
 p { margin: 0; font: 28px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+/* Pass 39 typography. Local OFL Fraunces keeps display text available without a service request.
+   Flow: swap from the established serif fallback after local fonts load. Body type stays system sans.
+   Invariants: no smaller essential text or external fonts. Tests: pass39 viewport containment. */
+@font-face{font-family:Fraunces;src:url('/assets/fonts/Fraunces.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url('/assets/fonts/Fraunces-Italic.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
 </style>
 </head>
 <body>
 <main>
-  <img src="logo-page.svg" alt="Circuit Heart Home logo">
+  <img src="motherboard-b-emblem.svg" alt="MotherBoard B house board with a gold heart">
   <h1>MotherBoard</h1>
   <p>A Connected Home for Intentional Families.</p>
 </main>
