@@ -1,7 +1,7 @@
 <!-- MotherBoard public landing page.
 Major parts: page metadata, responsive styles, accessible page content.
 Run: serve the repository root locally and open /.
-QA: node tools/verify/pass39.mjs checks exact positioning, live links, local branding and responsive fit.
+QA: node tools/verify/pass40.mjs checks exact positioning, live links, local branding and responsive fit.
 Page check: open this route in light and dark mode; links keep their existing destinations.
 --><!DOCTYPE html>
 <html lang="en">
@@ -305,23 +305,21 @@ footer span:last-child{margin-left:auto}
  .ketera{padding-bottom:56px}.setup{padding-bottom:56px}
  .offer{grid-template-columns:1fr 366px;gap:36px;padding-bottom:60px}
 }
-/* Phone flow prioritizes readable responsibilities and dinner before the CTA.
-   Terms and the illustrative calendar follow naturally below the fold. */
+/* Phone flow keeps all five responsibilities and dinner inside the tablet before
+   the CTA. Compact spacing preserves the approved text scale. Tests: pass40 phone bounds. */
 @media (max-width:640px){
  .wrap{padding:0 18px}body{font-size:16px}
  header{height:56px}header .wrap{gap:14px}
  .brand{font-size:21px}.brand svg{width:31px;height:31px}
  nav{gap:16px;font-size:14px}nav .hide-p{display:none}.nav-cta{padding:8px 15px}
  .hero{display:flex;flex-direction:column;gap:0;padding:10px 0 44px}
- .board-figure,.board{display:contents}
+ .board-figure{order:1;margin-top:0}
+ .hero-actions{order:2}
  .hero-copy{order:0;display:grid;grid-template-columns:96px minmax(0,1fr);
   grid-template-areas:"emblem h1" "relief relief";column-gap:14px;align-items:center}
  .lockup{display:contents}.lockup .lockup-text{display:none}
  .lockup .emblem{grid-area:emblem}
  .hero h1{grid-area:h1}.relief{grid-area:relief}
- .board-top{order:1}.board-head{order:2}.resp-card{order:3}.dinner{order:4}
- .hero-actions{order:5;margin:12px 0 18px}.cal-card{order:6}.board-foot{order:7}
- .board-figure figcaption{order:8}
  .lockup .emblem{width:96px;height:96px}
  .lockup .name{font-size:27px}
  .eyebrow{font-size:10.5px;letter-spacing:.16em}
@@ -334,25 +332,8 @@ footer span:last-child{margin-left:auto}
  .proto-first{font-size:13px;text-align:center;margin-top:8px}
  .offer-summary{font-size:13.5px;line-height:1.48;text-align:center;margin-top:9px}
  .offer-summary .price-line{font-size:14.5px}
- .board-top,.board-head,.resp-card,.dinner{background:var(--paper);
-  border-left:1px solid #d8d0bd;border-right:1px solid #d8d0bd}
- .board-top{flex-wrap:wrap;gap:8px;padding:10px 15px 8px;border-top:1px solid #d8d0bd;
-  border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -6px 18px rgba(35,51,43,.05)}
- .board-head{padding:3px 17px 7px;align-items:center}.board-head small{display:none} /* Board tab already says it */
- .board-head h3{font-size:25px}.board-head .people{padding-bottom:0}
  .people{gap:4px}.people i{padding:3px 8px;font-size:11px}
- .resp-card{border-top:1px solid var(--line);border-bottom:0;border-radius:0;padding:9px 16px 6px}
- .resp-card h4{margin-bottom:4px}.resp-card .task{padding:5px 0}.resp-card h4{font-size:20px}
- .resp-card .coins{display:none}
- .dinner{background:#faf2e2;border-top:1px solid #e7d6b8;border-bottom:1px solid #d8d0bd;
-  border-radius:0 0 20px 20px;padding:8px 16px 10px;box-shadow:0 14px 28px rgba(35,51,43,.10)}
- .dinner h4{font-size:20px}
- .cal-card{background:var(--paper);border:1px solid #d8d0bd;border-radius:20px;
-  box-shadow:var(--shadow);padding:15px 16px}
- .board-foot{margin-top:10px}
- .card{padding:14px 16px}
  .wrow .what{font-size:15.5px}
- .board-foot{flex-wrap:wrap;gap:5px 12px;padding:11px 15px}
  .circuit{border-radius:24px;padding:32px 20px 26px;margin-bottom:48px}
  .circuit .lede{font-size:15.5px;margin-bottom:20px}
  .circuit-grid{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -378,6 +359,72 @@ header a{min-height:44px;display:inline-flex;align-items:center}
 @media(prefers-reduced-motion:reduce){.emblem .mb-glow{opacity:.85}.emblem .mb-heart,.emblem .mb-glow,.emblem .mb-nodes{animation:none}}
 /* The desktop example keeps the full responsibility title readable before its share badge. */
 @media(min-width:641px){.resp-title{display:block}.resp-title h4{overflow-wrap:normal}.resp-title .share{display:inline-block;margin:0 0 8px}}
+/* Pass 40 illustrated tablet. The metal is a thin edge, while the white face and
+   centered lens make the screen read as shared household hardware. No tilt or scaling
+   distorts text. The decorative layers cannot intercept input or hide sample content.
+   The named 38px corners and 3px rim keep the metal slim around a clearly white face.
+   The 29px top face leaves air around a 6px lens; phone uses 28px corners and a 5px lens.
+   Screen padding tightens before text sizes do; headings, body and labels retain the sample scale.
+   Tests: tools/verify/pass40.mjs checks computed colors, containment and responsive type. */
+:root{--tablet-white:#fffefa;--tablet-gold:#c5a46d;--tablet-radius:38px;
+ --tablet-rim-width:3px;--tablet-side:19px;--tablet-top:29px;--tablet-bottom:20px}
+.tablet{position:relative;isolation:isolate;padding:var(--tablet-top) var(--tablet-side) var(--tablet-bottom);
+ border-radius:var(--tablet-radius);box-shadow:0 26px 42px -22px rgba(59,51,34,.30),0 7px 15px rgba(69,61,43,.09)}
+.tablet-rim,.tablet-bezel{position:absolute;pointer-events:none;z-index:-1}
+.tablet-rim{inset:0;border-radius:inherit;background:linear-gradient(135deg,#faf0db 0%,var(--tablet-gold) 26%,#f4e7c9 49%,#b89a68 75%,#e9d7b2 100%);
+ box-shadow:inset 0 1px 1px #fffdf5,inset 0 -2px 2px rgba(135,105,57,.26)}
+.tablet-bezel{inset:var(--tablet-rim-width);border-radius:calc(var(--tablet-radius) - var(--tablet-rim-width));
+ background:var(--tablet-white);box-shadow:inset 0 0 0 1px #fff,inset 0 -4px 7px #f0ede5}
+.tablet-camera{position:absolute;top:12px;left:50%;width:6px;height:6px;transform:translateX(-50%);
+ border-radius:50%;background:#69716b;box-shadow:0 0 0 2px #edeae2,inset 0 1px 2px #354239;pointer-events:none}
+.tablet-screen{border:1px solid #a5ada4;border-radius:22px;overflow:hidden;background:var(--paper);
+ box-shadow:0 0 0 2px #ecece5,0 1px 2px rgba(35,51,43,.15)}
+.tablet .board{border:0;border-radius:0;box-shadow:none;padding:17px 16px 15px;grid-template-columns:1fr 1fr;column-gap:10px;row-gap:12px}
+.tablet .card{padding:14px 12px}
+.tablet .daytag .today{white-space:nowrap}
+/* Narrow desktop columns need less internal air so the same 15px task text fits.
+   The outer face remains visibly white; only the illustrative panel spacing tightens. */
+@media(min-width:1021px) and (max-width:1240px){
+ .tablet .board{padding:14px 12px;grid-template-columns:1fr 1fr;column-gap:8px}
+ .tablet .card{padding:12px 10px}.tablet .task{gap:6px}.tablet .who{padding:3px 6px}
+ .tablet .wrow{gap:8px}.tablet .daytag{width:58px}
+ .tablet .board-head h3{font-size:30px}.tablet .people i{padding-inline:8px}
+}
+/* Portrait tablet keeps the entire device in the hero viewport. The compact lockup
+   sits beside the headline; all five tasks, three events and Family Vision remain. */
+@media(min-width:641px) and (max-width:1020px){
+ .hero{padding-top:24px}.hero-copy{display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:20px;
+  grid-template-areas:"emblem title" "relief relief";max-width:none;align-items:center}
+ .lockup{display:contents}.lockup .lockup-text{display:none}.lockup .emblem{grid-area:emblem}
+ .hero h1{grid-area:title;font-size:38px;margin:0}.relief{grid-area:relief;margin:14px 0}
+ .board-figure{margin-top:22px}.tablet .board{row-gap:10px}.tablet .board-top{padding-bottom:8px}
+ .tablet .wrow{padding:9px 0}.tablet .board-foot{padding:10px 12px}
+}
+/* Phone proof shows all five responsibilities so Mom: 1 of 5 is supported.
+   Calendar and Family Vision stay in the DOM for larger screens.
+   The top face reserves a distinct camera lane even at 360px. */
+@media(max-width:640px){
+ :root{--tablet-radius:28px;--tablet-side:11px;--tablet-top:20px;--tablet-bottom:12px}
+ .tablet-camera{top:8px;width:5px;height:5px}
+ .tablet-screen{border-radius:16px}
+ .tablet .board{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:0;
+  grid-template-areas:"top" "head" "resp" "dinner"}
+ .tablet .board-top{padding:0 0 5px;gap:0;border-bottom:0}
+ .tablet .board-example{font-size:11px;letter-spacing:.06em}
+ .tablet .board-head{padding:0 0 5px;align-items:center}
+ .tablet .board-head h3{font-size:25px}.tablet .people{padding:0}
+ .tablet .card{padding:6px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+ .tablet .resp-title{display:flex;gap:6px}.tablet .resp-title h4{font-size:20px;margin:0}
+ .tablet .resp-title .share{padding:2px 7px}
+ .tablet .task{padding:3px 0;font-size:15px;gap:8px}
+ .tablet .dinner{margin:4px 0;padding:7px 10px;border:1px solid #e7d6b8;border-radius:10px;background:#faf2e2}
+ .tablet .dinner h4{font-size:20px;margin:0}.tablet .dinner p{font-size:14px}
+ /* Today's responsibilities and decided dinner carry the phone proof. */
+ .tablet .cal-card,.tablet .board-foot{display:none}
+ /* Caption follows the offer on phones so the already visible sample label does not delay the CTA. */
+ .board-figure{display:contents}.tablet{order:1}.hero-actions{order:2;margin:8px 0 14px}
+ .board-figure figcaption{order:3;margin:0 0 14px}
+}
 </style></head><body>
 
 <header><div class="wrap">
@@ -455,6 +502,13 @@ MotherBoard</a>
   </div>
 
   <figure class="board-figure" id="dashboard">
+   <!-- The rim, face and camera are decorative siblings so the real sample stays accessible.
+        Flow: white-gold edge, white face, inset glass, then live text. Tests: pass40 bounds and styles. -->
+   <div class="tablet">
+    <div class="tablet-rim" aria-hidden="true"></div>
+    <div class="tablet-bezel" aria-hidden="true"></div>
+    <span class="tablet-camera" aria-hidden="true"></span>
+    <div class="tablet-screen">
    <div class="board">
     <div class="board-top">
      <div class="board-example">ILLUSTRATIVE EXAMPLE, SAMPLE FAMILY</div>
@@ -484,6 +538,8 @@ MotherBoard</a>
        <h4>Cozy taco bowls</h4><p>Dad is cooking</p></section>
     <div class="board-foot"><span class="lab">FAMILY VISION</span>
      <span class="vision">We are becoming a family that learns together.</span></div>
+   </div>
+    </div>
    </div>
    <figcaption>Example panels with a sample family, not a screenshot. Your family's words, people and week go here.</figcaption>
   </figure>
