@@ -159,8 +159,6 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .brand small{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Letter spacing preserves the established wordmark and heading proportions. Spacing leaves breathing room between neighboring content. */display:block;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.2em;color:var(--accent-deep);text-transform:uppercase;margin-top:.18rem}
       .brandwrap{/* Gaps keep neighboring items distinct without changing their order. Stack levels keep overlays and controls above their background. */display:flex;align-items:center;gap:.6rem;position:relative;z-index:1}
       .brandwrap .logo{/* Flex ratios preserve the existing balance between content and controls. */flex:0 0 auto}
-      .leafsprig{/* Offsets align decoration and overlays with their owning surface. Opacity keeps decoration quieter than the family content. */position:absolute;left:-16px;top:-8px;opacity:.16;pointer-events:none}
-      @media(max-width:700px){.leafsprig{display:none}}
       .prov{display:none}
       @media(min-width:1080px){.prov{/* These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. Line heights preserve legibility and the established card density. Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. */display:block;font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--accent2);font-size:.875rem;line-height:1.3;max-width:22rem;margin-left:.4rem}}
       /* soft-gold circuit traces on cream: the hint of circuitry, kept quiet *//* Section contract. Purpose: soft-gold circuit traces on cream: the hint of circuitry, kept quiet
@@ -630,7 +628,6 @@ Invariants: retain selector scope, numeric proportions, contrast, and cascade pr
 Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass18.mjs. */background:none;padding:0}
       .brand small{/* Type sizes preserve the existing reading hierarchy. Letter spacing preserves the established wordmark and heading proportions. Spacing leaves breathing room between neighboring content. */font-family:system-ui,sans-serif;font-size:.62rem;letter-spacing:.23em;text-align:center;margin-top:6px}
       .brandwrap .logo{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:54px;height:54px}
-      .leafsprig{/* Opacity keeps decoration quieter than the family content. */opacity:.09}
       .prov{/* Grid counts and track sizes preserve the existing responsive card arrangement. These dimensions preserve the established component proportions. Inner spacing keeps text and touch controls clear of edges. Borders separate surfaces and focus targets. Corner radii keep related controls and cards visually consistent. Widths preserve the existing artwork proportions and available reading space. Spacing leaves breathing room between neighboring content. */display:block;grid-column:3;grid-row:1;font: .78rem/1.4 Fraunces,Georgia,serif;color:var(--text);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);max-width:265px;margin:0;justify-self:end}
       .prov strong{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. */display:block;font:600 .72rem system-ui,sans-serif;margin-bottom:4px;color:var(--ink)}
       .setup-header>.spacer{display:none}
@@ -1086,6 +1083,27 @@ nav.tabs button[data-tab="coins"]{--tab-art:url("data:image/svg+xml,%3Csvg%20xml
  body:not(.onboarding) nav.tabs{top:42px;bottom:28px;left:var(--shell-rail-left);transform:none;width:var(--shell-rail-width);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px 4px;border-radius:18px}
  body:not(.onboarding) nav.tabs button{min-height:72px;font-size:12px}
 }
+
+/* Pass 41: one balanced setup brand and verse row, plus the accessible trial gate.
+   Board stays headerless. Fixed emblem slots keep a follow-on asset swap simple.
+   Tests: tools/verify/pass41b.mjs measures bounds in both appearances. */
+.setup-header{grid-template-columns:minmax(0,1fr) minmax(0,320px);max-width:900px;padding:12px 18px;min-height:0;gap:24px}
+.setup-header .brandwrap{grid-column:1;grid-row:1;justify-content:flex-start}
+.setup-header .brandwrap .logo{width:80px;height:80px}
+.setup-header .prov{grid-column:2;grid-row:1;max-width:none;justify-self:stretch;text-align:left;font-size:.82rem}
+.wizard .welcome-new h2{margin-top:0}.wizard:has(.welcome-new) h1{margin-bottom:16px}.wizard:has(.welcome-new) .wizard-note{margin:20px 0}.wizard:has(.welcome-new) .wizard-actions{margin-top:16px}.wizard:has(.welcome-new) .wizard-actions .primary{margin-left:0}
+#lockOverlay{padding:24px 18px;overflow-y:auto}
+#lockOverlay .lock-card{max-width:640px;padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow)}
+.lock-emblem{display:block;margin:0 auto 8px;object-fit:contain}.lock-edition{text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--ink2)}
+.lock-verse{font:italic .9rem/1.5 Fraunces,Georgia,serif;color:var(--ink2);margin:12px 0 22px}
+#lockTitle{font-size:1.8rem}#lockVision:not([hidden]){margin:16px 0}#lockVision:empty{display:none}
+.payment-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+a.payment-route{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:120px;padding:16px 10px;border:1px solid var(--gold);border-radius:14px;background:var(--bg);text-align:center;text-decoration:none;color:var(--ink)}
+a.payment-route:first-child{border-width:2px}a.payment-route strong{font:2rem Fraunces,Georgia,serif}a.payment-route span:last-child{font-size:.8rem}
+a.payment-route:hover{background:var(--sage)}a.payment-route:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:3px}
+.lock-card label{text-align:left}.lock-safe-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.lock-safe-actions a{justify-content:center;padding:0 10px}
+@media(max-width:759px){.setup-header{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 18px}.setup-header .brandwrap{justify-content:center}.setup-header .brandwrap .logo{width:64px;height:64px}.setup-header .brand{font-size:1.8rem}.setup-header .prov{grid-column:1;grid-row:2;font-size:.78rem;text-align:center;padding:10px 12px}.wizard{padding:24px;margin-top:24px}.wizard h1{font-size:1.9rem}#lockOverlay .lock-card{padding:22px 16px}.payment-routes{gap:10px}a.payment-route{padding:14px 6px}}
+
 </style>
   </head>
   <body>
@@ -1096,9 +1114,9 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
 --><header class="setup-shell">
       <div class="setup-header">
         <div class="brandwrap">
-          <svg class="leafsprig" width="86" height="52" viewBox="0 0 86 52" aria-hidden="true"><g fill="none" stroke="#98b08c" stroke-width="1.6" stroke-linecap="round"><path d="M4 48 C22 34 44 22 80 6"/><path d="M20 36 q-9 -2 -12 -10 q9 1 12 10"/><path d="M36 27 q-9 -3 -11 -12 q9 2 11 12"/><path d="M53 18 q-8 -4 -9 -13 q8 3 9 13"/></g></svg>
-          <img class="logo logo-b" src="/assets/motherboard-b-nav.svg" width="54" height="54" alt="" />
-          <div class="brand">Mother<span class="uswash">Board</span><small>Family Command Center</small></div>
+          <!-- Version 41 refreshes the flat mark to the approved detailed emblem. -->
+          <img class="logo logo-b" src="/assets/motherboard-b-emblem.svg?v=41" width="80" height="80" alt="" />
+          <div class="brand">Mother<span class="uswash">Board</span><small>Family Operating System</small></div>
         </div>
 
                 <span class="prov"><strong>Proverbs 31:27 (NIV)</strong>&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;</span>
@@ -1159,29 +1177,22 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
       <div class="exitrow" id="dispExit"></div>
     </div>
 
-    <!-- Lock screen , Light and Airy: cream ground, sage and gold, the
-         house-with-heart mark with its connector lines radiating out -->
-    <div class="overlay" id="lockOverlay" style="background:radial-gradient(560px 300px at 92% -40px, rgba(197,164,109,.16), rgba(197,164,109,0) 70%),radial-gradient(640px 340px at -120px 20%, rgba(152,176,140,.12), rgba(152,176,140,0) 70%),#fdfbf7;color:var(--ink)">
-      <div class="above" style="max-width:640px;width:100%">
-        <svg width="300" height="86" viewBox="0 0 300 86" aria-hidden="true" style="max-width:78vw;height:auto"><g fill="none" stroke="#c5a46d" stroke-width="1.4" opacity=".85"><path d="M126 43 H84 l-12 -12 H34"/><path d="M126 55 H92 l-10 10 H44"/><path d="M174 43 H216 l12 -12 h38"/><path d="M174 55 H208 l10 10 h38"/></g><g fill="#c5a46d"><circle cx="30" cy="31" r="3"/><circle cx="40" cy="65" r="3"/><circle cx="270" cy="31" r="3"/><circle cx="260" cy="65" r="3"/></g><g fill="none" stroke="#98b08c" stroke-width="1.3" stroke-linecap="round"><path d="M150 49.4 V42"/><path d="M142.8 52.2 L137.6 48"/><path d="M142 57 H136"/><path d="M158 57 H164"/><path d="M150 64.4 V68.6"/></g><g fill="#c5a46d"><circle cx="150" cy="39.8" r="2.2"/><circle cx="135.8" cy="46.4" r="2"/><circle cx="133.6" cy="57" r="2"/><circle cx="166.4" cy="57" r="2"/><circle cx="150" cy="70.8" r="2"/></g><path d="M122 36 L150 12 L178 36" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round"/><path d="M131 33.5 V74 H169 V33.5" fill="none" stroke="#7c9a74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 63.6c-5.9-4.2-8.4-7.1-8.4-10.4a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 3.3-2.5 6.2-8.4 10.4z" fill="#fbedbe" stroke="#c5a46d" stroke-width="2" stroke-linejoin="round"/></svg>
-        <div class="tiny" style="letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-weight:800">MotherBoard · Founders Edition</div>
-        <div style="font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--ink);margin-top:6px">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</div>
-        <div id="lockVision" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:.4rem;margin:14px 0"></div>
-        <h2 style="font-size:1.7rem">Your free trial has ended</h2>
-        <p style="color:var(--ink)">Your family's board is <strong>safe and never deleted</strong>, every chore, routine, recipe and vision card is still here, waiting for you. Unlock once and it is yours for good.</p>
-        <div class="row" style="justify-content:center;margin:14px 0">
-          <div style="background:var(--card);border:2px solid #c5a46d;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.1)"><div class="tiny" style="color:var(--ink);font-weight:800">FOUNDING LAUNCH</div><div style="font-size:1.8rem;font-weight:900">$23</div><div class="tiny">one-time</div></div>
-          <div style="background:var(--card);border:1px solid #e6dcc2;border-radius:16px;padding:12px 18px;box-shadow:0 6px 24px rgba(101,90,40,.08)"><div class="tiny" style="font-weight:800">REGULAR</div><div style="font-size:1.8rem;font-weight:900">$38</div><div class="tiny">one-time</div></div>
-        </div>
-        <div id="lockPayBtns" class="row" style="justify-content:center"></div>
-        <label style="color:var(--ink);text-align:left">Unlock code from the seller</label>
-        <div class="row">
-          <input id="lockCode" class="grow" placeholder="Enter your unlock code" autocomplete="off" style="background:var(--card);color:var(--ink);border-color:var(--line)" />
-          <button class="primary" id="lockUnlockBtn" type="button">Unlock</button>
-        </div>
-        <p id="lockErr" class="err" style="min-height:1.2em"></p>
-        <button id="lockExport" type="button" style="background:transparent;color:var(--ink);border-color:#cbbd93">Export my data</button>
-        <div style="margin-top:14px"><a href="https://mothering.app/help/" target="_blank" rel="noopener" style="color:var(--accent-deep);text-decoration:underline;font-size:.92rem">Help &amp; manual</a></div>
+    <!-- Trial gate keeps payment, unlock and backup routes together. Logo URL stays easy to swap.
+         Version 41 replaces the stale inline house. Tests: tools/verify/pass41b.mjs. -->
+    <div class="overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+      <div class="above lock-card">
+        <img class="lock-emblem" src="/assets/motherboard-b-emblem.svg?v=41" width="96" height="96" alt="MotherBoard">
+        <div class="tiny lock-edition">MotherBoard · Founders Edition</div>
+        <p class="lock-verse">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>
+        <div id="lockVision"></div>
+        <h2 id="lockTitle">Your free trial has ended</h2>
+        <p>Your family's board is safe on this device. Your people, plans and vision are still here. Unlock once to keep using this board.</p>
+        <div id="lockPayBtns" class="payment-routes"></div>
+        <label for="lockCode">Unlock code from the seller</label>
+        <div class="row"><input id="lockCode" class="grow" placeholder="XXXXX-XXXXX-XXXXX" aria-describedby="lockCodeHint" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="primary" id="lockUnlockBtn" type="button">Unlock</button></div>
+        <p id="lockCodeHint" class="tiny">15 characters, dashes are added for you.</p>
+        <p id="lockErr" class="err" role="status"></p>
+        <div class="lock-safe-actions"><button id="lockExport" type="button">Export my data</button><button id="lockJoin" type="button">Join a household with a family code</button><a href="/help/" target="_blank" rel="noopener">Help &amp; manual</a></div>
       </div>
     </div>
 
@@ -1226,8 +1237,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Unlock codes are stored ONLY as salted SHA-256 digests. */
     const CODE_SALT='wbfe::v1::';
     const CODE_DIGESTS={
-      founding:'c49324a96c068e449c621e26cc7b15b5f0985a8980a91b01af0f9fdb3d3b5264',
-      regular:'0feb53ebd0e6517007b8aeaf542b4eef9026130ce2bad77ca4a321b1ee7c1902'
+      founding:'d2e09ec98381731b00af58bf2eed3ed4916505ba84e97d554ea586415166c9fe',
+      regular:'ab370a895be07779aec1be85e6b44fcf9245ca936f409a27ee78e38142188020'
     };
 
     /* =============== seed (FICTIONAL demo family only) =============== *//* Module: seed (FICTIONAL demo family only).
@@ -1613,8 +1624,52 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       if(DB.license.unlocked||DB.license.owner) return 'unlocked';
       return trialDaysLeft()>0?'trial':'expired';
     }
-    /* Return the tier for a matching salted code, or null; code is normalized before hashing. */async function tryUnlock(code){
-      const norm=String(code||'').trim().toUpperCase();
+    /* Grouped unlock entry only. No license-state or stored-board changes.
+       Separators are presentation; hashing uses the full grouped uppercase string.
+       Tests: tools/verify/pass41c.mjs, with runtime-only fictional digests. */
+    const UNLOCK_GROUP_SIZE=5;
+    const UNLOCK_GROUP_COUNT=3;
+    const UNLOCK_CHARACTER_COUNT=UNLOCK_GROUP_SIZE*UNLOCK_GROUP_COUNT;
+    /* Return uppercase ASCII letters and digits without separators; never infer a code. */
+    function unlockCharacters(value){return String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+    /* Group up to fifteen entry characters, adding a dash when a group is complete. */
+    function formatUnlockEntry(value){
+      const chars=unlockCharacters(value).slice(0,UNLOCK_CHARACTER_COUNT);
+      const groups=[];
+      for(let i=0;i<chars.length;i+=UNLOCK_GROUP_SIZE) groups.push(chars.slice(i,i+UNLOCK_GROUP_SIZE));
+      const grouped=groups.join('-');
+      return grouped+(chars.length&&chars.length<UNLOCK_CHARACTER_COUNT&&chars.length%UNLOCK_GROUP_SIZE===0?'-':'');
+    }
+    /* Map a character count to its grouped caret offset, including an inserted dash. */
+    function unlockCaretOffset(count,length){return Math.min(length,count+Math.floor(count/UNLOCK_GROUP_SIZE));}
+    /* Format the edited field while keeping selection near the same letters and digits. */
+    function formatUnlockInput(input){
+      const start=unlockCharacters(input.value.slice(0,input.selectionStart)).length;
+      const end=unlockCharacters(input.value.slice(0,input.selectionEnd)).length;
+      input.value=formatUnlockEntry(input.value);
+      input.setSelectionRange(unlockCaretOffset(start,input.value.length),unlockCaretOffset(end,input.value.length));
+    }
+    /* Bind either unlock field. Backspace after a dash removes the previous character too. */
+    function wireUnlockInput(input){
+      input.addEventListener('input',function(){formatUnlockInput(input);});
+      input.addEventListener('beforeinput',function(event){
+        const caret=input.selectionStart;
+        if(event.inputType!=='deleteContentBackward'||caret!==input.selectionEnd||input.value[caret-1]!=='-') return;
+        event.preventDefault();
+        const before=unlockCharacters(input.value.slice(0,caret)).slice(0,-1);
+        input.value=formatUnlockEntry(before+input.value.slice(caret));
+        const offset=unlockCaretOffset(before.length,input.value.length);
+        input.setSelectionRange(offset,offset);
+      });
+    }
+    /* Regroup exactly fifteen alphanumerics for hashing; preserve legacy malformed-input handling. */
+    function normalizeUnlockCode(value){
+      const upper=String(value||'').trim().toUpperCase();
+      return unlockCharacters(upper).length===UNLOCK_CHARACTER_COUNT?formatUnlockEntry(upper):upper;
+    }
+    /* Return the matching tier after salted SHA-256 of the grouped uppercase input. */
+    async function tryUnlock(code){
+      const norm=normalizeUnlockCode(code);
       if(!norm) return null;
       const dig=await sha256hex(CODE_SALT+norm);
       if(dig===CODE_DIGESTS.founding) return 'founding';
@@ -1627,6 +1682,16 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       else if(st==='trial'){const d=trialDaysLeft();pill.innerHTML='<span class="trialpill">Free trial · '+d+' day'+(d===1?'':'s')+' left</span>';}
       else pill.innerHTML='';
     }
+    /* Approved Pass 14 routes. Read-time fallbacks preserve custom seller URLs independently.
+       No startup save, trial change or sync mutation. Regression: tools/verify/pass41b.mjs. */
+    const DEFAULT_PAY_LINK='https://buy.stripe.com/7sY14mbt92w79AIdKZg7e03';
+    const DEFAULT_PAY_LINK_REG='https://buy.stripe.com/9B64gy40H7QrbIQ5etg7e04';
+    /* Return accessible links for both tiers; blank seller fields use distinct approved defaults. */
+    function paymentRoutesHTML(){
+      const license=DB.license;
+      return '<a class="payment-route" href="'+escA(license.paymentLink||DEFAULT_PAY_LINK)+'" target="_blank" rel="noopener"><span>Founding launch</span><strong>$23</strong><span>Pay once · Unlock your board</span></a>'+
+        '<a class="payment-route" href="'+escA(license.paymentLinkRegular||DEFAULT_PAY_LINK_REG)+'" target="_blank" rel="noopener"><span>Regular</span><strong>$38</strong><span>Pay once · Unlock your board</span></a>';
+    }
     let lockVisTimer=null;
     /* Show the license gate, rotate vision content, and block interaction with the Board behind it. */function showLock(){
       const ov=$('#lockOverlay'); ov.classList.add('show');
@@ -1634,29 +1699,27 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       let i=0;
       const paint=/* Refresh the local panel from current state so feedback follows the active interaction. */()=>{
         const el=$('#lockVision');
+        el.innerHTML='';
+        el.hidden=!DB.vision.mission&&!cards.length;
         if(DB.vision.mission){ el.innerHTML='<div class="frame" style="font-style:italic;color:var(--accent-deep)">'+esc(DB.vision.framing)+'</div><div class="big" style="font-size:1.5rem">'+esc(DB.vision.mission)+'</div>'; }
         if(cards.length){ const c=cards[i%cards.length]; i++;
           el.innerHTML+='<div style="margin-top:10px;background:var(--card);border:1px solid #e6dcc2;border-radius:14px;padding:10px 14px;box-shadow:0 4px 16px rgba(101,90,40,.08)"><strong>'+esc(c.title)+'</strong><div class="tiny" style="color:var(--ink2)">'+esc(c.caption)+'</div></div>'; }
       };
       paint(); clearInterval(lockVisTimer); lockVisTimer=setInterval(paint,5000/* Milliseconds preserve the existing wait or refresh cadence. */);
-      const pay=$('#lockPayBtns');
-      if(DB.license.paymentLink){
-        pay.innerHTML='<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button class="primary" type="button">Pay $23, founding launch (one-time)</button></a>'+
-                      '<a href="'+escA(DB.license.paymentLink)+'" target="_blank" rel="noopener"><button type="button" style="background:var(--card);color:var(--ink);border-color:#cbbd93">Pay $38, regular (one-time)</button></a>';
-      }else{
-        pay.innerHTML='<button type="button" disabled style="background:transparent;color:var(--ink2);border-color:#cbbd93">Ask the seller for the payment link</button>';
-      }
+      $('#lockPayBtns').innerHTML=paymentRoutesHTML();
       document.querySelectorAll('header.setup-shell, main#app').forEach(/* Apply this step to each item for showLock so all matching records or controls are handled. */el=>{el.style.pointerEvents='none';el.style.filter='blur(2px)';});
     }
     /* Release the license overlay and its rotation timer so the Board can be used again. */function hideLock(){
       $('#lockOverlay').classList.remove('show'); clearInterval(lockVisTimer);
       document.querySelectorAll('header.setup-shell, main#app').forEach(/* Apply this step to each item for hideLock so all matching records or controls are handled. */el=>{el.style.pointerEvents='';el.style.filter='';});
     }
+    wireUnlockInput($('#lockCode'));
     $('#lockUnlockBtn').addEventListener('click',/* Handle this user action for this module; save the changed family records. */async()=>{
       const tier=await tryUnlock($('#lockCode').value);
       if(tier){ DB.license.unlocked=true; DB.license.tier=tier; save(); hideLock(); renderTrialPill(); celebrate('Welcome to the family board!','Unlocked for good, one payment, yours forever.','🔓'); render(); }
       else $('#lockErr').textContent='Hmm, that code didn\u2019t match. Check for typos and try again, your board is safe either way.';
     });
+    $('#lockJoin').addEventListener('click',openFamilyBoard);
     $('#lockExport').addEventListener('click',/* Handle this user action for this module; update the active screen or draft. */()=>exportJSON());
 
     /* Download the family document as JSON and later release the temporary download URL. */function exportJSON(){
@@ -2219,17 +2282,28 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       if(syncCfg&&syncCfg.pending)scheduleSyncPush();
       viewer='all'; justMe=false; view='board'; render();
     }
+    /* Share the existing family-code dialog between setup and the expired board.
+       The top-layer dialog stays above the gate. Transport and join semantics are unchanged. */
+    function openFamilyBoard(){
+        openDlg(dlgHead('Open your family board')+'<label for="firstJoinCode">Family code</label><input id="firstJoinCode" autocapitalize="none" placeholder="word-word-word-1234"><p id="firstJoinMsg" role="status"></p><button id="firstJoin" class="primary">Open our board</button>');
+        $('#firstJoin').onclick=/* Handle this user action for $('#suJoin').onclick; update the active screen or draft. */async()=>{
+          const code=$('#firstJoinCode').value.trim().toLowerCase(), button=$('#firstJoin'), msg=$('#firstJoinMsg');
+          if(!code){msg.textContent='Enter your family code.';return;}
+          button.disabled=true;msg.textContent='Looking for your board…';
+          try{const srv=await syncGetBoard(code,SYNC_INTERACTIVE_TIMEOUT_MS/* PIN length or retry bound preserves the existing parent-access policy. */);if(!srv||!srv.doc){msg.textContent='No board found. Check all three words and the four digits.';button.disabled=false;return;}
+            firstRun=false;syncCfg={code,version:0,lastSyncedAt:'',pending:false,forcePush:false};persistSyncCfg();applyServerDoc(srv.doc,srv.version,srv.updatedAt);setupDismissed=!!DB.settings.setupDismissed;closeDlg();hideLock();startSyncPolling();view='board';render();
+          }catch(e){msg.textContent='Could not reach Family Sync. Check your connection and try again.';button.disabled=false;}
+        };
+    }
     /* Paint the current setup step and bind its controls; drafts carry choices between steps. */function renderSetupStep(){
       if(!setupFlow)setupFlow={step:0,name:'',zip:'',own:'',color:MEMBER_COLORS[0],members:[],mission:'',statement:'',code:genFamilyCode(),email:''};
       const f=setupFlow, step=f.step;
       document.body.classList.add('onboarding');
-      const titles=['A little setup. A home that works together.','Make room on your screen','Make it your home','Bring your people together','Give your days a direction','One family, every screen'];
+      const titles=['This is your family board.','Make room on your screen','Make it your home','Bring your people together','Give your days a direction','One family, every screen'];
       const WELCOME_STEP=0;
       let h='<section class="wizard" aria-labelledby="wizardTitle"><p class="muted">'+(step?'Step '+step+' of 5':'Welcome to MotherBoard')+'</p>';
-      /* Put returning families first while reusing the existing join handler and note-card styles. */
-      if(step===WELCOME_STEP)h+='<section class="wizard-note" aria-labelledby="welcomeBackTitle"><h2 id="welcomeBackTitle">Welcome back.</h2><p>If your family already has a board, enter your family code and it opens right here.</p><button class="primary" id="suJoin">Enter your family code</button></section>';
       h+='<h1 id="wizardTitle" tabindex="-1">'+titles[step]+'</h1>';
-      if(step===0)h+='<p>Here is how it works. In about 5 minutes, you will have a board that belongs to your family.</p><ol class="wizard-preview"><li><h2>Make it yours</h2><p>Name your home and give your days a shared direction.</p></li><li><h2>Add your people</h2><p>A place for everyone, with their own name and colour.</p></li><li><h2>Put it on the family screen</h2><p>Keep the plan where everyone can see it.</p></li></ol>';
+      if(step===WELCOME_STEP)h+='<p>Your people, plans and shared direction, together on one board.</p><section class="wizard-note" aria-labelledby="welcomeBackTitle"><h2 id="welcomeBackTitle">Open your family board</h2><p>Already set up? Enter your family code.</p><button class="primary" id="suJoin">Enter your family code</button></section><section class="welcome-new"><h2>Start a new family board</h2><p>Add your people and family vision in about 5 minutes.</p></section>';
       if(step===1){
         const ua=navigator.userAgent, ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
         const guide=ios?'In Safari, tap Share, then Add to Home Screen.':/Android/.test(ua)?'In Chrome, open the menu, then tap Add to Home screen or Install app.':/Safari/.test(ua)&&!/Chrome|Chromium|Edg/.test(ua)?'In Safari on Mac, choose File, then Add to Dock. You can also bookmark this page.':/Firefox/.test(ua)?'Bookmark this page for quick access. On a shared screen, keep the browser open to your board.':'In Chrome or Edge, use the install icon in the address bar or the browser menu. On a TV, bookmark this page in its browser.';
@@ -2239,7 +2313,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       if(step===3/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>You are already here. Add anyone else now, or come back in Settings.</p><div class="litem"><strong>'+esc(f.own)+'</strong><span class="tag">You · Adult</span></div>'+f.members.map(/* Return one derived value per item for renderSetupStep so stored records can be presented or summarized. */(m,i)=>'<div class="litem"><span class="grow">'+esc(m.name)+' · '+roleLabel(m.roleKey)+'</span><button data-remove="'+i+'">Remove</button></div>').join('')+'<button id="suAdd" style="margin-top:16px">Add someone</button>';
       if(step===4/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>Your vision sits at the top of the board because the day should serve it. A few words are enough to begin.</p><label for="suVision">Family vision</label><textarea id="suVision" placeholder="What kind of home are we growing into?">'+esc(f.statement)+'</textarea><label for="suMission">Family mission</label><textarea id="suMission" placeholder="How will we live that out together?">'+esc(f.mission)+'</textarea>';
       if(step===5/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>Open MotherBoard on your TV or tablet and enter this same Family Sync code. It connects your family screens without an account.</p><div class="wizard-note"><p>Your family code</p><strong class="wizard-code">'+esc(f.code)+'</strong><p class="muted">Keep all three words and the four digits. Save this code somewhere safe. Anyone with it can join your board.</p></div><label for="suEmail">Your email</label><input id="suEmail" type="email" required autocomplete="email" placeholder="you@example.com" value="'+escA(f.email)+'"><p class="muted">Required while MotherBoard is in testing. We email your family code backup and a short setup guide, and check in once during your trial. Nothing else.</p><h2>Five free days, then yours to keep</h2><p>Your 5-day trial begins when you create your household at the end of setup today. Then unlock once: <strong>$23 founding / $38 regular</strong>. No card. No subscription.</p><p class="muted">Your code is ready. The first sync starts when you create your household and needs an internet connection.</p>';
-      h+='<div class="wizard-actions">'+(step?'<button id="suBack">Back</button>':'')+'<button class="'+(step===4/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */?'':'primary')+'" id="suNext">'+(step===0?'Start':step===5/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */?'Create our household':'Continue')+'</button></div>';
+      h+='<div class="wizard-actions">'+(step?'<button id="suBack">Back</button>':'')+'<button class="'+(step===4/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */?'':'primary')+'" id="suNext">'+(step===0?'Start setup':step===5/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */?'Create our household':'Continue')+'</button></div>';
       if([1,3/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */,4/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */].includes(step))h+='<button class="'+(step===4/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */?'wizard-vision-skip':'wizard-skip')+'" id="suSkip">'+(step===3/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */?'Add later':'Skip for now')+'</button>';
       if(step===WELCOME_STEP)h+='<button class="wizard-skip" id="suExample">Explore the example board first</button>';
       $('#app').innerHTML=h+'</section>';
@@ -2249,17 +2323,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       if($('#suBack'))$('#suBack').onclick=/* Handle this user action for renderSetupStep; update the active screen or draft. */()=>{capture();f.step--;render();};
       if($('#suSkip'))$('#suSkip').onclick=/* Handle this user action for renderSetupStep; update the active screen or draft. */()=>{if(step===4/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */){f.statement='';f.mission='';}f.step++;render();};
       if($('#suExample'))$('#suExample').onclick=exploreExample;
-      if($('#suJoin'))$('#suJoin').onclick=/* Handle this user action for renderSetupStep; update the active screen or draft. */()=>{
-        openDlg(dlgHead('Open your family board')+'<label for="firstJoinCode">Family code</label><input id="firstJoinCode" autocapitalize="none" placeholder="word-word-word-1234"><p id="firstJoinMsg" role="status"></p><button id="firstJoin" class="primary">Open our board</button>');
-        $('#firstJoin').onclick=/* Handle this user action for $('#suJoin').onclick; update the active screen or draft. */async()=>{
-          const code=$('#firstJoinCode').value.trim().toLowerCase(), button=$('#firstJoin'), msg=$('#firstJoinMsg');
-          if(!code){msg.textContent='Enter your family code.';return;}
-          button.disabled=true;msg.textContent='Looking for your board…';
-          try{const srv=await syncGetBoard(code,SYNC_INTERACTIVE_TIMEOUT_MS/* PIN length or retry bound preserves the existing parent-access policy. */);if(!srv||!srv.doc){msg.textContent='No board found. Check all three words and the four digits.';button.disabled=false;return;}
-            firstRun=false;syncCfg={code,version:0,lastSyncedAt:'',pending:false,forcePush:false};persistSyncCfg();applyServerDoc(srv.doc,srv.version,srv.updatedAt);setupDismissed=!!DB.settings.setupDismissed;closeDlg();startSyncPolling();view='board';render();
-          }catch(e){msg.textContent='Could not reach Family Sync. Check your connection and try again.';button.disabled=false;}
-        };
-      };
+      if($('#suJoin'))$('#suJoin').onclick=openFamilyBoard;
       if($('#suAdd'))$('#suAdd').onclick=/* Handle this user action for renderSetupStep; update the active screen or draft. */()=>{
         openDlg(dlgHead('Choose their role')+rolePickerHTML('suRole','')+'<div id="suMemberForm"></div>');
         $$('input[name="suRole"]').forEach(/* Apply this step to each item for $('#suAdd').onclick so all matching records or controls are handled. */r=>r.onchange=/* Handle this user action for $('#suAdd').onclick; update the active screen or draft. */()=>{
@@ -4843,10 +4907,10 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       else h+='<p class="err"><strong>Trial ended.</strong> Your data is safe, unlock below to keep going.</p>';
       h+='<div class="row"><div style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><div class="tiny">FOUNDING LAUNCH</div><strong style="font-size:1.3rem">$23</strong> <span class="muted">one-time</span></div>'+
         '<div style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><div class="tiny">REGULAR</div><strong style="font-size:1.3rem">$38</strong> <span class="muted">one-time</span></div></div>'+
-        '<label>Payment link (set by the seller)</label><input id="licPay" value="'+escA(L.paymentLink||'')+'" placeholder="Leave empty until the seller gives you a link">'+
-        '<div class="row" style="margin-top:.4rem"><button type="button" id="licPaySave">Save payment link</button>'+
-        (L.paymentLink?'<a href="'+escA(L.paymentLink)+'" target="_blank" rel="noopener"><button type="button" class="primary">Pay & unlock</button></a>':'<button type="button" disabled>Ask the seller for the payment link</button>')+'</div>'+
-        '<label>Unlock code</label><div class="row"><input id="licCode" class="grow" placeholder="Enter the code the seller gave you" autocomplete="off"><button type="button" class="primary" id="licUnlock">Unlock</button></div><p id="licMsg"></p>';
+        '<label for="licPay">Payment link, founding $23 (seller override)</label><input id="licPay" value="'+escA(L.paymentLink||DEFAULT_PAY_LINK)+'">'+
+        '<label for="licPayReg">Payment link, regular $38 (seller override)</label><input id="licPayReg" value="'+escA(L.paymentLinkRegular||DEFAULT_PAY_LINK_REG)+'">'+
+        '<div class="row" style="margin-top:.4rem"><button type="button" id="licPaySave">Save payment links</button></div><div class="payment-routes">'+paymentRoutesHTML()+'</div>'+
+        '<label for="licCode">Unlock code</label><div class="row"><input id="licCode" class="grow" placeholder="XXXXX-XXXXX-XXXXX" aria-describedby="licCodeHint" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="primary" id="licUnlock">Unlock</button></div><p id="licCodeHint" class="tiny">15 characters, dashes are added for you.</p><p id="licMsg"></p>';
       if(st==='unlocked'){
         h+='<h3>Owner controls</h3><p class="muted">For the family who owns this board, or for demoing the trial to a friend.</p><div class="row">'+
           '<button type="button" id="ownSet">Set this device as Owner (never locks)</button>'+
@@ -4969,7 +5033,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
           setTimeout(/* Defer this update for wireSettings so feedback or pending work follows the intended delay. */()=>{delete stopBtn.dataset.arm; stopBtn.textContent='Stop syncing on this device';},4000/* Milliseconds preserve the existing wait or refresh cadence. */);
         }
       });
-      $('#licPaySave').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{L.paymentLink=$('#licPay').value.trim();save();$('#licMsg').innerHTML='<span class="okmsg">Payment link saved.</span>';});
+      $('#licPaySave').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{L.paymentLink=$('#licPay').value.trim();L.paymentLinkRegular=$('#licPayReg').value.trim();save();$('#licMsg').innerHTML='<span class="okmsg">Payment link saved.</span>';});
+      wireUnlockInput($('#licCode'));
       $('#licUnlock').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */async()=>{
         const tier=await tryUnlock($('#licCode').value);
         if(tier){L.unlocked=true;L.tier=tier;save();hideLock();celebrate('Unlocked!','This board is yours for good. Welcome, founder.','🔓');render();}

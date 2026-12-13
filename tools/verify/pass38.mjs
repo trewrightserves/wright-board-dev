@@ -4,6 +4,8 @@
    Capture mode records the unmodified palette; default mode also requires the Bible light tokens.
    Invariants: sandboxed headless Mac Chrome, no payment/code entry, no outside service traffic. */
 import assert from 'node:assert/strict';
+import {normalizePass41bApp} from './pass41b-guards.mjs';
+import {normalizeUnlockDigests} from './pass41c-guards.mjs';
 /* Pass 39 adds approved local type and explicit brand/navigation deltas to historical comparisons. */
 import {historicalPresentation} from './pass39-historical.mjs';
 import {mkdirSync,readFileSync,existsSync,writeFileSync} from 'node:fs';
@@ -54,8 +56,8 @@ function sourceBoundary(){
     .replace('const menuHeight=wide?0:menu.height;','const menuHeight=wide?0:innerHeight-menu.top;');
   /* Acorn tokens preserve string values and regular expressions while ignoring purpose comments. */
   const tokenizer=`const fs=require('node:fs'),acorn=require('internal/deps/acorn/acorn/dist/acorn');const html=fs.readFileSync(0,'utf8');const scripts=[...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/g)].filter(m=>!m[0].includes('application/ld+json'));console.log(JSON.stringify(scripts.map(m=>[...acorn.tokenizer(m[1],{ecmaVersion:'latest'})].map(t=>({type:t.type.label,value:t.value})))));`;
-  const tokens=html=>execFileSync(process.execPath,['--expose-internals','-e',tokenizer],{input:html,encoding:'utf8',maxBuffer:8*1024*1024});
-  assert.equal(tokens(current),tokens(expected),'Only approved app behavior tokens changed');
+  const tokens=html=>execFileSync(process.execPath,['--expose-internals','-e',tokenizer],{input:normalizeUnlockDigests(html),encoding:'utf8',maxBuffer:8*1024*1024});
+  assert.equal(tokens(normalizePass41bApp(current)),tokens(expected),'Only approved app behavior tokens changed');
   const dark=/\[data-theme="dark"\]\{[^}]*\}/;
   assert.equal(current.match(dark)[0],prior.match(dark)[0],'Pinned dark declarations byte-identical');
   const proofs=[{file:'app/index.html',explicitBehaviorDeltaOnly:true,pinnedDarkIdentical:true}];

@@ -4,13 +4,14 @@
    Invariants: real sample text, unchanged app and offer, no outside requests sent, task-owned headless Chrome.
    Evidence: hero screenshots, a device close-up and verification.json with baseline font comparisons. */
 import assert from 'node:assert/strict';
+import {normalizePass41bApp} from './pass41b-guards.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 
 /* One exact origin prevents this harness from reaching live family or payment services.
    Geometry tolerates one CSS pixel for fractional text bounds, never horizontal page overflow. */
-const BASE='http://127.0.0.1:8129',BASELINE='324cb73c2cb822c8dc94108e01fb2f3eb5b73cb2';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8129',BASELINE='324cb73c2cb822c8dc94108e01fb2f3eb5b73cb2';
 const ROOT=new URL('../../',import.meta.url),OUT=process.argv[2]||'/Users/trewright/pass40-work/screenshots';
 const VIEWPORTS=[[1440,900],[1180,820],[834,1112],[390,844],[360,800]];
 const TOLERANCE=1,SETTLE_MS=800,MIN_PHONE_CTA_HEIGHT=52,MIN_LABEL_SIZE=10;
@@ -28,17 +29,19 @@ const baselineLanding=prior('index.html');
 
 /* Scope guards protect all real flows, brand geometry, exact copy and landing scripts.
    Flow: compare repository bytes, then compare the served page against those same bytes. */
-check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),BASELINE));
-for(const file of ['app/index.html','start/index.html','help/index.html','roadmap/index.html','whats-new/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg']){
+check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'a8f2cb61387cc5e6ab2f277f30bf06fd348761a6'));
+for(const file of ['start/index.html','help/index.html','roadmap/index.html','whats-new/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg']){
  check(file+' unchanged',()=>assert.equal(source(file),prior(file)));
 }
+check('Pass 41b app authorized boundary',()=>normalizePass41bApp(source('app/index.html')));
 check('Canonical positioning, headline, relief, logo SVGs and scripts unchanged',()=>{
  for(const cls of ['hero-subhead','positioning-statement','ownership-note','relief']){
   const paragraph=baselineLanding.match(new RegExp('<p class="'+cls+'">.*?</p>'))[0];assert(source('index.html').includes(paragraph));
  }
  assert.equal(source('index.html').match(/<h1>.*?<\/h1>/s)[0],baselineLanding.match(/<h1>.*?<\/h1>/s)[0]);
  assert.deepEqual(source('index.html').match(/<svg\b[\s\S]*?<\/svg>/g),baselineLanding.match(/<svg\b[\s\S]*?<\/svg>/g));
- assert.deepEqual(source('index.html').match(/<script\b[\s\S]*?<\/script>/g),baselineLanding.match(/<script\b[\s\S]*?<\/script>/g));
+ /* Pass 41 adds isolated cycle and person-preview scripts; original scripts stay byte-identical. */
+ assert.deepEqual(source('index.html').match(/<script\b[\s\S]*?<\/script>/g).filter(script=>!/^<script id="(?:device-cycle|person-color-preview-script)">/.test(script)),baselineLanding.match(/<script\b[\s\S]*?<\/script>/g));
  assert(!source('index.html').includes('\u2014'));
 });
 const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});
@@ -57,7 +60,8 @@ async function profile(baseline=false){
   report.blockedExternalRequests.push(url.origin+url.pathname);
   return request.respond({status:200,contentType:'application/json',body:'{}'});
  });
- await page.goto(BASE+'/',{waitUntil:'networkidle0'});return page;
+ /* Pin the primary visual so this historical suite cannot race the new cycle. */
+ await page.goto(BASE+(baseline?'/':'/?sample-device=modern'),{waitUntil:'networkidle0'});return page;
 }
 /* Wait for actual local font and image readiness plus the existing entrance duration. */
 async function settle(page){await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));});await new Promise(resolve=>setTimeout(resolve,SETTLE_MS));}
@@ -146,7 +150,7 @@ try{
  });
  for(const area of ['dashboard','calendar','responsibilities','meals','vision','messages']){
   await page.click(`[data-area="${area}"]`);
-  const state=await page.evaluate(()=>({traces:[...document.querySelectorAll('.trace.lit')].map(el=>el.dataset.trace),nodes:[...document.querySelectorAll('.node.lit')].map(el=>el.dataset.node),pressed:document.querySelectorAll('[aria-pressed="true"]').length,label:document.querySelector('#preview .lab').textContent}));
+  const state=await page.evaluate(()=>({traces:[...document.querySelectorAll('.trace.lit')].map(el=>el.dataset.trace),nodes:[...document.querySelectorAll('.node.lit')].map(el=>el.dataset.node),pressed:document.querySelectorAll('#controls [aria-pressed="true"]').length,label:document.querySelector('#preview .lab').textContent}));
   check('Circuit interaction '+area,()=>{assert.deepEqual(state.traces,[area]);assert.deepEqual(state.nodes,[area]);assert.equal(state.pressed,1);assert(state.label.includes('EXAMPLE'));});
  }
  await page.setViewport({width:1440,height:900});await page.evaluate(()=>scrollTo(0,0));await settle(page);

@@ -1,7 +1,7 @@
 <!-- MotherBoard public landing page.
 Major parts: page metadata, responsive styles, accessible page content.
 Run: serve the repository root locally and open /.
-QA: node tools/verify/pass40.mjs checks exact positioning, live links, local branding and responsive fit.
+QA: node tools/verify/pass41.mjs checks exact positioning, live links, local branding and responsive fit.
 Page check: open this route in light and dark mode; links keep their existing destinations.
 --><!DOCTYPE html>
 <html lang="en">
@@ -90,7 +90,7 @@ Check: parse this block as JSON and compare the offers with the pricing section 
    the gold heart matches that same restrained palette. */
 :root{--warm:var(--cream);--charcoal:var(--ink);--forest:var(--sage-dark);--cream:#f6f3ec;--paper:#fffefa;--ink:#23332b;--sage:#566f5c;
 --sage-dark:#405947;--deep:#26382d;--muted:#5c685e;--line:#e4e4dc;
---soft:#efe9db;--gold:#c2a06d;--terra:#8f5a35;
+--soft:#efe9db;--gold:#c5a46d;--terra:#8f5a35;
 --sage-soft:#e2eadd;--sky:#dde7e1;--peach:#f3e1cf;--lilac:#e7e0ec;
 --serif:Fraunces,Georgia,"Noto Serif","Liberation Serif",serif;
 --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -209,6 +209,8 @@ border-radius:999px;padding:10px 19px;font-size:15px;font-weight:700;min-height:
 .circuit-grid{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:center}
 .trace-map{width:100%;height:auto;display:block}
 .trace{fill:none;stroke:rgba(246,242,233,.28);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Canonical champagne aligns the legacy circuit frame without changing approved SVG bytes. */
+.trace-map>rect{stroke:var(--gold)}
 .trace.lit{stroke:var(--gold);stroke-width:2.6}
 .node{fill:var(--deep);stroke:rgba(246,242,233,.45);stroke-width:2}
 .node.lit{fill:#f7e3b8;stroke:var(--gold)}
@@ -425,6 +427,132 @@ header a{min-height:44px;display:inline-flex;align-items:center}
  .board-figure{display:contents}.tablet{order:1}.hero-actions{order:2;margin:8px 0 14px}
  .board-figure figcaption{order:3;margin:0 0 14px}
 }
+
+/* Pass 41 device stage. The original tablet alone owns its height, so every
+   absolute alternative leaves the trial action at its approved position.
+   Only opacity and a two-pixel settling motion change during the calm fade.
+   Tests: pass41 measures every device and CTA at all five required widths. */
+.device-stage{position:relative;min-width:0;isolation:isolate;--device-fade:900ms}
+.device-stage:focus-visible{outline:3px solid var(--sage-dark);outline-offset:6px;border-radius:var(--tablet-radius)}
+.sample-device{transition:opacity var(--device-fade) ease,transform var(--device-fade) ease,visibility var(--device-fade);transform:translateY(2px) scale(.997)}
+.sample-device[data-device="modern"]{opacity:1;transform:none}
+.device-alternative{position:absolute;inset:0;visibility:hidden;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.device-stage[data-active]>.sample-device{opacity:0;transform:translateY(2px) scale(.997);pointer-events:none}
+.device-stage[data-active="modern"]>[data-device="modern"],
+.device-stage[data-active="old"]>[data-device="old"],
+.device-stage[data-active="sage"]>[data-device="sage"],
+.device-stage[data-active="fridge"]>[data-device="fridge"]{visibility:visible;opacity:1;transform:none}
+/* The primary stays in the accessibility tree while visually faded. Only it has
+   semantic sample content; alternatives are permanently aria-hidden and inert. */
+.device-hardware{position:relative;width:100%;height:100%;isolation:isolate;box-sizing:border-box}
+.device-glass{height:100%;overflow:hidden;border:1px solid #a5ada4;background:var(--paper);border-radius:15px;box-shadow:0 0 0 2px #e9e9e2}
+.device-board{padding:22px 24px;color:var(--ink)}
+.device-board .example-label{font-size:11px;line-height:15px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.device-board h3{font-size:32px;line-height:1.15;margin:8px 0 18px}
+.device-board h4{font-size:24px;line-height:1.2;margin:4px 0 8px}
+.device-board .focus-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.device-board .focus-heading h4{margin:0}
+.device-board .share{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 8px;background:var(--sage-soft);color:var(--sage-dark);white-space:nowrap}
+.device-board .task{font-size:16px;padding:10px 0}
+.device-board .focus-dinner{margin-top:18px;padding:14px 16px;background:#faf2e2;border:1px solid #e7d6b8;border-radius:12px}
+.device-board .focus-dinner h4{margin:4px 0 2px}
+.device-board p{font-size:15px;line-height:1.4;margin:0;color:var(--muted)}
+/* Older hardware has a generous chin, recessed physical button, larger lens
+   and deeper edge. Its focused view keeps five real jobs comfortably readable. */
+.old-hardware{max-width:572px;padding:44px 34px 68px;border-radius:30px;
+ background:linear-gradient(120deg,#c1beb5,#f6f4ed 12%,#dbd8cf 88%,#aaa89f);
+ box-shadow:0 25px 38px -18px #3b332250,0 5px 0 #bcb9b0,inset 0 1px 2px #fff}
+.old-hardware::before{content:"";position:absolute;inset:4px 4px 7px;z-index:-1;background:#fffefa;border-radius:26px;box-shadow:inset 0 -4px 8px #e9e6dd}
+.old-camera{position:absolute;top:17px;left:50%;width:9px;height:9px;transform:translateX(-50%);border-radius:50%;background:#3d4843;box-shadow:0 0 0 3px #e5e4dc,inset 1px 1px 2px #131f1a}
+.home-button{position:absolute;bottom:16px;left:50%;width:36px;height:36px;transform:translateX(-50%);border:1px solid #c1beb4;border-radius:50%;background:linear-gradient(145deg,#f3f0e8,#fffefa);box-shadow:inset 0 2px 3px #b6b1a54d,0 1px 0 #fff}
+.home-button::after{content:"";position:absolute;inset:12px;border:1px solid #c3c5bb;border-radius:3px}
+/* The sage tablet uses a clean flat edge. A stand is omitted so the silhouette
+   stays quiet and deliberate at phone size, rather than adding a small prop. */
+.sage-hardware{max-width:646px;padding:28px 22px 24px;border-radius:30px;background:#566f5c;
+ box-shadow:inset 0 1px 2px #9eb2a0,inset 0 -4px 4px #283d30,0 24px 38px -20px #23332b66}
+.sage-camera{position:absolute;top:11px;left:50%;width:6px;height:6px;border-radius:50%;background:#283b30;box-shadow:0 0 0 1px #8a9e8d}
+.sage-hardware .device-board{padding:26px 30px}
+.device-board .focus-calendar .wrow{padding:18px 0}
+.device-board .focus-vision{margin-top:24px;padding:18px;background:#edf3eb;border:1px solid var(--line);border-radius:12px}
+.focus-vision p{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3;color:var(--sage-dark);margin-top:7px}
+/* A partial full-height door suggests a family kitchen without branded hardware.
+   The wide glass stays readable; the handle and seam remain outside the sample. */
+.fridge-hardware{max-width:534px;padding:66px 32px 74px 66px;border:1px solid #c5c5ba;border-radius:18px 18px 12px 12px;
+ background:linear-gradient(100deg,#d9d9cf,#f2f1e9 15%,#e8e8df 72%,#d7d8ce);box-shadow:inset 2px 0 2px #fffefa,inset -3px 0 5px #bdbfb4,0 24px 38px -24px #23332b77}
+.fridge-seam{position:absolute;left:1px;right:1px;bottom:40px;height:2px;background:#b2b5a8;box-shadow:0 1px 0 #fffefa}
+.fridge-hinge{position:absolute;left:16px;right:16px;top:12px;height:1px;background:#c0c3b6}
+.fridge-handle{position:absolute;left:23px;top:98px;width:12px;height:178px;border-radius:7px;background:linear-gradient(90deg,#a0a59b,#f9f9f2 40%,#bcc0b5);box-shadow:3px 2px 4px #23332b33}
+.fridge-hardware .device-glass{border:5px solid #354139;border-radius:16px;box-shadow:0 1px 2px #fffefa}
+.fridge-hardware .device-board{padding:20px}
+.fridge-hardware .focus-dinner{margin:0 0 14px}
+.fridge-hardware .device-board .wrow{padding:12px 0}
+.fridge-handle{border:1px solid #858d81;box-shadow:4px 3px 6px #23332b55,inset 1px 0 1px #fff}
+.fridge-handle::before,.fridge-handle::after{content:"";position:absolute;left:-4px;width:18px;height:7px;border-radius:3px;background:#949d90;box-shadow:1px 2px 2px #23332b44;z-index:-1}
+.fridge-summary{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#edf3eb;color:var(--sage-dark);font-size:14px;font-weight:700}
+.fridge-handle::before{top:12px}.fridge-handle::after{bottom:12px}
+@media(max-width:640px){
+ .device-stage{order:1}
+ .old-hardware{padding:29px 20px 47px;border-radius:24px}
+ .old-hardware::before{border-radius:20px}
+ .old-camera{top:11px;width:8px;height:8px}
+ .home-button{bottom:9px;width:29px;height:29px}.home-button::after{inset:9px}
+ .device-board{padding:9px 11px}
+ .device-board .example-label{font-size:11px;line-height:14px;letter-spacing:0}
+ .device-board h3{font-size:25px;line-height:28px;margin:3px 0 8px}
+ .device-board h4{font-size:20px}
+ .device-board .focus-heading{gap:5px;margin-bottom:2px}
+ .device-board .share{padding:2px 6px}
+ .device-board .task{font-size:15px;padding:2px 0;gap:7px}
+ .device-board .tick{width:17px;height:17px}
+ .device-board .who{padding:3px 6px}
+ .device-board .focus-dinner{margin-top:6px;padding:6px 8px}
+ .device-board .focus-dinner h4{font-size:20px;margin:2px 0 0}
+ .device-board p{font-size:14px}
+ .sage-hardware{padding:23px 14px 19px;border-radius:25px}
+ .sage-camera{top:9px}
+ .sage-hardware .device-board{padding:12px 14px}
+ .device-board .focus-calendar .wrow{padding:5px 0;gap:9px}
+ /* Wednesday already names this view; removing the second heading leaves room for the complete vision. */
+ .sage-hardware .focus-calendar h4{display:none}
+ .sage-hardware .daytag .today,.fridge-hardware .daytag .today{white-space:nowrap}
+ .device-board .focus-calendar .what{font-size:16px}
+ .device-board .focus-vision{margin-top:10px;padding:10px}
+ .focus-vision p{font-size:19px;line-height:1.25;margin-top:5px}
+ .fridge-hardware{padding:34px 15px 36px 42px;border-radius:14px}
+ .fridge-handle{left:14px;top:65px;width:10px;height:132px}
+ .fridge-seam{bottom:20px}.fridge-hinge{top:10px}
+ .fridge-hardware .device-board{padding:10px}
+ .fridge-hardware .device-board h3{margin-bottom:8px}
+ .fridge-hardware .focus-dinner{margin-bottom:6px;padding:9px}
+ .fridge-hardware .device-board .wrow{padding:9px 0;gap:8px}
+ .fridge-hardware .daytag{width:58px}
+ .fridge-extra{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.sample-device{transition:none;transform:none!important}}
+
+/* People-color preview is local to this section. No theme or family state changes.
+   The fixed hero stage stays untouched. Tests: tools/verify/pass41b.mjs. */
+.personalize{margin:0 0 70px;padding:40px;border:1px solid var(--line);border-radius:28px;background:var(--paper)}
+.personalize h2{font:clamp(30px,3.6vw,42px)/1.15 Fraunces,Georgia,serif;margin:10px 0 14px}
+.personalize .intro{max-width:650px;color:var(--muted);line-height:1.65}
+.color-play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin:28px 0}
+.person-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.person-swatches button{min-width:44px;min-height:74px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;padding:10px 4px}
+.person-swatches button::before{content:"";display:block;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #23332b22}
+.person-swatches button[aria-pressed="true"]{outline:2px solid var(--sage-dark);outline-offset:2px;background:#e4ece4}
+.person-swatches button:focus-visible{outline:3px solid var(--sage-dark);outline-offset:3px}
+.person-sample{--person-color:#5f7f52;--person-ink:#fffefa;border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--cream)}
+.person-sample .sample-person{display:flex;align-items:center;gap:12px;margin:16px 0}
+.person-avatar{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--person-color);color:var(--person-ink);font-weight:700}
+.person-sample .person-chip{padding:5px 10px;border-radius:20px;background:var(--person-color);color:var(--person-ink);font-size:13px;font-weight:700}
+.person-sample .sample-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:14px 0 0;margin-top:14px;font-size:14px}
+.person-sample .calendar-dot{width:12px;height:12px;flex:none;border-radius:50%;background:var(--person-color)}
+.person-sample .sample-event{display:flex;align-items:center;gap:9px}
+.custom-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:24px}
+.custom-details h3{font:22px Fraunces,Georgia,serif;margin:0 0 10px}.custom-details p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+@media(max-width:700px){.personalize{padding:26px 18px;margin-bottom:48px}.color-play{grid-template-columns:minmax(0,1fr);gap:22px}.custom-details{grid-template-columns:minmax(0,1fr);gap:24px}.person-sample{padding:20px}}
+@media(max-width:1000px){.person-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.person-swatches button{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px;font-size:13px}.person-swatches button::before{width:24px;height:24px;flex:none;margin:0}}
+
 </style></head><body>
 
 <header><div class="wrap">
@@ -504,7 +632,8 @@ MotherBoard</a>
   <figure class="board-figure" id="dashboard">
    <!-- The rim, face and camera are decorative siblings so the real sample stays accessible.
         Flow: white-gold edge, white face, inset glass, then live text. Tests: pass40 bounds and styles. -->
-   <div class="tablet">
+   <div class="device-stage" role="group" tabindex="0" aria-label="Sample family board on household screens. Focus to pause device changes.">
+   <div class="tablet sample-device" data-device="modern">
     <div class="tablet-rim" aria-hidden="true"></div>
     <div class="tablet-bezel" aria-hidden="true"></div>
     <span class="tablet-camera" aria-hidden="true"></span>
@@ -541,8 +670,68 @@ MotherBoard</a>
    </div>
     </div>
    </div>
+   <!-- Alternative illustrations repeat only the same sample facts. They remain
+        inert and hidden from assistive technology in every visual state. -->
+   <div class="sample-device device-alternative" data-device="old" aria-hidden="true" inert>
+    <div class="device-hardware old-hardware"><span class="old-camera"></span><div class="device-glass"><div class="device-board"><div class="example-label">ILLUSTRATIVE EXAMPLE, SAMPLE FAMILY</div><h3>Wednesday</h3>
+     <div class="focus-heading"><h4>Responsibilities</h4><span class="share">Mom: 1 of 5</span></div>
+       <div class="task done"><span class="tick">✓</span><span class="what">Pack lunches</span><span class="who p-dad">Dad</span></div>
+       <div class="task"><span class="tick"></span><span class="what">Feed the dog</span><span class="who p-ava">Ava</span></div>
+       <div class="task"><span class="tick"></span><span class="what">Take bins out</span><span class="who p-dad">Dad</span></div>
+       <div class="task"><span class="tick"></span><span class="what">Tidy the shoes</span><span class="who p-noah">Noah</span></div>
+       <div class="task"><span class="tick"></span><span class="what">Sign permission slip</span><span class="who p-mom">Mom</span></div>
+<div class="focus-dinner"><div class="lab">MEALS · TONIGHT'S DINNER</div><h4>Cozy taco bowls</h4><p>Dad is cooking</p></div></div></div><span class="home-button"></span></div></div>
+   <div class="sample-device device-alternative" data-device="sage" aria-hidden="true" inert>
+    <div class="device-hardware sage-hardware"><span class="sage-camera"></span><div class="device-glass"><div class="device-board"><div class="example-label">ILLUSTRATIVE EXAMPLE, SAMPLE FAMILY</div><h3>Wednesday</h3>
+     <div class="focus-calendar"><div class="lab">CALENDAR</div><h4>This Week</h4>      <div class="wrow"><div class="daytag"><b>WED</b><span class="today">TODAY</span></div>
+       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#7d9683"></span></div>
+      <div class="wrow"><div class="daytag"><b>THU</b></div>
+       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#a394bd"></span></div>
+      <div class="wrow"><div class="daytag"><b>FRI</b></div>
+       <div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#c2a06d"></span></div>
+</div>
+     <div class="focus-vision"><div class="lab">FAMILY VISION</div><p>We are becoming a family that learns together.</p></div>
+    </div></div></div></div>
+   <div class="sample-device device-alternative" data-device="fridge" aria-hidden="true" inert>
+    <div class="device-hardware fridge-hardware"><span class="fridge-handle"></span><span class="fridge-seam"></span><span class="fridge-hinge"></span>
+     <div class="device-glass"><div class="device-board"><div class="example-label">ILLUSTRATIVE EXAMPLE, SAMPLE FAMILY</div><h3>Wednesday</h3><div class="focus-dinner"><div class="lab">MEALS · TONIGHT'S DINNER</div><h4>Cozy taco bowls</h4><p>Dad is cooking</p></div><div class="lab">CALENDAR</div>      <div class="wrow"><div class="daytag"><b>WED</b><span class="today">TODAY</span></div>
+       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#7d9683"></span></div>
+      <div class="wrow"><div class="daytag"><b>THU</b></div>
+       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#a394bd"></span></div>
+      <div class="wrow fridge-extra"><div class="daytag"><b>FRI</b></div><div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#c2a06d"></span></div>
+     <div class="fridge-summary fridge-extra">Mom: 1 of 5 responsibilities</div>
+ </div></div>
+    </div></div>
+   </div>
    <figcaption>Example panels with a sample family, not a screenshot. Your family's words, people and week go here.</figcaption>
   </figure>
+ </section>
+
+ <section class="personalize" id="make-it-yours" aria-labelledby="personalize-title">
+  <div class="eyebrow">A place for your people</div>
+  <h2 id="personalize-title">Your family has its own colors.</h2>
+  <p class="intro">Give each person a color that feels like them. Start with these, then adjust if you like. In setup, each person can pick their own color.</p>
+  <div class="color-play">
+   <div><p id="color-preview-label">Try a person color</p><div class="person-swatches" role="group" aria-labelledby="color-preview-label"><button type="button" data-person-color="#5f7f52" style="--swatch:#5f7f52" aria-label="Sage, #5f7f52" aria-pressed="true">Sage</button>
+<button type="button" data-person-color="#c07a4a" style="--swatch:#c07a4a" aria-label="Clay, #c07a4a" aria-pressed="false">Clay</button>
+<button type="button" data-person-color="#b85c7e" style="--swatch:#b85c7e" aria-label="Rose, #b85c7e" aria-pressed="false">Rose</button>
+<button type="button" data-person-color="#5b84ad" style="--swatch:#5b84ad" aria-label="Sky, #5b84ad" aria-pressed="false">Sky</button>
+<button type="button" data-person-color="#8d76a8" style="--swatch:#8d76a8" aria-label="Lavender, #8d76a8" aria-pressed="false">Lavender</button>
+<button type="button" data-person-color="#b08d3e" style="--swatch:#b08d3e" aria-label="Honey, #b08d3e" aria-pressed="false">Honey</button>
+<button type="button" data-person-color="#5d7a72" style="--swatch:#5d7a72" aria-label="Eucalyptus, #5d7a72" aria-pressed="false">Eucalyptus</button>
+<button type="button" data-person-color="#c5a46d" style="--swatch:#c5a46d" aria-label="Champagne, #c5a46d" aria-pressed="false">Champagne</button></div></div>
+   <div class="person-sample" id="person-color-preview">
+    <div class="eyebrow">Preview only · Sample person</div>
+    <div class="sample-person"><span class="person-avatar" aria-hidden="true">A</span><div><strong>Alex</strong><br><span id="person-color-name">Sage</span></div></div>
+    <div class="sample-row"><span>Pack lunches</span><span class="person-chip">Alex</span></div>
+    <div class="sample-row"><span class="sample-event"><span class="calendar-dot" aria-hidden="true"></span>Practice</span><span>5:30 PM · Alex</span></div>
+   </div>
+  </div>
+  <div class="custom-details">
+   <article><h3>A comfortable view</h3><p>Choose Light / Dark / Follow device in your board settings.</p></article>
+   <article><h3>A familiar place</h3><p>Arrange cards with a drag of the grip or the arrows. Reset card order whenever you like.</p></article>
+   <article><h3>A shared direction</h3><p>Put your family vision first on the board, with your mission in your own words.</p></article>
+  </div>
  </section>
 
  <section class="circuit" id="how">
@@ -716,6 +905,77 @@ function select(id){
 const q = new URLSearchParams(location.search);
 select(q.get("area") || "dashboard");
 
+</script>
+<script id="person-color-preview-script">
+/* Preview person assignments without writing storage or changing the landing theme.
+   Native buttons support Tab, Enter and Space. Tests: tools/verify/pass41b.mjs. */
+(()=>{
+ const buttons=[...document.querySelectorAll('[data-person-color]')];
+ const preview=document.querySelector('#person-color-preview');
+ /* Choose the higher-contrast label ink using WCAG relative luminance. */
+ function labelInk(hex){
+  const channels=hex.match(/[a-f0-9]{2}/gi).map(part=>parseInt(part,16)/255).map(value=>value<=.04045?value/12.92:((value+.055)/1.055)**2.4);
+  const luminance=channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+  return (luminance+.05)/.05>1.05/(luminance+.05)?'#000000':'#ffffff';
+ }
+ /* Repaint the sample person, task chip and calendar dot with one selected color. */
+ function selectColor(button){
+  const color=button.dataset.personColor;
+  preview.style.setProperty('--person-color',color);
+  preview.style.setProperty('--person-ink',labelInk(color));
+  document.querySelector('#person-color-name').textContent=button.textContent;
+  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>selectColor(button)));
+ selectColor(buttons[0]);
+})();
+</script>
+<script id="device-cycle">
+/* Invisible device cycle. Flow: primary in-flow tablet, absolute illustrations,
+   one cancellable timeout. Geometry never depends on the selected device.
+   Alternatives stay inaccessible; the real primary is the sole semantic sample.
+   QA: pass41 covers forcing, wrap, pause, motion preference and exact geometry. */
+(() => {
+ const DEVICE_INTERVAL_MS = 6000;
+ const DEVICE_FADE_MS = 900;
+ const stage = document.querySelector('.device-stage');
+ const devices = [...stage.querySelectorAll(':scope > [data-device]')];
+ const preference = matchMedia('(prefers-reduced-motion: reduce)');
+ /* QA plumbing forces screenshots without adding controls or production timing overrides. */
+ const requested = new URLSearchParams(location.search).get('sample-device');
+ const forced = devices.some(device => device.dataset.device === requested) ? requested : null;
+ let active = 0, timer = null;
+ stage.style.setProperty('--device-fade', DEVICE_FADE_MS + 'ms');
+ /* Select one visual state without changing the semantic sample or flow geometry. */
+ function showDevice(index) {
+  active = index;
+  stage.dataset.active = devices[active].dataset.device;
+ }
+ /* Clear before scheduling so repeated focus, hover and visibility events cannot stack timers. */
+ function pauseCycle() {
+  clearTimeout(timer);
+  timer = null;
+ }
+ /* Resume with a complete calm interval after every pause, with no catch-up jumps. */
+ function resumeCycle() {
+  pauseCycle();
+  if (forced || preference.matches || document.hidden || stage.matches(':hover') || stage.contains(document.activeElement)) return;
+  timer = setTimeout(() => { showDevice((active + 1) % devices.length); resumeCycle(); }, DEVICE_INTERVAL_MS);
+ }
+ /* Motion changes return the illustration to its original modern state immediately. */
+ function motionChanged() {
+  if (preference.matches && !forced) showDevice(0);
+  resumeCycle();
+ }
+ stage.addEventListener('mouseenter', pauseCycle);
+ stage.addEventListener('mouseleave', resumeCycle);
+ stage.addEventListener('focusin', pauseCycle);
+ stage.addEventListener('focusout', resumeCycle);
+ document.addEventListener('visibilitychange', resumeCycle);
+ preference.addEventListener('change', motionChanged);
+ showDevice(forced ? devices.findIndex(device => device.dataset.device === forced) : 0);
+ resumeCycle();
+})();
 </script>
 <script src="assets/dev-feedback.js"></script>
 </body></html>

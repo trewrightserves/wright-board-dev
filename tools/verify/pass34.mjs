@@ -158,7 +158,11 @@ try{
       const active=['calendar','chores','meals','coins'].includes(name)?name:'more';checkShell(proof,active);
       /* Exclude only the requested Pass 36 order controls and Pass 37 device controls and Messages link. */
       const currentMarkup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);copy.querySelector('#cardArrangementControls')?.remove();const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;});
-      assert.equal(currentMarkup,await old.page.$eval('#app',el=>el.innerHTML),name+' retains existing section markup apart from Pass 36 order controls and Pass 37 local delivery controls');
+      /* Pass 41b changes only the bounded seller/payment controls in Licence.
+         Pass 41c also changes the bounded unlock entry and hint.
+         Full app token proof and route/input tests live in pass41b.mjs and pass41c.mjs. */
+      const normalizePayment=html=>html.replace(/<label(?: for="licPay")?>Payment link[\s\S]*?(?=<label(?: for="licCode")?>Unlock code<\/label>)/,'<!-- Pass 41b payment controls -->').replace(/<label(?: for="licCode")?>Unlock code<\/label>[\s\S]*?<p id="licMsg"><\/p>/,'<!-- Pass 41c unlock entry controls -->');
+      assert.equal(normalizePayment(currentMarkup),normalizePayment(await old.page.$eval('#app',el=>el.innerHTML)),name+' retains existing section markup apart from named Pass 36/37 controls and Pass 41b payment controls');
       report.sections.push({theme,width:viewport.width,route:name,overflow:proof.overflow,bottomPadding:proof.bottomPadding});
     }
   }
@@ -178,13 +182,17 @@ try{
     if(viewport.width>=1920)checkWall(state,DAYTIME_CARD_COUNT);report.resizes.push({width:viewport.width,bottomClearance:state.bottomClearance,scrollHeight:state.scrollHeight});
   }
   report.checks.push('Mounted resize switches at exactly 1280px, restores footer position and reserves no phantom menu height');
-  /* Preserve the original setup shell at each requested size. */
+  /* Pass 41b replaces only the setup mark/tagline and balances the brand/verse row.
+     Compare all other shell markup and bound the height delta at each requested size. */
   report.setup=[];
   for(const viewport of VIEWPORTS){
     for(const device of [page,old.page]){await device.setViewport(viewport);await device.evaluate(()=>{firstRun=true;render();});await settle(device);}
     const before=await old.page.$eval('.setup-shell',el=>({html:el.innerHTML,rect:el.getBoundingClientRect().toJSON()}));
-    const after=await page.$eval('.setup-shell',el=>({html:el.innerHTML,rect:el.getBoundingClientRect().toJSON()}));assert.deepEqual(after,before);
-    assert.equal(await page.$eval('#tabs',el=>el.checkVisibility()),false);report.setup.push({width:viewport.width,identical:true});
+    const after=await page.$eval('.setup-shell',el=>({html:el.innerHTML,rect:el.getBoundingClientRect().toJSON()}));
+    /* Normalize only the approved mark slot, retired ornament, tagline and its why-comment. */
+    const shellMarkup=html=>html.replace(/<svg class="leafsprig"[\s\S]*?<\/svg>/,'').replace(/<img class="logo logo-b"[^>]*>/,'<brand-mark>').replace('Family Command Center','Family Operating System').replace('<!-- Version 41 refreshes the flat mark to the approved detailed emblem. -->','').replace(/\s+/g,' ').trim();
+    assert.equal(shellMarkup(after.html),shellMarkup(before.html));assert(after.rect.height<=before.rect.height+5);
+    assert.equal(await page.$eval('#tabs',el=>el.checkVisibility()),false);report.setup.push({width:viewport.width,contentPreserved:true,beforeHeight:before.rect.height,afterHeight:after.rect.height});
   }
   /* Evening adds the existing feelings card; it must retain the same full-page fit.
      Refresh activity through the app's own pointer listener right after the test clock jump.
