@@ -3,6 +3,8 @@
    Run: serve this repository on 127.0.0.1:8129; node tools/verify/pass40.mjs [output directory].
    Invariants: real sample text, unchanged app and offer, no outside requests sent, task-owned headless Chrome.
    Evidence: hero screenshots, a device close-up and verification.json with baseline font comparisons. */
+import {normalizePass45Landing} from './pass45-guards.mjs';
+
 import assert from 'node:assert/strict';
 import {normalizePass42Release} from './pass42-guards.mjs';
 import {normalizePass41bApp} from './pass41b-guards.mjs';
@@ -30,7 +32,7 @@ const baselineLanding=prior('index.html');
 
 /* Scope guards protect all real flows, brand geometry, exact copy and landing scripts.
    Flow: compare repository bytes, then compare the served page against those same bytes. */
-check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'d0871582786cd1b54a3556fb1f538dde634ae4f3') /* Pass 44 baseline. */);
+check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'aee75519165e1b1b58a2d12797c2e209640fc3a2') /* Pass 44 baseline. */);
 for(const file of ['start/index.html','help/index.html','roadmap/index.html','whats-new/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg']){
  check(file+' unchanged',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 }
@@ -42,7 +44,7 @@ check('Canonical positioning, headline, relief, logo SVGs and scripts unchanged'
  assert.equal(source('index.html').match(/<h1>.*?<\/h1>/s)[0],baselineLanding.match(/<h1>.*?<\/h1>/s)[0]);
  assert.deepEqual(source('index.html').match(/<svg\b[\s\S]*?<\/svg>/g),baselineLanding.match(/<svg\b[\s\S]*?<\/svg>/g));
  /* Pass 41 adds isolated cycle and person-preview scripts; original scripts stay byte-identical. */
- assert.deepEqual(source('index.html').match(/<script\b[\s\S]*?<\/script>/g).filter(script=>!/^<script id="(?:device-cycle|person-color-preview-script)">/.test(script)),baselineLanding.match(/<script\b[\s\S]*?<\/script>/g));
+ assert.deepEqual(normalizePass45Landing(source('index.html')).match(/<script\b[\s\S]*?<\/script>/g).filter(script=>!/^<script id="(?:device-cycle|person-color-preview-script)">/.test(script)),baselineLanding.match(/<script\b[\s\S]*?<\/script>/g));
  assert(!source('index.html').includes('\u2014'));
 });
 const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});

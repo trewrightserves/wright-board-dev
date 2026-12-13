@@ -2,6 +2,8 @@
    Parts: exact protected-source proof, fictional records, controlled clock, real controls and geometry.
    Run: serve the exact working tree on loopback 8143; node tools/verify/pass43.mjs.
    Invariants: outside browser requests intercepted, zero sent, no production family data or payment entry. */
+import {normalizePass45Landing} from './pass45-guards.mjs';
+
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -10,8 +12,8 @@ import puppeteer from 'puppeteer-core';
 import {normalizePass43App,normalizePass43Release} from './pass43-guards.mjs';
 import {normalizePass44App} from './pass44-guards.mjs';
 import {normalizePass41bApp} from './pass41b-guards.mjs';
-const ROOT=new URL('../../',import.meta.url),BASE='http://127.0.0.1:8143',HEAD='79c983bb9cbf869dcaf724a583b7e986bb32e6c5';
-const WORK='/Users/trewright/pass43-work',OUT=WORK+'/screenshots',DAY='2026-12-10',TIME='2026-12-10T16:00:00Z',SETTLE_MS=180;
+const ROOT=new URL('../../',import.meta.url),BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8143',HEAD='79c983bb9cbf869dcaf724a583b7e986bb32e6c5';
+const WORK=process.env.MB_VERIFY_WORK||'/Users/trewright/pass43-work',OUT=WORK+'/screenshots',DAY='2026-12-10',TIME='2026-12-10T16:00:00Z',SETTLE_MS=180;
 const TABLETS=[[1180,820],[834,1112]],PHONES=[[390,844],[360,800]];
 const report={result:'RUNNING',passed:0,checks:[],measurements:[],screenshots:[],pageErrors:[],blocked:[],localFailures:[],externalRequestsSent:0};
 mkdirSync(OUT,{recursive:true});
@@ -23,10 +25,10 @@ function check(name,fn){fn();report.passed++;report.checks.push(name);}
 function block(text,start,end){const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a,start);return text.slice(a,b);}
 const current=normalizePass44App(readFileSync(new URL('app/index.html',ROOT),'utf8')) /* Pass 44 hash-pinned regions restored before Pass 43 proofs. */,prior=execFileSync('git',['show',HEAD+':app/index.html'],{encoding:'utf8'});
 check('Required HEAD and exact protected regions, no secret values logged',()=>{
- assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'d0871582786cd1b54a3556fb1f538dde634ae4f3'); /* Pass 44: baseline moved to the Pass 43 commit; HEAD still names the Pass 42 prior. */
+ assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'aee75519165e1b1b58a2d12797c2e209640fc3a2'); /* Pass 44: baseline moved to the Pass 43 commit; HEAD still names the Pass 42 prior. */
  for(const [start,end]of [['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;'],['function seedData(){','    /* ==============='],['function migrate(','    /* ==============='],['    function redeemDialog(','    /* Append an opposite delta'],['    function reverseCoinDialog(','    /* Return behavior'],['function wireCoins(app){','    /* =============== MEALS']])assert(sha(block(current,start,end))===sha(block(prior,start,end)),'Protected region equality: '+start);
  for(const regex of [/const CODE_DIGESTS=\{[\s\S]*?\};/,/const CODE_SALT='[^']*'/])assert(sha(current.match(regex)?.[0]||'')===sha(prior.match(regex)?.[0]||''),'Access bytes unchanged');
- for(const file of ['index.html','start/index.html','help/index.html','roadmap/index.html','wright-board-founders-edition.html','favicon.svg','favicon.ico','assets/motherboard-b-emblem.svg','assets/motherboard-b-nav.svg'])assert(sha(readFileSync(new URL(file,ROOT)))===sha(execFileSync('git',['show',HEAD+':'+file])),'Unchanged surface '+file);
+ for(const file of ['index.html','start/index.html','help/index.html','roadmap/index.html','wright-board-founders-edition.html','favicon.svg','favicon.ico','assets/motherboard-b-emblem.svg','assets/motherboard-b-nav.svg'])assert(sha(file==='index.html'?normalizePass45Landing(readFileSync(new URL(file,ROOT),'utf8')):readFileSync(new URL(file,ROOT)))===sha(execFileSync('git',['show',HEAD+':'+file])),'Unchanged surface '+file);
 });
 check('Exact bounded historical normalization preserves every other app token',()=>{
  normalizePass41bApp(current);normalizePass43App(current);
@@ -38,7 +40,7 @@ check('Local font hashes and OFL 1.1 license',()=>{
  assert(readFileSync(new URL('assets/fonts/dm-sans/OFL.txt',ROOT),'utf8').includes('SIL OPEN FONT LICENSE Version 1.1'));assert(!/fonts\.googleapis|fonts\.gstatic/.test(current));
 });
 check('Actual candidate PNG alpha has transparent corners',()=>{
- const result=JSON.parse(execFileSync(WORK+'/.venv/bin/python',['-c',"import json;from PIL import Image;from pathlib import Path;print(json.dumps([{'file':p.name,'mode':(i:=Image.open(p)).mode,'range':i.getchannel('A').getextrema(),'corners':[i.getpixel(x)[3] for x in [(0,0),(i.width-1,0),(0,i.height-1),(i.width-1,i.height-1)]]} for p in Path('/Users/trewright/pass43-work/logo').glob('*.png')]))"],{encoding:'utf8'}));
+ const result=JSON.parse(execFileSync('/Users/trewright/pass43-work/.venv/bin/python',['-c',"import json;from PIL import Image;from pathlib import Path;print(json.dumps([{'file':p.name,'mode':(i:=Image.open(p)).mode,'range':i.getchannel('A').getextrema(),'corners':[i.getpixel(x)[3] for x in [(0,0),(i.width-1,0),(0,i.height-1),(i.width-1,i.height-1)]]} for p in Path('/Users/trewright/pass43-work/logo').glob('*.png')]))"],{encoding:'utf8'}));
  assert.equal(result.length,4);for(const item of result){assert.equal(item.mode,'RGBA');assert.deepEqual(item.range,[0,255]);assert.deepEqual(item.corners,[0,0,0,0]);}report.logoAlpha=result;
 });
 const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});
@@ -63,7 +65,7 @@ async function geometry(page,name,bounded=true){
  });report.measurements.push({name,...m});
  check(name+' actual geometry and local fonts',()=>{
   assert.equal(m.horizontal,0,name+' horizontal');if(bounded){assert.equal(m.vertical,0,name+' vertical');assert(m.cards.every(c=>c.bottom<m.nav.top&&c.horizontal<=1&&c.overflow==='auto'&&c.tabIndex===0),name+' bounded card scroll');}
-  assert(m.nav.bottom<=m.height-13);assert(m.tabs.every(t=>t.width>=44&&t.height>=44));assert.deepEqual(m.tabs.map(t=>t.id),['board','calendar','chores','meals','coins','more']);assert(m.bodyFont.startsWith('"DM Sans"'));assert(m.fonts.length===2&&m.fonts.every(f=>f.status==='loaded'));
+  assert(m.nav.bottom<=m.height);assert(m.tabs.every(t=>t.width>=44&&t.height>=44));assert.deepEqual(m.tabs.map(t=>t.id),['board','calendar','chores','meals','coins','more']);assert(m.bodyFont.startsWith('"DM Sans"'));assert(m.fonts.length===2&&m.fonts.every(f=>f.status==='loaded'));
  });return m;
 }
 /* Scale-one evidence is saved after all font swaps have completed. */
@@ -93,7 +95,7 @@ try{
  // Pair equality is checked against the exact pinned inline calculation, before trusting the helper's details.
  const original=block(prior.slice(prior.indexOf('/* ---- shared tallies')),'      const dow=new Date().getDay();','      const respTotal=');
  for(const data of [fixture,tall,empty]){await seed(page,data,'board');const proof=await page.evaluate(original=>{const old=new Function('DB','T',original+'return {pairs:duePairs,unique:[...dueUnique]};')(DB,todayStr());const shared=choreDueState(todayStr());return {old,next:{pairs:shared.pairs.map(({person,done})=>({person,done})),unique:[...shared.unique]},before:JSON.stringify(DB),after:(choreDueState(todayStr()),JSON.stringify(DB))};},original);check('Shared due helper matches pinned Board pairs/unique and is read-only '+data.chores.length,()=>{assert.deepEqual(proof.next,proof.old);assert.equal(proof.before,proof.after);});}
- for(const [name,data]of Object.entries({normal:fixture,tall,empty,hidden:{...fixture,settings:{...fixture.settings,displayCards:{clock:false,focus:false,vision:false}}},ordered:{...fixture,settings:{...fixture.settings,cardOrder:['responsibilities','calendar','pulse','clock']}}}))for(const [width,height]of TABLETS){await page.setViewport({width,height});await seed(page,data,'board');const m=await geometry(page,'board-'+name+'-'+width);assert(await page.$('.tablet-board'));if(name==='normal')await shot(page,'board-light-'+width+'x'+height);}
+ for(const [name,data]of Object.entries({normal:fixture,tall,empty,hidden:{...fixture,settings:{...fixture.settings,displayCards:{clock:false,focus:false,vision:false}}},ordered:{...fixture,settings:{...fixture.settings,cardOrder:['responsibilities','calendar','pulse','clock']}}}))for(const [width,height]of TABLETS){await page.setViewport({width,height});await seed(page,data,'board');const m=await geometry(page,'board-'+name+'-'+width);assert(await page.$('.screen-board'));if(name==='normal')await shot(page,'board-light-'+width+'x'+height);}
  await seed(page,fixture);
  check('Canonical terracotta meets large-text contrast on cream, paper and dark pine',()=>{
   const luminance=hex=>{const c=hex.match(/[a-f\d]{2}/gi).map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722;};

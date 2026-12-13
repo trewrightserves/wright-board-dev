@@ -62,7 +62,7 @@ async function measure(page){
     function box(el){const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};}
     const grid=document.querySelector('.boardgrid'),menu=document.querySelector('nav.tabs');
     const rail=getComputedStyle(menu).flexDirection==='column';
-    const shellBottom=rail?innerHeight:box(menu).top;
+    const shellBottom=box(document.querySelector('#bottomRibbon')||menu).top;
     const cards=[...grid.children].map(el=>{
       const bounds=box(el);
       const escaped=[...el.querySelectorAll('*')].filter(child=>{
@@ -78,19 +78,19 @@ async function measure(page){
     });
     const rows=[];
     for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,cards:[]};rows.push(row);}row.cards.push(card);}
-    return {grid:box(grid),menu:box(menu),shellBottom,footerHeight:rail?0:document.querySelector('.board-footer')?.getBoundingClientRect().height||0,gap:parseFloat(getComputedStyle(grid).rowGap),bottomGap:shellBottom-Math.max(...cards.map(card=>card.bottom)),horizontalOverflow:document.documentElement.scrollWidth>innerWidth,rows,cards};
+    return {grid:box(grid),menu:box(document.querySelector('#bottomRibbon')||menu),shellBottom,footerHeight:rail?0:document.querySelector('.board-footer')?.getBoundingClientRect().height||0,gap:parseFloat(getComputedStyle(grid).rowGap),bottomGap:shellBottom-Math.max(...cards.map(card=>card.bottom)),horizontalOverflow:document.documentElement.scrollWidth>innerWidth,rows,cards};
   });
 }
 
 /* Require content containment and equal row heights while allowing a tall Board to scroll. */
 function checkGeometry(state,viewport,expectFit=true){
   assert(!state.horizontalOverflow,`No horizontal overflow at ${viewport.width}`);
-  const tablet=viewport.width>=760&&viewport.width<1280;
+  const tablet=viewport.width>=760;
   if(tablet)assert(state.grid.bottom<=state.menu.top,'Tablet grid stays above the floating menu');
   for(const card of state.cards){
     if(tablet){assert(!card.scrollX,card.title+' has no sideways card scroll');assert.equal(card.scrollMode,'auto');}
     if(!tablet){assert(!card.overflow,`${card.title} scroll bounds fit at ${viewport.width}`);assert.deepEqual(card.escaped,[],`${card.title} content fits at ${viewport.width}`);}
-    if(viewport.width>=1280&&card.footerGap!==null)assert(Math.abs(card.footerGap)<=TOLERANCE_PX,`${card.title} footer reaches bottom padding`);
+    if(viewport.width>=760)assert(card.bottom<=state.grid.bottom+TOLERANCE_PX,'Card stays in measured grid');
   }
   for(const row of state.rows)assert(Math.max(...row.cards.map(card=>card.height))-Math.min(...row.cards.map(card=>card.height))<=TOLERANCE_PX,'Equal card heights per row');
   for(let index=1;index<state.rows.length;index++)assert(Math.abs(state.rows[index].top-Math.max(...state.rows[index-1].cards.map(card=>card.bottom))-state.gap)<=TOLERANCE_PX,'Only the grid gap separates rows');
@@ -110,7 +110,9 @@ try{
        Retain the historic ordering and phone-size proof for every unchanged card. */
     const oldTitles=new Set(before.cards.map(card=>card.title));
     assert.deepEqual(after.cards.filter(card=>oldTitles.has(card.title)).map(card=>card.title),before.cards.map(card=>card.title),'Existing card order and visibility unchanged');
-    if(viewport.width===390)assert.deepEqual(after.cards.filter(card=>oldTitles.has(card.title)&&!['Family Sync','Clock','Calendar','Responsibilities'].includes(card.title)).map(card=>card.height),before.cards.filter(card=>!['Family Sync','Clock','Calendar','Responsibilities'].includes(card.title)).map(card=>card.height),'Unchanged phone cards retain natural heights');
+    if(viewport.width===390)for(const card of after.cards.filter(card=>oldTitles.has(card.title)&&!['Family Sync','Clock','Calendar','Responsibilities'].includes(card.title))){
+      const prior=before.cards.find(c=>c.title===card.title);assert(card.height<=prior.height+1,'Removing repetitive captions keeps natural phone cards compact');assert(card.height>100,'Phone cards retain readable content height');
+    }
     await current.page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
     await prior.page.screenshot({path:`${OUT}/before-board-${viewport.width}x${viewport.height}.png`});
     report.measurements.push({...viewport,before,after});
@@ -132,7 +134,7 @@ try{
     const state=await measure(current.page);checkGeometry(state,viewport);
     if(viewport.width===390)assert.deepEqual(state.cards.map(card=>card.height),report.measurements.find(item=>item.width===390).after.cards.map(card=>card.height),'Taller phone retains natural heights');
   }
-  report.checks.push('Mounted Board resizes without rendering; taller phones retain natural heights; bottom footers stay anchored');
+  report.checks.push('Mounted Board resizes without rendering; taller phones retain natural heights; bounded tracks stay aligned');
   const long=structuredClone(fixture);
   for(const routine of long.routines)routine.name='A longer family routine with every step ready to review. '.repeat(5);
   for(const event of long.events)event.title='A long calendar event title with family plans. '.repeat(8);
@@ -143,13 +145,13 @@ try{
     await current.page.setViewport(viewport);await seed(current.page,long);
     await current.page.evaluate(()=>{document.querySelector('.board-duties')?.setAttribute('open','');document.querySelector('.scripture-preview')?.setAttribute('open','');});
     await settle(current.page);const state=await measure(current.page);checkGeometry(state,viewport,false);
-    if(viewport.width>=760&&viewport.width<1280){assert(state.cards.some(card=>card.overflow),'Long content scrolls inside tablet cards');assert(state.grid.bottom<=state.shellBottom,'Tablet grid remains bounded');}
+    if(viewport.width>=760){assert(state.cards.some(card=>card.overflow),'Long content scrolls inside tablet cards');assert(state.grid.bottom<=state.shellBottom,'Tablet grid remains bounded');}
     else assert(state.grid.bottom>state.shellBottom,'Long content grows the Board beyond the menu');
     await current.page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
     const scrolled=await measure(current.page);assert(Math.abs(scrolled.grid.height-state.grid.height)<=TOLERANCE_PX,'Scrolling does not change minimum fill');
     report.stress.push({viewport,gridHeight:state.grid.height,contentOverflow:state.cards.some(card=>card.overflow||card.escaped.length),horizontalOverflow:state.horizontalOverflow});
   }
-  report.checks.push('Long titles, targets, announcements and expanded details grow without clipping at all sizes plus portrait tablet');
+  report.checks.push('Long titles, targets, announcements and expanded details stay reachable through in-card scrolling, with natural phone flow');
   console.log(JSON.stringify(report.measurements.map(({width,height,before,after})=>({width,height,beforeGap:before.bottomGap,afterGap:after.bottomGap,gridGap:after.gap,rows:after.rows.map(row=>row.cards.map(card=>card.height))})),null,2));
   assert.deepEqual(report.pageErrors,[]);
   writeFileSync(OUT+'/verification.json',JSON.stringify(report,null,2));

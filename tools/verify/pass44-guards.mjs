@@ -5,6 +5,7 @@
    the render hook is one exact line. CSS is outside the JavaScript token proof, as before.
    Tests: pass44.mjs proves the live behavior; historical suites compare all remaining tokens. */
 import assert from 'node:assert/strict';
+import {normalizePass45App,normalizePass45Release} from './pass45-guards.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 export const PASS44_HEAD='d0871582786cd1b54a3556fb1f538dde634ae4f3';
@@ -35,6 +36,7 @@ const REGIONS=[
 const RENDER_HOOK="      playPendingCoinAnimations();\n";
 /* Remove only the exact approved Pass 44 implementation for a historical source comparison. */
 export function normalizePass44App(input){
+ input=normalizePass45App(input);
  if(!input.includes('    /* Reward artwork is a balance illustration, never a goal or a substitute for exact ledger math.\n       Pass 44 coin jars'))return input;
  const prior=execFileSync('git',['show',PASS44_HEAD+':app/index.html'],{cwd:ROOT,encoding:'utf8'});
  let text=input;
@@ -50,6 +52,7 @@ export function normalizePass44App(input){
 }
 /* Permit exactly one factual release entry while comparing every earlier byte. */
 export function normalizePass44Release(input){
+ input=normalizePass45Release(input);
  const entry="<!-- PASS44 ENTRY START -->\n          <h3>Coins worth watching</h3>\n          <p>Coin banks now have glass jars with gold circuit hearts that fill as real balances grow. When someone earns, gold coins drop into their jar. Exact balances still come from your family ledger.</p>\n<!-- PASS44 ENTRY END -->\n";
  if(!input.includes('<!-- PASS44 ENTRY START -->'))return input;
  assert.equal(input.split(entry).length,2,'Exactly the reviewed Pass 44 release entry');

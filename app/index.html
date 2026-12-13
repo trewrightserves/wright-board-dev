@@ -10,6 +10,7 @@ Pass 34: tools/verify/pass34.mjs proves responsive shell navigation and full-hei
 Pass 36: tools/verify/pass36.mjs proves pointer arranging, shared order, defaults and shuffled fit.
 Pass 37: tools/verify/pass37.mjs proves local device roles, queued takeovers, receipts and replay protection.
 Pass 39: tools/verify/pass39.mjs measures floating six-tab navigation, local Fraunces and AM/PM display.
+Pass 45: tools/verify/pass45.mjs checks the universal ribbon, branded header and bounded full-space areas.
 Pass 29 keeps setup branding, moves device controls to More, and adds a neutral live Clock card.
 --><!doctype html>
 <html lang="en">
@@ -17,6 +18,8 @@ Pass 29 keeps setup branding, moves device controls to More, and adds a neutral 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#405947" />
+    <link rel="manifest" href="/manifest.webmanifest?v=45" />
     <script>
     /* Appearance boot. Purpose: choose the household palette before styles can paint.
        Flow: read the local family document, resolve its choice, then set the root theme.
@@ -36,6 +39,13 @@ Pass 29 keeps setup branding, moves device controls to More, and adds a neutral 
     let bootAppearance=APPEARANCE_DEFAULT;
     try{ bootAppearance=JSON.parse(localStorage.getItem(APPEARANCE_STORAGE_KEY))?.settings?.appearance; }catch(e){}
     applyAppearance(bootAppearance);
+    /* Device presentation choices never enter the synced household document. */
+    const DEVICE_COLOR_KEY='motherboard-device-color-v45',DEVICE_BOARD_KEY='motherboard-device-board-v45';
+    let deviceIntensity='balanced',deviceBoard='family';
+    try{deviceIntensity=localStorage.getItem(DEVICE_COLOR_KEY)||'balanced';deviceBoard=localStorage.getItem(DEVICE_BOARD_KEY)||'family';}catch(e){}
+    if(['minimal','balanced','colorful'].indexOf(deviceIntensity)<0)deviceIntensity='balanced';
+    if(['family','people'].indexOf(deviceBoard)<0)deviceBoard='family';
+    document.documentElement.dataset.intensity=deviceIntensity;
     </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">
@@ -168,7 +178,6 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .traceband{/* Heights preserve artwork proportions and touch-control space. Line heights preserve legibility and the established card density. Opacity keeps decoration quieter than the family content. */height:14px;line-height:0;opacity:.5;pointer-events:none}
       .traceband svg{/* Widths preserve the existing artwork proportions and available reading space. Heights preserve artwork proportions and touch-control space. */width:100%;height:14px;display:block}
       .traceband.foot{/* Spacing leaves breathing room between neighboring content. */margin-top:30px}
-      .verseline{/* These dimensions preserve the established component proportions. Spacing leaves breathing room between neighboring content. Type sizes preserve the existing reading hierarchy. */text-align:center;font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--accent2);margin:10px 0 0;font-size:.95rem}
       /* Quiet neutral menu tiles; pastels stay in smaller accents. *//* Section contract. Purpose: Quiet neutral menu tiles; pastels stay in smaller accents.
 Flow: rules apply in source order, with later media rules overriding matching declarations.
 Invariants: retain selector scope, numeric proportions, contrast, and cascade precedence.
@@ -395,7 +404,6 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
       .banner-trial{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. Borders separate surfaces and focus targets. Inner spacing keeps text and touch controls clear of edges. Weights distinguish headings and controls from supporting text. */background:#f7e3b0;color:#5c4300;border:1px solid #d9b84a;border-radius:var(--radius);padding:10px 14px;font-weight:700}
       :where([data-theme="dark"]) .banner-trial{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. */background:#4a3a10;color:#ffd970}:where([data-theme="dark"]) .banner-sabbath{/* Gradient stops and alpha values preserve the existing decorative contrast. These dimensions preserve the established component proportions. */background:linear-gradient(90deg,#4d421f,#463a1a);color:#f3df9e}
       .kbd{/* Gradient stops and alpha values preserve the existing decorative contrast. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. */font-family:ui-monospace,Menlo,monospace;background:var(--bg2);padding:.05rem .35rem;border-radius:5px}
-      .footer-note{/* Spacing leaves breathing room between neighboring content. These dimensions preserve the established component proportions. Type sizes preserve the existing reading hierarchy. */margin-top:26px;color:var(--ink2);font-size:.875rem;text-align:center}
       .spin{/* Timing preserves the existing feedback cadence. */transition:transform .2s}
       .mealcell input{/* Spacing leaves breathing room between neighboring content. */margin-bottom:.3rem}
       .iconpick{/* Gaps keep neighboring items distinct without changing their order. *//* Section contract. Purpose: Gaps keep neighboring items distinct without changing their order.
@@ -890,8 +898,6 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         font-variant-numeric:tabular-nums;letter-spacing:-.04em;white-space:nowrap;margin:8px 0 12px}
       .board-clock-period{font-family:system-ui,sans-serif;font-size:1rem;letter-spacing:0;margin-left:8px}
       .clock-date{font-weight:600;margin-bottom:14px}
-      .clock-verse{font:italic .875rem/1.5 Fraunces,Georgia,serif;margin:0;color:var(--text)}
-      .clock-verse cite{display:block;font:600 .875rem/1.5 system-ui,sans-serif;margin-top:6px}
       .heading-clock{--heading-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='1.25'/%3E%3Cpath d='M12 6v6l4 2' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E")}
       /* Board minimum fill.
          Flow: use the measured menu boundary, stretch auto rows, then anchor card footers.
@@ -907,7 +913,6 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         .boardgrid>*>.card-actions,
         .boardgrid>.bcard-routines>div:last-child,
         .boardgrid>.bcard-vision>div:last-child{margin-top:auto!important;padding-top:6px}
-        .boardgrid .clock-verse{margin-top:auto}
         .boardgrid>.bcard-pulse>.row:last-child{margin-top:auto!important;padding-top:8px}
         /* Flex margins do not collapse; retain the original single gap between goal previews. */
         .boardgrid>.bcard-vision>[data-target-id]{margin-bottom:0!important}
@@ -952,9 +957,6 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         /* The moved compose action remains available beside the existing Messages action. */
         .wrap:has(.boardgrid){padding-bottom:var(--board-menu-height,90px)}
         .boardgrid>.board-aux label.inline{margin-block:0;padding:0;font-size:.875rem}
-        .board-footer{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 0 10px;font-size:.875rem}
-        .board-footer>.traceband{grid-column:1 / -1;margin:0;height:8px}
-        .board-footer>.verseline,.board-footer>.footer-note{font-size:.875rem;margin:0;line-height:1.35;text-align:left}
       }
       @media(min-width:1280px){:root{--board-track-min:280px}.boardgrid{grid-auto-rows:minmax(min-content,1fr)}}
       /* The default evening check-in needs two tracks for its six readable feeling actions.
@@ -965,7 +967,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         .boardgrid:has(.bcard-feelings) .pulse .ringlbl{overflow-wrap:anywhere}
       }
       /* Pass 34: responsive navigation shell.
-         Flow: reuse the six fixed tabs as a floating left rail inside the wide circuit frame.
+         Flow: retain the decorative wide circuit frame around the shared app shell.
          Invariants: the setup shell and sub-1280px card flow stay intact; sections retain their layouts.
          Tests: pass34 checks both palettes, every route, resize boundaries and wall card containment.
          The rail lane includes trace clearance; remaining width belongs to the existing content. */
@@ -981,20 +983,11 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
           max-width:none;margin-left:var(--shell-content-left);margin-right:0;
         }
         body:not(.onboarding) .wrap{padding-bottom:0}
-        body:not(.onboarding) nav.tabs{
-          top:42px;bottom:28px;left:var(--shell-rail-left);transform:none;
-          width:var(--shell-rail-width);max-width:none;margin:0;padding:8px 4px;
-          display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:12px;
-          border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 12px rgba(70,88,63,.06);
-        }
-        body:not(.onboarding) nav.tabs button{width:100%;min-height:72px;flex-shrink:0}
-        body:not(.onboarding) nav.tabs button.on:hover{background:var(--sage);color:var(--ink)}
         /* The circuit frame belongs to the shell, enclosing the rail and every section. */
         .boardgrid::before,.boardgrid::after{content:none}
         .boardgrid{padding-bottom:var(--shell-edge)}
         .wrap:has(.boardgrid){padding-bottom:0}
-        /* Retain all footer text above the grid so cards can fill to the lower frame edge. */
-        .board-footer{padding-top:0}
+        /* The measured Pass 45 ribbon owns the lower content boundary. */
         .boardgrid .pulse .ringlbl{overflow-wrap:anywhere}
       }
       @media(min-width:1280px){
@@ -1066,31 +1059,19 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
 @font-face{font-family:Fraunces;src:url('/assets/fonts/Fraunces-Italic.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
 
 /* Pass 39 floating navigation. Six existing destinations share one menu and one measured reserve.
-   Flow: a centered bottom bar below 1280px becomes a floating left rail at 1280px.
+   Flow: existing tab artwork is retained inside the universal Pass 45 bottom ribbon.
    Invariants: onboarding hides tabs; page content grows; dark tokens and all access rules stay pinned.
    Tests: pass39 measures every boundary and pass34/pass36 protect real navigation and arrangement. */
 :root{--shell-float-gap:14px;--shell-bar-height:70px;--shell-rail-width:80px;--shell-rail-left:34px;--shell-content-left:128px}
-nav.tabs{left:50%;bottom:calc(var(--shell-float-gap) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(100% - 28px);max-width:640px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(54,62,54,.12)}
 nav.tabs button{min-width:44px;min-height:56px;padding:4px 1px;gap:3px;font-size:12px;line-height:1.25;white-space:nowrap;overflow-wrap:normal;flex-wrap:nowrap;position:relative}
 nav.tabs .tabbadge{position:absolute;right:2px;top:0}
 nav.tabs button[data-tab="coins"]{--tab-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m12%203%202.8%205.7%206.2.9-4.5%204.4%201.1%206.2L12%2017.3l-5.6%202.9%201.1-6.2L3%209.6l6.2-.9Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
 .logo-b{display:block}
-@media(max-width:1279px){
- body:not(.onboarding) .wrap{padding-bottom:calc(var(--shell-bar-height) + 2 * var(--shell-float-gap) + env(safe-area-inset-bottom,0px))}
- .wrap:has(.boardgrid){padding-bottom:calc(var(--board-menu-height,84px) + var(--shell-float-gap))}
- #toast{bottom:calc(var(--shell-bar-height) + 2 * var(--shell-float-gap) + env(safe-area-inset-bottom,0px))}
- .arrange-bar{bottom:calc(var(--shell-bar-height) + 2 * var(--shell-float-gap) + env(safe-area-inset-bottom,0px))}
-}
-@media(min-width:1280px){
- body:not(.onboarding) nav.tabs{top:42px;bottom:28px;left:var(--shell-rail-left);transform:none;width:var(--shell-rail-width);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px 4px;border-radius:18px}
- body:not(.onboarding) nav.tabs button{min-height:72px;font-size:12px}
-}
-
 /* Pass 43 Rewards and person details.
    Flow: natural phone pages become bounded tablet panels above the existing navigation.
    Invariants: no body overflow lock, no Board selectors or smaller essential type.
    Tests: pass43.mjs checks both tablet sizes, phone reachability and tall/empty records. */
-.detail-shell{--detail-gap:12px;min-width:0}.detail-hero{margin:10px 0 18px}.detail-eyebrow{font-size:.875rem;letter-spacing:.12em;font-weight:700;color:var(--accent-deep);margin:0 0 8px}.rewards-title{font-size:clamp(1.9rem,3.4vw,2.5rem);font-weight:500}.rewards-title span,.person-name{color:#b37b52}.detail-hero .sub{font-size:1rem;margin:10px 0 0}.rewards-grid,.person-grid{display:grid;gap:var(--detail-gap);min-height:0;min-width:0}.rewards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rewards-banks{grid-column:1/-1}.detail-scroll{min-width:0;overflow-wrap:anywhere}.detail-scroll>h2:first-child{font-size:1.2rem;margin:0 0 14px}.detail-scroll h3{font-size:1rem;margin:16px 0 8px}.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coin-bank{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--member-color) 14%,var(--card));border:1px solid color-mix(in srgb,var(--member-color) 35%,var(--line))}.bank-copy{min-width:0;flex:1}.coin-bank h3{font-size:1.15rem;margin:0}.coin-bank .coinbal{font-size:2.5rem;margin:10px 0 2px;font-variant-numeric:tabular-nums}.coinbal span{font:400 1rem 'DM Sans',system-ui,sans-serif;color:var(--ink2)}.coin-bank p{font-size:.875rem;margin:2px 0 10px}.coin-jar{width:115px;max-width:32%;flex:none;overflow:visible}.jar-glass{fill:color-mix(in srgb,var(--card) 35%,transparent);stroke:var(--interactive-gold);stroke-width:2}.jar-coins{fill:#c5a46d;stroke:#8f6d32;stroke-width:1}.jar-rim{fill:var(--card);stroke:var(--interactive-gold);stroke-width:2}.jar-shine{fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round}.detail-row{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.detail-row .grow{min-width:0}.detail-row small{display:block;font-size:.875rem;line-height:1.5;color:var(--ink2);margin-top:4px}.detail-scroll .personrow{flex-wrap:wrap;gap:8px}.detail-scroll .personrow>.grow{flex-basis:100%}.detail-scroll .personrow>.row{width:100%;justify-content:flex-start}.detail-scroll .personrow>.row>.tiny{flex:1;font-size:.875rem}.detail-scroll input,.detail-scroll select{min-width:0;max-width:100%}.detail-scroll .row{min-width:0}.detail-scroll .coin-history{flex-wrap:wrap}.detail-scroll .coin-history .grow{flex-basis:60%;min-width:0}.parent-adjustments summary{min-height:44px;cursor:pointer;font-weight:700;padding:10px 0}.parent-adjustments{border-bottom:1px solid var(--line);margin-bottom:10px}.person-day-open{display:block;width:100%;min-height:44px;margin-top:8px;white-space:normal;font-size:.875rem;padding:6px}.person-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.person-intro{display:flex;align-items:center;gap:14px;margin:14px 0 0}.person-intro .avatar{width:64px;height:64px;flex:none;background:color-mix(in srgb,var(--member-color) 20%,var(--card))!important;color:var(--ink)!important;border:1px solid var(--member-color)}.person-name{font-size:2.5rem}.person-bank{display:flex;justify-content:space-between;align-items:center;gap:12px}.person-bank>div{min-width:0;flex:1}.person-bank .coinbal{font-size:2.5rem}.routine-steps{padding-left:20px;margin:8px 0;font-size:.875rem;line-height:1.6}.detail-scroll>button{margin-top:12px}
+.detail-shell{--detail-gap:12px;min-width:0}.detail-hero{margin:10px 0 18px}.detail-eyebrow{font-size:.875rem;letter-spacing:.12em;font-weight:700;color:var(--accent-deep);margin:0 0 8px}.rewards-title{font-size:clamp(1.9rem,3.4vw,2.5rem);font-weight:500}.rewards-title span,.person-name{color:#b37b52}.detail-hero .sub{font-size:1rem;margin:10px 0 0}.rewards-grid,.person-grid{display:grid;gap:var(--detail-gap);min-height:0;min-width:0}.rewards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rewards-banks{grid-column:1/-1}.detail-scroll{min-width:0;overflow-wrap:anywhere}.detail-scroll>h2:first-child{font-size:1.2rem;margin:0 0 14px}.detail-scroll h3{font-size:1rem;margin:16px 0 8px}.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coin-bank{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--member-color) 14%,var(--card));border:1px solid color-mix(in srgb,var(--member-color) 35%,var(--line))}.bank-copy{min-width:0;flex:1}.coin-bank h3{font-size:1.15rem;margin:0}.coin-bank .coinbal{font-size:2.5rem;margin:10px 0 2px;font-variant-numeric:tabular-nums}.coinbal span{font:400 1rem 'DM Sans',system-ui,sans-serif;color:var(--ink2)}.coin-bank p{font-size:.875rem;margin:2px 0 10px}.coin-jar{width:115px;max-width:32%;flex:none;overflow:visible}.jar-glass{fill:color-mix(in srgb,var(--card) 35%,transparent);stroke:var(--interactive-gold);stroke-width:2}.jar-coins{fill:#c5a46d;stroke:#8f6d32;stroke-width:1}.jar-rim{fill:var(--card);stroke:var(--interactive-gold);stroke-width:2}.jar-shine{fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round}.detail-row{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.detail-row .grow{min-width:0}.detail-row small{display:block;font-size:.875rem;line-height:1.5;color:var(--ink2);margin-top:4px}.detail-scroll .personrow{flex-wrap:wrap;gap:8px}.detail-scroll .personrow>.grow{flex-basis:100%}.detail-scroll .personrow>.row{width:100%;justify-content:flex-start}.detail-scroll .personrow>.row>.tiny{flex:1;font-size:.875rem}.detail-scroll input,.detail-scroll select{min-width:0;max-width:100%}.detail-scroll .row{min-width:0}.detail-scroll .coin-history{flex-wrap:wrap}.detail-scroll .coin-history .grow{flex-basis:60%;min-width:0}.reward-approvals summary{min-height:44px;cursor:pointer;padding:10px 0;font-weight:700}.parent-adjustments summary{min-height:44px;cursor:pointer;font-weight:700;padding:10px 0}.parent-adjustments{border-bottom:1px solid var(--line);margin-bottom:10px}.person-day-open{display:block;width:100%;min-height:44px;margin-top:8px;white-space:normal;font-size:.875rem;padding:6px}.person-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.person-intro{display:flex;align-items:center;gap:14px;margin:14px 0 0}.person-intro .avatar{width:64px;height:64px;flex:none;background:color-mix(in srgb,var(--member-color) 20%,var(--card))!important;color:var(--ink)!important;border:1px solid var(--member-color)}.person-name{font-size:2.5rem}.person-bank{display:flex;justify-content:space-between;align-items:center;gap:12px}.person-bank>div{min-width:0;flex:1}.person-bank .coinbal{font-size:2.5rem}.routine-steps{padding-left:20px;margin:8px 0;font-size:.875rem;line-height:1.6}.detail-scroll>button{margin-top:12px}
 @media(min-width:760px) and (max-width:1279px){
  .wrap:has(.detail-shell){padding-bottom:0}
  .detail-shell{height:calc(100dvh - 14px - var(--shell-bar-height) - 3 * var(--shell-float-gap) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
@@ -1134,38 +1115,8 @@ nav.tabs button[data-tab="coins"]{--tab-art:url("data:image/svg+xml,%3Csvg%20xml
 .chore-counter .chore-ring{position:relative;flex:none;width:44px;height:44px}
 .chore-ring svg{display:block;width:44px;height:44px}.chore-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.875rem}
 .chore-counter .counter-name{font-size:.875rem;overflow-wrap:anywhere}.chore-counter small{display:block;font-size:.875rem;color:var(--ink2)}
-@media(min-width:760px) and (max-width:1279px){
- .wrap:has(.boardgrid.tablet-board){padding-bottom:0}
- .boardgrid.tablet-board{height:var(--board-fill-min);min-height:0;grid-template-rows:repeat(var(--board-rows),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);padding-bottom:0;gap:12px}
- .boardgrid.tablet-board[data-last-row="1"]>:last-child{grid-column:1 / -1}
- .boardgrid.tablet-board>[data-board-card]{display:flex;flex-direction:column;min-height:0!important;min-width:0;margin-top:0!important;padding:12px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:auto}
- .boardgrid.tablet-board>[data-board-card]::-webkit-scrollbar{width:7px;height:7px}
- .boardgrid.tablet-board>[data-board-card]::-webkit-scrollbar-thumb{background:var(--ink2);border-radius:7px;border:2px solid var(--card)}
- .boardgrid.tablet-board>[data-board-card]::-webkit-scrollbar-track{background:var(--card)}
- .boardgrid.tablet-board>[data-scrollable="true"]>h2::after{content:"↕";margin-left:auto;font:400 1rem system-ui,sans-serif;color:var(--ink2)}
- .boardgrid.tablet-board>.board-aux>h2::before{content:none}
- .boardgrid.tablet-board>[data-board-card]:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:2px}
- .boardgrid.tablet-board>[data-board-card]>*{flex-shrink:0}
- .boardgrid.tablet-board>[data-board-card]>h2:first-child{position:sticky;top:-12px;z-index:2;background:var(--card);margin:-12px -12px 8px;padding:8px 12px;min-height:44px}
- .boardgrid.tablet-board>*>.card-actions,.boardgrid.tablet-board>.bcard-routines>div:last-child,.boardgrid.tablet-board>.bcard-vision>div:last-child{margin-top:8px!important}
- .boardgrid.tablet-board .clock-verse{margin-top:12px}
- .wrap:has(.tablet-board) .board-footer{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:6px 0 8px}
- .wrap:has(.tablet-board) .board-footer>.traceband{grid-column:1 / -1;height:4px;margin:0}
- .wrap:has(.tablet-board) .board-footer>.verseline,.wrap:has(.tablet-board) .board-footer>.footer-note{font-size:.875rem;line-height:1.35;margin:0;text-align:left}
- .boardgrid.tablet-board .board-compose{margin:8px 0 0}
- .boardgrid.tablet-board .board-context{font-size:.875rem}
- .boardgrid.tablet-board .board-notices .secttl{font-size:1rem;margin:6px 0}
-}
-
-@media(min-width:1000px) and (max-width:1279px){.tablet-board[data-last-row="2"]>:nth-last-child(-n+2){grid-column:span 2}.tablet-board[data-last-row="3"]>:last-child{grid-column:span 2}}
-@media(min-width:760px) and (max-width:999px){.boardgrid.tablet-board{grid-template-rows:minmax(0,1.5fr) repeat(var(--board-following-rows),minmax(0,1fr))}.tablet-board .chore-counter{grid-template-columns:repeat(2,minmax(0,1fr))}.tablet-board .chore-counter button{flex-direction:row;text-align:left;padding:6px}.tablet-board .chore-counter small{display:none}}
-
-/* Wall tracks keep compact owner rows so the original wall grid retains its fit.
-   The 140px preview fits two 60px rows plus their gap; further owners remain reachable by scrolling. */
-@media(min-width:1280px){.chore-counter{grid-template-columns:repeat(2,minmax(0,1fr));max-height:140px;overflow:auto;overscroll-behavior:contain}.chore-counter button{flex-direction:row;text-align:left;padding:6px;min-height:60px}.chore-counter small{display:none}}
-
 /* Pass 41: one balanced setup brand and verse row, plus the accessible trial gate.
-   Board stays headerless. Fixed emblem slots keep a follow-on asset swap simple.
+   Setup keeps its fixed emblem slot alongside the shared app branding.
    Tests: tools/verify/pass41b.mjs measures bounds in both appearances. */
 .setup-header{grid-template-columns:minmax(0,1fr) minmax(0,320px);max-width:900px;padding:12px 18px;min-height:0;gap:24px}
 .setup-header .brandwrap{grid-column:1;grid-row:1;justify-content:flex-start}
@@ -1185,6 +1136,132 @@ a.payment-route:hover{background:var(--sage)}a.payment-route:focus-visible{outli
 @media(max-width:759px){.setup-header{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 18px}.setup-header .brandwrap{justify-content:center}.setup-header .brandwrap .logo{width:64px;height:64px}.setup-header .brand{font-size:1.8rem}.setup-header .prov{grid-column:1;grid-row:2;font-size:.78rem;text-align:center;padding:10px 12px}.wizard{padding:24px;margin-top:24px}.wizard h1{font-size:1.9rem}#lockOverlay .lock-card{padding:22px 16px}.payment-routes{gap:10px}a.payment-route{padding:14px 6px}}
 
 
+/* Pass 45 universal ribbon and full-space screens.
+   Purpose: use the complete display for bounded family panels at tablet and wall sizes.
+   Flow: JS measures the real ribbon; ordinary document flow remains on phones and Arrange.
+   Invariants: readable type, original card identities, theme tokens and 44px touch targets.
+   Compatibility: no relational selectors, color mixing, container queries or dynamic viewport units. */
+:root{--ribbon-height:86px;--shell-content-left:0px}
+body:not(.onboarding) .wrap,body:not(.onboarding) #syncNotice{max-width:none;margin-left:0;margin-right:0}
+body:not(.onboarding) .wrap{padding:0 12px calc(var(--ribbon-height) + 12px)}
+.app-brand{display:flex;align-items:center;grid-gap:0;gap:0;height:60px;padding:8px 16px;font:600 1.6rem Fraunces,Georgia,serif;color:var(--ink);min-width:0}
+.app-brand img{display:block;flex:none;object-fit:contain;margin-right:10px}.app-area{font:500 .875rem 'DM Sans',sans-serif;color:var(--ink2);margin-left:auto}
+body.onboarding .app-brand,body.onboarding .bottom-ribbon{display:none}
+.bottom-ribbon{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:minmax(0,1fr) minmax(480px,640px) minmax(0,1fr);align-items:center;grid-gap:18px;gap:18px;padding:8px 20px;padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(54,62,54,.07)}
+.ribbon-quote,.ribbon-status{min-width:0;margin:0;font-size:14px;line-height:1.4;overflow-wrap:break-word;word-break:normal;color:var(--ink2)}
+.ribbon-quote{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--ink)}
+.ribbon-status{max-width:340px;justify-self:end}
+body:not(.onboarding) nav.tabs{position:static;inset:auto;left:auto;top:auto;bottom:auto;transform:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex-direction:row;grid-gap:4px;gap:4px;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body:not(.onboarding) nav.tabs button{width:100%;min-width:44px;min-height:58px;font-size:14px;padding:5px 2px}
+nav.tabs button:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:1px}
+#toast,.arrange-bar{bottom:calc(var(--ribbon-height) + 12px)}
+.coin-bank{background:var(--card2);border:1px solid var(--member-color);border-left:4px solid var(--member-color)}
+.coin-jar-wrap{border:1px solid var(--line)}
+.person-intro .avatar{background:var(--card2)!important}
+@media(min-width:760px){
+ body:not(.onboarding) .wrap.screen-bounded{height:var(--screen-height);padding-bottom:0;display:flex;flex-direction:column;min-height:0}
+ #app.screen-bounded>h1.secttl{font:600 1.8rem/1.2 Fraunces,Georgia,serif;margin:0 0 4px;flex:none}
+ .screen-bounded>.sub{margin:0 0 10px;font-size:14px;flex:none}
+ .screen-bounded>[style*="household"]{margin:0}
+ .screen-fill{min-height:0;min-width:0;flex:1;grid-gap:12px;gap:12px}
+ .screen-scroll,.detail-scroll{overflow:auto;min-width:0;min-height:0;overscroll-behavior:contain;scrollbar-width:auto}
+ .screen-scroll:focus-visible,.detail-scroll:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:1px}
+ .screen-scroll>h2:first-child,.detail-scroll>h2:first-child{position:sticky;top:-16px;z-index:2;background:var(--card);min-height:44px;padding:10px 0;margin:-10px 0 8px;font-size:1.2rem}
+ [data-scrollable="true"]>h2:first-child::after{content:none}
+ .screen-scroll::-webkit-scrollbar,.detail-scroll::-webkit-scrollbar,.screen-board>*::-webkit-scrollbar{width:7px;height:7px}
+ .screen-scroll::-webkit-scrollbar-thumb,.detail-scroll::-webkit-scrollbar-thumb,.screen-board>*::-webkit-scrollbar-thumb{background:var(--ink2);border:2px solid var(--card);border-radius:7px}
+ .boardgrid.screen-board{display:grid;grid-template-columns:repeat(var(--board-columns),minmax(0,1fr));grid-template-rows:repeat(var(--board-rows),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);grid-auto-flow:row;grid-gap:12px;gap:12px;flex:none;width:100%;height:var(--board-fill-min);min-height:0;padding:0;margin:0;align-content:stretch}
+ .boardgrid.screen-board>[data-board-card]{display:flex;flex-direction:column;grid-row:auto;grid-column:auto;min-width:0;min-height:0!important;margin:0!important;padding:12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:auto}
+ .boardgrid.screen-board>[data-board-card]>*{flex:none}
+ .boardgrid.screen-board>[data-board-card]>h2:first-child{position:sticky;top:-12px;z-index:2;margin:-12px -12px 8px;padding:8px 12px;background:var(--card);min-height:44px;font-size:1.2rem}
+ .boardgrid.screen-board>[data-board-card]:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:1px}
+ .boardgrid.screen-board>*>.card-actions,.boardgrid.screen-board>.bcard-routines>div:last-child,.boardgrid.screen-board>.bcard-vision>div:last-child,.boardgrid.screen-board>.bcard-pulse>.row:last-child{margin-top:8px!important;padding-top:0}
+ .boardgrid.screen-board .navrow,.boardgrid.screen-board .calrow,.boardgrid.screen-board .litem{flex-grow:0;margin-block:0}
+ .clock-snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.clock-snapshot strong{display:block;font:600 1.6rem Fraunces,Georgia,serif}.clock-snapshot span{display:block;font-size:14px;color:var(--ink2)}
+ .screen-board .board-clock{font-size:3rem;line-height:1.1}.screen-board .clock-date{font-size:14px;margin-top:6px}
+ .screen-board .vision-landscape{display:none}.screen-board .vision-mission{font-size:1rem!important;text-align:left;line-height:1.4}
+ .screen-board .next-up h3{font-size:1.4rem}.screen-board .next-count{font-size:2.4rem}.screen-board .next-up{margin-bottom:8px;padding-bottom:8px}
+ .screen-board .board-week summary{display:none}.screen-board .board-week{display:block}.screen-board .board-week:not([open])>*:not(summary){display:block}
+ .screen-board .chore-counter{max-height:none;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:6px;gap:6px}
+ .screen-board .chore-counter button{flex-direction:row;text-align:left;min-height:54px;padding:4px}.screen-board .chore-counter small{display:none}
+ .screen-board .pulse{display:flex;flex-direction:column;align-items:center;justify-content:space-around;grid-gap:6px;gap:6px}.screen-board .pulse .ringwrap{min-width:0}.screen-board .pulse svg{max-width:100%;height:72px}.screen-board .pulse .ringlbl{font-size:14px;overflow-wrap:normal;word-break:normal;text-align:center;max-width:100%}.screen-board .pulses{align-items:flex-start}.screen-board .pulse{min-width:0;max-width:33.333%}.screen-board .pulse .ringwrap{width:64px;height:64px}.screen-board .pulse svg{height:64px}
+ .screen-board .board-compose{display:none}
+ .screen-bounded[data-screen="board"]>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.screen-bounded[data-screen="board"]>div:first-child:not(.boardgrid):not(.people-board){display:none}
+ .detail-shell{height:100%;min-height:0;display:flex;flex-direction:column}
+ .detail-hero{flex:none;margin:0 0 12px}.detail-eyebrow{margin-bottom:4px}.rewards-title{font-size:2rem;line-height:1.2;margin:0}.detail-hero .sub{font-size:14px;margin:4px 0 0}
+ .rewards-grid,.person-grid{min-height:0;flex:1;grid-gap:12px;gap:12px}
+ .rewards-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1.4fr) minmax(0,1fr)}
+ .rewards-banks{grid-column:1/-1;grid-row:1}.rewards-shop{grid-column:1;grid-row:2}.rewards-chores{grid-column:2;grid-row:2}.rewards-history{grid-column:3;grid-row:2}
+ .bank-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:10px;gap:10px}
+ .coin-bank{padding:10px;min-height:150px;grid-gap:8px;gap:8px;align-items:center}.coin-bank h3{font-size:1.15rem;margin:0}.coin-bank .row{flex-wrap:nowrap}.coin-bank .avatar{width:32px;height:32px;font-size:14px;flex:none}
+ .coin-bank .coinbal{font-size:2rem;margin:4px 0}.coin-bank p{margin:2px 0 4px;font-size:14px}.coin-bank .coin-jar-wrap{width:76px;max-width:30%;border-radius:12px}
+ .coin-bank .bar{height:7px}.coin-bank .bank-copy>div:last-child>.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:6px;gap:6px}.coin-bank .bank-copy>div:last-child>.row>.muted{white-space:nowrap}.bank-copy>.row{grid-gap:6px;gap:6px}
+ .person-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .person-intro{margin:0;grid-gap:10px;gap:10px}.person-intro .avatar{width:44px;height:44px}.person-name{font-size:2rem}.person-shell .detail-hero{display:flex;align-items:center;grid-gap:20px;gap:20px}.person-bank .coin-jar-wrap{width:90px}
+ .chores-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr)}
+ .chore-list{margin:0!important;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr))}.chore-list>.card{min-width:0}.chore-form{margin:0}.chore-form>h2{font-size:1.2rem}
+ .calendar-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr)}
+ .calendar-primary{grid-column:1;grid-row:1/3}.calendar-agenda{grid-column:2;grid-row:1;margin:0!important}.calendar-feeds{grid-column:2;grid-row:2;margin:0!important}
+ .calendar-primary.weekrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;grid-gap:8px;gap:8px}.calendar-primary.weekrow>.card{min-width:0;overflow:auto}
+ .calendar-primary.calgrid{grid-template-rows:28px;grid-auto-rows:minmax(0,1fr)}.calendar-primary .calday{min-height:0;overflow:auto}
+ .calendar-primary.day-shell{height:auto;margin:0}.day-shell .day-scroll{height:100%;max-height:none}
+ .meals-layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.meals-layout>.card{margin:0!important}.wrap .meals-layout>.meal-today{border:2px solid var(--interactive-gold)}
+ .meals-layout .cols3{grid-template-columns:1fr}.meals-layout .titem{margin:4px 0}.meals-layout h3{margin-bottom:8px}
+ .more-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.more-layout>#screenSettingsSlot{grid-column:1;grid-row:1/3}.more-layout>section:first-of-type{grid-column:2;grid-row:1/3}.more-layout>#screenSettingsSlot>.card{height:auto;margin:0}.more-layout>#screenSettingsSlot>.mmenu{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px}.more-layout>.card{margin:0}.more-layout .mmenu{display:grid;grid-template-columns:1fr}.more-layout .moregroup{margin:0 0 8px}.more-layout .mitem{min-width:0}
+}
+@media(min-width:1600px){.rewards-grid{grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}.coin-bank{min-height:166px}.coin-bank .coin-jar-wrap{width:86px}}
+@media(min-width:760px) and (max-width:1279px){
+ .bottom-ribbon{grid-template-columns:minmax(0,1fr) minmax(420px,1.2fr);grid-gap:12px;gap:12px;padding:8px 12px}.ribbon-quote{grid-column:1;grid-row:1}.bottom-ribbon nav.tabs{grid-column:2;grid-row:1/3}.ribbon-status{display:block;grid-column:1;grid-row:2;justify-self:start;max-width:none;font-size:13px}.bottom-ribbon{grid-row-gap:4px;row-gap:4px}
+ .bank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.coin-bank{min-height:142px}.coin-bank .coin-jar-wrap{width:60px}.coin-bank .avatar{display:none}
+ .chore-list{grid-template-columns:repeat(2,minmax(0,1fr))}.chores-layout{grid-template-columns:minmax(0,2fr) minmax(270px,1fr)}
+ .person-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .calendar-layout{grid-template-columns:minmax(0,2fr) minmax(260px,1fr)}.calendar-primary.weekrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .meals-layout{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+ .more-layout{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.more-layout>#screenSettingsSlot{grid-column:1;grid-row:1/3}.more-layout>section:first-of-type{grid-column:2;grid-row:1/3}
+}
+@media(min-width:760px) and (max-width:999px){
+ .bottom-ribbon{grid-template-columns:minmax(0,2fr) minmax(180px,1fr);grid-gap:4px 12px;gap:4px 12px}.ribbon-quote{grid-column:1/3;grid-row:1;text-align:center;font-size:14px}.bottom-ribbon nav.tabs{grid-column:1;grid-row:2;max-width:none;margin:0}.ribbon-status{grid-column:2;grid-row:2}
+ .rewards-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}.rewards-banks{grid-column:1/3;grid-row:1}.rewards-shop{grid-column:1;grid-row:2/4}.rewards-chores{grid-column:2;grid-row:2}.rewards-history{grid-column:2;grid-row:3}
+ .bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coin-bank{min-height:142px;padding:8px}.coin-bank .coinbal{font-size:1.8rem}
+ .chore-list{grid-template-columns:1fr}.calendar-primary.weekrow{grid-template-columns:repeat(2,minmax(0,1fr))}.meals-layout{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:759px){
+ .clock-snapshot{display:none}
+ .app-brand{height:58px;font-size:1.4rem;padding:8px 12px}.app-brand img{width:36px;height:36px}
+ .bottom-ribbon{display:block;padding:7px 8px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))}.ribbon-quote{font-size:12px;line-height:1.35;text-align:center;margin-bottom:6px}.ribbon-status{display:none}
+ body:not(.onboarding) nav.tabs{grid-gap:0;gap:0}body:not(.onboarding) nav.tabs button{min-height:52px;font-size:12px}
+ .screen-fill>.card{margin-bottom:12px}.chores-layout .chore-list{margin-top:0!important}.chore-form{margin-top:16px}.wrap .meals-layout>.meal-today{border:2px solid var(--interactive-gold)}
+}
+
+
+/* Pass 45 color appliance surfaces.
+   Purpose: cream ground, visible category surfaces, deeper bands and member ownership.
+   Flow: numeric CSS strength drives precomputed sRGB blends, avoiding color-mix on old boards.
+   Invariants: body ink stays readable; member colors and household records stay unchanged. */
+:root{--tint-strength:1;--member-strength:.26}
+:root[data-intensity="minimal"]{--tint-strength:.62;--member-strength:.18}
+:root[data-intensity="colorful"]{--tint-strength:1.35;--member-strength:.36}
+#app .card,#app .visionbanner,#app .calday,#app .day-name,#app .people-panel{--ink2:var(--ink);background-color:var(--panel-surface,var(--card));border-color:var(--panel-edge,var(--line));color:var(--ink)}
+#app .card h2:first-child,#app .visionbanner h2:first-child{background:var(--panel-band,var(--card));color:var(--ink);border-radius:12px 12px 6px 6px}
+#app .card .muted,#app .visionbanner .muted,#app .card .tiny,#app .card small{color:var(--ink)}
+#app .card .tag{background:var(--panel-band,var(--sage));color:var(--ink)}
+#app .coin-bank,#app .chore-counter button,#app .pchip,#app .day-name,#app .ev,#app .day-block,#app .calrow.member-tinted,#app .personrow.member-tinted,#app .people-panel{background-color:var(--member-surface,var(--panel-surface,var(--card2)))!important;color:var(--ink)}
+#app .avatar{background:var(--member-surface,var(--panel-band,var(--sage)))!important;color:var(--ink)!important}
+#app .coin-bank{border-width:1px 1px 1px 5px}
+#app .person-name{color:var(--ink)}
+#app .card[data-scroll-more="true"],#app .screen-scroll[data-scroll-more="true"],#app .detail-scroll[data-scroll-more="true"],#app .people-panel[data-scroll-more="true"]{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 18px),transparent 100%)}
+.board-switch{display:flex;align-items:center;grid-gap:4px;gap:4px;margin-left:auto;font:500 14px 'DM Sans',sans-serif}
+.board-switch button{min-height:44px;min-width:44px;padding:6px 12px;font-size:14px;background:var(--bg);color:var(--ink)}
+.board-switch button[aria-pressed="true"]{background:var(--sage);border-color:var(--accent);font-weight:700}
+.app-brand .board-switch+.app-area{margin-left:12px}
+.device-colors{padding:12px;margin:0 0 12px}.device-colors h2{font-size:1.2rem;margin:0 0 6px}.device-colors p{font-size:14px;margin:4px 0 8px}.device-colors select{min-height:44px;width:100%}
+.people-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:12px;gap:12px;min-height:0;flex:1}
+.people-panel{border:1px solid var(--panel-edge);border-top:6px solid var(--member-color);border-radius:16px;min-width:0;min-height:0;padding:12px;overflow:auto}
+.people-open{width:100%;min-height:52px;display:flex;align-items:center;grid-gap:10px;gap:10px;text-align:left;background:var(--panel-band)!important;color:var(--ink);border:0;position:sticky;top:-12px;z-index:2}
+.people-open strong{font:600 1.5rem Fraunces,serif}.people-panel p{font-size:14px;margin:8px 0}.people-panel h3{font-size:1rem;margin:14px 0 4px}.people-panel ul{font-size:14px;padding-left:20px;margin:4px 0}.people-counts{display:flex;flex-wrap:wrap;grid-gap:8px;gap:8px}.people-counts span{background:var(--panel-band);border-radius:8px;padding:8px;font-size:14px}
+@media(min-width:760px){.people-board{grid-template-rows:repeat(var(--people-rows,2),minmax(0,1fr));height:100%}.screen-board .board-context .board-notices>h1,.screen-board .board-context .board-notices>div[style*="Fraunces"]{display:none}.bcard-sync [data-board-sync-status]{font-size:1.3rem;font-weight:600;margin:6px 0}.bcard-sync .board-setup{margin-top:6px!important}.rewards-banks .bank-grid{min-height:calc(100% - 52px);align-content:stretch;grid-auto-rows:minmax(166px,1fr)}.rewards-banks .coin-bank{height:100%}}
+@media(min-width:760px) and (max-width:999px){.people-board{grid-template-columns:repeat(2,minmax(0,1fr))}.people-open strong{font-size:1.25rem}.people-panel h3{margin-top:8px}}
+@media(max-width:759px){.board-switch button{padding:4px 8px;font-size:12px}.app-brand{padding:8px 12px;font-size:1.2rem}.app-brand .app-area{display:none}.people-board{grid-template-columns:1fr}.people-panel{max-height:420px}}
 </style>
   </head>
   <body>
@@ -1196,7 +1273,7 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
       <div class="setup-header">
         <div class="brandwrap">
           <!-- Version 41 refreshes the flat mark to the approved detailed emblem. -->
-          <img class="logo logo-b" src="/assets/motherboard-b-emblem.svg?v=41" width="80" height="80" alt="" />
+          <img class="logo logo-b" src="/assets/motherboard-b-emblem.svg?v=45" width="80" height="80" alt="" />
           <div class="brand">Mother<span class="uswash">Board</span><small>Family Operating System</small></div>
         </div>
 
@@ -1211,7 +1288,8 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
 Flow: read in document order; existing links and controls provide the next action.
 Invariants: keep heading order, labels, destinations, and artwork geometry.
 Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18.mjs.
---><nav class="tabs" id="tabs" aria-label="Sections"></nav>
+--><header class="app-brand" id="appBrand"><img src="/assets/motherboard-b-nav.svg?v=45" width="40" height="40" alt=""><span>MotherBoard</span><span class="app-area" id="appArea"></span></header>
+    <aside class="bottom-ribbon" id="bottomRibbon" aria-label="MotherBoard menu and household status"><p class="ribbon-quote">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p><nav class="tabs" id="tabs" aria-label="Sections"></nav><p class="ribbon-status" id="ribbonStatus"></p></aside>
     <!-- Keep these controls alive while moving them between More and this hidden parking place. -->
     <div id="moreControlsHome" hidden><section id="moreControls" class="card" aria-labelledby="screenSettingsTitle">
       <h2 id="screenSettingsTitle">Screen &amp; Settings</h2>
@@ -1262,7 +1340,7 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
          Version 41 replaces the stale inline house. Tests: tools/verify/pass41b.mjs. -->
     <div class="overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
       <div class="above lock-card">
-        <img class="lock-emblem" src="/assets/motherboard-b-emblem.svg?v=41" width="96" height="96" alt="MotherBoard">
+        <img class="lock-emblem" src="/assets/motherboard-b-emblem.svg?v=45" width="96" height="96" alt="MotherBoard">
         <div class="tiny lock-edition">MotherBoard · Founders Edition</div>
         <p class="lock-verse">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>
         <div id="lockVision"></div>
@@ -2169,9 +2247,11 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     const TABS=[['board','Board'],['calendar','Calendar'],['chores','Chores'],['meals','Meals'],['coins','Rewards'],['more','More']];
     const MORE_VIEWS=['routines','lists','medicine','habits','vision','recipes','money','discipline','helper','handover','care','play','messages','display','settings'];
     /* Build navigation from the active view so the selected tab stays aligned with the page. *//* Pass 39: Rewards routes to the saved coins view; pending Helper drafts remain on More. */function renderTabs(){
-      const active=view==='person'?'calendar':(view==='more'||MORE_VIEWS.indexOf(view)>=0)?'more':view;
+      const active=view==='person'?(personReturnState&&personReturnState.view==='board'?'board':'calendar'):(view==='more'||MORE_VIEWS.indexOf(view)>=0)?'more':view;
       const pending=Array.isArray(DB.approvals)?DB.approvals.length:0;
-      $('#tabs').innerHTML=TABS.map(/* Return one derived value per item for renderTabs so stored records can be presented or summarized. */([k,l])=>'<button type="button" data-tab="'+k+'" class="'+(active===k?'on':'')+'">'+l+(k==='more'&&pending?'<span class="tabbadge" aria-label="'+pending+' Helper drafts waiting">'+pending+'</span>':'')+'</button>').join('');
+      $('#ribbonStatus').textContent='MotherBoard Founders Edition · '+(syncOn()?'Saved on this device · Family sync on.':'Saved on this device · Family sync off.')+' Backup in Settings.';
+      $('#appArea').textContent=(TABS.find(t=>t[0]===active)||['','More'])[1];
+      $('#tabs').innerHTML=TABS.map(/* Return one derived value per item for renderTabs so stored records can be presented or summarized. */([k,l])=>'<button type="button" data-tab="'+k+'" class="'+(active===k?'on':'')+'"'+(active===k?' aria-current="page"':'')+'>'+l+(k==='more'&&pending?'<span class="tabbadge" aria-label="'+pending+' Helper drafts waiting">'+pending+'</span>':'')+'</button>').join('');
       $$('#tabs [data-tab]').forEach(/* Apply this step to each item for renderTabs so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for renderTabs; update the active screen or draft. */()=>{view=b.dataset.tab;render();window.scrollTo({top:0});}));
     }
     /* Build the person picker so the selected viewer is clear across views. */function renderViewer(){
@@ -2239,7 +2319,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       pairs.forEach(x=>{
         const id=x.chore.id+':'+x.key;if(seen.has(id))return;seen.add(id);
         const owners=x.chore.people.map(id=>person(id)?.name).filter(Boolean);
-        rows.push('<div class="detail-row"><span class="grow"><strong>'+esc(x.chore.title)+'</strong><small>'+esc(!owners.length?'Shared · Anyone':x.chore.mode==='each'&&x.person?(person(x.person)?.name||'Family member')+' · Separate checklist':owners.length>1?'Shared · '+owners.join(', '):owners[0])+' · '+x.chore.coins+' coins</small></span><span class="tag">'+(x.done?'Done':'Open')+'</span></div>');
+        rows.push('<div class="detail-row"><span class="grow"><strong>'+esc(x.chore.title)+'</strong><small>'+esc(!owners.length?'Shared · Anyone':x.chore.mode==='each'&&x.person?(person(x.person)?.name||'Family member')+' · Separate checklist':owners.length>1?'Shared · '+owners.join(', '):owners[0])+' · '+coinWords(x.chore.coins)+'</small></span><span class="tag">'+(x.done?'Done':'Open')+'</span></div>');
       });
       return rows.join('')||'<p class="muted">'+(anytime?'No anytime chores.':'No chores due today.')+'</p>';
     }
@@ -2422,7 +2502,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         const guide=ios?'In Safari, tap Share, then Add to Home Screen.':/Android/.test(ua)?'In Chrome, open the menu, then tap Add to Home screen or Install app.':/Safari/.test(ua)&&!/Chrome|Chromium|Edg/.test(ua)?'In Safari on Mac, choose File, then Add to Dock. You can also bookmark this page.':/Firefox/.test(ua)?'Bookmark this page for quick access. On a shared screen, keep the browser open to your board.':'In Chrome or Edge, use the install icon in the address bar or the browser menu. On a TV, bookmark this page in its browser.';
         h+='<p>No app-store download needed. MotherBoard runs in your browser, from an older iPad to a smart TV.</p><div class="wizard-note"><h2>Keep it one tap away</h2><p>'+guide+'</p></div><p class="muted">You can do this later on whichever device becomes your family screen.</p>';
       }
-      if(step===2/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>Start with your home and yourself. You will be the first adult on the board.</p><label for="suName">Household name</label><input id="suName" required value="'+escA(f.name)+'" placeholder="e.g. The Wrights"><label for="suZip">Weather ZIP</label><input id="suZip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required value="'+escA(f.zip)+'" placeholder="e.g. 36801"><label for="suOwn">Your first name</label><input id="suOwn" required autocomplete="given-name" value="'+escA(f.own)+'"><label for="suColor">Your colour</label><input id="suColor" type="color" value="'+f.color+'">';
+      if(step===2/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>Start with your home and yourself. You will be the first adult on the board.</p><label for="suName">Household name</label><input id="suName" required value="'+escA(f.name)+'" placeholder="e.g. The Wrights"><label for="suZip">Weather ZIP</label><input id="suZip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required value="'+escA(f.zip)+'" placeholder="e.g. 36801"><label for="suOwn">Your first name</label><input id="suOwn" required autocomplete="given-name" value="'+escA(f.own)+'"><label for="suColor">Your color</label><input id="suColor" type="color" value="'+f.color+'">';
       if(step===3/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>You are already here. Add anyone else now, or come back in Settings.</p><div class="litem"><strong>'+esc(f.own)+'</strong><span class="tag">You · Adult</span></div>'+f.members.map(/* Return one derived value per item for renderSetupStep so stored records can be presented or summarized. */(m,i)=>'<div class="litem"><span class="grow">'+esc(m.name)+' · '+roleLabel(m.roleKey)+'</span><button data-remove="'+i+'">Remove</button></div>').join('')+'<button id="suAdd" style="margin-top:16px">Add someone</button>';
       if(step===4/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>Your vision sits at the top of the board because the day should serve it. A few words are enough to begin.</p><label for="suVision">Family vision</label><textarea id="suVision" placeholder="What kind of home are we growing into?">'+esc(f.statement)+'</textarea><label for="suMission">Family mission</label><textarea id="suMission" placeholder="How will we live that out together?">'+esc(f.mission)+'</textarea>';
       if(step===5/* Setup steps are numbered in the titles array; this number selects that existing screen or navigation rule. */)h+='<p>Open MotherBoard on your TV or tablet and enter this same Family Sync code. It connects your family screens without an account.</p><div class="wizard-note"><p>Your family code</p><strong class="wizard-code">'+esc(f.code)+'</strong><p class="muted">Keep all three words and the four digits. Save this code somewhere safe. Anyone with it can join your board.</p></div><label for="suEmail">Your email</label><input id="suEmail" type="email" required autocomplete="email" placeholder="you@example.com" value="'+escA(f.email)+'"><p class="muted">Required while MotherBoard is in testing. We email your family code backup and a short setup guide, and check in once during your trial. Nothing else.</p><h2>Five free days, then yours to keep</h2><p>Your 5-day trial begins when you create your household at the end of setup today. Then unlock once: <strong>$23 founding / $38 regular</strong>. No card. No subscription.</p><p class="muted">Your code is ready. The first sync starts when you create your household and needs an internet connection.</p>';
@@ -2440,7 +2520,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       if($('#suAdd'))$('#suAdd').onclick=/* Handle this user action for renderSetupStep; update the active screen or draft. */()=>{
         openDlg(dlgHead('Choose their role')+rolePickerHTML('suRole','')+'<div id="suMemberForm"></div>');
         $$('input[name="suRole"]').forEach(/* Apply this step to each item for $('#suAdd').onclick so all matching records or controls are handled. */r=>r.onchange=/* Handle this user action for $('#suAdd').onclick; update the active screen or draft. */()=>{
-          $('#suMemberForm').innerHTML='<label for="suPName">Name</label><input id="suPName" required><label for="suPColor">Colour</label><input id="suPColor" type="color" value="'+MEMBER_COLORS[(f.members.length+1)%MEMBER_COLORS.length]+'"><button id="suPAdd" class="primary">Add to our family</button>';
+          $('#suMemberForm').innerHTML='<label for="suPName">Name</label><input id="suPName" required><label for="suPColor">Color</label><input id="suPColor" type="color" value="'+MEMBER_COLORS[(f.members.length+1)%MEMBER_COLORS.length]+'"><button id="suPAdd" class="primary">Add to our family</button>';
           $('#suPAdd').onclick=/* Handle this user action for r.onchange; update the active screen or draft. */()=>{if(!$('#suPName').reportValidity()||!$('#suPName').value.trim())return;f.members.push({name:$('#suPName').value.trim(),color:$('#suPColor').value,roleKey:readRoleKey('suRole')});closeDlg();render();};
         });
       };
@@ -2541,7 +2621,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       const names=(whoIds||[]).map(/* Return one derived value per item for choreSummaryText so stored records can be presented or summarized. */pid=>{const p=person(pid);return p?(p.nickname||p.name):'';}).filter(Boolean);
       const who=names.length?('For '+names.join(', ')):'For, pick who does it';
       const s=sched||readSchedule(prefix);
-      return who+' · '+schedulePhrase(s.type,s.days,s.date)+' · '+(coins==null?0:coins)+' coins';
+      return who+' · '+schedulePhrase(s.type,s.days,s.date)+' · '+coinWords(coins==null?0:coins);
     }
     /* Return useful setup actions so an empty Board offers a next step. */function emptyActionsHTML(){
       return '<div class="row" style="margin-top:.5rem;justify-content:center"><button type="button" class="primary" data-empty-event>Add event</button><button type="button" data-empty-chore>Assign a chore</button></div>';
@@ -2605,7 +2685,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     }
     /* Shell ownership.
        Flow: park More controls before a screen replaces its markup, then reattach them in More.
-       Invariants: handlers bind once; setup alone owns the branded header; tabs remain fixed.
+       Invariants: handlers bind once; setup owns its header; the app brand and bottom ribbon stay shared.
        Tests: tools/verify/pass29.mjs covers navigation, settings, and the complete setup flow. */
     const setupHeader=$('header.setup-shell');
     /* Move persistent controls out of the view before its contents are replaced. */
@@ -2640,6 +2720,9 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       const fn={board:vBoard,calendar:vCalendar,person:vPerson,chores:vChores,routines:vRoutines,coins:vCoins,meals:vMeals,recipes:vRecipes,lists:vLists,medicine:vMedicine,habits:vHabits,health:vHabits,vision:vVision,money:vMoney,discipline:vDiscipline,helper:vHelper,handover:vHandover,care:vCare,play:vPlay,display:vDisplay,messages:vMessages,more:vMore,settings:vSettings}[view]||vBoard;
       app.innerHTML=''; fn(app);
+      composeScreen(app);
+      refreshScreenFit();
+      applyDevicePresentation(app);
       playPendingCoinAnimations();
       if(entering&&view==='board') animateBoardEntry(app);
       if(MORE_VIEWS.indexOf(view)>=0){
@@ -2648,6 +2731,152 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       if(licenseState()==='expired') showLock();
     }
+    /* Pass 45 screen composition.
+       Purpose: fit real content above one universal ribbon without changing family records.
+       Flow: move existing nodes with their handlers, then measure the available viewport.
+       Invariants: no body overflow lock, duplicate controls, card ids or stored layout fields.
+       Tests: pass45 covers every area, resize, sparse content, Arrange and local-only fixtures. */
+    const APP_VERSION=45,SCREEN_GUTTER_PX=12,SCREEN_MIN_WIDTH=760,SCREEN_FOUR_COLUMN_MIN_WIDTH=1000,SCREEN_WALL_COLUMNS=4,SCREEN_TABLET_COLUMNS=3;
+    /* Keep all numeric coin labels truthful, including negatives and animated counts. */
+    function coinUnit(amount){return Math.abs(Number(amount))===1?'coin':'coins';}
+    /* Format a displayed amount without changing the stored numeric value. */
+    function coinWords(amount){return amount+' '+coinUnit(amount);}
+    /* Give a bounded panel a keyboard entry and a readable scroll name. */
+    function scrollPanel(node,label){
+      node.classList.add('screen-scroll');node.tabIndex=0;
+      node.setAttribute('aria-label',label+', scroll for more');
+      return node;
+    }
+    /* Group existing controls only after their original view has wired them. */
+    function composeScreen(app){
+      app.dataset.screen=view;
+      if(view==='chores'){
+        const form=app.querySelector(':scope > .card'),list=app.querySelector(':scope > .grid');
+        const grid=document.createElement('div');grid.className='chores-layout screen-fill';
+        app.append(grid);
+        if(list){list.classList.add('chore-list');scrollPanel(list,'Chores and jobs');grid.append(list);}
+        if(form){form.classList.add('chore-form');scrollPanel(form,'Add a chore or job');grid.append(form);}
+      }
+      if(view==='calendar'){
+        const primary=app.querySelector('.calgrid,.weekrow,.day-shell');
+        const cards=[...app.querySelectorAll(':scope > .card')];
+        const grid=document.createElement('div');grid.className='calendar-layout screen-fill';
+        if(cards[0]&&calMode!=='day'){cards[0].classList.add('calendar-agenda');scrollPanel(cards[0],'Selected day');grid.append(cards.shift());}
+        if(primary){primary.classList.add('calendar-primary');scrollPanel(primary,'Calendar');grid.append(primary);}
+        for(const card of cards){card.classList.add('calendar-feeds');scrollPanel(card,'Connected calendars');grid.append(card);}
+        app.append(grid);
+      }
+      if(view==='meals'){
+        const cards=[...app.querySelectorAll(':scope > .card')],grid=document.createElement('div');
+        grid.className='meals-layout screen-fill';
+        const today=cards.find(c=>c.querySelector('[data-meal-open^="'+todayStr()+'"]'));
+        if(today){today.classList.add('meal-today');grid.append(today);}
+        for(const card of cards){scrollPanel(card,'Meals');if(card!==today)grid.append(card);}
+        app.append(grid);
+      }
+      if(view==='more'){
+        const grid=document.createElement('div');grid.className='more-layout screen-fill';
+        const controls=$('#screenSettingsSlot');grid.append(scrollPanel(controls,'Screen and settings'));
+        const menus=[...app.querySelectorAll(':scope > .mmenu')];
+        for(const menu of menus){
+          const heading=menu.previousElementSibling,panel=document.createElement('section');panel.className='card';
+          if(heading&&heading.matches('h2'))panel.append(heading);
+          panel.append(menu);grid.append(scrollPanel(panel,'More tools'));
+        }
+        /* Display and Settings doors belong with their existing screen controls. */
+        const settingsMenu=grid.querySelector('.card .mmenu');
+        if(settingsMenu){const wrapper=settingsMenu.parentElement;controls.append(settingsMenu);wrapper.remove();}
+        app.append(grid);
+      }
+    }
+    /* Measure the real ribbon, including wrapped verse text and safe-area padding. */
+    function refreshScreenFit(){
+      if(firstRun)return;
+      $('#appBrand').dataset.version=String(APP_VERSION);
+      refreshBoardSwitch();
+      const app=$('#app'),ribbon=$('#bottomRibbon'),rect=ribbon.getBoundingClientRect();
+      document.documentElement.style.setProperty('--ribbon-height',rect.height+'px');
+      app.classList.toggle('screen-bounded',innerWidth>=SCREEN_MIN_WIDTH&&!boardArranging);
+      app.style.setProperty('--screen-height',Math.max(0,rect.top-app.getBoundingClientRect().top-window.scrollY-SCREEN_GUTTER_PX)+'px');
+      refreshBoardFill();
+      const peopleGrid=app.querySelector('.people-board');if(peopleGrid)peopleGrid.style.setProperty('--people-rows',Math.max(1,Math.ceil(DB.people.length/(innerWidth<SCREEN_FOUR_COLUMN_MIN_WIDTH?2:4))));
+      for(const panel of app.querySelectorAll('.screen-scroll,.detail-scroll'))panel.dataset.scrollable=String(panel.scrollHeight>panel.clientHeight+1);
+    }
+    window.addEventListener('resize',refreshScreenFit);
+    const ribbonObserver=new ResizeObserver(refreshScreenFit);
+    ribbonObserver.observe($('#bottomRibbon'));
+    document.fonts.ready.then(refreshScreenFit);
+
+    /* Local appliance controls. No setting here is copied into DB or Family Sync. */
+    const DEVICE_SURFACE_WEIGHT=.72,DEVICE_BAND_WEIGHT=.98,DEVICE_MEMBER_BAND_WEIGHT=.42,DEVICE_DARK_MEMBER_BAND_WEIGHT=.28;
+    const COLOR_CATEGORIES={butter:'#f1dfa0',sage:'#d2e1c9',sky:'#c8dfe9',peach:'#edc6ad',gold:'#ead6a2',clay:'#e6b69e'};
+    const DARK_CATEGORIES={butter:'#4d421f',sage:'#2b4530',sky:'#263c3b',peach:'#51351f',gold:'#463c24',clay:'#4e2f26'};
+    const CARD_CATEGORIES={clock:'butter',calendar:'sky',vision:'sage',routines:'peach',responsibilities:'sage',meals:'butter',faith:'gold',sync:'sage',focus:'clay',pulse:'sage',messages:'sky'};
+    /* Blend a safe six-digit color against the theme ground using a bounded strength. */
+    function deviceBlend(base,tint,strength){
+      const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+      if(!/^#[0-9a-f]{6}$/i.test(tint))return base;
+      const a=rgb(base),b=rgb(tint),n=Math.max(0,Math.min(1,strength));
+      return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*n).toString(16).padStart(2,'0')).join('');
+    }
+    /* Keep the compact choice visible only on Board; Arrange always uses Family Board. */
+    function refreshBoardSwitch(){
+      let control=$('#boardViewSwitch');
+      if(!control){control=document.createElement('div');control.id='boardViewSwitch';control.className='board-switch';control.setAttribute('aria-label','Board view');$('#appArea').before(control);}
+      control.style.display=view==='board'&&!boardArranging?'flex':'none';
+      control.innerHTML=['family','people'].map(value=>'<button type="button" data-board-view="'+value+'" aria-pressed="'+(deviceBoard===value)+'">'+(value==='family'?'Family Board':'People Board')+'</button>').join('');
+      control.querySelectorAll('button').forEach(button=>button.onclick=()=>{deviceBoard=button.dataset.boardView;try{localStorage.setItem(DEVICE_BOARD_KEY,deviceBoard);}catch(e){}render();});
+    }
+    /* Color is a screen preference, separate from the shared Light/Dark choice. */
+    function mountDeviceColorSettings(slot){
+      const panel=document.createElement('section');panel.className='card device-colors';
+      panel.innerHTML='<h2>Color on this screen</h2><p>Choose how much color fills your cards. Only this device changes.</p><label for="deviceIntensity">Color intensity</label><select id="deviceIntensity"><option value="minimal">Minimal · quiet color</option><option value="balanced">Balanced · everyday color</option><option value="colorful">Colorful · richer color</option></select>';
+      slot.prepend(panel);const input=panel.querySelector('select');input.value=deviceIntensity;
+      input.onchange=()=>{deviceIntensity=input.value;document.documentElement.dataset.intensity=deviceIntensity;try{localStorage.setItem(DEVICE_COLOR_KEY,deviceIntensity);}catch(e){}applyDevicePresentation($('#app'));refreshScreenFit();};
+    }
+    /* Tint existing nodes after composition. Text stays theme ink rather than member-color ink. */
+    function applyDevicePresentation(app){
+      const dark=document.documentElement.dataset.theme==='dark',ground=dark?'#1e302e':'#fffefa',palette=dark?DARK_CATEGORIES:COLOR_CATEGORIES;
+      const rootStyle=getComputedStyle(document.documentElement),strength=Number(rootStyle.getPropertyValue('--tint-strength'))||1,memberStrength=Number(rootStyle.getPropertyValue('--member-strength'))||.26;
+      const routeCategory={calendar:'sky',chores:'sage',meals:'peach',coins:'gold',person:'sage',more:'sage'}[view]||'sage';
+      app.querySelectorAll('.card,.visionbanner,.calday,.day-name,.people-panel').forEach((node,i)=>{
+        const category=CARD_CATEGORIES[node.dataset.boardCard]||(['more','person','meals'].indexOf(view)>=0?['sage','butter','sky','peach'][i%4]:routeCategory);
+        node.style.setProperty('--panel-surface',deviceBlend(ground,palette[category],DEVICE_SURFACE_WEIGHT*strength));
+        node.style.setProperty('--panel-band',deviceBlend(ground,palette[category],Math.min(1,DEVICE_BAND_WEIGHT*strength)));
+        node.style.setProperty('--panel-edge',deviceBlend(ground,palette[category],1));
+      });
+      app.querySelectorAll('.coin-bank,.person-intro,.people-panel,[data-counter-owner],[data-pfilter],[data-day-person],.avatar,.ev,.day-block,.calrow,.personrow').forEach(node=>{
+        const pid=node.dataset.coinPerson||node.dataset.counterOwner||node.dataset.pfilter||node.dataset.dayPerson||node.dataset.peoplePerson;
+        const p=person(pid);let color=p?p.color:node.style.getPropertyValue('--member-color')||node.style.getPropertyValue('--person-color');
+        if(!color){const dot=node.querySelector('.dot');if(dot)color=dot.style.backgroundColor;else if(node.matches('.avatar,.ev'))color=node.style.borderColor||node.style.borderLeftColor;}
+        const match=(color||'').match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+        if(match)color='#'+match.slice(1).map(v=>Number(v).toString(16).padStart(2,'0')).join('');
+        if(/^#[0-9a-f]{6}$/i.test(color||'')){node.style.setProperty('--member-surface',deviceBlend(ground,color,dark?memberStrength*.7:memberStrength));node.classList.add('member-tinted');if(node.matches('.people-panel'))node.style.setProperty('--panel-band',deviceBlend(ground,color,dark?DEVICE_DARK_MEMBER_BAND_WEIGHT:DEVICE_MEMBER_BAND_WEIGHT));}
+      });
+      /* Chore ownership comes from the existing edit id; multi-owner work remains category tinted. */
+      app.querySelectorAll('.chore-list>.card').forEach(node=>{
+        const edit=node.querySelector('[data-chedit]'),chore=edit&&DB.chores.find(c=>c.id===edit.dataset.chedit),p=chore&&chore.people.length===1?person(chore.people[0]):null;
+        if(p){node.style.setProperty('--panel-surface',deviceBlend(ground,p.color,dark?memberStrength*.7:memberStrength));node.style.setProperty('--panel-band',deviceBlend(ground,p.color,dark?DEVICE_DARK_MEMBER_BAND_WEIGHT:DEVICE_MEMBER_BAND_WEIGHT));}
+      });
+      if(view==='person'){const p=person(selectedPersonId);if(p)app.querySelectorAll('.person-grid>.card').forEach(node=>node.style.setProperty('--panel-surface',deviceBlend(ground,p.color,dark?memberStrength*.7:memberStrength)));}
+      app.querySelectorAll('.screen-scroll,.detail-scroll,[data-board-card],.people-panel').forEach(node=>{
+        const cue=()=>{node.dataset.scrollMore=String(node.scrollHeight-node.clientHeight-node.scrollTop>8);};
+        node.onscroll=cue;cue();
+      });
+    }
+    /* One panel per real member, reading the existing today calculations and exact ledger. */
+    function vPeopleBoard(app){
+      const T=todayStr(),pairs=choreDueState(T).pairs;
+      let h='<div class="people-board screen-fill" style="--people-rows:'+Math.max(1,Math.ceil(DB.people.length/(innerWidth<1000?2:4)))+'">';
+      DB.people.forEach(p=>{
+        const chores=pairs.filter(x=>x.person===p.id),routines=DB.routines.filter(r=>r.person===p.id&&!r.paused&&routineDue(r,T));
+        const plans=DB.events.filter(e=>e.date===T).concat(feedOccurrences(T,T,false)).filter(e=>!eventPeople(e).length||eventPeople(e).includes(p.id)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+        h+='<section class="people-panel" tabindex="0" aria-label="'+escA(p.name)+', scroll for more" data-people-person="'+escA(p.id)+'" style="--member-color:'+escA(p.color)+'"><button type="button" class="people-open" data-person-open="'+escA(p.id)+'">'+avatarHTML({...p,avatar:''})+'<strong>'+esc(p.nickname||p.name)+'</strong><span aria-hidden="true">›</span></button><div class="people-counts"><span>'+chores.filter(x=>x.done).length+'/'+chores.length+' chores done</span><span>'+coinWords(balance(p.id))+'</span></div><h3>Routines today</h3>'+(routines.length?'<ul>'+routines.map(r=>'<li>'+esc(r.name)+' · '+(r.log[T]||[]).filter(Boolean).length+'/'+r.steps.length+' steps</li>').join('')+'</ul>':'<p>No routines today.</p>')+'<h3>Plans today</h3>'+(plans.length?'<ul>'+plans.map(e=>'<li>'+esc(e.title)+' · '+esc(e.allDay?'All day':e.time?fmtTimeHM(e.time):'Any time')+'</li>').join('')+'</ul>':'<p>No plans today.</p>')+'</section>';
+      });
+      app.innerHTML=h+'</div>';
+      app.querySelectorAll('[data-person-open]').forEach(button=>button.onclick=()=>openPersonDay(button.dataset.personOpen));
+    }
+    /* End Pass 45 screen composition. */
     /* Return the compact forecast or saved fallback for the Board summary. */function weatherLineHTML(){
       if(!DB.settings.zip) return '<span class="muted">Add your ZIP in Settings and today\u2019s weather will appear here.</span>';
       if(wxErr||!wxCache) return '<span>'+esc(DB.settings.weatherFallback)+'</span>';
@@ -2719,7 +2948,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         '<p class="board-greeting" id="boardGreeting">'+boardGreeting(now)+'</p>'+
         '<div class="board-clock" id="boardClockTime" role="timer" aria-live="off">'+boardTimeHTML(now)+'</div>'+
         '<div class="clock-date" id="boardClockDate">'+esc(boardDateFormat.format(now))+'</div>'+
-        '<blockquote class="clock-verse">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;<cite>Proverbs 31:27 (NIV)</cite></blockquote></section>';
+        '<div class="clock-snapshot"><div><strong>'+DB.events.filter(e=>e.date===todayStr()).concat(feedOccurrences(todayStr(),todayStr(),false)).length+'</strong><span>Plans today</span></div><div><strong>'+choreDueState(todayStr()).unique.size+'</strong><span>Chores today</span></div><div><strong>'+DB.routines.filter(r=>!r.paused&&routineDue(r,todayStr())).length+'</strong><span>Routines today</span></div></div></section>';
     }
     /* Refresh mounted time and event summaries without resetting any card scroll position. */
     function refreshBoardClock(){
@@ -2735,9 +2964,6 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
        Invariants: minimum height only; scrolling cannot change it; no storage or other-view edits.
        Tests: tools/verify/pass32.mjs covers viewport changes, long content and menu clearance. */
     const BOARD_TABLET_MIN_WIDTH=760;
-    const BOARD_TABLET_NAV_GAP_PX=12;
-    const BOARD_COMPACT_MIN_WIDTH=1000;
-    const SHELL_WIDE_MIN_WIDTH=1280;
     let boardPlacements=[];
     /* Pass 36: shared Board card arrangement.
        Flow: normalize saved ids, reorder existing nodes, then save only explicit moves or reset.
@@ -2852,25 +3078,20 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     function arrangeBoardContent(){
       const app=$('#app'),grid=app.querySelector('.boardgrid');if(!grid)return;
       if(!boardPlacements.length||!app.contains(boardPlacements[0].slot)){
-        boardPlacements=[...app.querySelectorAll(':scope > .board-compose, :scope > .board-notices, :scope > .board-setup, :scope > .card, :scope > .traceband, :scope > .verseline, :scope > .footer-note')].map(/* Remember each natural-flow position before moving its existing node. */node=>{
+        boardPlacements=[...app.querySelectorAll(':scope > .board-compose, :scope > .board-notices, :scope > .board-setup, :scope > .card')].map(/* Remember each natural-flow position before moving its existing node. */node=>{
           const slot=document.createComment('Board natural-flow slot');node.before(slot);
           return {node,slot};
         });
       }
       const compact=innerWidth>=BOARD_TABLET_MIN_WIDTH; /* The tablet Board keeps every existing node in a bounded card. */
       const orderedPhone=boardArranging||!isDefaultBoardOrder();
-      let footer=app.querySelector(':scope > .board-footer');
-      if(compact&&!footer){footer=document.createElement('div');footer.className='board-footer';app.append(footer);}
       for(const {node,slot}of boardPlacements){
         if(compact){
-          const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):node.matches('.traceband,.verseline,.footer-note')?footer:grid.querySelector('.board-context');
+          const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):grid.querySelector('.board-context');
           node.classList.toggle('board-aux',node.matches('.card'));
           if(node.parentElement!==target)target.append(node);
         }else{node.classList.remove('board-aux');node.classList.toggle('board-ordered-aux',orderedPhone&&!!node.dataset.boardCard);if(orderedPhone&&node.dataset.boardCard)grid.append(node);else slot.after(node);}
       }
-      if(compact){
-        if(innerWidth>=SHELL_WIDE_MIN_WIDTH)grid.before(footer);else app.append(footer);
-      }else footer?.remove();
       grid.toggleAttribute('data-custom-order',!isDefaultBoardOrder());
       applyBoardCardOrder(grid);
     }
@@ -2878,28 +3099,24 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     function refreshBoardFill(){
       const grid=$('.boardgrid');if(!grid)return;
       arrangeBoardContent();
-      const wide=innerWidth>=SHELL_WIDE_MIN_WIDTH;
-      const tablet=innerWidth>=BOARD_TABLET_MIN_WIDTH&&!wide&&!boardArranging;
-      grid.classList.toggle('tablet-board',tablet);
-      const columns=innerWidth>=BOARD_COMPACT_MIN_WIDTH?4:2;
+      const bounded=innerWidth>=BOARD_TABLET_MIN_WIDTH&&!boardArranging;
+      grid.classList.toggle('screen-board',bounded);
+      const week=grid.querySelector('.board-week');if(week)week.open=bounded;
+      const columns=innerWidth>=SCREEN_FOUR_COLUMN_MIN_WIDTH?SCREEN_WALL_COLUMNS:SCREEN_TABLET_COLUMNS;
       const rows=Math.ceil(grid.children.length/columns);
-      grid.dataset.lastRow=String(grid.children.length%columns);
+      grid.style.setProperty('--board-columns',columns);
       grid.style.setProperty('--board-rows',rows);
-      grid.style.setProperty('--board-following-rows',Math.max(1,rows-1));
-      const menu=$('#tabs').getBoundingClientRect();
-      /* Include the floating gap in the existing measurement so final content can scroll above the bar. */
-      const menuHeight=wide?0:innerHeight-menu.top;
-      grid.closest('.wrap').style.setProperty('--board-menu-height',menuHeight+'px');
+      for(const card of grid.children){card.style.gridColumn='';card.style.gridRow='';}
+      /* Complete the final row without changing DOM order or saved card identities. */
+      const remainder=grid.children.length%columns;
+      if(bounded&&remainder)grid.lastElementChild.style.gridColumn='span '+(columns-remainder+1);
+      const menu=$('#bottomRibbon').getBoundingClientRect();
+      grid.closest('.wrap').style.setProperty('--board-menu-height',(innerHeight-menu.top)+'px');
       const gridTop=grid.getBoundingClientRect().top+window.scrollY;
-      const footer=$('.board-footer');
-      const footerHeight=footer&&!wide?footer.getBoundingClientRect().height:0;
-      const contentBottom=wide?innerHeight:menu.top;
-      const availableHeight=Math.max(0,contentBottom-gridTop-footerHeight-(tablet?BOARD_TABLET_NAV_GAP_PX:0)); /* Twelve pixels separate the footer from the floating nav. */
-      grid.style.setProperty('--board-fill-min',availableHeight+'px');
-      /* Read overflow after the bounded height takes effect so the first paint gets its scroll cue. */
+      grid.style.setProperty('--board-fill-min',Math.max(0,menu.top-gridTop-SCREEN_GUTTER_PX)+'px');
       for(const card of grid.children){
-        card.dataset.scrollable=String(tablet&&card.scrollHeight>card.clientHeight+1);
-        if(tablet){card.tabIndex=0;card.setAttribute('aria-label',card.querySelector('h2').textContent+', scroll for more');}
+        card.dataset.scrollable=String(bounded&&card.scrollHeight>card.clientHeight+1);
+        if(bounded){card.tabIndex=0;card.setAttribute('aria-label',card.querySelector('h2').textContent+', scroll for more');}
         else{card.removeAttribute('tabindex');card.removeAttribute('aria-label');}
       }
     }
@@ -2907,6 +3124,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     boardFillObserver.observe($('#tabs'));boardFillObserver.observe($('#syncNotice'));
     window.addEventListener('resize',refreshBoardFill);
     /* Build the family Board in app from saved records, then wire its actions. *//* Pass 39: Own-event labels use the shared AM/PM formatter; ordering still uses raw time. */function vBoard(app){
+      if(deviceBoard==='people'&&!boardArranging){vPeopleBoard(app);return;}
       feedOccIndex=[];
       const T=todayStr(), cards=DB.settings.displayCards;
       let h='';
@@ -2930,7 +3148,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         h+='<div class="samplebanner"><span class="grow">You are looking at a sample family</span><button type="button" class="primary small" id="sampleSetupBtn">Set up my family</button></div>';
       }
       if(exampleSession)h+='<button id="exitExample">Leave example</button>';
-      if(cards.weather) h+='<p id="wxLineSlot" style="margin:.1rem 0 .7rem">'+weatherLineHTML()+'</p>';
+      /* The appliance Board has no weather source; retain weather tools outside this view. */
       const boardNotices=h; h='';
       /* ---- shared tallies behind the concept cards ---- */
       const {pairs:duePairs,unique:dueUnique}=choreDueState(T);
@@ -2953,7 +3171,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(cards.clock)h+=clockCardHTML();
       /* Calendar keeps its existing event markers and preview beside the new Clock. */
       const wkEnd=addDays(T,6/* Six days plus today makes the inclusive seven-day summary window. */);
-      h+='<div class="card bcard-calendar" data-board-card="calendar"><h2 class="heading-calendar">Calendar</h2><div id="boardNextUp">'+nextUpHTML()+'</div><details class="board-week"><summary>This week</summary><p class="muted">Whole family</p>';
+      h+='<div class="card bcard-calendar" data-board-card="calendar"><h2 class="heading-calendar">Calendar</h2><div id="boardNextUp">'+nextUpHTML()+'</div><details class="board-week"><summary>This week</summary><p class="muted">Today and this week</p>';
       const wkRows=[];
       DB.events.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */e=>e.date>=T&&e.date<=wkEnd).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */e=>{
         const p=person(e.person);
@@ -2966,7 +3184,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       wkRows.sort(/* Compare two records for vBoard so their displayed or processed order is predictable. */(a,b)=> a.date.localeCompare(b.date)||String(a.t).localeCompare(String(b.t)));
       if(!wkRows.length) h+='<p class="muted" style="margin:.3rem 0">Nothing on the calendar this week.</p><button type="button" data-empty-event>Add event</button>';
       else{
-        wkRows.slice().sort((a,b)=>Number(!!b.everyone)-Number(!!a.everyone)).slice(0,BOARD_CALENDAR_PREVIEW_LIMIT).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */r=>{ h+=r.html; });
+        wkRows.slice(0,BOARD_CALENDAR_PREVIEW_LIMIT).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */r=>{ h+=r.html; });
       }
       h+='</details><div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>3/* The existing preview limit keeps the summary short enough for its card. */?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
       /* 1 · Family Vision , tall, top-left, the sunrise wash */
@@ -2978,9 +3196,9 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
            what it holds (framing line, invitation, Our Goals button) */
         const previewText=/* Return safe short preview text so long content cannot take over the card. */value=>{const text=String(value||'');return esc(text.length>180/* Field width, base, or position follows the existing date, text, or identifier format. */?text.slice(0,180/* Field width, base, or position follows the existing date, text, or identifier format. */)+'…':text);};
         const visionFull=!!(V.mission&&V.statement&&vc);
-        h+='<div data-board-card="vision" class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2 class="heading-vision">Family Vision</h2><p class="muted">Whole family</p>'+
+        h+='<div data-board-card="vision" class="visionbanner bcard-vision'+(visionFull?'':' visionfit')+'"><h2 class="heading-vision">Family Vision</h2>'+
           '<div class="frame" style="margin-top:.35rem">'+previewText(V.framing)+'</div>'+
-          '<p class="vision-mission">'+previewText(V.mission||'Write your family mission…')+'</p>'+
+          '<p class="vision-mission">'+previewText(String(V.mission||'').trim()||String(V.statement||'').trim()||'Write your family mission…')+'</p>'+
           '<div class="vision-landscape" role="img" aria-label="Sunlit meadow and rolling hills"></div>'+
           V.targets.slice(0,BOARD_TARGET_PREVIEW_LIMIT).map(/* Bound the wall preview while sharing the exact Vision progress calculation. */t=>targetProgressHTML(t)).join('')+'<div style="margin-top:14px"><button type="button" data-goto="vision" style="background:var(--card);color:var(--ink);border-color:var(--interactive-gold);border-radius:999px;padding:.5rem 1.1rem;font-weight:800">Our Goals ›</button></div></div>';
       }
@@ -3008,24 +3226,23 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(cards.duties){
         const dt=dutiesToday();
         if(dt.length) h+='<details class="board-duties"><summary>On duty today ('+dt.length+')</summary>';
-        if(dt.length) h+='<h3 style="margin-top:.7rem">On duty today</h3><p class="muted">Whole family</p>'+dt.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */d=>{const p=person(d.person);return '<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div><strong>'+esc(d.name)+'</strong><div class="muted">'+(p?esc(p.nickname||p.name):'')+'</div></div></div>';}).join('');
+        if(dt.length) h+='<h3 style="margin-top:.7rem">On duty today</h3>'+dt.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */d=>{const p=person(d.person);return '<div class="personrow">'+(p?avatarHTML(p,'sm'):'')+'<div><strong>'+esc(d.name)+'</strong><div class="muted">'+(p?esc(p.nickname||p.name):'')+'</div></div></div>';}).join('');
         if(dt.length>3/* Only three preview rows fit before the existing view-all action is needed. */) h+='<div class="card-actions"><button type="button" class="small" data-goto="care">View all duties ('+dt.length+')</button></div>';
       }
       if(cards.duties&&dutiesToday().length) h+='</details>';
       h+='<div class="card-actions"><button type="button" class="small" data-goto="chores">View all responsibilities ('+respPeople.length+' people)</button></div></div>';
       /* 4 · Meals , today's breakfast, lunch and dinner */
-      h+='<div class="card bcard-meals" data-board-card="meals"><h2 class="heading-meals">Meals</h2><p class="muted">Whole family</p>';
+      h+='<div class="card bcard-meals" data-board-card="meals"><h2 class="heading-meals">Meals</h2>';
       SLOTS.forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */([slot,label])=>{
         const m=mealAt(T,slot), cp=m.cook?person(m.cook):null;
         h+='<button type="button" class="navrow meal-preview" data-goto="meals"><img class="meal-thumb" src="/assets/meal-'+slot+'.webp" alt="" /><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.875rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
       });
       h+='</div>';
       /* 6 · Faith , the daily verse, the Sabbath state, and the family's faith rows */
-      h+='<div class="card bcard-faith" data-board-card="faith"><h2 class="heading-faith">Faith</h2><p class="muted">Whole family</p>'+
+      h+='<div class="card bcard-faith" data-board-card="faith"><h2 class="heading-faith">Faith</h2>'+
         '<img class="faith-photo" src="/assets/faith-card.webp" alt="" />'+
         '<details class="scripture-preview"><summary>Daily Scripture <span aria-hidden="true">›</span></summary>'+
-        '<p style="font-family:Fraunces,Georgia,serif;font-style:italic;margin:.25rem 0 .1rem">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;</p>'+
-        '<p class="tiny" style="margin:0 0 .3rem">Proverbs 31:27 (NIV)</p></details>'+
+        '<p class="muted">Proverbs 31:27 (NIV). Read the verse in the bottom ribbon.</p></details>'+
         '<div class="litem"><span class="grow">'+(isSabbath()?'Sabbath rest is on now. Candles lit, work down, enjoy each other.':'Sabbath rest begins Friday at sundown.')+'</span></div>'+
         '<button type="button" class="navrow" data-goto="lists"><span class="grow" style="text-align:left">Prayer List</span><span class="chev" aria-hidden="true">›</span></button>'+
         '<button type="button" class="navrow" data-goto="vision"><span class="grow" style="text-align:left">Family Devotional'+(DB.vision.framing?'<span class="muted" style="display:block;font-size:.875rem;font-weight:400">'+esc(DB.vision.framing.length>180/* Field width, base, or position follows the existing date, text, or identifier format. */?DB.vision.framing.slice(0,180/* Field width, base, or position follows the existing date, text, or identifier format. */)+'…':DB.vision.framing)+'</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>'+
@@ -3041,8 +3258,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         {label:'Plan the week',done:DB.events.some(/* Test whether a matching record exists for vBoard without changing the collection. */e=>e.date>=T&&e.date<=wkEnd),goto:'calendar'},
         {label:'Assign responsibilities',done:DB.chores.length>0||DB.duties.length>0,goto:'chores'}
       ];
-      h+='<div class="card bcard-sync" data-board-card="sync"><h2 class="heading-sync">Family Sync</h2><p class="muted">Whole family</p><p data-board-sync-status>'+ (syncState()==='synced'?'Synced':syncState()==='pending'?'Sync pending':'Sync off')+'</p><div class="board-context"></div></div>';
-      if(cards.focus)h+='<div class="card bcard-focus" data-board-card="focus"><h2 class="heading-sync">This Week\'s Focus</h2><p class="muted">Whole family</p>'+focusRows.map(/* Present the existing derived marks without introducing a second state store. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
+      h+='<div class="card bcard-sync" data-board-card="sync"><h2 class="heading-sync">Family Sync</h2><p class="sync-household">'+esc(DB.settings.householdName||'Your household')+' · '+DB.people.length+' members</p><p data-board-sync-status>'+ (syncState()==='synced'?'Synced':syncState()==='pending'?'Sync pending':'Sync off')+'</p><div class="board-context"></div></div>';
+      if(cards.focus)h+='<div class="card bcard-focus" data-board-card="focus"><h2 class="heading-sync">This Week\'s Focus</h2>'+focusRows.map(/* Present the existing derived marks without introducing a second state store. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
       /* 8 · Family Pulse , three rings from today's own numbers; a ring
          with nothing due and nothing recorded shows a muted no-data state */
       const pulseVals=[respPct,goalsPct,routinePct].filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */v=>v!=null);
@@ -3054,26 +3271,26 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" opacity=".18"/><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 38 38)"/></svg><span class="ringpct">'+pct+'%</span></div><span class="ringlbl">'+label+'</span></div>';
       };
       const pulseNote=pulseAvg==null?'Nothing due or recorded yet today. The rings fill in as the day takes shape.':((respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':''));
-      h+='<div class="card bcard-pulse" data-board-card="pulse"><h2 class="heading-pulse">Family Pulse</h2><p class="muted">Whole family. Responsibilities and routines are for today; goals show cumulative progress.</p><div class="pulses">'+
-        ring(respPct,'var(--accent)','Responsibilities')+ring(goalsPct,'var(--accent)','Goals')+ring(routinePct,'var(--accent)','Routines')+
+      h+='<div class="card bcard-pulse" data-board-card="pulse"><h2 class="heading-pulse">Family Pulse</h2><p class="muted">Today’s responsibilities and routines; goals to date.</p><div class="pulses">'+
+        ring(respPct,'var(--accent)','Chores')+ring(goalsPct,'var(--accent)','Goals')+ring(routinePct,'var(--accent)','Routines')+
         '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.875rem">'+(pulseAvg!=null&&pulseAvg>=70/* The existing Pulse label marks 70 percent as On Track. */?'✓ ':'')+pulseStatus+'</span><span class="muted">'+pulseNote+'</span></div></div>';
       h+=messagesCardHTML();
       h+='</div>'; /* end concept grid */
       h+='<div class="board-compose"><button type="button" data-message-compose>Send a message</button></div>';
-      h+='<div class="board-notices">'+boardNotices+'<p class="muted">Show filters Daily Routines and Responsibilities. Calendar, goals, and Family Pulse cover the whole family.</p></div>';
+      h+='<div class="board-notices">'+boardNotices+'</div>';
       /* Use soon lists , surfaced only when an item is due within 3 days or overdue */
       DB.lists.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */l=>l.template==='usesoon'&&!l.priv).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */l=>{
         const urg=useSoonUrgentItems(l,T);
         if(!urg.length) return;
-        h+='<div class="card" data-board-card="usesoon:'+escA(l.id)+'" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">'+esc(l.name)+'</h2><span class="tag warn">Use soon</span></div><p class="muted">Whole family</p>'+
+        h+='<div class="card" data-board-card="usesoon:'+escA(l.id)+'" style="margin-top:14px"><div class="row"><h2 class="grow" style="margin:0">'+esc(l.name)+'</h2><span class="tag warn">Use soon</span></div>'+
           urg.slice(0,5/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */i=>{const st=useSoonStatus(i.useBy,T); return '<div class="litem"><span class="grow">'+esc(i.text)+'</span><span class="tag warn">'+esc(st.label)+' · '+esc(fmtDate(i.useBy))+'</span></div>';}).join('')+'</div>';
       });
       const lowMeds=DB.meds.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */m=>medIsLow(m));
-      if(lowMeds.length) h+='<section class="card" data-board-card="medication" style="margin-top:14px"><h2>Medication reminders</h2><p class="muted">Whole family</p>'+lowMeds.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
+      if(lowMeds.length) h+='<section class="card" data-board-card="medication" style="margin-top:14px"><h2>Medication reminders</h2>'+lowMeds.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */m=>'<p class="muted">'+esc(m.name)+' for '+esc((person(m.person)||{}).name||'family member')+': running low, reorder soon.</p>').join('')+'<button type="button" data-goto="medicine">Open medications</button></section>';
       h+='<div class="board-setup">'+getStartedHTML+'</div>';
       /* Feelings check-in , evenings only (from 5 PM); always available in Habits */
       if(cards.feelings&&new Date().getHours()>=17/* The Board adds feelings at 5 PM so the check-in belongs to the evening. */){
-        h+='<div class="card bcard-feelings" data-board-card="feelings" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Whole family</p><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
+        h+='<div class="card bcard-feelings" data-board-card="feelings" style="margin-top:14px"><h2>Evening feelings check-in</h2><p class="muted">Kids: tap the face that matches how today felt. It goes in your own history, in Habits.</p>';
         DB.people.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */p=>p.role==='child').forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */p=>{
           const f=DB.feelings.find(/* Find the matching record for vBoard; an absent match leaves the caller to handle missing data. */x=>x.person===p.id&&x.date===T);
           h+='<div class="row" style="margin:.4rem 0">'+avatarHTML(p,'sm')+'<strong class="grow" style="flex:1 1 6rem">'+esc(p.nickname||p.name)+'</strong>'+
@@ -3083,12 +3300,10 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       /* Handover , only when it has items */
       if(cards.handover&&DB.handover.length){
-        h+='<div class="card" data-board-card="handover" style="margin-top:14px"><h2>Two-homes handover list</h2><p class="muted">Whole family</p><p class="muted">What travels to '+esc(DB.settings.handoverHome||'the other home')+', check things off as they go in the bag.</p>'+
+        h+='<div class="card" data-board-card="handover" style="margin-top:14px"><h2>Two-homes handover list</h2><p class="muted">What travels to '+esc(DB.settings.handoverHome||'the other home')+', check things off as they go in the bag.</p>'+
           DB.handover.map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */x=>'<label class="inline"><input type="checkbox" data-hand="'+x.id+'"'+(x.done?' checked':'')+'> <span'+(x.done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(x.text)+'</span></label>').join('')+
           '<div class="row" style="margin-top:.4rem"><input id="handNew" class="grow" placeholder="Add something that travels…"><button type="button" data-act="handadd">Add</button></div></div>';
       }
-      h+='<div class="traceband foot" aria-hidden="true">'+TRACE_SVG+'</div><p class="verseline">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>';
-      h+='<p class="footer-note">MotherBoard · Founders Edition, '+(syncOn()?'your family\u2019s data lives on this device and syncs to your family board when sync is on.':'your family\u2019s data lives on this device only, family sync is off.')+' Download a backup any time from Settings.</p>';
       app.innerHTML=h;
       if(boardArranging)app.insertAdjacentHTML('afterbegin','<div class="arrange-bar"><div class="grow"><strong>Arrange cards</strong><span class="muted">Drag a grip or use the arrows.</span></div><button type="button" class="primary" id="arrangeDone">Done</button><span class="sr-only" id="arrangeStatus" role="status" aria-live="polite"></span></div>');
       refreshBoardFill(); wireBoard(app); wireMessages(app); wireBoardArrange(app);
@@ -3120,7 +3335,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         if(!was){
           const earners=key==='all'?c.people:[key];
           earners.forEach(/* Apply this step to each item for wireBoard so all matching records or controls are handled. */pid=>addCoins(pid,c.coins,'Chore: '+c.title));
-          save(); celebrate('Chore done!','"'+c.title+'", +'+c.coins+' coins. Great work, team!','⭐'); render();
+          save(); celebrate('Chore done!','"'+c.title+'", +'+coinWords(c.coins)+'. Great work, team!','⭐'); render();
         }else{
           const earners=key==='all'?c.people:[key];
           earners.forEach(/* Apply this step to each item for wireBoard so all matching records or controls are handled. */pid=>addCoins(pid,-c.coins,'Chore unticked: '+c.title));
@@ -3573,7 +3788,7 @@ Tests: tools/verify/pass31.mjs covers this calendar, with Pass 18 as a sync regr
 */
     /* Build the calendar in app with family and feed events, then bind date and feed controls. *//* Pass 39: Own-event labels share AM/PM formatting; edit values stay raw HH:MM. */function vCalendar(app){
       feedOccIndex=[];
-      let h='<h1 class="secttl">Calendar</h1><p class="sub">Events and dated jobs together, in each person\u2019s colour. Tap a day to see and add.</p>';
+      let h='<h1 class="secttl">Calendar</h1><p class="sub">Events and dated jobs together, in each person\u2019s color. Tap a day to see and add.</p>';
       h+='<div class="row" style="margin-bottom:10px"><button type="button" data-cal="prev">‹ Prev</button><strong class="grow" style="text-align:center;font-size:1.1rem">'+calTitle()+'</strong><button type="button" data-cal="next">Next ›</button>'+
         '<button type="button" data-cal="mode" class="'+(calMode==='week'?'primary':'')+'">Week</button><button type="button" data-cal="mode2" class="'+(calMode==='month'?'primary':'')+'">Month</button>'+
         '<button type="button" data-cal="day" class="'+(calMode==='day'?'primary':'')+'">Day</button><button type="button" data-cal="today">Today</button><button type="button" class="primary" data-cal="add">+ Add event</button></div>';
@@ -3614,21 +3829,21 @@ Tests: tools/verify/pass31.mjs covers this calendar, with Pass 18 as a sync regr
       h+='<div class="card" style="margin-top:14px"><h2>'+fmtDateLong(calSel)+'</h2>';
       if(!evs.length&&!jobs.length&&!focc.length) h+='<p class="muted">Nothing here yet.</p><button type="button" data-empty-event>Add event</button>';
       evs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */e=>{const p=person(e.person);h+='<div class="personrow"><span class="dot" style="background:'+(p?p.color:'var(--accent2)')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(e.title)+'</strong> '+(e.time?'<span class="muted">'+esc(fmtTimeHM(e.time))+'</span>':'')+(p?'<div class="tiny'+(eventStripe(e)?' event-stripe':'')+'"'+eventStripeAttrs(e)+'>For: '+esc(eventPeopleLabel(e))+'</div>':'')+(e.notes?'<div class="muted" style="white-space:pre-wrap">'+esc(e.notes)+'</div>':'')+'</div><button type="button" class="small" data-ev-edit="'+e.id+'">Edit</button><button type="button" class="small danger" data-ev-del="'+e.id+'">Delete</button></div>';});
-      jobs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */c=>{h+='<div class="personrow"><span class="dot" style="background:var(--ink);margin-top:.4rem"></span><div class="grow"><strong>'+esc(c.title)+'</strong> <span class="tag">Job</span><div class="tiny">'+c.people.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+' · '+c.coins+' coins</div></div></div>';});
+      jobs.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */c=>{h+='<div class="personrow"><span class="dot" style="background:var(--ink);margin-top:.4rem"></span><div class="grow"><strong>'+esc(c.title)+'</strong> <span class="tag">Job</span><div class="tiny">'+c.people.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+' · '+coinWords(c.coins)+'</div></div></div>';});
       focc.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */o=>{ const idx=feedOccIndex.length; feedOccIndex.push(o);
         h+='<button type="button" class="titem" data-feed-idx="'+idx+'"><span class="dot" style="background:'+o.color+'"></span><span class="grow" style="text-align:left"><strong>'+esc(o.title)+'</strong>'+(o.allDay?' <span class="muted">All day</span>':(o.time?' <span class="muted">'+esc(fmtTimeHM(o.time))+'</span>':''))+(o.location?'<div class="tiny">'+esc(o.location)+'</div>':'')+'</span><span class="tag">'+esc(o.feedName)+'</span></button>'; });
       h+='<button type="button" class="primary" data-cal="add">+ Add event on this day</button></div>';
       }
       /* connected calendars */
       const feeds=calFeeds();
-      h+='<div class="card" style="margin-top:14px"><h2>Connected calendars</h2><p class="muted">Bring in a calendar from somewhere else, Google Calendar\u2019s \u201cSecret address in iCal format\u201d, an Outlook published ICS link, an iCloud public calendar, or a school or club feed like TeamSnap. Its events appear here and on today\u2019s Board in the feed\u2019s colour, marked with its name, and stay read-only, changes happen in that calendar. The feed list syncs with your family board; each device fetches its own copy of the events.</p>';
+      h+='<div class="card" style="margin-top:14px"><h2>Connected calendars</h2><p class="muted">Bring in a calendar from somewhere else, Google Calendar\u2019s \u201cSecret address in iCal format\u201d, an Outlook published ICS link, an iCloud public calendar, or a school or club feed like TeamSnap. Its events appear here and on today\u2019s Board in the feed\u2019s color, marked with its name, and stay read-only, changes happen in that calendar. The feed list syncs with your family board; each device fetches its own copy of the events.</p>';
       if(!feeds.length) h+='<p class="muted">No calendars connected yet, add the first one below.</p>';
       feeds.forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */f=>{ const fp=f.person?person(f.person):null;
         h+='<div class="personrow"><span class="dot" style="background:'+(f.color||'#a8842f')+';margin-top:.4rem"></span><div class="grow"><strong>'+esc(f.name)+'</strong>'+(fp?' <span class="tiny">· '+esc(fp.name)+'\u2019s calendar</span>':'')+'<div class="tiny" style="word-break:break-all">'+esc(f.url)+'</div>'+feedStatusHTML(f)+'</div><button type="button" class="small" data-feed-refresh="'+f.id+'">Refresh</button><button type="button" class="small danger" data-feed-del="'+f.id+'">Remove</button></div>'; });
       h+='<h3 style="margin-top:.9rem">Add a calendar feed</h3>'+
         '<label>Feed name</label><input id="feedName" placeholder="e.g. School calendar" value="'+escA(feedNameDraft)+'">'+
         '<label>iCal link</label><input id="feedUrl" placeholder="https://…/basic.ics" autocapitalize="none" autocomplete="off" value="'+escA(feedUrlDraft)+'">'+
-        '<label>Colour</label><div class="row">'+MEMBER_COLORS.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */c=>'<button type="button" class="feedswatch'+(c===feedColorSel?' on':'')+'" data-feed-color="'+c+'" style="background:'+c+'" aria-label="Use colour '+c+'"></button>').join('')+'</div>'+
+        '<label>Color</label><div class="row">'+MEMBER_COLORS.map(/* Return one derived value per item for vCalendar so stored records can be presented or summarized. */c=>'<button type="button" class="feedswatch'+(c===feedColorSel?' on':'')+'" data-feed-color="'+c+'" style="background:'+c+'" aria-label="Use color '+c+'"></button>').join('')+'</div>'+
         '<label>Whose calendar is it? (optional, used by the person filter)</label><select id="feedPerson">'+personOptions(feedPersonDraft,true)+'</select>'+
         '<p id="feedErr" class="err"></p>'+
         '<div class="row"><button type="button" class="primary" id="feedAdd">Add calendar</button></div></div>';
@@ -3823,7 +4038,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       h+='<div class="grid cols2" style="margin-top:14px">';
       DB.chores.forEach(/* Apply this step to each item for vChores so all matching records or controls are handled. */c=>{
         const doneMap=c.done[T]||{};
-        h+='<div class="card"><div class="row"><h3 class="grow" style="margin:0">'+esc(c.title)+'</h3><span class="tag">'+choreWhen(c)+'</span><span class="tag">'+c.coins+' coins</span></div>'+
+        h+='<div class="card"><div class="row"><h3 class="grow" style="margin:0">'+esc(c.title)+'</h3><span class="tag">'+choreWhen(c)+'</span><span class="tag">'+coinWords(c.coins)+'</span></div>'+
           '<div class="tiny" style="margin:.2rem 0 .4rem">'+(c.mode==='each'?'Separate checklist for each person':'Together')+' · '+c.people.map(/* Return one derived value per item for vChores so stored records can be presented or summarized. */pid=>{const p=person(pid);return p?esc(p.name):''}).join(', ')+'</div>';
         if(c.mode==='together'){
           const done=!!doneMap.all;
@@ -3861,7 +4076,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         c.done[T][key]=!was;
         const earners=key==='all'?c.people:[key];
         earners.forEach(/* Apply this step to each item for vChores so all matching records or controls are handled. */pid=>addCoins(pid,was?-c.coins:c.coins,(was?'Chore unticked: ':'Chore: ')+c.title));
-        save(); if(!was) celebrate('Chore done!','"'+c.title+'", +'+c.coins+' coins.','⭐'); render();
+        save(); if(!was) celebrate('Chore done!','"'+c.title+'", +'+coinWords(c.coins)+'.','⭐'); render();
       }));
       app.querySelectorAll('[data-chdel]').forEach(/* Apply this step to each item for vChores so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vChores; save the changed family records. */()=>{DB.chores=DB.chores.filter(/* Keep matching records for vChores so the next step uses only the intended subset. */c=>c.id!==b.dataset.chdel);save();render();}));
       app.querySelectorAll('[data-chedit]').forEach(/* Apply this step to each item for vChores so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vChores; update the active screen or draft. */()=>choreDialog(DB.chores.find(/* Find the matching record for vChores; an absent match leaves the caller to handle missing data. */c=>c.id===b.dataset.chedit))));
@@ -4063,7 +4278,9 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       /* One frame of the count; interruption still ends on the real ledger value. */
       const step=now=>{
         const k=Math.min(1,(now-started)/COIN_COUNT_MS),eased=1-Math.pow(1-k,3);
-        el.firstChild.nodeValue=(k<1?Math.round(event.before+(event.after-event.before)*eased):balance(event.person))+' ';
+        const shown=k<1?Math.round(event.before+(event.after-event.before)*eased):balance(event.person);
+        el.firstChild.nodeValue=shown+' ';
+        if(el.querySelector('span'))el.querySelector('span').textContent=coinUnit(shown);
         if(k<1&&el.isConnected)requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -4157,8 +4374,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     function vPerson(app){
       const p=person(selectedPersonId),T=todayStr(),now=new Date();
       if(!p){app.innerHTML='<section class="card"><h1>Member unavailable</h1><p>This person is no longer on the board.</p><button id="personBack">Back to Calendar</button></section>';$('#personBack').onclick=returnFromPerson;return;}
-      let h='<section class="detail-shell person-shell"><header class="detail-hero"><button id="personBack">‹ Back to Calendar</button><div class="person-intro" style="--member-color:'+escA(p.color)+'">'+avatarHTML({...p,avatar:''})+'<div><p class="detail-eyebrow">'+boardGreeting(now)+'</p><h1 class="person-name">'+esc(p.name)+'</h1><p class="sub">'+esc(boardDateFormat.format(now))+'</p></div></div></header><div class="person-grid">';
-      h+='<section class="card detail-scroll" tabindex="0" aria-label="Coin bank"><h2>Your coin bank</h2><div class="person-bank"><div><div class="coinbal">'+balance(p.id)+' <span>coins</span></div>'+pinnedProgressHTML(p)+'</div>'+coinJarHTML(balance(p.id))+'</div><button data-goto="coins">Open Rewards</button></section>';
+      let h='<section class="detail-shell person-shell"><header class="detail-hero"><button id="personBack">‹ Back to '+(personReturnState&&personReturnState.view==='board'?'Board':'Calendar')+'</button><div class="person-intro" style="--member-color:'+escA(p.color)+'">'+avatarHTML({...p,avatar:''})+'<div><p class="detail-eyebrow">'+boardGreeting(now)+'</p><h1 class="person-name">'+esc(p.name)+'</h1><p class="sub">'+esc(boardDateFormat.format(now))+'</p></div></div></header><div class="person-grid">';
+      h+='<section class="card detail-scroll" tabindex="0" aria-label="Coin bank"><h2>Your coin bank</h2><div class="person-bank"><div><div class="coinbal">'+balance(p.id)+' <span>'+coinUnit(balance(p.id))+'</span></div>'+pinnedProgressHTML(p)+'</div>'+coinJarHTML(balance(p.id))+'</div><button data-goto="coins">Open Rewards</button></section>';
       h+='<section class="card detail-scroll" tabindex="0" aria-label="Routines"><h2>Routines today</h2>';
       const routines=DB.routines.filter(r=>r.person===p.id&&!r.paused&&routineDue(r,T));
       routines.forEach(r=>{
@@ -4178,14 +4395,14 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       let h='<section class="detail-shell rewards-shell"><header class="detail-hero"><p class="detail-eyebrow">FAMILY REWARDS</p><h1 class="rewards-title">Big wins start with <span>little helpers.</span></h1><p class="sub">Chores earn coins. Balances and reward purchases come from your family’s ledger.</p></header><div class="rewards-grid">';
       h+='<section class="card detail-scroll rewards-banks" tabindex="0" aria-label="Family coin banks"><h2>Every little effort adds up</h2><div class="bank-grid">';
       owners.forEach(p=>{
-        h+='<article class="coin-bank" data-coin-person="'+escA(p.id)+'" style="--member-color:'+escA(p.color)+'"><div class="bank-copy"><div class="row">'+avatarHTML({...p,avatar:''})+'<h3>'+esc(p.nickname||p.name)+'</h3></div><div class="coinbal">'+balance(p.id)+' <span>coins</span></div><p class="muted">'+lifetime(p.id)+' earned so far</p>'+pinnedProgressHTML(p)+'</div>'+coinJarHTML(balance(p.id))+'</article>';
+        h+='<article class="coin-bank" data-coin-person="'+escA(p.id)+'" style="--member-color:'+escA(p.color)+'"><div class="bank-copy"><div class="row">'+avatarHTML({...p,avatar:''})+'<h3>'+esc(p.nickname||p.name)+'</h3></div><div class="coinbal">'+balance(p.id)+' <span>'+coinUnit(balance(p.id))+'</span></div><p class="muted">'+lifetime(p.id)+' earned so far</p>'+pinnedProgressHTML(p)+'</div>'+coinJarHTML(balance(p.id))+'</article>';
       });
       h+=(owners.length?'':'<p class="muted">Add a family member in Settings to start a coin bank.</p>')+'</div></section>';
       /* shop */
       h+='<section class="card detail-scroll rewards-shop" tabindex="0" aria-label="Reward shop"><h2>The shop</h2>';
       if(!DB.rewards.length)h+='<p class="muted">No rewards yet. Add something your family wants to work toward.</p>';
       DB.rewards.forEach(/* Apply this step to each item for vCoins so all matching records or controls are handled. */r=>{
-        h+='<div class="personrow"><div class="grow"><strong>'+esc(r.name)+'</strong> <span class="tag">'+r.cost+' coins</span></div>'+
+        h+='<div class="personrow"><div class="grow"><strong>'+esc(r.name)+'</strong> <span class="tag">'+coinWords(r.cost)+'</span></div>'+
           DB.people.filter(/* Keep matching records for vCoins so the next step uses only the intended subset. */p=>p.role!=='pet').map(/* Return one derived value per item for vCoins so stored records can be presented or summarized. */p=>{
             const can=balance(p.id)>=r.cost, pinned=p.pinnedReward===r.id;
             return '<span class="row"><span class="tiny">'+esc(p.nickname||p.name)+'</span>'+
@@ -4197,6 +4414,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       h+='<div class="row" style="margin-top:.6rem"><input id="rwName" aria-label="New reward name" class="grow" placeholder="New reward, e.g. Choose Saturday breakfast"><input id="rwCost" aria-label="Reward cost in coins" type="number" value="20" min="1" style="max-width:7rem"><button type="button" class="primary" id="rwAdd">Add reward</button></div></section>';
       h+='<section class="card detail-scroll rewards-chores" tabindex="0" aria-label="Chores today"><h2>Chores today</h2>'+dueChoresHTML()+'<h3>Anytime</h3>'+dueChoresHTML(null,true)+'<button type="button" data-goto="chores">Open Chores</button></section>';
       h+='<section class="card detail-scroll rewards-history" tabindex="0" aria-label="Coin history and parent controls"><h2>History</h2>';
+      /* Existing Helper drafts remain unapproved until their original review controls run. */
+      if(DB.approvals.length)h+='<details class="reward-approvals"><summary>Approvals ('+DB.approvals.length+')</summary>'+DB.approvals.map(d=>'<p class="muted">'+esc(d.title)+' · '+esc(d.kind)+'</p>').join('')+'<button type="button" data-goto="helper">Review approvals</button></details>';
       /* parent adjustments */
       if(isParentViewer()){
         h+='<details class="parent-adjustments"><summary>Parent coin adjustments</summary><p class="muted">Give or take coins directly, it writes to the ledger below, so the history always tells the truth.</p>'+
@@ -4224,7 +4443,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       const p=person(pid),r=DB.rewards.find(/* The reward may have been removed since rendering. */reward=>reward.id===rid);
       if(!p||!r||balance(pid)<r.cost)return;
       const cost=r.cost, name=r.name, available=balance(pid);
-      openDlg(dlgHead('Redeem reward')+'<p id="redeemMath">'+esc(p.name+' buys '+name+"? That's "+cost+' coins out of '+available+' coins.')+'</p><div class="row"><button type="button" class="primary" id="coinBuy">Buy it</button><button type="button" id="coinCancel">Not now</button></div>');
+      openDlg(dlgHead('Redeem reward')+'<p id="redeemMath">'+esc(p.name+' buys '+name+"? That's "+coinWords(cost)+' out of '+coinWords(available)+'.')+'</p><div class="row"><button type="button" class="primary" id="coinBuy">Buy it</button><button type="button" id="coinCancel">Not now</button></div>');
       $('#coinCancel').addEventListener('click',closeDlg);
       $('#coinBuy').addEventListener('click',/* A one-shot listener prevents duplicate buys; changed math requires a fresh confirmation. */()=>{
         const current=DB.rewards.find(/* Sync may replace reward objects while this dialog is open. */reward=>reward.id===rid);
@@ -4737,7 +4956,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Render the same effective amount and progress bar on either target surface. */
     function targetProgressHTML(t,editable=false){
       const cur=targetCur(t),pct=t.goal?Math.min(TARGET_PERCENT_SCALE,Math.round(cur/t.goal*TARGET_PERCENT_SCALE)):0;
-      return '<div data-target-id="'+t.id+'" style="margin:.6rem 0"><div class="row"><strong class="grow">'+esc(t.name)+'</strong><span class="muted">'+cur+' / '+t.goal+' '+esc(t.unit||'')+(t.link==='coins'?' <span class="tiny">from coins</span>':'')+'</span>'+
+      return '<div data-target-id="'+t.id+'" style="margin:.6rem 0"><div class="row"><strong class="grow">'+esc(t.name)+'</strong><span class="muted">'+cur+' / '+t.goal+' '+esc(t.unit==='coins'?coinUnit(t.goal):t.unit||'')+(t.link==='coins'?' <span class="tiny">from coins</span>':'')+'</span>'+
         (editable?((t.link==='coins'?'':'<button type="button" class="small" data-tg-minus="'+t.id+'">−</button><button type="button" class="small" data-tg-plus="'+t.id+'">+</button>')+'<button type="button" class="small" data-tg-edit="'+t.id+'">Edit</button><button type="button" class="small danger" data-tg-del="'+t.id+'">✕</button>'):'')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
     }
     /* Edit a target without copying derived coin earnings into its stored manual current value. */
@@ -4798,7 +5017,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       openDlg(dlgHead(isNew?'Add vision card':'Edit vision card')+
         '<label>Title</label><input id="vcTitle" value="'+escA(c.title)+'">'+
         '<label>What are you believing & working for?</label><textarea id="vcCap">'+esc(c.caption)+'</textarea>'+
-        '<label>Colour</label><div class="row">'+cols.map(/* Return one derived value per item for visionCardDialog so stored records can be presented or summarized. */x=>'<button type="button" class="vcCol" data-c="'+x+'" style="background:'+x+';width:2.6rem;height:2.6rem;border-radius:8px;'+(c.color===x?'outline:3px solid var(--ink)':'')+'"></button>').join('')+'</div>'+
+        '<label>Color</label><div class="row">'+cols.map(/* Return one derived value per item for visionCardDialog so stored records can be presented or summarized. */x=>'<button type="button" class="vcCol" data-c="'+x+'" style="background:'+x+';width:2.6rem;height:2.6rem;border-radius:8px;'+(c.color===x?'outline:3px solid var(--ink)':'')+'"></button>').join('')+'</div>'+
         '<label>Image URL (optional)</label><input id="vcImg" value="'+escA(c.img||'')+'" placeholder="https://…">'+
         '<label>Progress % (optional)</label><input id="vcProg" type="number" min="0" max="100" value="'+(c.progress??'')+'">'+
         '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="vcSave">Save card</button></div>');
@@ -5053,6 +5272,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       app.innerHTML=h;
       $('#screenSettingsSlot').append($('#moreControls'));
       renderThisDevice();
+      mountDeviceColorSettings($('#screenSettingsSlot'));
       app.querySelectorAll('[data-more-go]').forEach(/* Apply this step to each item for vMore so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vMore; update the active screen or draft. */()=>{view=b.dataset.moreGo;render();window.scrollTo({top:0});}));
     }
 
@@ -5278,7 +5498,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         '<label>Name</label><input id="pfName" value="'+escA(p.name)+'">'+
         '<label>Nickname (optional)</label><input id="pfNick" value="'+escA(p.nickname||'')+'">'+
         '<div class="row"><div class="grow"><label>Age</label><input id="pfAge" type="number" min="0" value="'+(p.age??'')+'"></div>'+
-        '<div class="grow"><label>Colour</label><input id="pfColor" type="color" value="'+escA(p.color||'#5f7f52')+'" style="padding:.2rem"></div></div>'+
+        '<div class="grow"><label>Color</label><input id="pfColor" type="color" value="'+escA(p.color||'#5f7f52')+'" style="padding:.2rem"></div></div>'+
         '<label>Photo (optional)</label><div class="row" style="align-items:center"><span id="pfPhotoPrev">'+avatarHTML(p,'lg')+'</span><div class="grow"><input type="file" id="pfPhoto" accept="image/*" aria-label="Choose a photo" style="padding:.35rem"><div class="tiny">Pick a photo and it is shrunk to a tiny thumbnail on this device before saving, so the board stays small enough to sync.</div></div><button type="button" class="small" id="pfPhotoClear"'+(photoVal?'':' style="display:none"')+'>Remove photo</button></div>'+
         '<label>Caregiver info, allergies, emergency contacts, notes for a sitter</label><textarea id="pfCare">'+esc(p.care||'')+'</textarea>'+
         '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="pfSave">Save</button></div>');

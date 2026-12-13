@@ -13,6 +13,8 @@ Page check: open this route in light and dark mode; links keep their existing de
 <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">
 <link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest?v=45">
+<meta name="theme-color" content="#405947">
 
 <!-- Page discovery and sharing. Keep this summary aligned with the public page.
 Canonical addresses use the same home for every family. Preview artwork never changes page layout.
@@ -553,6 +555,13 @@ header a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:700px){.personalize{padding:26px 18px;margin-bottom:48px}.color-play{grid-template-columns:minmax(0,1fr);gap:22px}.custom-details{grid-template-columns:minmax(0,1fr);gap:24px}.person-sample{padding:20px}}
 @media(max-width:1000px){.person-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.person-swatches button{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px;font-size:13px}.person-swatches button::before{width:24px;height:24px;flex:none;margin:0}}
 
+
+/* Pass 45 Scripture and household examples. Fixed word space prevents rotation shifts. */
+.household-verse{background:#dce7d5;border:1px solid #b7c7ac;border-radius:24px;padding:36px 28px;margin:0 0 48px;text-align:center;color:#23332b}
+.household-verse blockquote{font:500 30px/1.5 Fraunces,Georgia,serif;max-width:920px;margin:0 auto 12px}
+.household-verse .verse-words{display:inline-block;width:8.2em;color:#405947;font:600 .68em/1.5 system-ui,sans-serif;font-style:normal;white-space:nowrap;vertical-align:middle}
+.household-verse cite{font:600 14px/1.5 system-ui,sans-serif;font-style:normal}.household-verse .verse-note{font:400 14px/1.5 system-ui,sans-serif;margin:8px 0 0;color:#405947}
+@media(max-width:640px){.household-verse{padding:24px 18px;margin-bottom:28px}.household-verse blockquote{font-size:24px}}
 </style></head><body>
 
 <header><div class="wrap">
@@ -706,6 +715,14 @@ MotherBoard</a>
    <figcaption>Example panels with a sample family, not a screenshot. Your family's words, people and week go here.</figcaption>
   </figure>
  </section>
+
+ <!-- PASS45 VERSE START -->
+ <section class="household-verse" aria-label="Proverbs 31:27">
+  <blockquote>“She watches over the affairs <span class="verse-words" aria-hidden="true">(chores)</span>of her household and does not eat the bread of idleness.”</blockquote>
+  <cite>Proverbs 31:27</cite>
+  <p class="verse-note">Household examples in parentheses are our reflection, separate from Scripture.</p>
+ </section>
+ <!-- PASS45 VERSE END -->
 
  <section class="personalize" id="make-it-yours" aria-labelledby="personalize-title">
   <div class="eyebrow">A place for your people</div>
@@ -975,6 +992,19 @@ select(q.get("area") || "dashboard");
  preference.addEventListener('change', motionChanged);
  showDevice(forced ? devices.findIndex(device => device.dataset.device === forced) : 0);
  resumeCycle();
+})();
+</script>
+<script id="household-verse-rotation">
+/* Household examples only. Scripture remains unchanged and rotation is hidden from assistive speech.
+   Reduced motion stays static; visibility and preference changes cancel the single timer. */
+(function(){
+ const words=['chores','meals','calendar','routines','rewards','faith'],VERSE_WORD_INTERVAL_MS=3600;
+ const node=document.querySelector('.verse-words'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,timer=null;
+ function schedule(){clearTimeout(timer);if(motion.matches||document.hidden){node.textContent='(chores)';return;}timer=setTimeout(function(){index=(index+1)%words.length;node.textContent='('+words[index]+')';schedule();},VERSE_WORD_INTERVAL_MS);}
+ document.addEventListener('visibilitychange',schedule);
+ if(motion.addEventListener)motion.addEventListener('change',schedule);else motion.addListener(schedule);
+ schedule();
 })();
 </script>
 <script src="assets/dev-feedback.js"></script>

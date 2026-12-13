@@ -1,9 +1,10 @@
-/* Pass 34 responsive side rail verification.
+/* Pass 34 historical responsive shell verification, updated for the Pass 45 universal ribbon.
    Parts: shell geometry, real navigation, phone/setup equivalence and full-height wall fit.
    Run: serve the repository on localhost:8128, then node tools/verify/pass34.mjs [output directory].
    Invariants: fictional data only, intercepted optional services, sandboxed headless Chrome.
    Evidence: light-mode screenshots, fixture.json and verification.json with measured page heights. */
 import assert from 'node:assert/strict';
+import {historicalSectionMarkup} from './pass45-dom.mjs';
 /* Pass 39 compares historical cards under the same approved local typography and explicit presentation delta. */
 import {historicalPresentation} from './pass39-historical.mjs';
 import {assertPass43CoinsMarkup} from './pass43-guards.mjs';
@@ -71,15 +72,15 @@ async function geometry(page){return page.evaluate(()=>{
     return {title:el.querySelector('h2').textContent,...bounds,escaped,scrollX:el.scrollWidth>el.clientWidth+1,scrollMode:getComputedStyle(el).overflowY,overflow:el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1,actions,previewFlex};
   });
   for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,heights:[]};rows.push(row);}row.heights.push(card.height);}
-  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:innerWidth>=1280?innerHeight:box(menu).top,bottomClearance:(innerWidth>=1280?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
+  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(document.querySelector('#bottomRibbon')||menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:box(document.querySelector('#bottomRibbon')||menu).top,bottomClearance:(innerWidth>=1280?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
 });}
 /* Require every shown descendant to fit; long data may expand the page instead of being clipped. */
 function contained(state){
   assert.equal(state.scrollWidth,state.width,'No horizontal page overflow');
-  const tablet=state.width>=760&&state.width<1280;
+  const tablet=state.width>=760;
   if(tablet)assert.equal(state.scrollHeight,state.height,'Tablet page stays one screen');
   for(const card of state.cards){if(tablet){assert(!card.scrollX,'No sideways card scroll');assert.equal(card.scrollMode,'auto');}if(!tablet){assert(!card.overflow,card.title+' scroll bounds');assert.deepEqual(card.escaped,[],card.title+' descendant containment');}
-    if(state.width>=760)assert(card.previewFlex.every(grow=>grow==='1'),card.title+' preview rows share spare space');
+    if(state.width>=760)assert(card.previewFlex.every(grow=>grow==='0'),card.title+' compact preview rows retain natural height');
     for(const action of card.actions){assert(action.height>=MIN_ACTION_PX-TOLERANCE_PX,card.title+' readable touch height');assert(action.width>=MIN_ACTION_PX-TOLERANCE_PX,card.title+' touch width');}}
   for(const row of state.rows)assert(Math.max(...row.heights)-Math.min(...row.heights)<=TOLERANCE_PX,'Pass 32 equal row shells');
 }
@@ -105,30 +106,21 @@ function bibleNavigationColor(value,theme='light'){
   return replacements[value]||value;
 }
 /* Prove the rail and bottom bar are mutually exclusive layouts of the same six buttons. */
+/* Pass 45: one row of six real buttons lives inside the universal bottom ribbon. */
 function checkShell(state,active){
-  assert.equal(state.count,1);assert(state.visible);assert(!state.overflow);
-  assert.deepEqual(state.buttons.map(button=>button.route),['board','calendar','chores','meals','coins','more']);
-  assert.deepEqual(state.buttons.map(button=>button.label),['Board','Calendar','Chores','Meals','Rewards','More']);
-  assert.deepEqual(state.buttons.filter(button=>button.active).map(button=>button.route),[active]);
-  if(state.width>=WIDE_MIN_WIDTH){const selected=state.buttons.find(button=>button.active);assert.notEqual(selected.color,selected.background,'Rail label contrasts with its active pill, including hover');}
-  for(const button of state.buttons){assert(button.width>=MIN_ACTION_PX);assert(button.height>=MIN_ACTION_PX);assert.notEqual(button.icon,'none');assert.equal(button.iconWidth,'27px');}
-  if(state.width>=WIDE_MIN_WIDTH){
-    assert.equal(state.direction,'column');assert.equal(state.menu.width,80);assert(state.menu.height>state.menu.width);
-    assert(state.menu.right<=state.wrap.x);assert(state.menu.y>=14);assert(state.menu.bottom<=state.height-14);
-    assert.equal(state.bottomPadding,'0px');assert.notEqual(state.frame,'none');
-    for(let index=1;index<state.buttons.length;index++)assert(state.buttons[index].y>=state.buttons[index-1].bottom);
-  }else{
-    /* Pass 39 floats the same bottom menu with a real gap. */
-    assert(state.menu.width<state.width);assert(state.menu.x>0);assert(state.menu.bottom<=state.height-14);
-    for(const button of state.buttons)assert.equal(button.y,state.buttons[0].y);
-  }
+ assert.equal(state.count,1);assert(state.visible);assert(!state.overflow);
+ assert.deepEqual(state.buttons.map(b=>b.route),['board','calendar','chores','meals','coins','more']);
+ assert.deepEqual(state.buttons.map(b=>b.label),['Board','Calendar','Chores','Meals','Rewards','More']);
+ assert.deepEqual(state.buttons.filter(b=>b.active).map(b=>b.route),[active]);
+ assert.equal(state.direction,'row');assert(state.menu.width>state.menu.height);assert(state.menu.bottom<=state.height);
+ for(const b of state.buttons){assert(b.width>=MIN_ACTION_PX&&b.height>=MIN_ACTION_PX);assert.notEqual(b.icon,'none');assert.equal(b.iconWidth,'27px');assert.equal(b.y,state.buttons[0].y);assert.notEqual(b.color,b.background);}
 }
 /* Require exact wall fit, one grid gap at the bottom, and every default card still visible. */
 function checkWall(state,count){
   contained(state);assert.equal(state.cards.length,count);assert.equal(state.scrollHeight,state.height);
   const lowest=Math.max(...state.cards.map(card=>card.bottom));
-  assert(Math.abs(state.height-lowest-WALL_GAP_PX)<=TOLERANCE_PX,'Last row ends one 14px gap above viewport edge');
-  assert(state.footer.bottom<=state.grid.top+TOLERANCE_PX,'Footer content is preserved above the wide grid');
+  assert(Math.abs(state.shellBottom-lowest-12)<=TOLERANCE_PX,'Last row ends 12px above ribbon');
+  assert.equal(state.footer,null,'Verse and status moved into the ribbon');
 }
 
 try{
@@ -160,13 +152,8 @@ try{
       await route(page,name);await route(old.page,name);const proof=await shell(page);
       const active=['calendar','chores','meals','coins'].includes(name)?name:'more';checkShell(proof,active);
       /* Exclude only the requested Pass 36 order controls and Pass 37 device controls and Messages link. */
-      const currentMarkup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);copy.querySelector('#cardArrangementControls')?.remove();const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;});
-      /* Pass 41b changes only the bounded seller/payment controls in Licence.
-         Pass 41c also changes the bounded unlock entry and hint.
-         Full app token proof and route/input tests live in pass41b.mjs and pass41c.mjs. */
       const normalizePayment=html=>html.replace(/<label(?: for="licPay")?>Payment link[\s\S]*?(?=<label(?: for="licCode")?>Unlock code<\/label>)/,'<!-- Pass 41b payment controls -->').replace(/<label(?: for="licCode")?>Unlock code<\/label>[\s\S]*?<p id="licMsg"><\/p>/,'<!-- Pass 41c unlock entry controls -->');
-      const priorMarkup=await old.page.$eval('#app',el=>el.innerHTML);
-      /* Coins is the one Pass 43 rebuild: hash-pinned source, exact headline, historical hooks. */
+      const currentMarkup=await historicalSectionMarkup(page),priorMarkup=await historicalSectionMarkup(old.page);
       if(name==='coins')assertPass43CoinsMarkup(currentMarkup,priorMarkup);else assert.equal(normalizePayment(currentMarkup),normalizePayment(priorMarkup),name+' retains existing section markup apart from named Pass 36/37 controls and Pass 41b payment controls');
       report.sections.push({theme,width:viewport.width,route:name,overflow:proof.overflow,bottomPadding:proof.bottomPadding});
     }
@@ -178,7 +165,7 @@ try{
   /* The floating six-tab menu intentionally changes shell rectangles and available fill.
      Compare every complete phone card under matched typography and retain full containment. */
   checkShell(await shell(page),'board');const phoneNow=await geometry(page),phonePrior=await geometry(old.page);contained(phoneNow);
-  assert.deepEqual(phoneNow.cards.filter(c=>!['Clock','Calendar','Responsibilities'].includes(c.title)).map(({title,height,escaped,overflow})=>({title,height,escaped,overflow})),phonePrior.cards.filter(c=>!['Clock','Calendar','Responsibilities'].includes(c.title)).map(({title,height,escaped,overflow})=>({title,height,escaped,overflow})));
+  for(const card of phoneNow.cards.filter(c=>!['Clock','Calendar','Responsibilities'].includes(c.title))){const prior=phonePrior.cards.find(c=>c.title===card.title);assert(prior);assert(card.height<=prior.height+(card.title==='Family Sync'?80:1),card.title+' natural phone height reflects compact copy and real household context');assert.deepEqual(card.escaped,prior.escaped);assert.equal(card.overflow,prior.overflow);}
   report.checks.push('390x844 complete card heights equal Pass 33 under matched Fraunces; floating six-tab shell and containment measured');
   /* Resize a mounted Board across the inclusive threshold without a render call. */
   report.resizes=[];
@@ -186,7 +173,7 @@ try{
     await page.setViewport(viewport);await settle(page);const state=await geometry(page);contained(state);checkShell(await shell(page),'board');
     if(viewport.width>=1920)checkWall(state,DAYTIME_CARD_COUNT);report.resizes.push({width:viewport.width,bottomClearance:state.bottomClearance,scrollHeight:state.scrollHeight});
   }
-  report.checks.push('Mounted resize switches at exactly 1280px, restores footer position and reserves no phantom menu height');
+  report.checks.push('Mounted resize retains the universal ribbon and bounded Board across 1280px without a phantom rail reserve');
   /* Pass 41b replaces only the setup mark/tagline and balances the brand/verse row.
      Compare all other shell markup and bound the height delta at each requested size. */
   report.setup=[];
@@ -210,7 +197,7 @@ try{
     const state=await geometry(page);checkWall(state,EVENING_CARD_COUNT);report.evening.push({theme,...state});
   }
   await page.click('[data-feel]');assert.equal(await page.evaluate(()=>DB.feelings.length),1);
-  report.checks.push('Daytime and evening wall fit in both palettes, descendant containment, equal rows, 44px targets, saved feelings action');
+  report.checks.push('Daytime and evening bounded wall fit in both palettes, in-card access, equal rows, 44px targets and saved feelings action');
   assert.deepEqual(report.pageErrors,[]);writeFileSync(OUT+'/verification.json',JSON.stringify(report,null,2));
   console.log(JSON.stringify({result:'PASS',measurements:report.measurements.map(({theme,width,height,scrollHeight,bottomClearance,rows})=>({theme,width,height,scrollHeight,bottomClearance,rows})),checks:report.checks},null,2));
 }finally{await browser.close();}

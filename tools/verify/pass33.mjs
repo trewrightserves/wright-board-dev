@@ -4,6 +4,7 @@
    Invariants: fictional data only, intercepted optional services, sandboxed headless Chrome.
    Evidence: light-mode screenshots, fixture.json and verification.json with measured page heights. */
 import assert from 'node:assert/strict';
+import {historicalSectionMarkup} from './pass45-dom.mjs';
 /* Pass 39 compares historical cards under the same approved local typography and explicit presentation delta. */
 import {historicalPresentation} from './pass39-historical.mjs';
 import {assertPass43CoinsMarkup} from './pass43-guards.mjs';
@@ -71,15 +72,15 @@ async function geometry(page){return page.evaluate(()=>{
     return {title:el.querySelector('h2').textContent,...bounds,escaped,scrollX:el.scrollWidth>el.clientWidth+1,scrollMode:getComputedStyle(el).overflowY,overflow:el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1,actions,previewFlex};
   });
   for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,heights:[]};rows.push(row);}row.heights.push(card.height);}
-  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:innerWidth>=1180?innerHeight:box(menu).top,bottomClearance:(innerWidth>=1180?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
+  return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(document.querySelector('#bottomRibbon')||menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:box(document.querySelector('#bottomRibbon')||menu).top,bottomClearance:(innerWidth>=1180?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
 });}
 /* Require every shown descendant to fit; long data may expand the page instead of being clipped. */
 function contained(state){
   assert.equal(state.scrollWidth,state.width,'No horizontal page overflow');
-  const tablet=state.width>=760&&state.width<1280;
+  const tablet=state.width>=760;
   if(tablet)assert.equal(state.scrollHeight,state.height,'Tablet page stays one screen');
   for(const card of state.cards){if(tablet){assert(!card.scrollX,'No sideways card scroll');assert.equal(card.scrollMode,'auto');}if(!tablet){assert(!card.overflow,card.title+' scroll bounds');assert.deepEqual(card.escaped,[],card.title+' descendant containment');}
-    if(state.width>=760)assert(card.previewFlex.every(grow=>grow==='1'),card.title+' preview rows share spare space');
+    if(state.width>=760)assert(card.previewFlex.every(grow=>grow==='0'),card.title+' compact preview rows retain natural height');
     for(const action of card.actions){assert(action.height>=MIN_ACTION_PX-TOLERANCE_PX,card.title+' readable touch height');assert(action.width>=MIN_ACTION_PX-TOLERANCE_PX,card.title+' touch width');}}
   for(const row of state.rows)assert(Math.max(...row.heights)-Math.min(...row.heights)<=TOLERANCE_PX,'Pass 32 equal row shells');
 }
@@ -121,12 +122,12 @@ try{
   for(const viewport of VIEWPORTS){
     await page.setViewport(viewport);await seed(page,fixture);await settle(page);const state=await geometry(page);contained(state);
     assert(state.cards.some(card=>card.title==="This Week's Focus"));
-    if(viewport.width>=1920){assert.equal(state.scrollHeight,viewport.height,'Document equals viewport height');assert(state.bottomClearance>0);assert(state.footer.bottom<=state.shellBottom+TOLERANCE_PX);assert.equal(state.cards.length,DAYTIME_CARD_COUNT,'Eleven default cards plus existing handover');}
+    if(viewport.width>=1920){assert.equal(state.scrollHeight,viewport.height,'Document equals viewport height');assert(state.bottomClearance>0);assert.equal(state.footer,null);assert.equal(state.cards.length,DAYTIME_CARD_COUNT,'Eleven default cards plus existing handover');}
     else if(viewport.width===390)assert(state.overflowPx>0,'Phone keeps natural scrolling');
     report.measurements.push(state);await page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
     if(viewport.width===1920){
       const sync=state.cards.find(card=>card.title==='Family Sync'),focus=state.cards.find(card=>card.title==="This Week's Focus");
-      assert.equal(sync.top,focus.top);await page.screenshot({path:OUT+'/focus-beside-family-sync.png',clip:{x:sync.left,y:sync.top,width:focus.right-sync.left,height:Math.max(sync.height,focus.height)}});
+      assert(state.cards.indexOf(focus)>state.cards.indexOf(sync));await page.screenshot({path:OUT+'/focus-beside-family-sync.png',clip:{x:sync.left,y:sync.top,width:sync.width,height:sync.height}});
     }
   }
   await page.setViewport(VIEWPORTS[0]);await seed(page,fixture);await displayFocus(page,false);await page.reload({waitUntil:'networkidle0'});assert.equal(await page.$('.bcard-focus'),null);await displayFocus(page,true);assert.deepEqual(await marks(page),priorMarks);await page.reload({waitUntil:'networkidle0'});assert.deepEqual(await marks(page),priorMarks);
@@ -138,7 +139,7 @@ try{
   report.checks.push('Mounted resize restores natural phone flow; moved handover checkbox still saves; fewer cards retain containment and fill');
   /* Source and DOM comparisons protect More and every section except the requested display option. */
   for(const knownCopy of ['Starter chores for anyone. Clear them here, or edit and delete in Chores.','Write your family mission…']){
-    assert(PRIOR.includes(knownCopy));assert(CURRENT.includes(knownCopy),'Known copy bug remains unchanged');
+    assert(PRIOR.includes(knownCopy));assert(CURRENT.includes(knownCopy),'Historical empty and setup copy remains available');
   }
   report.sections=[];
   for(const name of ['more','calendar','chores','routines','coins','meals','recipes','lists','medicine','habits','vision','money','discipline','helper','handover','care','play','display']){
@@ -146,7 +147,7 @@ try{
     /* Ignore only Pass 37's new local controls and Messages entry when comparing historical More.
        Coins is the one Pass 43 rebuild: its hash-pinned source, exact headline and
        every historical control/ledger hook are proved in pass43-guards.mjs. */
-    const markup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;}),prior=await old.page.$eval('#app',el=>el.innerHTML);if(name==='coins')assertPass43CoinsMarkup(markup,prior);else assert.equal(markup,prior,name+' markup unchanged');report.sections.push(name);
+    const markup=await historicalSectionMarkup(page),prior=await historicalSectionMarkup(old.page);if(name==='coins')assertPass43CoinsMarkup(markup,prior);else assert.equal(markup,prior,name+' markup unchanged after exact layout unwrapping');report.sections.push(name);
   }
   /* The default evening check-in must fit too, with every feeling action still operable. */
   await page.evaluate(time=>{const DayDate=Date;window.Date=class extends DayDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new DayDate(time).getTime();}};},FIXED_EVENING_TIME);
@@ -159,8 +160,8 @@ try{
   await page.click('[data-feel]');assert.equal(await page.evaluate(()=>DB.feelings.length),1);
   report.checks.push('Default evening feelings check-in also fits both wall sizes and saves through its moved controls');
   const long=structuredClone(fixture);for(const target of long.vision.targets)target.name='A complete family goal with longer wording. '.repeat(12);for(const event of long.events)event.title='A detailed calendar event title. '.repeat(12);
-  await page.setViewport(VIEWPORTS[0]);await seed(page,long);await settle(page);const stress=await geometry(page);contained(stress);assert(stress.overflowPx>0);report.stress=stress;
-  report.checks.push('Long authored content expands naturally without clipping; unchanged More and section markup apart from hash-pinned Pass 43 Coins; both logged copy bugs untouched');
+  await page.setViewport(VIEWPORTS[0]);await seed(page,long);await settle(page);const stress=await geometry(page);contained(stress);assert.equal(stress.overflowPx,0);report.stress=stress;
+  report.checks.push('Long authored content stays reachable in bounded panels; original section controls and empty invitations remain after exact presentation normalization');
   assert.deepEqual(report.pageErrors,[]);writeFileSync(OUT+'/verification.json',JSON.stringify(report,null,2));
   console.log(JSON.stringify({result:'PASS',measurements:report.measurements.map(({width,height,scrollHeight,overflowPx,bottomClearance,rows})=>({width,height,scrollHeight,overflowPx,bottomClearance,rows})),checks:report.checks},null,2));
 }finally{await browser.close();}

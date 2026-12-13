@@ -10,14 +10,14 @@ import puppeteer from 'puppeteer-core';
 import {normalizePass44App,normalizePass44Release,PASS44_HEAD} from './pass44-guards.mjs';
 import {normalizePass41bApp} from './pass41b-guards.mjs';
 const ROOT=new URL('../../',import.meta.url),BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8144';
-const WORK='/Users/trewright/pass44-work',OUT=WORK+'/screenshots',TIME='2026-12-10T16:00:00Z';
+const WORK=process.env.MB_VERIFY_WORK||'/Users/trewright/pass44-work',OUT=WORK+'/screenshots',TIME='2026-12-10T16:00:00Z';
 const report={result:'RUNNING',passed:0,checks:[],measurements:[],screenshots:[],pageErrors:[],blocked:[],localFailures:[],externalRequestsSent:0};
 mkdirSync(OUT,{recursive:true});mkdirSync(WORK+'/logs',{recursive:true});
 /* Count assertions only after the complete meaningful group succeeds. */
 function check(name,fn){fn();report.passed++;report.checks.push(name);}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 check('Pass 43 baseline and hash-pinned Pass 44 boundary',()=>{
- assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),PASS44_HEAD);
+ assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'aee75519165e1b1b58a2d12797c2e209640fc3a2');
  const current=readFileSync(new URL('app/index.html',ROOT),'utf8');
  normalizePass44App(current);normalizePass41bApp(current);
  assert.throws(()=>normalizePass44App(current.replace('COIN_JAR_LOW_MAX=33','COIN_JAR_LOW_MAX=34')));
