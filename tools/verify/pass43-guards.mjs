@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {normalizePass44App,normalizePass44Release} from './pass44-guards.mjs';
 const REGIONS=[
   [
     "session selection",
@@ -73,6 +74,7 @@ const REGIONS=[
 ];
 /* Restore only exactly reviewed regions; arbitrary changes inside them fail their SHA-256 check. */
 export function normalizePass43App(input){
+ input=normalizePass44App(input);
  if(!input.includes('    /* Shared chore read model.'))return input;
  let text=input;
  for(const [name,start,end,hash,old] of REGIONS){
@@ -85,6 +87,7 @@ export function normalizePass43App(input){
 }
 /* A single exact factual release entry is the only new public-page content. */
 export function normalizePass43Release(input){
+ input=normalizePass44Release(input);
  const entry="<!-- PASS43 ENTRY START -->\n          <h3>Little helpers, real rewards</h3>\n          <p>Rewards now brings family coin banks, the shop, chores and history together. View a person\u2019s day from Calendar Day for their routines, responsibilities and plans. App text uses locally hosted DM Sans.</p>\n<!-- PASS43 ENTRY END -->\n";
  if(!input.includes('<!-- PASS43 ENTRY START -->'))return input;
  assert.equal(input.split(entry).length,2,'Exactly one reviewed Pass 43 release entry');return input.replace(entry,'');

@@ -1103,6 +1103,19 @@ nav.tabs button[data-tab="coins"]{--tab-art:url("data:image/svg+xml,%3Csvg%20xml
 @media(min-width:760px) and (max-width:999px){.rewards-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.15fr) repeat(2,minmax(0,1fr))}.rewards-shop{grid-row:2/4}.rewards-chores{grid-column:2;grid-row:2}.rewards-history{grid-column:2;grid-row:3}.coin-bank{padding:14px}.coin-jar{width:96px}.rewards-title{font-size:2.2rem}}
 @media(max-width:759px){.rewards-grid,.person-grid,.bank-grid{grid-template-columns:minmax(0,1fr)}.rewards-banks{grid-column:auto}.detail-hero{margin-top:12px}.rewards-title{font-size:2rem;line-height:1.2}.rewards-title span{display:block}.detail-scroll{overflow:visible}.coin-jar{width:110px}.person-name{font-size:2.2rem}.person-intro{align-items:flex-start}.detail-shell{padding-bottom:12px}}
 
+/* Pass 44 premium coin jars.
+   Flow: Nano Banana glass jars sit in an intentional cream paper medallion inside
+   member-color and dark cards; earned hero coins fly on a fixed layer above the page.
+   Invariants: fixed aspect ratio so levels never shift layout, no cream rectangle or
+   halo, coins never intercept taps, reduced motion is handled before any flight starts.
+   Tests: tools/verify/pass44.mjs checks levels, flight, dark cards and overflow. */
+.coin-jar-wrap{display:block;width:112px;max-width:34%;flex:none;border-radius:18px;overflow:hidden;background:#f6f1e7;border:1px solid color-mix(in srgb,var(--interactive-gold) 45%,var(--line));box-shadow:0 6px 18px rgba(101,90,40,.14),inset 0 0 0 3px rgba(255,254,250,.65)}
+.coin-jar{display:block;width:100%;max-width:none;height:auto;aspect-ratio:480/704;object-fit:cover}
+.coin-flight{position:fixed;z-index:115;width:48px;height:48px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(143,109,50,.35));will-change:transform,opacity}
+.coin-spark{position:fixed;z-index:116;width:7px;height:7px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff3cf 0,#d9b96f 55%,rgba(217,185,111,0) 100%)}
+@media(min-width:760px) and (max-width:999px){.coin-jar-wrap{width:96px}}
+@media(max-width:759px){.coin-jar-wrap{width:108px}}
+
 
 /* Pass 42 tablet Board.
    Flow: the measured grid fills the space above the footer and floating menu.
@@ -1515,7 +1528,10 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       img.src=url;
     }
     /* Append a dated ledger entry; pid identifies the person, delta may be negative, and reason explains the adjustment. */function addCoins(pid,delta,reason){
-      DB.ledger.push({id:uid(),person:pid,delta,reason,date:todayStr()});
+      const before=balance(pid),entry={id:uid(),person:pid,delta,reason,date:todayStr()};
+      DB.ledger.push(entry);
+      /* Queue the jar celebration only after the real entry exists, so motion can never invent or double a credit. */
+      queueCoinAnimation(entry,before);
     }
     /* =============== parent PIN ===============
        Optional household PIN. Only a salted SHA-256 digest is ever stored ,
@@ -2624,6 +2640,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       const fn={board:vBoard,calendar:vCalendar,person:vPerson,chores:vChores,routines:vRoutines,coins:vCoins,meals:vMeals,recipes:vRecipes,lists:vLists,medicine:vMedicine,habits:vHabits,health:vHabits,vision:vVision,money:vMoney,discipline:vDiscipline,helper:vHelper,handover:vHandover,care:vCare,play:vPlay,display:vDisplay,messages:vMessages,more:vMore,settings:vSettings}[view]||vBoard;
       app.innerHTML=''; fn(app);
+      playPendingCoinAnimations();
       if(entering&&view==='board') animateBoardEntry(app);
       if(MORE_VIEWS.indexOf(view)>=0){
         app.insertAdjacentHTML('afterbegin','<div style="margin-top:12px"><button type="button" class="small" id="backMore">‹ More</button></div>');
@@ -3986,13 +4003,131 @@ Invariants: Every adjustment keeps its reason and date; viewing totals must not 
 Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this section.
 Coverage: Pass 18 is an integration regression check, not a dedicated test of every action here.
 */
-    /* Reward artwork is a balance illustration, never a goal or a substitute for exact ledger math. */
-    const COIN_JAR_VISUAL_CAP=100,COIN_JAR_COLUMNS=10,COIN_JAR_COIN_RADIUS=4;
-    /* Draw up to 100 coins in a local original jar; negative balances leave the jar empty. */
+    /* Reward artwork is a balance illustration, never a goal or a substitute for exact ledger math.
+       Pass 44 coin jars and earn animation.
+       Purpose: show Nano Banana glass jars by real balance and drop hero coins into the
+       correct jar when the ledger really changes.
+       Flow: addCoins and reversals queue one ephemeral event per ledger entry after the
+       write; render plays it when that member jar is on screen, otherwise it waits in
+       memory for Rewards or the person page and then expires. Nothing is persisted.
+       Invariants: exact text always comes from the ledger, the jar is illustrative with
+       a 100 coin visual cap, animation never mutates data, one entry animates once,
+       reduced motion gets the final state instantly, no sound is added.
+       Tests: tools/verify/pass44.mjs earns through a real chore, captures mid-flight,
+       and checks boundaries, redeem, reduced motion, dark and overflow. */
+    const COIN_JAR_VISUAL_CAP=100,COIN_JAR_LOW_MAX=33,COIN_JAR_MID_MAX=79;
+    const COIN_JAR_ART={empty:'/assets/coin-jar-empty.webp',low:'/assets/coin-jar-low.webp',mid:'/assets/coin-jar-mid.webp',full:'/assets/coin-jar-full.webp'};
+    const COIN_HERO_ART='/assets/coin-hero.webp';
+    const COIN_FLIGHT_MS=1150,COIN_FLIGHT_STAGGER_MS=75,COIN_FLIGHT_MAX=5,COIN_FADE_MS=720;
+    const COIN_PENDING_TTL_MS=300000,COIN_RIM_FRACTION=.19,COIN_COUNT_MS=900;
+    let pendingCoinAnimations=[],coinArtPreloaded=false;
+    const animatedCoinEntries=new Set();
+    /* Warm the small local jar and hero files once so a level change or flight never waits on the network. */
+    function preloadCoinArt(){
+      if(coinArtPreloaded)return;coinArtPreloaded=true;
+      [...Object.values(COIN_JAR_ART),COIN_HERO_ART].forEach(src=>{const img=new Image();img.decoding='async';img.src=src;});
+    }
+    /* Map a real balance to one illustration level; zero and negative stay empty, 80 and above stay full. */
+    function coinJarLevel(amount){
+      if(amount<=0)return 'empty';
+      if(amount<=COIN_JAR_LOW_MAX)return 'low';
+      if(amount<=COIN_JAR_MID_MAX)return 'mid';
+      return 'full';
+    }
+    /* Render the cream medallion jar for amount; the capped count is decorative, text beside it stays exact. */
     function coinJarHTML(amount){
-      const count=Math.max(0,Math.min(COIN_JAR_VISUAL_CAP,Math.floor(amount)));
-      const coins=Array.from({length:count},(_,i)=>'<circle cx="'+(26+(i%COIN_JAR_COLUMNS)*10)+'" cy="'+(139-Math.floor(i/COIN_JAR_COLUMNS)*9)+'" r="'+COIN_JAR_COIN_RADIUS+'"/>').join('');
-      return '<svg class="coin-jar" viewBox="0 0 150 166" aria-hidden="true" data-visual-coins="'+count+'"><path class="jar-glass" d="M33 23H117V37Q130 45 130 60V139Q130 153 116 153H34Q20 153 20 139V60Q20 45 33 37Z"/><g class="jar-coins">'+coins+'</g><path class="jar-rim" d="M30 17Q75 10 120 17V28Q75 35 30 28Z"/><path class="jar-shine" d="M30 64V117"/></svg>';
+      preloadCoinArt();
+      const level=coinJarLevel(amount),count=Math.max(0,Math.min(COIN_JAR_VISUAL_CAP,Math.floor(amount)));
+      return '<span class="coin-jar-wrap" data-jar-level="'+level+'" data-visual-coins="'+count+'"><img class="coin-jar" src="'+COIN_JAR_ART[level]+'" width="480" height="704" alt="" aria-hidden="true" decoding="async"></span>';
+    }
+    /* Queue one ephemeral celebration for a written ledger entry; before is the balance before that write. */
+    function queueCoinAnimation(entry,before){
+      if(!entry||!entry.delta||animatedCoinEntries.has(entry.id))return;
+      animatedCoinEntries.add(entry.id);
+      pendingCoinAnimations.push({id:entry.id,person:entry.person,delta:entry.delta,before,after:before+entry.delta,at:Date.now()});
+    }
+    /* Find this member jar on Rewards, or the single jar when their person page is open. */
+    function coinJarTarget(pid){
+      const bank=[...document.querySelectorAll('[data-coin-person]')].find(el=>el.dataset.coinPerson===pid);
+      if(bank)return {wrap:bank.querySelector('.coin-jar-wrap'),balanceEl:bank.querySelector('.coinbal')};
+      if(view==='person'&&selectedPersonId===pid){
+        const personBank=document.querySelector('.person-bank');
+        if(personBank)return {wrap:personBank.querySelector('.coin-jar-wrap'),balanceEl:personBank.querySelector('.coinbal')};
+      }
+      return null;
+    }
+    /* Count the visible balance to the ledger result, then always land on the current exact balance. */
+    function countCoinBalance(el,event){
+      if(!el||!el.firstChild)return;
+      const started=performance.now();
+      /* One frame of the count; interruption still ends on the real ledger value. */
+      const step=now=>{
+        const k=Math.min(1,(now-started)/COIN_COUNT_MS),eased=1-Math.pow(1-k,3);
+        el.firstChild.nodeValue=(k<1?Math.round(event.before+(event.after-event.before)*eased):balance(event.person))+' ';
+        if(k<1&&el.isConnected)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    /* Drop spinning hero coins into the jar rim for an earn, or lift one coin away calmly for a spend. */
+    function flyCoins(target,event){
+      const rect=target.wrap.getBoundingClientRect();
+      if(!rect.width)return;
+      const rimX=rect.left+rect.width/2,rimY=rect.top+rect.height*COIN_RIM_FRACTION,earn=event.delta>0;
+      const total=earn?Math.max(1,Math.min(COIN_FLIGHT_MAX,Math.abs(event.delta))):1;
+      countCoinBalance(target.balanceEl,event);
+      for(let i=0;i<total;i++){
+        const coin=document.createElement('img');
+        coin.src=COIN_HERO_ART;coin.alt='';coin.className='coin-flight';coin.dataset.coinFlight=event.person;
+        coin.style.left=(rimX-24)+'px';coin.style.top=(rimY-24)+'px';
+        document.body.appendChild(coin);
+        const spread=(i-(total-1)/2)*46,lift=132+(i%2)*24;
+        const frames=earn?[
+          {transform:'translate('+spread+'px,'+(-lift)+'px) rotateY(0deg) scale(.9)',opacity:0},
+          {transform:'translate('+spread+'px,'+(-lift+14)+'px) rotateY(60deg) scale(1)',opacity:1,offset:.16},
+          {transform:'translate('+(spread*.72)+'px,-72px) rotateY(190deg) scale(1.04)',opacity:1,offset:.55},
+          {transform:'translate(0,-8px) rotateY(320deg) scale(.94)',opacity:1,offset:.84},
+          {transform:'translate(0,12px) rotateY(360deg) scale(.7)',opacity:0}
+        ]:[
+          {transform:'translate(0,8px) rotateY(0deg) scale(.8)',opacity:0},
+          {transform:'translate(0,-18px) rotateY(120deg) scale(.92)',opacity:.9,offset:.3},
+          {transform:'translate(10px,-58px) rotateY(260deg) scale(.85)',opacity:0}
+        ];
+        const flight=coin.animate(frames,{duration:earn?COIN_FLIGHT_MS:COIN_FADE_MS,delay:i*COIN_FLIGHT_STAGGER_MS,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'});
+        flight.onfinish=()=>coin.remove();flight.oncancel=()=>coin.remove();
+      }
+      if(!earn)return;
+      /* Soft gold sparkles and a gentle jar settle when the coins land, calm rather than casino. */
+      for(let i=0;i<6;i++){
+        const spark=document.createElement('i');spark.className='coin-spark';
+        spark.style.left=(rimX-3)+'px';spark.style.top=(rimY-3)+'px';document.body.appendChild(spark);
+        const angle=(i/6)*Math.PI*2,distance=34+(i%2)*12;
+        const glow=spark.animate([
+          {transform:'translate(0,0) scale(.6)',opacity:0},
+          {transform:'translate('+(Math.cos(angle)*distance*.6)+'px,'+(Math.sin(angle)*distance*.6-8)+'px) scale(1.2)',opacity:1,offset:.4},
+          {transform:'translate('+(Math.cos(angle)*distance)+'px,'+(Math.sin(angle)*distance-14)+'px) scale(.4)',opacity:0}
+        ],{duration:640,delay:760,easing:'ease-out',fill:'both'});
+        glow.onfinish=()=>spark.remove();glow.oncancel=()=>spark.remove();
+      }
+      target.wrap.animate([
+        {transform:'scale(1)',filter:'brightness(1)'},
+        {transform:'scale(1.018)',filter:'brightness(1.06) drop-shadow(0 0 12px rgba(217,185,111,.55))',offset:.45},
+        {transform:'scale(1)',filter:'brightness(1)'}
+      ],{duration:700,delay:720,easing:'ease-out'});
+    }
+    /* Play queued events whose jar is now visible; the rest wait briefly in memory, never in storage. */
+    function playPendingCoinAnimations(){
+      if(motionPreference.matches){pendingCoinAnimations=[];return;}
+      const now=Date.now();
+      pendingCoinAnimations=pendingCoinAnimations.filter(event=>now-event.at<COIN_PENDING_TTL_MS);
+      const waiting=[];
+      pendingCoinAnimations.forEach(event=>{
+        const target=coinJarTarget(event.person);
+        if(!target||!target.wrap){waiting.push(event);return;}
+        const rect=target.wrap.getBoundingClientRect();
+        if(rect.bottom<0||rect.top>innerHeight)target.wrap.scrollIntoView({block:'nearest'});
+        requestAnimationFrame(()=>{if(target.wrap.isConnected)flyCoins(target,event);});
+      });
+      pendingCoinAnimations=waiting;
     }
     /* Bind only navigation in these read-only detail views; mutation handlers remain the existing ones. */
     function wireDetailLinks(app){
@@ -4110,7 +4245,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       $('#coinReverseConfirm').addEventListener('click',/* Recheck the gate and link at the write boundary to reject stale or repeated confirmations. */()=>withPin(/* Only a new correcting record is persisted. */()=>{
         const original=DB.ledger.find(/* Sync may have replaced the document since confirmation opened. */item=>item.id===id);
         if(original&&!original.revOf&&!isReversed(id)){
-          DB.ledger.push({id:uid(),person:original.person,delta:-original.delta,reason:'Reversal: '+original.reason,date:todayStr(),revOf:id});save();
+          const before=balance(original.person),entry={id:uid(),person:original.person,delta:-original.delta,reason:'Reversal: '+original.reason,date:todayStr(),revOf:id};
+          DB.ledger.push(entry);queueCoinAnimation(entry,before);save();
         }
         closeDlg();render();
       }),{once:true});
