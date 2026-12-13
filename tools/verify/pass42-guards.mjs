@@ -3,6 +3,7 @@
    Flow: require each reviewed region's SHA-256, restore its HEAD form, retain every other byte.
    Invariants: no payment, access, storage, sync or other view normalization is permitted.
    Tests: pass42 guards actual protected bytes; historical suites still compare all remaining tokens. */
+import {normalizePass43App,normalizePass43Release} from './pass43-guards.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -47,6 +48,7 @@ const REGIONS=[
 ];
 /* Remove only the exact approved Board implementation for a historical source comparison. */
 export function normalizePass42App(input){
+ input=normalizePass43App(input);
  if(!input.includes('    /* Pass 42 Board summaries.'))return input;
  const prior=execFileSync('git',['show',PASS42_HEAD+':app/index.html'],{cwd:ROOT,encoding:'utf8'});
  let text=input;
@@ -63,6 +65,7 @@ export function normalizePass42App(input){
 
 /* Permit exactly one factual release entry while comparing every earlier byte. */
 export function normalizePass42Release(input){
+ input=normalizePass43Release(input);
  const entry="<!-- PASS42 ENTRY START -->\n          <h3>A tablet board that stays in view</h3>\n          <p>The tablet Board now fits one screen, with scrolling inside each card. Next Up shows real calendar plans, and Chores today shows each person's progress. Your saved card order and visibility choices stay with your board.</p>\n<!-- PASS42 ENTRY END -->\n";
  if(!input.includes('<!-- PASS42 ENTRY START -->'))return input;
  assert.equal(input.split(entry).length,2,'Exactly the reviewed Pass 42 release entry');

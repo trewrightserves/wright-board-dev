@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 /* Pass 39 compares historical cards under the same approved local typography and explicit presentation delta. */
 import {historicalPresentation} from './pass39-historical.mjs';
+import {assertPass43CoinsMarkup} from './pass43-guards.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import puppeteer from 'puppeteer-core';
@@ -13,7 +14,7 @@ import puppeteer from 'puppeteer-core';
 /* Configuration fixes time and the pre-pass source so evidence remains reproducible after commit.
    Flow: seed legacy/current devices, measure, exercise actual controls, then verify resize and sections.
    Invariants: no real household or service writes. Tests: this module. */
-const BASE='http://127.0.0.1:8128';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
 const OUT=process.argv[2]||'/Users/trewright/Applications/Custom_Apps/pass34-shots';
 const PRIOR=historicalPresentation(execFileSync('git',['show','9d76648:app/index.html'],{encoding:'utf8'}));
 const FIXED_DAY_TIME='2026-12-07T16:00:00Z';
@@ -164,7 +165,9 @@ try{
          Pass 41c also changes the bounded unlock entry and hint.
          Full app token proof and route/input tests live in pass41b.mjs and pass41c.mjs. */
       const normalizePayment=html=>html.replace(/<label(?: for="licPay")?>Payment link[\s\S]*?(?=<label(?: for="licCode")?>Unlock code<\/label>)/,'<!-- Pass 41b payment controls -->').replace(/<label(?: for="licCode")?>Unlock code<\/label>[\s\S]*?<p id="licMsg"><\/p>/,'<!-- Pass 41c unlock entry controls -->');
-      assert.equal(normalizePayment(currentMarkup),normalizePayment(await old.page.$eval('#app',el=>el.innerHTML)),name+' retains existing section markup apart from named Pass 36/37 controls and Pass 41b payment controls');
+      const priorMarkup=await old.page.$eval('#app',el=>el.innerHTML);
+      /* Coins is the one Pass 43 rebuild: hash-pinned source, exact headline, historical hooks. */
+      if(name==='coins')assertPass43CoinsMarkup(currentMarkup,priorMarkup);else assert.equal(normalizePayment(currentMarkup),normalizePayment(priorMarkup),name+' retains existing section markup apart from named Pass 36/37 controls and Pass 41b payment controls');
       report.sections.push({theme,width:viewport.width,route:name,overflow:proof.overflow,bottomPadding:proof.bottomPadding});
     }
   }

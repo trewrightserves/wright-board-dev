@@ -118,7 +118,7 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
           radial-gradient(640px 340px at -120px 12%, rgba(152,176,140,.025), rgba(152,176,140,0) 70%),
           var(--bg);
         background-attachment:fixed;
-        font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+        font-family:"DM Sans","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
         font-size:16px;line-height:1.45}
       h1,h2,h3{/* Line heights preserve legibility and the established card density. Spacing leaves breathing room between neighboring content. */font-family:Fraunces,Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
       button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
@@ -1058,8 +1058,10 @@ Tests: tools/verify/strip-comments.mjs and Board viewports in tools/verify/pass1
         :root:not([data-theme="dark"]) body:not(.onboarding)::after{border-color:rgba(179,123,82,.22);opacity:.48}
       }
 /* Pass 39 typography. Local OFL Fraunces keeps display text available without a service request.
-   Flow: swap from the established serif fallback after local fonts load. Body type stays system sans.
+   Flow: swap from the established serif fallback after local fonts load. App body type uses local DM Sans with system fallbacks.
    Invariants: no smaller essential text or external fonts. Tests: pass39 viewport containment. */
+@font-face{font-family:"DM Sans";src:url('/assets/fonts/dm-sans/DMSans.ttf') format('truetype');font-style:normal;font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Sans";src:url('/assets/fonts/dm-sans/DMSans-Italic.ttf') format('truetype');font-style:italic;font-weight:100 1000;font-display:swap}
 @font-face{font-family:Fraunces;src:url('/assets/fonts/Fraunces.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:Fraunces;src:url('/assets/fonts/Fraunces-Italic.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
 
@@ -1083,6 +1085,24 @@ nav.tabs button[data-tab="coins"]{--tab-art:url("data:image/svg+xml,%3Csvg%20xml
  body:not(.onboarding) nav.tabs{top:42px;bottom:28px;left:var(--shell-rail-left);transform:none;width:var(--shell-rail-width);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px 4px;border-radius:18px}
  body:not(.onboarding) nav.tabs button{min-height:72px;font-size:12px}
 }
+
+/* Pass 43 Rewards and person details.
+   Flow: natural phone pages become bounded tablet panels above the existing navigation.
+   Invariants: no body overflow lock, no Board selectors or smaller essential type.
+   Tests: pass43.mjs checks both tablet sizes, phone reachability and tall/empty records. */
+.detail-shell{--detail-gap:12px;min-width:0}.detail-hero{margin:10px 0 18px}.detail-eyebrow{font-size:.875rem;letter-spacing:.12em;font-weight:700;color:var(--accent-deep);margin:0 0 8px}.rewards-title{font-size:clamp(1.9rem,3.4vw,2.5rem);font-weight:500}.rewards-title span,.person-name{color:#b37b52}.detail-hero .sub{font-size:1rem;margin:10px 0 0}.rewards-grid,.person-grid{display:grid;gap:var(--detail-gap);min-height:0;min-width:0}.rewards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rewards-banks{grid-column:1/-1}.detail-scroll{min-width:0;overflow-wrap:anywhere}.detail-scroll>h2:first-child{font-size:1.2rem;margin:0 0 14px}.detail-scroll h3{font-size:1rem;margin:16px 0 8px}.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coin-bank{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--member-color) 14%,var(--card));border:1px solid color-mix(in srgb,var(--member-color) 35%,var(--line))}.bank-copy{min-width:0;flex:1}.coin-bank h3{font-size:1.15rem;margin:0}.coin-bank .coinbal{font-size:2.5rem;margin:10px 0 2px;font-variant-numeric:tabular-nums}.coinbal span{font:400 1rem 'DM Sans',system-ui,sans-serif;color:var(--ink2)}.coin-bank p{font-size:.875rem;margin:2px 0 10px}.coin-jar{width:115px;max-width:32%;flex:none;overflow:visible}.jar-glass{fill:color-mix(in srgb,var(--card) 35%,transparent);stroke:var(--interactive-gold);stroke-width:2}.jar-coins{fill:#c5a46d;stroke:#8f6d32;stroke-width:1}.jar-rim{fill:var(--card);stroke:var(--interactive-gold);stroke-width:2}.jar-shine{fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round}.detail-row{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.detail-row .grow{min-width:0}.detail-row small{display:block;font-size:.875rem;line-height:1.5;color:var(--ink2);margin-top:4px}.detail-scroll .personrow{flex-wrap:wrap;gap:8px}.detail-scroll .personrow>.grow{flex-basis:100%}.detail-scroll .personrow>.row{width:100%;justify-content:flex-start}.detail-scroll .personrow>.row>.tiny{flex:1;font-size:.875rem}.detail-scroll input,.detail-scroll select{min-width:0;max-width:100%}.detail-scroll .row{min-width:0}.detail-scroll .coin-history{flex-wrap:wrap}.detail-scroll .coin-history .grow{flex-basis:60%;min-width:0}.parent-adjustments summary{min-height:44px;cursor:pointer;font-weight:700;padding:10px 0}.parent-adjustments{border-bottom:1px solid var(--line);margin-bottom:10px}.person-day-open{display:block;width:100%;min-height:44px;margin-top:8px;white-space:normal;font-size:.875rem;padding:6px}.person-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.person-intro{display:flex;align-items:center;gap:14px;margin:14px 0 0}.person-intro .avatar{width:64px;height:64px;flex:none;background:color-mix(in srgb,var(--member-color) 20%,var(--card))!important;color:var(--ink)!important;border:1px solid var(--member-color)}.person-name{font-size:2.5rem}.person-bank{display:flex;justify-content:space-between;align-items:center;gap:12px}.person-bank>div{min-width:0;flex:1}.person-bank .coinbal{font-size:2.5rem}.routine-steps{padding-left:20px;margin:8px 0;font-size:.875rem;line-height:1.6}.detail-scroll>button{margin-top:12px}
+@media(min-width:760px) and (max-width:1279px){
+ .wrap:has(.detail-shell){padding-bottom:0}
+ .detail-shell{height:calc(100dvh - 14px - var(--shell-bar-height) - 3 * var(--shell-float-gap) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+ .detail-hero{flex:none;margin:8px 0 16px}.rewards-grid,.person-grid{flex:1;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .detail-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:auto;min-height:0}
+ .detail-scroll>h2:first-child{position:sticky;top:-16px;background:var(--card);z-index:1;padding:10px 0;min-height:44px;margin-top:-10px}
+ .detail-scroll>h2:first-child::after{content:'↕';float:right;font:400 1rem system-ui,sans-serif;color:var(--ink2)}
+ .detail-scroll:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:2px}
+}
+@media(min-width:760px) and (max-width:999px){.rewards-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.15fr) repeat(2,minmax(0,1fr))}.rewards-shop{grid-row:2/4}.rewards-chores{grid-column:2;grid-row:2}.rewards-history{grid-column:2;grid-row:3}.coin-bank{padding:14px}.coin-jar{width:96px}.rewards-title{font-size:2.2rem}}
+@media(max-width:759px){.rewards-grid,.person-grid,.bank-grid{grid-template-columns:minmax(0,1fr)}.rewards-banks{grid-column:auto}.detail-hero{margin-top:12px}.rewards-title{font-size:2rem;line-height:1.2}.rewards-title span{display:block}.detail-scroll{overflow:visible}.coin-jar{width:110px}.person-name{font-size:2.2rem}.person-intro{align-items:flex-start}.detail-shell{padding-bottom:12px}}
+
 
 /* Pass 42 tablet Board.
    Flow: the measured grid fills the space above the footer and floating menu.
@@ -1150,6 +1170,7 @@ a.payment-route:first-child{border-width:2px}a.payment-route strong{font:2rem Fr
 a.payment-route:hover{background:var(--sage)}a.payment-route:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:3px}
 .lock-card label{text-align:left}.lock-safe-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.lock-safe-actions a{justify-content:center;padding:0 10px}
 @media(max-width:759px){.setup-header{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 18px}.setup-header .brandwrap{justify-content:center}.setup-header .brandwrap .logo{width:64px;height:64px}.setup-header .brand{font-size:1.8rem}.setup-header .prov{grid-column:1;grid-row:2;font-size:.78rem;text-align:center;padding:10px 12px}.wizard{padding:24px;margin-top:24px}.wizard h1{font-size:1.9rem}#lockOverlay .lock-card{padding:22px 16px}.payment-routes{gap:10px}a.payment-route{padding:14px 6px}}
+
 
 </style>
   </head>
@@ -1426,6 +1447,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     let justMe=false;
     let calCursor=(/* Provide the deferred step for this module so it runs at the caller's chosen time. */()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)})();
     let calMode='month';
+    /* Person detail is temporary navigation, never a seventh tab or saved family field. */
+    let selectedPersonId='',personReturnState=null;
     const calDayScroll=new Map(); // Session-only positions let editing return to the same part of each day.
     let calSel=todayStr();
     let calPersonFilter='all';   /* session-only: Calendar person filter chips ('all' | personId) */
@@ -2130,7 +2153,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     const TABS=[['board','Board'],['calendar','Calendar'],['chores','Chores'],['meals','Meals'],['coins','Rewards'],['more','More']];
     const MORE_VIEWS=['routines','lists','medicine','habits','vision','recipes','money','discipline','helper','handover','care','play','messages','display','settings'];
     /* Build navigation from the active view so the selected tab stays aligned with the page. *//* Pass 39: Rewards routes to the saved coins view; pending Helper drafts remain on More. */function renderTabs(){
-      const active=(view==='more'||MORE_VIEWS.indexOf(view)>=0)?'more':view;
+      const active=view==='person'?'calendar':(view==='more'||MORE_VIEWS.indexOf(view)>=0)?'more':view;
       const pending=Array.isArray(DB.approvals)?DB.approvals.length:0;
       $('#tabs').innerHTML=TABS.map(/* Return one derived value per item for renderTabs so stored records can be presented or summarized. */([k,l])=>'<button type="button" data-tab="'+k+'" class="'+(active===k?'on':'')+'">'+l+(k==='more'&&pending?'<span class="tabbadge" aria-label="'+pending+' Helper drafts waiting">'+pending+'</span>':'')+'</button>').join('');
       $$('#tabs [data-tab]').forEach(/* Apply this step to each item for renderTabs so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for renderTabs; update the active screen or draft. */()=>{view=b.dataset.tab;render();window.scrollTo({top:0});}));
@@ -2177,10 +2200,37 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Return person options with sel selected; includeAll adds a family-wide choice. */function personOptions(sel,includeAll){
       return (includeAll?'<option value="">Whole family</option>':'')+DB.people.map(/* Return one derived value per item for personOptions so stored records can be presented or summarized. */p=>'<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+'</option>').join('');
     }
+    /* Shared chore read model.
+       Flow: reproduce Board schedule and completion keys, then expose records for detail views.
+       Invariants: no writes; anytime remains in Board/Pulse tallies, distinguished only in detail copy.
+       Tests: pass43 compares every pair and household key against the pinned inline implementation. */
+    function choreDueState(date){
+      const dow=parseD(date).getDay(),pairs=[],unique=new Map();
+      DB.chores.forEach(c=>{
+        if(c.days&&c.days.length){if(!c.days.includes(dow))return;}
+        else if(c.date&&c.date!==date)return;
+        (c.people.length?c.people:['']).forEach(pid=>{
+          const key=c.mode==='each'&&pid?pid:'all',done=!!(c.done[date]&&c.done[date][key]);
+          pairs.push({person:pid,done,chore:c,key});unique.set(c.id+':'+key,done);
+        });
+      });
+      return {pairs,unique};
+    }
+    /* List exact due records once per completion key; optional owner keeps shared work explicitly labeled. */
+    function dueChoresHTML(pid=null,anytime=false){
+      const pairs=choreDueState(todayStr()).pairs.filter(x=>(pid===null||x.person===pid||!x.person)&&!!x.chore.anytime===anytime);
+      const seen=new Set(),rows=[];
+      pairs.forEach(x=>{
+        const id=x.chore.id+':'+x.key;if(seen.has(id))return;seen.add(id);
+        const owners=x.chore.people.map(id=>person(id)?.name).filter(Boolean);
+        rows.push('<div class="detail-row"><span class="grow"><strong>'+esc(x.chore.title)+'</strong><small>'+esc(!owners.length?'Shared · Anyone':x.chore.mode==='each'&&x.person?(person(x.person)?.name||'Family member')+' · Separate checklist':owners.length>1?'Shared · '+owners.join(', '):owners[0])+' · '+x.chore.coins+' coins</small></span><span class="tag">'+(x.done?'Done':'Open')+'</span></div>');
+      });
+      return rows.join('')||'<p class="muted">'+(anytime?'No anytime chores.':'No chores due today.')+'</p>';
+    }
     /* Return reward progress for p so a saved target is visible alongside their balance. */function pinnedProgressHTML(p){
       if(!p.pinnedReward) return '';
       const r=DB.rewards.find(/* Find the matching record for pinnedProgressHTML; an absent match leaves the caller to handle missing data. */x=>x.id===p.pinnedReward); if(!r) return '';
-      const bal=balance(p.id), pct=Math.min(100/* The scale converts a fraction into the existing percent or full-circle representation. */,Math.round(bal/r.cost*100/* The scale converts a fraction into the existing percent or full-circle representation. */));
+      const bal=balance(p.id), pct=Math.max(0,Math.min(100/* The scale converts a fraction into the existing percent or full-circle representation. */,Math.round(bal/r.cost*100/* The scale converts a fraction into the existing percent or full-circle representation. */)));
       return '<div style="margin-top:.4rem"><div class="row"><span class="tag">Goal</span><span class="grow"><strong>'+esc(r.name)+'</strong></span><span class="muted">'+bal+' / '+r.cost+' <span class="coin">●</span></span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
     }
     /* Return duties assigned to today so daily views share one source. */function dutiesToday(){
@@ -2572,7 +2622,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         if(licenseState()==='expired') showLock();
         return;
       }
-      const fn={board:vBoard,calendar:vCalendar,chores:vChores,routines:vRoutines,coins:vCoins,meals:vMeals,recipes:vRecipes,lists:vLists,medicine:vMedicine,habits:vHabits,health:vHabits,vision:vVision,money:vMoney,discipline:vDiscipline,helper:vHelper,handover:vHandover,care:vCare,play:vPlay,display:vDisplay,messages:vMessages,more:vMore,settings:vSettings}[view]||vBoard;
+      const fn={board:vBoard,calendar:vCalendar,person:vPerson,chores:vChores,routines:vRoutines,coins:vCoins,meals:vMeals,recipes:vRecipes,lists:vLists,medicine:vMedicine,habits:vHabits,health:vHabits,vision:vVision,money:vMoney,discipline:vDiscipline,helper:vHelper,handover:vHandover,care:vCare,play:vPlay,display:vDisplay,messages:vMessages,more:vMore,settings:vSettings}[view]||vBoard;
       app.innerHTML=''; fn(app);
       if(entering&&view==='board') animateBoardEntry(app);
       if(MORE_VIEWS.indexOf(view)>=0){
@@ -2866,19 +2916,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(cards.weather) h+='<p id="wxLineSlot" style="margin:.1rem 0 .7rem">'+weatherLineHTML()+'</p>';
       const boardNotices=h; h='';
       /* ---- shared tallies behind the concept cards ---- */
-      const dow=new Date().getDay();
-      const duePairs=[];        /* one entry per chore + person due today */
-      const dueUnique=new Map(); /* chore.id:key -> done, household totals without double-counting shared chores */
-      DB.chores.forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */c=>{
-        if(c.days&&c.days.length){ if(!c.days.includes(dow))return; }
-        else if(c.date&&c.date!==T)return;
-        (c.people.length?c.people:['']).forEach(/* Unassigned chores use the same all key as the real Chores view. */pid=>{
-          const key=c.mode==='each'&&pid?pid:'all';
-          const done=!!(c.done[T]&&c.done[T][key]);
-          duePairs.push({person:pid,done});
-          dueUnique.set(c.id+':'+key,done);
-        });
-      });
+      const {pairs:duePairs,unique:dueUnique}=choreDueState(T);
       const respTotal=dueUnique.size, respDone=[...dueUnique.values()].filter(Boolean).length;
       /* a tally with nothing behind it stays null, so the Pulse can show a
          neutral no-data ring instead of a misleading percentage */
@@ -3486,7 +3524,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       const inGrid=e=>{const t=dayStartMinutes(e);return t!==null&&t<end&&t+eventMinutes(e)>start;};
       let h='<p class="day-note">Whole family · One column each, with room to see the gaps. Times run from 5:00 to 22:00.</p><p class="day-note day-phone-hint">Swipe across for every person. Scroll down for later hours.</p>';
       h+='<div class="day-shell"><div class="day-scroll" tabindex="0" role="region" aria-label="Household day schedule"><div class="day-grid" style="--day-people:'+people.length+';--day-hour:'+DAY_HOUR_PX+'px;--day-height:'+(DAY_END_HOUR-DAY_START_HOUR)*DAY_HOUR_PX+'px">';
-      h+='<div class="day-name day-corner">Time</div>'+people.map(p=>'<div class="day-name" data-day-person="'+escA(p.id)+'"><span class="dot" style="background:'+escA(p.color)+'"></span>'+esc(p.name)+'</div>').join('');
+      h+='<div class="day-name day-corner">Time</div>'+people.map(p=>'<div class="day-name" data-day-person="'+escA(p.id)+'"><span class="dot" style="background:'+escA(p.color)+'"></span>'+esc(p.name)+'<button type="button" class="person-day-open" data-person-open="'+escA(p.id)+'">View '+esc(p.name)+'’s day</button></div>').join('');
       h+='<div class="day-strip-label">All day<br>Any time</div>';
       people.forEach(p=>{
         const untimed=events.filter(e=>belongs(e,p)&&!inGrid(e));
@@ -3585,6 +3623,7 @@ Tests: tools/verify/pass31.mjs covers this calendar, with Pass 18 as a sync regr
         scroll.scrollTop=calDayScroll.get(date)||0;
         scroll.addEventListener('scroll',()=>calDayScroll.set(date,scroll.scrollTop),{passive:true});
       }
+      app.querySelectorAll('[data-person-open]').forEach(button=>button.addEventListener('click',()=>openPersonDay(button.dataset.personOpen)));
       app.querySelectorAll('[data-day]').forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vCalendar; update the active screen or draft. */()=>{calSel=b.dataset.day;if(calMode==='month')calMode='day';render();}));
       app.querySelectorAll('[data-cal]').forEach(/* Apply this step to each item for vCalendar so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vCalendar; update the active screen or draft. */()=>{
         const a=b.dataset.cal;
@@ -3947,16 +3986,69 @@ Invariants: Every adjustment keeps its reason and date; viewing totals must not 
 Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this section.
 Coverage: Pass 18 is an integration regression check, not a dedicated test of every action here.
 */
-    /* Build balances, rewards, and ledger controls in app so coin decisions have visible context. */function vCoins(app){
-      let h='<h1 class="secttl">Coins & Rewards</h1><p class="sub">Coins are earned from chores. Pin one reward as your goal and watch the bar fill.</p>';
-      h+='<div class="grid cols3 cols2">';
-      DB.people.filter(/* Keep matching records for vCoins so the next step uses only the intended subset. */p=>p.role!=='pet').forEach(/* Apply this step to each item for vCoins so all matching records or controls are handled. */p=>{
-        h+='<div class="card" data-coin-person="'+p.id+'"><div class="row">'+avatarHTML(p)+'<h3 class="grow" style="margin:0">'+esc(p.nickname||p.name)+'</h3></div>'+
-          '<div class="coinbal"><span class="coin">●</span> '+balance(p.id)+' <span class="muted" style="font-size:1rem">coins</span></div><p class="muted" style="margin:.2rem 0 .6rem">'+lifetime(p.id)+' earned so far</p>'+pinnedProgressHTML(p)+'</div>';
+    /* Reward artwork is a balance illustration, never a goal or a substitute for exact ledger math. */
+    const COIN_JAR_VISUAL_CAP=100,COIN_JAR_COLUMNS=10,COIN_JAR_COIN_RADIUS=4;
+    /* Draw up to 100 coins in a local original jar; negative balances leave the jar empty. */
+    function coinJarHTML(amount){
+      const count=Math.max(0,Math.min(COIN_JAR_VISUAL_CAP,Math.floor(amount)));
+      const coins=Array.from({length:count},(_,i)=>'<circle cx="'+(26+(i%COIN_JAR_COLUMNS)*10)+'" cy="'+(139-Math.floor(i/COIN_JAR_COLUMNS)*9)+'" r="'+COIN_JAR_COIN_RADIUS+'"/>').join('');
+      return '<svg class="coin-jar" viewBox="0 0 150 166" aria-hidden="true" data-visual-coins="'+count+'"><path class="jar-glass" d="M33 23H117V37Q130 45 130 60V139Q130 153 116 153H34Q20 153 20 139V60Q20 45 33 37Z"/><g class="jar-coins">'+coins+'</g><path class="jar-rim" d="M30 17Q75 10 120 17V28Q75 35 30 28Z"/><path class="jar-shine" d="M30 64V117"/></svg>';
+    }
+    /* Bind only navigation in these read-only detail views; mutation handlers remain the existing ones. */
+    function wireDetailLinks(app){
+      app.querySelectorAll('[data-goto]').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.goto;render();scrollTo(0,0);}));
+    }
+    /* Person day module.
+       Flow: capture Calendar session state, show the selected real member, restore the originating view.
+       Invariants: no persisted selection, no new tab, no viewer privilege change, no Board/Arrange entry.
+       Tests: pass43 covers disjoint owners, shared records, removed people, keyboard and return scroll. */
+    function openPersonDay(pid){
+      if(!person(pid))return;
+      const scroll=$('.day-scroll');
+      personReturnState={view,calMode,calCursor,calSel,calPersonFilter,weekStart,viewer,justMe,x:scrollX,y:scrollY,dayTop:scroll?.scrollTop||0,dayLeft:scroll?.scrollLeft||0};
+      selectedPersonId=pid;view='person';render();scrollTo(0,0);$('#personBack')?.focus({preventScroll:true});
+    }
+    /* Restore Calendar context after detail, including its independent schedule scroll and entry focus. */
+    function returnFromPerson(){
+      const state=personReturnState,pid=selectedPersonId;selectedPersonId='';personReturnState=null;
+      if(state){({view,calMode,calCursor,calSel,calPersonFilter,weekStart,viewer,justMe}=state);}else view='calendar';
+      render();requestAnimationFrame(()=>{
+        const scroll=$('.day-scroll');if(scroll&&state){scroll.scrollTop=state.dayTop;scroll.scrollLeft=state.dayLeft;}
+        [...document.querySelectorAll('[data-person-open]')].find(b=>b.dataset.personOpen===pid)?.focus({preventScroll:true});
+        scrollTo(state?.x||0,state?.y||0);
       });
-      h+='</div>';
+    }
+    /* Present only this person's assignments plus explicitly shared plans, with true empty states. */
+    function vPerson(app){
+      const p=person(selectedPersonId),T=todayStr(),now=new Date();
+      if(!p){app.innerHTML='<section class="card"><h1>Member unavailable</h1><p>This person is no longer on the board.</p><button id="personBack">Back to Calendar</button></section>';$('#personBack').onclick=returnFromPerson;return;}
+      let h='<section class="detail-shell person-shell"><header class="detail-hero"><button id="personBack">‹ Back to Calendar</button><div class="person-intro" style="--member-color:'+escA(p.color)+'">'+avatarHTML({...p,avatar:''})+'<div><p class="detail-eyebrow">'+boardGreeting(now)+'</p><h1 class="person-name">'+esc(p.name)+'</h1><p class="sub">'+esc(boardDateFormat.format(now))+'</p></div></div></header><div class="person-grid">';
+      h+='<section class="card detail-scroll" tabindex="0" aria-label="Coin bank"><h2>Your coin bank</h2><div class="person-bank"><div><div class="coinbal">'+balance(p.id)+' <span>coins</span></div>'+pinnedProgressHTML(p)+'</div>'+coinJarHTML(balance(p.id))+'</div><button data-goto="coins">Open Rewards</button></section>';
+      h+='<section class="card detail-scroll" tabindex="0" aria-label="Routines"><h2>Routines today</h2>';
+      const routines=DB.routines.filter(r=>r.person===p.id&&!r.paused&&routineDue(r,T));
+      routines.forEach(r=>{
+        const log=r.log[T]||[];
+        h+='<div class="detail-row"><div class="grow"><strong>'+esc(r.name)+'</strong><small>'+r.steps.filter((_,i)=>log[i]).length+' of '+r.steps.length+' steps done</small><ul class="routine-steps">'+r.steps.map((step,i)=>'<li>'+esc(typeof step==='string'?step:step.text||step.name||'Step')+' <span class="muted">'+(log[i]?'Done':'Open')+'</span></li>').join('')+'</ul></div></div>';
+      });
+      h+=(routines.length?'':'<p class="muted">No routines due today.</p>')+'</section>';
+      h+='<section class="card detail-scroll" tabindex="0" aria-label="Responsibilities"><h2>Chores today</h2>'+dueChoresHTML(p.id)+'<h3>Anytime</h3>'+dueChoresHTML(p.id,true)+'<button data-goto="chores">Open Chores</button></section>';
+      h+='<section class="card detail-scroll" tabindex="0" aria-label="Plans"><h2>Plans today</h2>';
+      const events=DB.events.filter(e=>e.date===T).concat(feedOccurrences(T,T,false)).filter(e=>!eventPeople(e).length||eventPeople(e).includes(p.id)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+      events.forEach(e=>{const owners=eventPeople(e);h+='<div class="detail-row"><div class="grow"><strong>'+esc(e.title)+'</strong><small>'+esc(!owners.length?'Shared · Whole family':owners.length>1?'Shared · '+eventPeopleLabel(e):p.name)+' · '+esc(e.allDay?'All day':e.time?fmtTimeHM(e.time):'Any time')+(e.feedName?' · '+esc(e.feedName):'')+(e.location?' · '+esc(e.location):'')+'</small></div></div>';});
+      h+=(events.length?'':'<p class="muted">Nothing scheduled today.</p>')+'</section></div></section>';
+      app.innerHTML=h;$('#personBack').onclick=returnFromPerson;wireDetailLinks(app);
+    }
+    /* Build balances, rewards, and ledger controls in app so coin decisions have visible context. */function vCoins(app){
+      const owners=DB.people.filter(p=>p.role!=='pet').sort((a,b)=>Number(b.role==='child')-Number(a.role==='child'));
+      let h='<section class="detail-shell rewards-shell"><header class="detail-hero"><p class="detail-eyebrow">FAMILY REWARDS</p><h1 class="rewards-title">Big wins start with <span>little helpers.</span></h1><p class="sub">Chores earn coins. Balances and reward purchases come from your family’s ledger.</p></header><div class="rewards-grid">';
+      h+='<section class="card detail-scroll rewards-banks" tabindex="0" aria-label="Family coin banks"><h2>Every little effort adds up</h2><div class="bank-grid">';
+      owners.forEach(p=>{
+        h+='<article class="coin-bank" data-coin-person="'+escA(p.id)+'" style="--member-color:'+escA(p.color)+'"><div class="bank-copy"><div class="row">'+avatarHTML({...p,avatar:''})+'<h3>'+esc(p.nickname||p.name)+'</h3></div><div class="coinbal">'+balance(p.id)+' <span>coins</span></div><p class="muted">'+lifetime(p.id)+' earned so far</p>'+pinnedProgressHTML(p)+'</div>'+coinJarHTML(balance(p.id))+'</article>';
+      });
+      h+=(owners.length?'':'<p class="muted">Add a family member in Settings to start a coin bank.</p>')+'</div></section>';
       /* shop */
-      h+='<div class="card" style="margin-top:14px"><h2>The shop</h2>';
+      h+='<section class="card detail-scroll rewards-shop" tabindex="0" aria-label="Reward shop"><h2>The shop</h2>';
+      if(!DB.rewards.length)h+='<p class="muted">No rewards yet. Add something your family wants to work toward.</p>';
       DB.rewards.forEach(/* Apply this step to each item for vCoins so all matching records or controls are handled. */r=>{
         h+='<div class="personrow"><div class="grow"><strong>'+esc(r.name)+'</strong> <span class="tag">'+r.cost+' coins</span></div>'+
           DB.people.filter(/* Keep matching records for vCoins so the next step uses only the intended subset. */p=>p.role!=='pet').map(/* Return one derived value per item for vCoins so stored records can be presented or summarized. */p=>{
@@ -3967,16 +4059,18 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
           }).join('')+
           '<button type="button" class="small danger" data-rw-del="'+r.id+'">✕</button></div>';
       });
-      h+='<div class="row" style="margin-top:.6rem"><input id="rwName" class="grow" placeholder="New reward, e.g. Choose Saturday breakfast"><input id="rwCost" type="number" value="20" min="1" style="max-width:7rem"><button type="button" class="primary" id="rwAdd">Add reward</button></div></div>';
+      h+='<div class="row" style="margin-top:.6rem"><input id="rwName" aria-label="New reward name" class="grow" placeholder="New reward, e.g. Choose Saturday breakfast"><input id="rwCost" aria-label="Reward cost in coins" type="number" value="20" min="1" style="max-width:7rem"><button type="button" class="primary" id="rwAdd">Add reward</button></div></section>';
+      h+='<section class="card detail-scroll rewards-chores" tabindex="0" aria-label="Chores today"><h2>Chores today</h2>'+dueChoresHTML()+'<h3>Anytime</h3>'+dueChoresHTML(null,true)+'<button type="button" data-goto="chores">Open Chores</button></section>';
+      h+='<section class="card detail-scroll rewards-history" tabindex="0" aria-label="Coin history and parent controls"><h2>History</h2>';
       /* parent adjustments */
       if(isParentViewer()){
-        h+='<div class="card" style="margin-top:14px"><h2>Parent coin adjustments</h2><p class="muted">Give or take coins directly, it writes to the ledger below, so the history always tells the truth.</p>'+
+        h+='<details class="parent-adjustments"><summary>Parent coin adjustments</summary><p class="muted">Give or take coins directly, it writes to the ledger below, so the history always tells the truth.</p>'+
           '<div class="row"><select id="adjPerson" class="grow">'+DB.people.filter(/* Keep matching records for vCoins so the next step uses only the intended subset. */p=>p.role!=='pet').map(/* Return one derived value per item for vCoins so stored records can be presented or summarized. */p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select>'+
           '<input id="adjAmt" type="number" value="5" min="1" style="max-width:6rem"><input id="adjWhy" class="grow" placeholder="What for?">'+
-          '<button type="button" class="primary" id="adjGive">Give</button><button type="button" id="adjTake">Take away</button></div></div>';
+          '<button type="button" class="primary" id="adjGive">Give</button><button type="button" id="adjTake">Take away</button></div></details>';
       }
       /* ledger */
-      h+='<div class="card" style="margin-top:14px"><h2>History</h2>';
+      /* Keep append-only history in the same bounded panel as existing parent controls. */
       const led=[...DB.ledger].sort(/* Compare two records for vCoins so their displayed or processed order is predictable. */(a,b)=>b.date.localeCompare(a.date)||0).slice(0,40/* Field width, base, or position follows the existing date, text, or identifier format. */);
       if(!led.length) h+='<p class="muted">Nothing yet, finished chores will land here.</p>';
       led.forEach(/* Keep history append-only; only eligible originals offer a correcting action. */entry=>{
@@ -3984,8 +4078,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         h+='<div class="litem coin-history" data-ledger-id="'+entry.id+'"><span class="dot" style="background:'+(p?p.color:'#999')+'"></span><span class="grow">'+esc(entry.reason)+'<span class="tiny" style="display:block">'+esc(p?p.name:'Family member')+'</span></span><span class="tiny">'+fmtDate(entry.date)+'</span><strong style="color:'+(entry.delta>=0?'var(--ink)':'var(--bad)')+'">'+(entry.delta>=0?'+':'')+entry.delta+'</strong>'+
           (reversed?'<span class="tiny muted">Reversed</span>':entry.revOf?'':'<button type="button" class="small" data-coin-reverse="'+entry.id+'">Reverse</button>')+'</div>';
       });
-      h+='</div>';
-      app.innerHTML=h; wireCoins(app);
+      h+='</section></div></section>';
+      app.innerHTML=h; wireCoins(app);wireDetailLinks(app);
     }
     /* Coin confirmations use the app dialog and append-only history.
        Recheck current records on confirmation because Family Sync can refresh an open dialog.

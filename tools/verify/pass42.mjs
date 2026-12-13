@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import puppeteer from 'puppeteer-core';
-const ROOT=new URL('../../',import.meta.url),BASE='http://127.0.0.1:8142',HEAD='04db89e2e0d310dd94f33617f165c9cb41259a30';
-const OUT='/Users/trewright/pass42-work/screenshots',DAY='2026-12-10',TIME='2026-12-10T16:00:00Z',SETTLE_MS=150;
+const ROOT=new URL('../../',import.meta.url),BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8142',HEAD='04db89e2e0d310dd94f33617f165c9cb41259a30';
+const OUT=process.argv[2]||'/Users/trewright/pass42-work/screenshots',DAY='2026-12-10',TIME='2026-12-10T16:00:00Z',SETTLE_MS=150;
 const report={passed:0,checks:[],measurements:[],pageErrors:[],blocked:[],externalRequestsSent:0};
 mkdirSync(OUT,{recursive:true});
 /* Count meaningful groups while retaining the first failure. */

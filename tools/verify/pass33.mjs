@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 /* Pass 39 compares historical cards under the same approved local typography and explicit presentation delta. */
 import {historicalPresentation} from './pass39-historical.mjs';
+import {assertPass43CoinsMarkup} from './pass43-guards.mjs';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import puppeteer from 'puppeteer-core';
@@ -13,7 +14,7 @@ import puppeteer from 'puppeteer-core';
 /* Configuration fixes time and the pre-pass source so evidence remains reproducible after commit.
    Flow: seed legacy/current devices, measure, exercise actual controls, then verify growth and sections.
    Invariants: no real household or service writes. Tests: this module. */
-const BASE='http://127.0.0.1:8128';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
 const OUT=process.argv[2]||new URL('./out/pass33/',import.meta.url).pathname;
 const PRIOR=historicalPresentation(execFileSync('git',['show','ed2185f:app/index.html'],{encoding:'utf8'}));
 const CURRENT=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8');
@@ -142,8 +143,10 @@ try{
   report.sections=[];
   for(const name of ['more','calendar','chores','routines','coins','meals','recipes','lists','medicine','habits','vision','money','discipline','helper','handover','care','play','display']){
     await page.setViewport(VIEWPORTS[2]);await old.page.setViewport(VIEWPORTS[2]);await seed(page,fixture);await seed(old.page,fixture);await route(page,name);await route(old.page,name);
-    /* Ignore only Pass 37's new local controls and Messages entry when comparing historical More. */
-    const markup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;}),prior=await old.page.$eval('#app',el=>el.innerHTML);assert.equal(markup,prior,name+' markup unchanged');report.sections.push(name);
+    /* Ignore only Pass 37's new local controls and Messages entry when comparing historical More.
+       Coins is the one Pass 43 rebuild: its hash-pinned source, exact headline and
+       every historical control/ledger hook are proved in pass43-guards.mjs. */
+    const markup=await page.$eval('#app',el=>{const copy=el.cloneNode(true);const device=copy.querySelector('#thisDevice');if(device){device.previousSibling?.remove();device.remove();}copy.querySelector('[data-more-go="messages"]')?.remove();return copy.innerHTML;}),prior=await old.page.$eval('#app',el=>el.innerHTML);if(name==='coins')assertPass43CoinsMarkup(markup,prior);else assert.equal(markup,prior,name+' markup unchanged');report.sections.push(name);
   }
   /* The default evening check-in must fit too, with every feeling action still operable. */
   await page.evaluate(time=>{const DayDate=Date;window.Date=class extends DayDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new DayDate(time).getTime();}};},FIXED_EVENING_TIME);
@@ -157,7 +160,7 @@ try{
   report.checks.push('Default evening feelings check-in also fits both wall sizes and saves through its moved controls');
   const long=structuredClone(fixture);for(const target of long.vision.targets)target.name='A complete family goal with longer wording. '.repeat(12);for(const event of long.events)event.title='A detailed calendar event title. '.repeat(12);
   await page.setViewport(VIEWPORTS[0]);await seed(page,long);await settle(page);const stress=await geometry(page);contained(stress);assert(stress.overflowPx>0);report.stress=stress;
-  report.checks.push('Long authored content expands naturally without clipping; unchanged More and section markup; both logged copy bugs untouched');
+  report.checks.push('Long authored content expands naturally without clipping; unchanged More and section markup apart from hash-pinned Pass 43 Coins; both logged copy bugs untouched');
   assert.deepEqual(report.pageErrors,[]);writeFileSync(OUT+'/verification.json',JSON.stringify(report,null,2));
   console.log(JSON.stringify({result:'PASS',measurements:report.measurements.map(({width,height,scrollHeight,overflowPx,bottomClearance,rows})=>({width,height,scrollHeight,overflowPx,bottomClearance,rows})),checks:report.checks},null,2));
 }finally{await browser.close();}

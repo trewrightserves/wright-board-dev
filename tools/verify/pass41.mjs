@@ -30,7 +30,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 /* Compare text and physical controls with the inset screen, allowing glyph rounding only. */
 function contains(a,b){return b.left>=a.left-TOLERANCE&&b.right<=a.right+TOLERANCE&&b.top>=a.top-TOLERANCE&&b.bottom<=a.bottom+TOLERANCE;}
 const landing=source('index.html'),baseline=prior('index.html');
-check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'04db89e2e0d310dd94f33617f165c9cb41259a30'));
+check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'79c983bb9cbf869dcaf724a583b7e986bb32e6c5'));
 for(const file of ['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg'])check(file+' byte-identical',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 check('Pass 41b app authorized boundary',()=>normalizePass41bApp(source('app/index.html')));
 check('Canonical copy, branding and original scripts preserved',()=>{

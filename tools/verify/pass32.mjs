@@ -13,7 +13,7 @@ import puppeteer from 'puppeteer-core';
 /* Configuration keeps the baseline fixed after this pass is committed.
    Flow: compare identical fixtures, then exercise visibility, long content and phone sizing.
    Invariants: only local requests proceed; failures close Chrome. Tests: this module. */
-const BASE='http://127.0.0.1:8128';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
 const OUT=process.argv[2]||new URL('./out/pass32/',import.meta.url).pathname;
 const BASELINE=historicalTypography(execFileSync('git',['show','50fad3e:app/index.html'],{encoding:'utf8'}));
 const VIEWPORTS=[{width:1180,height:820},{width:1920,height:1080},{width:2560,height:1440},{width:390,height:844}];

@@ -10,7 +10,7 @@ import puppeteer from 'puppeteer-core';
 /* Configuration fixes the fixture's local time and keeps all service writes in memory.
    Flow: exercise actual controls, reload and sync, then measure shuffled layouts in both themes.
    Tests: assertions below cover the public Arrange contract and preserve existing card actions. */
-const BASE='http://127.0.0.1:8128';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
 const OUT=process.argv[2]||new URL('./out/pass36/',import.meta.url).pathname;
 const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const FIXED_TIME='2026-12-07T16:00:00Z';

@@ -16,7 +16,7 @@ import {execFileSync} from 'node:child_process';
 /* Capture light first, then the pinned dark dashboard, using one persisted pre-edit fixture.
    Flow: local pages, board sizes, real navigation, wizard start, then expired-access surface.
    Evidence: screenshot manifest and verification.json. Overflow is measured, never hidden. */
-const BASE='http://127.0.0.1:8128';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
 const OUT=process.argv[2]||new URL('./out/pass38-after/',import.meta.url).pathname;
 const CAPTURE=process.argv.includes('--capture');
 const FIXTURE=new URL('./out/pass38-before/fixture.json',import.meta.url);
