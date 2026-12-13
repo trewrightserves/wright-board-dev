@@ -103,7 +103,7 @@ async function geometry(page){return page.evaluate(()=>{
       if(!child.checkVisibility()||child.closest('svg')||child.closest('details:not([open])')&&!child.matches('summary,summary *'))return false;
       const r=box(child);return r.width&&r.height&&(r.top<bounds.top-1||r.bottom>bounds.bottom+1||r.left<bounds.left-1||r.right>bounds.right+1);
     }).map(child=>child.className||child.tagName);
-    return {id:card.dataset.boardCard,...bounds,escaped,overflow:card.scrollHeight>card.clientHeight+1||card.scrollWidth>card.clientWidth+1,
+    return {id:card.dataset.boardCard,...bounds,escaped,scrollX:card.scrollWidth>card.clientWidth+1,scrollMode:getComputedStyle(card).overflowY,overflow:card.scrollHeight>card.clientHeight+1||card.scrollWidth>card.clientWidth+1,
       actions:[...card.querySelectorAll('button,input,select,summary')].filter(child=>child.checkVisibility()).map(child=>({label:child.getAttribute('aria-label')||child.textContent,...box(child)}))};
   });
   return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,scrollWidth:document.documentElement.scrollWidth,
@@ -114,7 +114,9 @@ function contained(state,wall=false){
   assert.equal(state.scrollWidth,state.width,'No horizontal overflow');
   /* Pass 39 promotes the real Rewards view into the shared menu. */
   assert.equal(state.navigation.length,6);for(const button of state.navigation){assert(button.visible);assert(button.width>=MIN_ACTION_PX&&button.height>=MIN_ACTION_PX);assert(button.left>=0&&button.right<=state.width&&button.top>=0&&button.bottom<=state.height);}
-  for(const card of state.cards){assert(!card.overflow,card.id+' scroll bounds');assert.deepEqual(card.escaped,[],card.id+' descendant containment');
+  const tablet=state.width>=760&&state.width<1280&&!state.arranging;
+  if(tablet)assert.equal(state.scrollHeight,state.height,'Tablet page stays one screen');
+  for(const card of state.cards){if(tablet){assert(!card.scrollX,'No sideways card scroll');assert.equal(card.scrollMode,'auto');}if(!tablet){assert(!card.overflow,card.id+' scroll bounds');assert.deepEqual(card.escaped,[],card.id+' descendant containment');}
     for(const action of card.actions){assert(action.height>=MIN_ACTION_PX-TOLERANCE_PX,card.id+' action height');assert(action.width>=MIN_ACTION_PX-TOLERANCE_PX,card.id+' action width');}}
   if(wall){assert.equal(state.scrollHeight,state.height,'Shuffled Board fits exactly one screen');assert(Math.abs(state.bottomClearance-WALL_INSET_PX)<=TOLERANCE_PX);}
   if(state.width===390)for(let index=1;index<state.cards.length;index++){assert.equal(state.cards[index].left,state.cards[0].left);assert(state.cards[index].top>=state.cards[index-1].bottom,'Natural single-column flow');}

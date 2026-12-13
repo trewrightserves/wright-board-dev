@@ -4,6 +4,7 @@
    Invariants: only fictional seed data, no code or payment entry, all outside requests answered locally.
    Evidence: verification.json includes every assertion count, attempted requests and honest overflow. */
 import assert from 'node:assert/strict';
+import {normalizePass42App} from './pass42-guards.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -12,7 +13,7 @@ import puppeteer from 'puppeteer-core';
 /* Configuration uses the Pass 38 fixture and clock for paired Board measurements.
    Flow: public surfaces first in light, then real app controls, setup and pinned dark.
    Invariants: the app owns formatting, access and layout; no injected product styles. */
-const BASE='http://127.0.0.1:8128',BASELINE='763aa3c7039248e1fd9059c9c418247ea51eb13e';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128',BASELINE='763aa3c7039248e1fd9059c9c418247ea51eb13e';
 const OUT=process.argv[2]||'/Users/trewright/pass39-work/screenshots';
 const ROOT=new URL('../../',import.meta.url);
 const TIME='2026-12-10T16:00:00Z',SETTLE_MS=850,MIN_TARGET=44,TOLERANCE=1;
@@ -39,7 +40,7 @@ function sourceChecks(){
  check('One verified release entry, no new prices, and route-owned tab art',()=>{const entry=source('whats-new/index.html').match(/<!-- PASS39 ENTRY START -->([\s\S]*?)<!-- PASS39 ENTRY END -->/g)||[];assert.equal(entry.length,1);assert(!/\$|Ship Gate|9\.5/.test(entry[0]));for(const term of ['gold heart logo','floating menu','Rewards tab','AM/PM','front door'])assert(entry[0].includes(term));assert(!/nav\.tabs button:nth-child/.test(source('app/index.html')));assert(source('app/index.html').includes('m12%203%202.8%205.7'));});
  /* Compare the real Pulse implementation byte for byte, allowing only the approved ring font. */
  check('Family Pulse source matches baseline behavior and markup',()=>{
-  const current=source('app/index.html'),prior=execFileSync('git',['show',BASELINE+':app/index.html'],{encoding:'utf8'});
+  const current=normalizePass42App(source('app/index.html')),prior=execFileSync('git',['show',BASELINE+':app/index.html'],{encoding:'utf8'});
   const boundaries=[['tallies','      /* ---- shared tallies behind the concept cards ---- */','      /* Clock and Calendar lead'],['markup and status',"      /* 8 · Family Pulse",'      h+=messagesCardHTML();'],['ring CSS','      /* Family Pulse rings */','      .moregroup{'],['routine schedule','    /* Test whether routine r belongs','    /* Count consecutive completed days']];
   report.familyPulseSource={baseline:BASELINE,blocks:[],fontDeltas:['.pulse .ringpct: font-family:Georgia,serif -> font-family:Fraunces,Georgia,serif','h1,h2,h3: font-family:Georgia,"Times New Roman",serif -> font-family:Fraunces,Georgia,"Times New Roman",serif']};
   for(const [name,start,end] of boundaries){
@@ -162,7 +163,7 @@ try{
  await verifyPulse(page,fallback,'cumulative card progress fallback');
  writeFileSync(OUT+'/family-pulse-fixtures.json',JSON.stringify({active,complete,empty,goalsOnly,fallback},null,2));
 
- for(const [width,height] of SIZES){await page.setViewport({width,height});await seed(page,fixture);await capture(page,`app-board-light-${width}x${height}`);const state=await geometry(page);report.measurements.push({name:'shell-'+width,...state});check('Floating shell and real card bounds at '+width,()=>{assert.equal(state.overflow,0);assert.deepEqual(state.buttons.map(b=>b.route),['board','calendar','chores','meals','coins','more']);for(const b of state.buttons){assert(b.width>=MIN_TARGET);assert(b.height>=MIN_TARGET);assert(b.icon.startsWith('url("data:image/svg+xml,'),'Real inline SVG icon');assert(b.left>=0&&b.right<=width&&b.top>=0&&b.bottom<=height);}assert(state.menu.left>0&&state.menu.right<width);assert(state.menu.bottom<=height-14+TOLERANCE);if(width>=1280){assert.equal(state.direction,'column');assert(state.menu.right<=state.wrap.left);}else{assert(state.menu.width>state.menu.height);assert(state.buttons.every(b=>b.top===state.buttons[0].top));}for(const action of state.actions){assert(action.width>=MIN_TARGET-TOLERANCE,action.name+' target width');assert(action.height>=MIN_TARGET-TOLERANCE,action.name+' target height');}for(const card of state.cards){assert(!card.overflow,card.id+' scroll bounds');assert.deepEqual(card.escaped,[],card.id+' descendant bounds');}});
+ for(const [width,height] of SIZES){await page.setViewport({width,height});await seed(page,fixture);await capture(page,`app-board-light-${width}x${height}`);const state=await geometry(page);report.measurements.push({name:'shell-'+width,...state});check('Floating shell and real card bounds at '+width,()=>{assert.equal(state.overflow,0);assert.deepEqual(state.buttons.map(b=>b.route),['board','calendar','chores','meals','coins','more']);for(const b of state.buttons){assert(b.width>=MIN_TARGET);assert(b.height>=MIN_TARGET);assert(b.icon.startsWith('url("data:image/svg+xml,'),'Real inline SVG icon');assert(b.left>=0&&b.right<=width&&b.top>=0&&b.bottom<=height);}assert(state.menu.left>0&&state.menu.right<width);assert(state.menu.bottom<=height-14+TOLERANCE);if(width>=1280){assert.equal(state.direction,'column');assert(state.menu.right<=state.wrap.left);}else{assert(state.menu.width>state.menu.height);assert(state.buttons.every(b=>b.top===state.buttons[0].top));}for(const action of state.actions){assert(action.width>=MIN_TARGET-TOLERANCE,action.name+' target width');assert(action.height>=MIN_TARGET-TOLERANCE,action.name+' target height');}for(const card of state.cards){if(width>=760&&width<1280){assert(card.bottom<=state.menu.top-1,card.id+' bounded above nav');}else{assert(!card.overflow,card.id+' scroll bounds');assert.deepEqual(card.escaped,[],card.id+' descendant bounds');}}});
   await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));const bottom=await geometry(page);check('Final real card clears floating bar after scroll at '+width,()=>{if(width<1280)assert(Math.max(...bottom.cards.map(c=>c.bottom))<=bottom.menu.top-TOLERANCE);});await page.evaluate(()=>scrollTo(0,0));
  }
  await page.setViewport({width:1180,height:820});await seed(page,fixture);

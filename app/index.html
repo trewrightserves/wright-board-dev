@@ -1084,6 +1084,53 @@ nav.tabs button[data-tab="coins"]{--tab-art:url("data:image/svg+xml,%3Csvg%20xml
  body:not(.onboarding) nav.tabs button{min-height:72px;font-size:12px}
 }
 
+/* Pass 42 tablet Board.
+   Flow: the measured grid fills the space above the footer and floating menu.
+   Invariants: only the Board at 760..1279px is bounded; Arrange and phones flow normally.
+   Tests: tools/verify/pass42.mjs covers saved orders, sparse cards, long records and resize. */
+.board-week summary{min-height:44px;padding:10px 0;font-size:.875rem;cursor:pointer}.next-up{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.next-up .next-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.875rem;font-weight:700;color:var(--accent-deep);margin:0 0 6px}
+.next-up h3{font:600 1.65rem/1.15 Fraunces,Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}
+.next-up .next-detail{font-size:.875rem;margin:6px 0;color:var(--ink2)}
+.next-up .next-count{font:600 3.2rem/1 Fraunces,Georgia,serif;color:var(--ink);margin:8px 0}
+.next-up .next-count span{font:400 .875rem system-ui,sans-serif;display:block;margin-top:4px;color:var(--ink2)}
+.next-facts{display:flex;align-items:center;justify-content:space-between;gap:8px}.next-facts>div:first-child{min-width:0}.next-facts .tag{white-space:normal}.next-facts .next-count{flex:none;max-width:100px;overflow-wrap:anywhere;text-align:right;margin:0}.next-facts .next-count span{max-width:90px}.next-owner{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;font-size:.875rem}
+.board-greeting{font-size:.875rem;font-weight:600;color:var(--ink2);margin:0 0 6px}
+.chore-counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin-bottom:12px}
+.chore-counter button{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:8px 4px;min-height:60px;min-width:44px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.chore-counter .chore-ring{position:relative;flex:none;width:44px;height:44px}
+.chore-ring svg{display:block;width:44px;height:44px}.chore-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.875rem}
+.chore-counter .counter-name{font-size:.875rem;overflow-wrap:anywhere}.chore-counter small{display:block;font-size:.875rem;color:var(--ink2)}
+@media(min-width:760px) and (max-width:1279px){
+ .wrap:has(.boardgrid.tablet-board){padding-bottom:0}
+ .boardgrid.tablet-board{height:var(--board-fill-min);min-height:0;grid-template-rows:repeat(var(--board-rows),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);padding-bottom:0;gap:12px}
+ .boardgrid.tablet-board[data-last-row="1"]>:last-child{grid-column:1 / -1}
+ .boardgrid.tablet-board>[data-board-card]{display:flex;flex-direction:column;min-height:0!important;min-width:0;margin-top:0!important;padding:12px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:auto}
+ .boardgrid.tablet-board>[data-board-card]::-webkit-scrollbar{width:7px;height:7px}
+ .boardgrid.tablet-board>[data-board-card]::-webkit-scrollbar-thumb{background:var(--ink2);border-radius:7px;border:2px solid var(--card)}
+ .boardgrid.tablet-board>[data-board-card]::-webkit-scrollbar-track{background:var(--card)}
+ .boardgrid.tablet-board>[data-scrollable="true"]>h2::after{content:"↕";margin-left:auto;font:400 1rem system-ui,sans-serif;color:var(--ink2)}
+ .boardgrid.tablet-board>.board-aux>h2::before{content:none}
+ .boardgrid.tablet-board>[data-board-card]:focus-visible{outline:3px solid var(--interactive-gold);outline-offset:2px}
+ .boardgrid.tablet-board>[data-board-card]>*{flex-shrink:0}
+ .boardgrid.tablet-board>[data-board-card]>h2:first-child{position:sticky;top:-12px;z-index:2;background:var(--card);margin:-12px -12px 8px;padding:8px 12px;min-height:44px}
+ .boardgrid.tablet-board>*>.card-actions,.boardgrid.tablet-board>.bcard-routines>div:last-child,.boardgrid.tablet-board>.bcard-vision>div:last-child{margin-top:8px!important}
+ .boardgrid.tablet-board .clock-verse{margin-top:12px}
+ .wrap:has(.tablet-board) .board-footer{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:6px 0 8px}
+ .wrap:has(.tablet-board) .board-footer>.traceband{grid-column:1 / -1;height:4px;margin:0}
+ .wrap:has(.tablet-board) .board-footer>.verseline,.wrap:has(.tablet-board) .board-footer>.footer-note{font-size:.875rem;line-height:1.35;margin:0;text-align:left}
+ .boardgrid.tablet-board .board-compose{margin:8px 0 0}
+ .boardgrid.tablet-board .board-context{font-size:.875rem}
+ .boardgrid.tablet-board .board-notices .secttl{font-size:1rem;margin:6px 0}
+}
+
+@media(min-width:1000px) and (max-width:1279px){.tablet-board[data-last-row="2"]>:nth-last-child(-n+2){grid-column:span 2}.tablet-board[data-last-row="3"]>:last-child{grid-column:span 2}}
+@media(min-width:760px) and (max-width:999px){.boardgrid.tablet-board{grid-template-rows:minmax(0,1.5fr) repeat(var(--board-following-rows),minmax(0,1fr))}.tablet-board .chore-counter{grid-template-columns:repeat(2,minmax(0,1fr))}.tablet-board .chore-counter button{flex-direction:row;text-align:left;padding:6px}.tablet-board .chore-counter small{display:none}}
+
+/* Wall tracks keep compact owner rows so the original wall grid retains its fit.
+   The 140px preview fits two 60px rows plus their gap; further owners remain reachable by scrolling. */
+@media(min-width:1280px){.chore-counter{grid-template-columns:repeat(2,minmax(0,1fr));max-height:140px;overflow:auto;overscroll-behavior:contain}.chore-counter button{flex-direction:row;text-align:left;padding:6px;min-height:60px}.chore-counter small{display:none}}
+
 /* Pass 41: one balanced setup brand and verse row, plus the accessible trial gate.
    Board stays headerless. Fixed emblem slots keep a follow-on asset swap simple.
    Tests: tools/verify/pass41b.mjs measures bounds in both appearances. */
@@ -2540,8 +2587,55 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const u='°'+wxCache.unit, c=wxCache.cur;
       return '<span style="font-size:1.2rem">'+(WXICON[c.weather_code]||'🌡️')+'</span> <strong>'+Math.round(c.temperature_2m)+u+'</strong> '+(WXTXT[c.weather_code]||'')+' in '+esc(wxCache.place)+' · High '+Math.round(wxCache.daily.temperature_2m_max[0])+u+' / Low '+Math.round(wxCache.daily.temperature_2m_min[0])+u;
     }
+    /* Pass 42 Board summaries.
+       Flow: derive local event state and chore rings from existing records, without writes.
+       Invariants: no assumed end, travel estimate, person identity or second tally store.
+       Tests: pass42 fixes the clock and compares text, counts, routing and no-data states. */
+    const NEXT_JUST_STARTED_MINUTES=15;
+    /* Greet the shared household without guessing which person is looking at the screen. */
+    function boardGreeting(now){
+      const hour=now.getHours();
+      return hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+    }
+    /* Select today's active or next event; only an explicitly saved duration supports an end. */
+    function nextUpState(now){
+      const day=dstr(now),minutes=now.getHours()*MINUTES_PER_HOUR+now.getMinutes();
+      const events=DB.events.filter(e=>e.date===day).concat(feedOccurrences(day,day,false));
+      const timed=events.map(e=>({e,start:dayStartMinutes(e)})).filter(x=>x.start!==null).sort((a,b)=>a.start-b.start);
+      const active=timed.find(x=>Number.isFinite(x.e.mins)&&x.e.mins>0&&x.start<=minutes&&minutes<x.start+x.e.mins);
+      if(active)return {...active,state:'progress',label:'In progress'};
+      const recent=timed.filter(x=>!(Number.isFinite(x.e.mins)&&x.e.mins>0)&&x.start<=minutes&&minutes-x.start<=NEXT_JUST_STARTED_MINUTES).at(-1);
+      if(recent)return {...recent,state:'started',label:'Just started'};
+      const next=timed.find(x=>x.start>minutes);
+      if(next)return {...next,state:'upcoming',label:'Today',minutes:next.start-minutes};
+      const untimed=events.find(e=>dayStartMinutes(e)===null);
+      if(untimed)return {e:untimed,state:'untimed',label:untimed.allDay?'All day':'Any time today'};
+      return {state:'empty'};
+    }
+    /* Render only model-supported owner, time and feed location; notes are never inferred as places. */
+    function nextUpHTML(now=new Date()){
+      const next=nextUpState(now),e=next.e;
+      if(!e)return '<section class="next-up" data-next-state="empty"><p class="next-eyebrow">NEXT UP</p><h3>Nothing else scheduled</h3><p class="next-detail">A little room in the day.</p></section>';
+      const owners=eventPeople(e).map(id=>person(id)).filter(Boolean);
+      const owner=owners.length?owners.map(p=>avatarHTML({...p,avatar:''},'sm')).join('')+esc(eventPeopleLabel(e)):e.feedName?esc(e.feedName):'Household calendar';
+      const count=next.state==='upcoming'?'<div class="next-count">'+(next.minutes<MINUTES_PER_HOUR?next.minutes:Math.floor(next.minutes/MINUTES_PER_HOUR)+'h '+next.minutes%MINUTES_PER_HOUR+'m')+'<span>'+(next.minutes<MINUTES_PER_HOUR?'min to start':'until start')+'</span></div>':'';
+      return '<section class="next-up" data-next-state="'+next.state+'"><div class="next-eyebrow">NEXT UP <span class="next-owner">'+owner+'</span></div><h3>'+esc(e.title)+'</h3><div class="next-facts"><div><p class="next-detail">'+esc(e.allDay?'All day':e.time?fmtTimeHM(e.time):'Any time today')+(e.location?' · '+esc(e.location):'')+'</p><span class="tag">'+esc(next.label)+'</span></div>'+count+'</div></section>';
+    }
+    /* Render all visible people, including neutral zero-assignment states, from the Pulse's due pairs. */
+    function choreCounterHTML(pairs){
+      const owners=visiblePeople().map(p=>({id:p.id,name:p.nickname||p.name,color:p.color}));
+      if(pairs.some(x=>!x.person))owners.push({id:'',name:'Anyone',color:'var(--accent)'});
+      /* People with work lead the summary; neutral owners stay available below them. */
+      owners.sort((a,b)=>Number(pairs.some(x=>x.person===b.id))-Number(pairs.some(x=>x.person===a.id)));
+      const radius=18,circumference=2*Math.PI*radius; /* An 18px radius leaves room for the stroke inside the 44px ring. */
+      return '<h3 style="font-size:1rem;margin:0 0 8px">Chores today</h3><div class="chore-counter">'+owners.map(owner=>{
+        const mine=pairs.filter(x=>x.person===owner.id),total=mine.length,done=mine.filter(x=>x.done).length;
+        const count=total?done+'/'+total:'–';
+        return '<button type="button" data-goto="chores" data-counter-owner="'+escA(owner.id)+'" aria-label="'+escA(owner.name+': '+(total?done+' of '+total+' chores done':'no chores today')+'. Open Chores')+'"><span class="chore-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="'+radius+'" fill="none" stroke="var(--line)" stroke-width="4"/>'+(total?'<circle cx="22" cy="22" r="'+radius+'" fill="none" stroke="'+escA(owner.color)+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+circumference+'" stroke-dashoffset="'+circumference*(1-done/total)+'" transform="rotate(-90 22 22)"/>':'')+'</svg><b>'+count+'</b></span><span class="counter-name">'+esc(owner.name)+'<small>'+(total?'done today':'No chores today')+'</small></span></button>';
+      }).join('')+'</div>';
+    }
     /* Wall clock.
-       Flow: render local device time, then refresh only the clock every thirty seconds.
+       Flow: refresh device time, greeting and Next Up every thirty seconds.
        Invariants: no dialogs, focus changes, sync writes, or whole-board timer renders.
        Tests: tools/verify/pass29.mjs fixes local time and advances the live interval. */
     const BOARD_CLOCK_REFRESH_MS=30000;
@@ -2555,21 +2649,26 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     function clockCardHTML(){
       const now=new Date();
       return '<section class="card bcard-clock" data-board-card="clock"><h2 class="heading-clock">Clock</h2>'+
+        '<p class="board-greeting" id="boardGreeting">'+boardGreeting(now)+'</p>'+
         '<div class="board-clock" id="boardClockTime" role="timer" aria-live="off">'+boardTimeHTML(now)+'</div>'+
         '<div class="clock-date" id="boardClockDate">'+esc(boardDateFormat.format(now))+'</div>'+
         '<blockquote class="clock-verse">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo;<cite>Proverbs 31:27 (NIV)</cite></blockquote></section>';
     }
-    /* Refresh only mounted clock text, including the date when the household crosses midnight. */
+    /* Refresh mounted time and event summaries without resetting any card scroll position. */
     function refreshBoardClock(){
       const time=$('#boardClockTime'),date=$('#boardClockDate');
-      if(!time||!date)return;
-      const now=new Date();time.innerHTML=boardTimeHTML(now);date.textContent=boardDateFormat.format(now);
+      const now=new Date();
+      if(time&&date){time.innerHTML=boardTimeHTML(now);date.textContent=boardDateFormat.format(now);}
+      const greeting=$('#boardGreeting');if(greeting)greeting.textContent=boardGreeting(now);
+      const next=$('#boardNextUp');if(next&&!boardArranging)next.innerHTML=nextUpHTML(now);
     }
     setInterval(refreshBoardClock,BOARD_CLOCK_REFRESH_MS);
     /* Board fill boundary.
        Flow: measure the responsive shell boundary and the grid's document position after render or resize.
        Invariants: minimum height only; scrolling cannot change it; no storage or other-view edits.
        Tests: tools/verify/pass32.mjs covers viewport changes, long content and menu clearance. */
+    const BOARD_TABLET_MIN_WIDTH=760;
+    const BOARD_TABLET_NAV_GAP_PX=12;
     const BOARD_COMPACT_MIN_WIDTH=1000;
     const SHELL_WIDE_MIN_WIDTH=1280;
     let boardPlacements=[];
@@ -2691,7 +2790,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
           return {node,slot};
         });
       }
-      const compact=innerWidth>=BOARD_COMPACT_MIN_WIDTH;
+      const compact=innerWidth>=BOARD_TABLET_MIN_WIDTH; /* The tablet Board keeps every existing node in a bounded card. */
       const orderedPhone=boardArranging||!isDefaultBoardOrder();
       let footer=app.querySelector(':scope > .board-footer');
       if(compact&&!footer){footer=document.createElement('div');footer.className='board-footer';app.append(footer);}
@@ -2713,6 +2812,13 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const grid=$('.boardgrid');if(!grid)return;
       arrangeBoardContent();
       const wide=innerWidth>=SHELL_WIDE_MIN_WIDTH;
+      const tablet=innerWidth>=BOARD_TABLET_MIN_WIDTH&&!wide&&!boardArranging;
+      grid.classList.toggle('tablet-board',tablet);
+      const columns=innerWidth>=BOARD_COMPACT_MIN_WIDTH?4:2;
+      const rows=Math.ceil(grid.children.length/columns);
+      grid.dataset.lastRow=String(grid.children.length%columns);
+      grid.style.setProperty('--board-rows',rows);
+      grid.style.setProperty('--board-following-rows',Math.max(1,rows-1));
       const menu=$('#tabs').getBoundingClientRect();
       /* Include the floating gap in the existing measurement so final content can scroll above the bar. */
       const menuHeight=wide?0:innerHeight-menu.top;
@@ -2721,8 +2827,14 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const footer=$('.board-footer');
       const footerHeight=footer&&!wide?footer.getBoundingClientRect().height:0;
       const contentBottom=wide?innerHeight:menu.top;
-      const availableHeight=Math.max(0,contentBottom-gridTop-footerHeight);
+      const availableHeight=Math.max(0,contentBottom-gridTop-footerHeight-(tablet?BOARD_TABLET_NAV_GAP_PX:0)); /* Twelve pixels separate the footer from the floating nav. */
       grid.style.setProperty('--board-fill-min',availableHeight+'px');
+      /* Read overflow after the bounded height takes effect so the first paint gets its scroll cue. */
+      for(const card of grid.children){
+        card.dataset.scrollable=String(tablet&&card.scrollHeight>card.clientHeight+1);
+        if(tablet){card.tabIndex=0;card.setAttribute('aria-label',card.querySelector('h2').textContent+', scroll for more');}
+        else{card.removeAttribute('tabindex');card.removeAttribute('aria-label');}
+      }
     }
     const boardFillObserver=new ResizeObserver(refreshBoardFill);
     boardFillObserver.observe($('#tabs'));boardFillObserver.observe($('#syncNotice'));
@@ -2760,8 +2872,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       DB.chores.forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */c=>{
         if(c.days&&c.days.length){ if(!c.days.includes(dow))return; }
         else if(c.date&&c.date!==T)return;
-        c.people.forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */pid=>{
-          const key=c.mode==='each'?pid:'all';
+        (c.people.length?c.people:['']).forEach(/* Unassigned chores use the same all key as the real Chores view. */pid=>{
+          const key=c.mode==='each'&&pid?pid:'all';
           const done=!!(c.done[T]&&c.done[T][key]);
           duePairs.push({person:pid,done});
           dueUnique.set(c.id+':'+key,done);
@@ -2786,7 +2898,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(cards.clock)h+=clockCardHTML();
       /* Calendar keeps its existing event markers and preview beside the new Clock. */
       const wkEnd=addDays(T,6/* Six days plus today makes the inclusive seven-day summary window. */);
-      h+='<div class="card bcard-calendar" data-board-card="calendar"><h2 class="heading-calendar">Calendar</h2><p class="muted">Whole family</p><h3 style="margin-top:0">This Week</h3>';
+      h+='<div class="card bcard-calendar" data-board-card="calendar"><h2 class="heading-calendar">Calendar</h2><div id="boardNextUp">'+nextUpHTML()+'</div><details class="board-week"><summary>This week</summary><p class="muted">Whole family</p>';
       const wkRows=[];
       DB.events.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */e=>e.date>=T&&e.date<=wkEnd).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */e=>{
         const p=person(e.person);
@@ -2801,7 +2913,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       else{
         wkRows.slice().sort((a,b)=>Number(!!b.everyone)-Number(!!a.everyone)).slice(0,BOARD_CALENDAR_PREVIEW_LIMIT).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */r=>{ h+=r.html; });
       }
-      h+='<div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>3/* The existing preview limit keeps the summary short enough for its card. */?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
+      h+='</details><div class="card-actions"><button type="button" class="small" data-goto="calendar">'+(wkRows.length>3/* The existing preview limit keeps the summary short enough for its card. */?'View all '+wkRows.length+' events':'Open calendar')+'</button></div></div>';
       /* 1 · Family Vision , tall, top-left, the sunrise wash */
       if(cards.vision){
         const V=DB.vision;
@@ -2828,17 +2940,12 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       });
       h+='<div style="margin-top:.5rem"><button type="button" class="small" data-goto="routines">View all routines ('+visRoutines.length+')</button></div></div>';
       /* 3 · Responsibilities , one progress row per person, from today's chores */
-      h+='<div class="card bcard-responsibilities" data-board-card="responsibilities"><h2 class="heading-responsibilities">Responsibilities</h2>';
+      h+='<div class="card bcard-responsibilities" data-board-card="responsibilities"><h2 class="heading-responsibilities">Responsibilities</h2>'+choreCounterHTML(duePairs);
       const respPeople=visiblePeople().map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */p=>{
         const mine=duePairs.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.person===p.id);
         return {p,total:mine.length,done:mine.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.done).length};
       }).filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.total>0);
       if(!respPeople.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.chores.length?'No responsibilities configured yet.':!DB.chores.some(/* Test whether a matching record exists for vBoard without changing the collection. */c=>c.people.some(/* Test whether a matching record exists for vBoard without changing the collection. */id=>visIds.has(id)))?'No responsibilities assigned to the selected person.':'No responsibilities due today. Enjoy the clear day.')+'</p>'+(!DB.chores.length?'<button type="button" data-goto="chores">Assign a responsibility</button>':'');
-      respPeople.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */x=>{
-        const pct=Math.round(x.done/x.total*100/* The scale converts a fraction into the existing percent or full-circle representation. */);
-        h+='<button type="button" class="navrow" data-goto="chores">'+avatarHTML(x.p,'sm')+'<span class="grow" style="text-align:left"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><strong class="grow">'+esc(x.p.nickname||x.p.name)+'</strong><span class="muted fixed-count">'+x.done+'/'+x.total+'</span></span><span class="bar" style="display:block;margin-top:4px"><i style="width:'+pct+'%"></i></span></span>'+'<span class="chev" aria-hidden="true">›</span></button>';
-
-      });
       if(DB.settings.guidedSetup){
         const starters=DB.chores.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */c=>!c.people.length);
         if(starters.length)h+='<p class="muted">Starter chores for anyone. Clear them here, or edit and delete in Chores.</p>'+starters.slice(0,5/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */c=>{const done=!!(c.done[T]&&c.done[T].all);return '<button class="titem '+(done?'done':'')+'" data-choretap="'+c.id+'" data-key="all" aria-pressed="'+done+'"><span class="box">'+(done?'✓':'')+'</span><span class="tt grow">'+esc(c.title)+'</span></button>';}).join('');

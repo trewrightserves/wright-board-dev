@@ -4,6 +4,7 @@
    Invariants: local fictional samples only, zero outside traffic, task-owned headless Chrome.
    Evidence: every device at every required viewport, numeric bounds and verification.json. */
 import assert from 'node:assert/strict';
+import {normalizePass42Release} from './pass42-guards.mjs';
 import {normalizePass41bApp} from './pass41b-guards.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -29,8 +30,8 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 /* Compare text and physical controls with the inset screen, allowing glyph rounding only. */
 function contains(a,b){return b.left>=a.left-TOLERANCE&&b.right<=a.right+TOLERANCE&&b.top>=a.top-TOLERANCE&&b.bottom<=a.bottom+TOLERANCE;}
 const landing=source('index.html'),baseline=prior('index.html');
-check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),HEAD));
-for(const file of ['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg'])check(file+' byte-identical',()=>assert.equal(source(file),prior(file)));
+check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'04db89e2e0d310dd94f33617f165c9cb41259a30'));
+for(const file of ['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg'])check(file+' byte-identical',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 check('Pass 41b app authorized boundary',()=>normalizePass41bApp(source('app/index.html')));
 check('Canonical copy, branding and original scripts preserved',()=>{
  for(const cls of ['hero-subhead','positioning-statement','ownership-note','relief'])assert(landing.includes(baseline.match(new RegExp('<p class="'+cls+'">.*?</p>'))[0]));

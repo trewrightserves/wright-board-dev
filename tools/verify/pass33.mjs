@@ -67,7 +67,7 @@ async function geometry(page){return page.evaluate(()=>{
     }).map(child=>child.className||child.tagName);
     const actions=[...el.querySelectorAll('button,input,select,summary')].filter(child=>child.checkVisibility()).map(child=>({name:child.textContent||child.type,...box(child)}));
     const previewFlex=el.matches('.bcard-calendar,.bcard-routines,.bcard-focus')?[...el.querySelectorAll(':scope > .calrow, :scope > .navrow, :scope > .litem')].map(child=>getComputedStyle(child).flexGrow):[];
-    return {title:el.querySelector('h2').textContent,...bounds,escaped,overflow:el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1,actions,previewFlex};
+    return {title:el.querySelector('h2').textContent,...bounds,escaped,scrollX:el.scrollWidth>el.clientWidth+1,scrollMode:getComputedStyle(el).overflowY,overflow:el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1,actions,previewFlex};
   });
   for(const card of cards){let row=rows.find(row=>Math.abs(row.top-card.top)<1);if(!row){row={top:card.top,heights:[]};rows.push(row);}row.heights.push(card.height);}
   return {width:innerWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight,overflowPx:document.documentElement.scrollHeight-innerHeight,scrollWidth:document.documentElement.scrollWidth,grid:box(grid),menu:box(menu),footer:$('.board-footer')?box($('.board-footer')):null,shellBottom:innerWidth>=1180?innerHeight:box(menu).top,bottomClearance:(innerWidth>=1180?innerHeight:box(menu).top)-Math.max(...cards.map(card=>card.bottom)),rows,cards};
@@ -75,7 +75,9 @@ async function geometry(page){return page.evaluate(()=>{
 /* Require every shown descendant to fit; long data may expand the page instead of being clipped. */
 function contained(state){
   assert.equal(state.scrollWidth,state.width,'No horizontal page overflow');
-  for(const card of state.cards){assert(!card.overflow,card.title+' scroll bounds');assert.deepEqual(card.escaped,[],card.title+' descendant containment');
+  const tablet=state.width>=760&&state.width<1280;
+  if(tablet)assert.equal(state.scrollHeight,state.height,'Tablet page stays one screen');
+  for(const card of state.cards){if(tablet){assert(!card.scrollX,'No sideways card scroll');assert.equal(card.scrollMode,'auto');}if(!tablet){assert(!card.overflow,card.title+' scroll bounds');assert.deepEqual(card.escaped,[],card.title+' descendant containment');}
     if(state.width>=760)assert(card.previewFlex.every(grow=>grow==='1'),card.title+' preview rows share spare space');
     for(const action of card.actions){assert(action.height>=MIN_ACTION_PX-TOLERANCE_PX,card.title+' readable touch height');assert(action.width>=MIN_ACTION_PX-TOLERANCE_PX,card.title+' touch width');}}
   for(const row of state.rows)assert(Math.max(...row.heights)-Math.min(...row.heights)<=TOLERANCE_PX,'Pass 32 equal row shells');

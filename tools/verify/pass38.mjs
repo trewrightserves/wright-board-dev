@@ -4,6 +4,7 @@
    Capture mode records the unmodified palette; default mode also requires the Bible light tokens.
    Invariants: sandboxed headless Mac Chrome, no payment/code entry, no outside service traffic. */
 import assert from 'node:assert/strict';
+import {normalizePass42Release} from './pass42-guards.mjs';
 import {normalizePass41bApp} from './pass41b-guards.mjs';
 import {normalizeUnlockDigests} from './pass41c-guards.mjs';
 /* Pass 39 adds approved local type and explicit brand/navigation deltas to historical comparisons. */
@@ -67,7 +68,7 @@ function sourceBoundary(){
     before=before.replace(/<link rel="icon" type="image\/svg\+xml" href="\/favicon.svg"\s*\/?>/,'<link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">\n<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg">').replaceAll('Georgia,','Fraunces,Georgia,').replaceAll('Circuit Heart Home logo on Warm White.','MotherBoard B house board with a gold heart on cream.')
       .replace(/<img class="brand-lockup"[^>]*>/g,'<span class="brand-b"><img src="/assets/motherboard-b-nav.svg" width="48" height="48" alt=""><span>MotherBoard<small>Family Operating System</small></span></span>');
     /* The sole new dated entry is bounded; all older release content stays byte-identical. */
-    const normalize=html=>html.replace(/<style>[\s\S]*?<\/style>/g,'<style></style>').replace(/<!-- PASS39 ENTRY START -->[\s\S]*?<!-- PASS39 ENTRY END -->\n/g,'');
+    const normalize=html=>normalizePass42Release(html).replace(/<style>[\s\S]*?<\/style>/g,'<style></style>').replace(/<!-- PASS39 ENTRY START -->[\s\S]*?<!-- PASS39 ENTRY END -->\n/g,'');
     assert.equal(normalize(after),normalize(before),file+' preserves content outside approved brand and dated entry');proofs.push({file,contentBoundary:true});
   }
   return proofs;

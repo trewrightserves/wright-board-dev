@@ -4,6 +4,7 @@
    Invariants: real sample text, unchanged app and offer, no outside requests sent, task-owned headless Chrome.
    Evidence: hero screenshots, a device close-up and verification.json with baseline font comparisons. */
 import assert from 'node:assert/strict';
+import {normalizePass42Release} from './pass42-guards.mjs';
 import {normalizePass41bApp} from './pass41b-guards.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -29,9 +30,9 @@ const baselineLanding=prior('index.html');
 
 /* Scope guards protect all real flows, brand geometry, exact copy and landing scripts.
    Flow: compare repository bytes, then compare the served page against those same bytes. */
-check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'a8f2cb61387cc5e6ab2f277f30bf06fd348761a6'));
+check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'04db89e2e0d310dd94f33617f165c9cb41259a30'));
 for(const file of ['start/index.html','help/index.html','roadmap/index.html','whats-new/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg']){
- check(file+' unchanged',()=>assert.equal(source(file),prior(file)));
+ check(file+' unchanged',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 }
 check('Pass 41b app authorized boundary',()=>normalizePass41bApp(source('app/index.html')));
 check('Canonical positioning, headline, relief, logo SVGs and scripts unchanged',()=>{

@@ -2,6 +2,7 @@
    Parts: exact baseline join extraction, authorized UI/payment/entry normalization, Acorn tokens.
    Use: called by Pass 41b and historical suites; no product code or family state runs here. */
 import assert from 'node:assert/strict';
+import {normalizePass42App} from './pass42-guards.mjs';
 import {normalizePass41cApp,normalizeUnlockDigests} from './pass41c-guards.mjs';
 import {execFileSync} from 'node:child_process';
 const ROOT=new URL('../../',import.meta.url);
@@ -19,7 +20,7 @@ export function appTokens(html){
    Join transport must match the former inline handler; only gate release is added.
    CSS and static header/overlay HTML are intentionally outside this JavaScript proof. */
 export function normalizePass41bApp(input){
- const prior=pass41AppBaseline();let text=normalizePass41cApp(input,prior);
+ const prior=pass41AppBaseline();let text=normalizePass41cApp(normalizePass42App(input),prior);
  const joinStart="      if($('#suJoin'))$('#suJoin').onclick=",joinEnd="      if($('#suAdd'))";
  const oldJoin=block(prior,joinStart,joinEnd);
  const oldBody=oldJoin.slice(oldJoin.indexOf('()=>{')+5,oldJoin.lastIndexOf('};'));
