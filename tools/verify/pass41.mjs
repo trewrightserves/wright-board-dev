@@ -3,6 +3,7 @@
    Run: serve this tree on 127.0.0.1:8130; node tools/verify/pass41.mjs [output directory].
    Invariants: local fictional samples only, zero outside traffic, task-owned headless Chrome.
    Evidence: every device at every required viewport, numeric bounds and verification.json. */
+import {normalizePass47File} from './pass47-guards.mjs';
 import {normalizePass45Landing} from './pass45-guards.mjs';
 
 import assert from 'node:assert/strict';
@@ -24,7 +25,7 @@ mkdirSync(OUT,{recursive:true});
 /* Preserve the first failed assertion with its meaningful group name. */
 function check(name,fn){try{fn();report.passed++;report.checks.push(name);}catch(error){report.failed++;throw new Error(name+': '+error.message,{cause:error});}}
 /* Read the working tree without relying on the caller's shell directory. */
-function source(file){return readFileSync(new URL(file,ROOT),'utf8');}
+function source(file){return normalizePass47File(readFileSync(new URL(file,ROOT),'utf8'),file);}
 /* Load the pinned version without modifying this checkout. */
 function prior(file){return execFileSync('git',['show',HEAD+':'+file],{cwd:ROOT,encoding:'utf8'});}
 /* Wait only for browser-owned local work or a measured production interval. */
@@ -32,7 +33,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 /* Compare text and physical controls with the inset screen, allowing glyph rounding only. */
 function contains(a,b){return b.left>=a.left-TOLERANCE&&b.right<=a.right+TOLERANCE&&b.top>=a.top-TOLERANCE&&b.bottom<=a.bottom+TOLERANCE;}
 const landing=source('index.html'),baseline=prior('index.html');
-check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'6653cda1dea4e0d5d0060c6cf780f84c2cb0c071') /* Pass 44 baseline. */);
+check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'403fa77c8066d4a29f8cf93fcf731b5ada4fffe7') /* Pass 44 baseline. */);
 for(const file of ['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg'])check(file+' byte-identical',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 check('Pass 41b app authorized boundary',()=>normalizePass41bApp(source('app/index.html')));
 check('Canonical copy, branding and original scripts preserved',()=>{
@@ -92,7 +93,7 @@ async function geometry(page,device='modern'){
 async function active(page){return page.$eval('.device-stage',el=>el.dataset.active);}
 try{
  const page=await profile({device:'modern'}),old=await profile({old:true});
- const served=await page.evaluate(async()=>await(await fetch('/')).text());check('Served bytes match working tree',()=>assert.equal(served,landing));
+ const served=await page.evaluate(async()=>await(await fetch('/')).text());check('Served bytes match working tree',()=>assert.equal(served,readFileSync(new URL('index.html',ROOT),'utf8')));
  for(const [width,height] of SIZES){
   await old.setViewport({width,height,deviceScaleFactor:1});await settle(old);const before=await geometry(old);
   for(const device of DEVICES){
@@ -115,7 +116,7 @@ try{
     if(device==='modern'){assert(state.minFont>=before.minFont);assert.deepEqual(state.fonts,before.fonts);assert.deepEqual(state.screen,before.screen);}
    });
    if(device==='old')check(width+' round button below glass and thicker bezel with larger camera',()=>{assert(state.home);assert.equal(state.home.width,state.home.height);assert.equal(state.homeRadius,'50%');assert(state.home.top>state.screen.bottom);assert(contains(state.hardware,state.home));assert(state.screen.left-state.hardware.left>state.modernBezel);assert(state.camera.width>=8);assert(state.camera.bottom<state.screen.top);});
-   if(device==='sage')check(width+' palette sage edge',()=>assert.equal(state.edge,'rgb(86, 111, 92)'));
+   if(device==='sage')check(width+' palette sage edge',()=>assert.equal(state.edge,'rgb(82, 99, 87)'));
    if(width===360){
     const tree=await page.accessibility.snapshot({interestingOnly:false});
     /* Count actual accessible text nodes, excluding heading and inline-box mirrors. */

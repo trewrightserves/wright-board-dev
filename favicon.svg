@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MotherBoard house board with a gold lit heart">
-<title>MotherBoard house board with a gold lit heart</title>
-<path d="M46 18L46 8Q46 6 48 6L52 6Q54 6 54 8L54 24Z" fill="#26382d"/><path d="M32 3L61 25Q63 27 61.5 29Q60.5 31 58 31L55 31L55 57Q55 61 51 61L13 61Q9 61 9 57L9 31L6 31Q3.5 31 2.5 29Q1 27 3 25Z" fill="#3d5545" stroke="#e3cf9f" stroke-width="2.6" stroke-linejoin="round"/><path d="M48 8.5L52 8.5L52 17L48 14Z" fill="#c08a63"/><rect x="19.5" y="26" width="25" height="25" rx="7" fill="#26382d" stroke="#cda873" stroke-width="2.6"/><g class="mb-heart"><path d="M50 90C20 68 0 52 0 30C0 12 12 0 26 0C38 0 47 7 50 18C53 7 62 0 74 0C88 0 100 12 100 30C100 52 80 68 50 90Z" transform="translate(22.5 30.5) scale(0.1900)" fill="#cda873" stroke="#f0dcb0" stroke-width="8.4" stroke-linejoin="round"/></g><path d="M7.5 27L32 7.5L56.5 27" fill="none" stroke="#cda873" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- MotherBoard Pass 47 favicon.
+Purpose: legible gold circuit house at 16/32px, with a forest tile and no blur.
+Parts: bold house, right chimney, heart, central stem and two terminals.
+Verify: node tools/verify/pass47.mjs and inspect screenshots/logo-sheet.png. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MotherBoard">
+<title>MotherBoard</title>
+<!-- Pass 47 app icon: deep forest tile so the gold mark reads at 16px. -->
+<rect width="64" height="64" rx="13" fill="#2E4536"/>
+<g fill="none" stroke="#D8BE8A" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 58H14Q11 58 11 55V31H6L32 8L43 18V13H50V24L58 31H53V55Q53 58 50 58H36" stroke-width="4"/>
+</g>
+<path d="M16 51H21M48 51H43" stroke="#D8BE8A" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="51" r="2.3" fill="#D8BE8A"/><circle cx="41" cy="51" r="2.3" fill="#D8BE8A"/>
+<path d="M32 49C24.5 42.5 21 39 21 34.5Q21 29 26.5 29Q30 29 32 32.5Q34 29 37.5 29Q43 29 43 34.5Q43 39 32 49Z" fill="#DDBE82"/>
+<path d="M32 49V60" stroke="#D8BE8A" stroke-width="3" stroke-linecap="round"/>
 </svg>

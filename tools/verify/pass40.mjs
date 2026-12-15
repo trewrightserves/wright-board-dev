@@ -3,6 +3,7 @@
    Run: serve this repository on 127.0.0.1:8129; node tools/verify/pass40.mjs [output directory].
    Invariants: real sample text, unchanged app and offer, no outside requests sent, task-owned headless Chrome.
    Evidence: hero screenshots, a device close-up and verification.json with baseline font comparisons. */
+import {normalizePass47File} from './pass47-guards.mjs';
 import {normalizePass45Landing} from './pass45-guards.mjs';
 
 import assert from 'node:assert/strict';
@@ -25,14 +26,14 @@ mkdirSync(OUT,{recursive:true});
 /* Count meaningful assertion groups and preserve the specific failure for the report. */
 function check(name,fn){try{fn();report.passed++;report.checks.push(name);}catch(error){report.failed++;throw new Error(name+': '+error.message,{cause:error});}}
 /* Resolve source independently of the shell's working directory. */
-function source(file){return readFileSync(new URL(file,ROOT),'utf8');}
+function source(file){return normalizePass47File(readFileSync(new URL(file,ROOT),'utf8'),file);}
 /* Read the approved baseline without switching or changing the user's checkout. */
 function prior(file){return execFileSync('git',['show',BASELINE+':'+file],{cwd:ROOT,encoding:'utf8'});}
 const baselineLanding=prior('index.html');
 
 /* Scope guards protect all real flows, brand geometry, exact copy and landing scripts.
    Flow: compare repository bytes, then compare the served page against those same bytes. */
-check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'6653cda1dea4e0d5d0060c6cf780f84c2cb0c071') /* Pass 44 baseline. */);
+check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'403fa77c8066d4a29f8cf93fcf731b5ada4fffe7') /* Pass 44 baseline. */);
 for(const file of ['start/index.html','help/index.html','roadmap/index.html','whats-new/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg']){
  check(file+' unchanged',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 }
@@ -107,14 +108,14 @@ function contains(outer,inner){return inner.left>=outer.left-TOLERANCE&&inner.ri
 try{
  const page=await profile(),old=await profile(true);
  const served=await page.evaluate(async()=>await (await fetch('/')).text());
- check('Loopback serves exact uncommitted landing tree',()=>assert.equal(served,source('index.html')));
+ check('Loopback serves exact uncommitted landing tree',()=>assert.equal(served,readFileSync(new URL('index.html',ROOT),'utf8')));
  for(const [width,height] of VIEWPORTS){
   await page.setViewport({width,height,deviceScaleFactor:1});await old.setViewport({width,height,deviceScaleFactor:1});
   await page.evaluate(()=>scrollTo(0,0));await settle(page);await settle(old);
   const state=await geometry(page),before=await geometry(old);state.pass39={minSampleFont:before.minSampleFont,minContentFont:before.minContentFont,cta:before.cta,sampleFonts:before.sampleFonts};
   report.measurements.push(state);
   check(width+' white face, white-gold rim, lens and inset glass',()=>{
-   assert.equal(state.white,'rgb(255, 254, 250)');assert(state.gold.includes('linear-gradient'));assert(state.gold.includes('rgb(197, 164, 109)'));
+   assert.equal(state.white,'rgb(255, 253, 248)');assert(state.gold.includes('linear-gradient'));assert(state.gold.includes('rgb(197, 164, 109)'));
    assert(state.radius>=(width<=640?28:38));assert(state.camera.width>=5&&state.camera.width<=6);assert(state.cameraColor!=='rgba(0, 0, 0, 0)');
    assert(Math.abs((state.camera.left+state.camera.right)/2-(state.tablet.left+state.tablet.right)/2)<TOLERANCE);
    assert(state.camera.bottom<state.screen.top);assert(state.hiddenDecoration);assert.equal(state.glass.border,'1px');
@@ -159,8 +160,8 @@ try{
  await page.setViewport({width:1440,height:900});await page.evaluate(()=>scrollTo(0,0));await settle(page);
  await (await page.$('.tablet')).screenshot({path:OUT+'/tablet-close-up.png'});report.screenshots.push('tablet-close-up.png');
  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
- const reduced=await page.evaluate(()=>({animations:[...document.querySelectorAll('.tablet,.tablet *, .board-figure,.hero-actions,.hero-copy>*')].filter(el=>getComputedStyle(el).animationName!=='none').map(el=>el.className),glow:getComputedStyle(document.querySelector('.emblem .mb-glow')).animationName}));
- check('Reduced motion and keyboard focus remain available',()=>{assert.deepEqual(reduced.animations,[]);assert.equal(reduced.glow,'none');});
+ const reduced=await page.evaluate(()=>({animations:[...document.querySelectorAll('.tablet,.tablet *, .board-figure,.hero-actions,.hero-copy>*')].filter(el=>getComputedStyle(el).animationName!=='none').map(el=>el.className),emblemAnimation:getComputedStyle(document.querySelector('.emblem')).animationName,loaded:document.querySelector('.emblem').complete&&document.querySelector('.emblem').naturalWidth>0}));
+ check('Reduced motion and keyboard focus remain available',()=>{assert.deepEqual(reduced.animations,[]);assert.equal(reduced.emblemAnimation,'none');assert(reduced.loaded);});
  await page.focus('#hero-cta');await page.keyboard.press('Tab');await page.keyboard.down('Shift');await page.keyboard.press('Tab');await page.keyboard.up('Shift');
  const focus=await page.$eval('#hero-cta',el=>({focused:el===document.activeElement,width:getComputedStyle(el).outlineWidth,style:getComputedStyle(el).outlineStyle}));
  check('Trial CTA has a visible keyboard focus indicator',()=>{assert(focus.focused);assert(parseFloat(focus.width)>=3);assert.equal(focus.style,'solid');});

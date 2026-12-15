@@ -17,7 +17,7 @@ mkdirSync(OUT,{recursive:true});mkdirSync(WORK+'/logs',{recursive:true});
 function check(name,fn){fn();report.passed++;report.checks.push(name);}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 check('Pass 43 baseline and hash-pinned Pass 44 boundary',()=>{
- assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'6653cda1dea4e0d5d0060c6cf780f84c2cb0c071');
+ assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'403fa77c8066d4a29f8cf93fcf731b5ada4fffe7');
  const current=readFileSync(new URL('app/index.html',ROOT),'utf8');
  normalizePass44App(current);normalizePass41bApp(current);
  assert.throws(()=>normalizePass44App(current.replace('COIN_JAR_LOW_MAX=33','COIN_JAR_LOW_MAX=34')));

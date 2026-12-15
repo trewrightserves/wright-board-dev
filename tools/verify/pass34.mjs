@@ -102,7 +102,7 @@ async function shell(page){return page.evaluate(()=>{
    Keep exact geometry, icons, markup and every dark color compared to the original source. */
 function bibleNavigationColor(value,theme='light'){
   if(theme==='dark')return value;
-  const replacements={'rgb(228, 236, 219)':'rgb(228, 236, 228)','rgb(70, 88, 63)':'rgb(35, 51, 43)'};
+  const replacements={'rgb(228, 236, 219)':'rgb(225, 231, 218)','rgb(70, 88, 63)':'rgb(34, 50, 42)'};
   return replacements[value]||value;
 }
 /* Prove the rail and bottom bar are mutually exclusive layouts of the same six buttons. */

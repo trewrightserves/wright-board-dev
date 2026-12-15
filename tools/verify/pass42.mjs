@@ -2,6 +2,7 @@
    Parts: baseline guards, isolated fictional records, controlled time, geometry and real controls.
    Run: serve the exact tree on loopback 8142, then node tools/verify/pass42.mjs.
    Invariants: no outside requests sent, no real family data, task-owned headless browser only. */
+import {normalizePass47File,normalizePass47App} from './pass47-guards.mjs';
 import {normalizePass45Landing} from './pass45-guards.mjs';
 
 import assert from 'node:assert/strict';
@@ -18,10 +19,10 @@ const current=readFileSync(new URL('app/index.html',ROOT),'utf8'),prior=execFile
 /* Extract exact bounded regions without printing sensitive source. */
 function block(text,start,end){const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a,start);return text.slice(a,b);}
 check('Protected access, payment, storage, sync and archive source unchanged',()=>{
- for(const [start,end] of [['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;'],['function seedData(){','    /* ==============='],['function migrate(','    /* ===============']])assert.equal(block(current,start,end),block(prior,start,end));
+ for(const [start,end] of [['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;'],['function seedData(){','    /* ==============='],['function migrate(','    /* ===============']])assert.equal(block(normalizePass47App(current),start,end),block(prior,start,end));
  for(const regex of [/const CODE_DIGESTS=\{[\s\S]*?\};/,/const CODE_SALT='[^']*'/])assert.equal(current.match(regex)?.[0],prior.match(regex)?.[0]);
  for(const file of ['wright-board-founders-edition.html','board-sync.js','index.html','start/index.html','help/index.html','roadmap/index.html']){
-  try{assert.equal(file==='index.html'?normalizePass45Landing(readFileSync(new URL(file,ROOT),'utf8')):readFileSync(new URL(file,ROOT),'utf8'),execFileSync('git',['show',HEAD+':'+file],{encoding:'utf8',stdio:['ignore','pipe','ignore']}));}catch(e){if(file==='board-sync.js'&&e.code==='ENOENT')continue;throw e;}
+  try{assert.equal(file==='index.html'?normalizePass45Landing(readFileSync(new URL(file,ROOT),'utf8')):normalizePass47File(readFileSync(new URL(file,ROOT),'utf8'),file),execFileSync('git',['show',HEAD+':'+file],{encoding:'utf8',stdio:['ignore','pipe','ignore']}));}catch(e){if(file==='board-sync.js'&&e.code==='ENOENT')continue;throw e;}
  }
 });
 const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});

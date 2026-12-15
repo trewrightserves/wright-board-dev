@@ -1,0 +1,6 @@
+/* Run the requested prior suites with three independent local browser jobs and isolated evidence. */
+import{spawn}from'node:child_process';import{mkdirSync,createWriteStream,writeFileSync}from'node:fs';
+const suites=process.argv.slice(2);if(!suites.length)suites.push('pass46','pass45','pass44','pass43','pass42','pass41','pass41b','pass41c','pass40','pass39','pass32','pass33','pass34','pass36','pass37','pass38','verify','verify-light');
+const root='/Users/trewright/pass47-work/logs/'+(process.env.MB_VERIFY_RUN||'regression');mkdirSync(root,{recursive:true});const results=[];let cursor=0;
+async function worker(){while(cursor<suites.length){const suite=suites[cursor++];const log=createWriteStream(root+'/'+suite+'.log');const started=Date.now();const child=spawn(process.execPath,['tools/verify/pass47-run-suite.mjs',suite],{stdio:['ignore','pipe','pipe']});child.stdout.pipe(log);child.stderr.pipe(log);const code=await new Promise(resolve=>child.on('exit',resolve));log.end();results.push({suite,code,seconds:Math.round((Date.now()-started)/1000)});console.log(JSON.stringify(results.at(-1)));writeFileSync(root+'/summary.json',JSON.stringify(results,null,2)+'\n');}}
+await Promise.all([worker(),worker(),worker()]);if(results.some(r=>r.code!==0))process.exitCode=1;

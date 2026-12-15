@@ -2,13 +2,14 @@
    Purpose: fictional localhost proof of universal chrome and bounded full-space screens.
    Parts: fixed clock, real-response weather fixtures, hero/progress geometry, controls and screenshots.
    Invariants: no family data, outside network, production writes or payment operations. */
+import {normalizePass47App} from './pass47-guards.mjs';
 import assert from 'node:assert/strict';
 import {normalizePass46App,normalizePass46Release} from './pass46-guards.mjs';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import puppeteer from 'puppeteer-core';
-const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8146',WORK='/Users/trewright/pass46-evidence',OUT=WORK+'/screenshots';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8146',WORK=process.env.MB_VERIFY_WORK||'/Users/trewright/pass47-work/logs/prior-pass46',OUT=WORK+'/screenshots';
 const VERIFY_FOCUS=Boolean(process.env.MB_VERIFY_FOCUS),REPORT_NAME=VERIFY_FOCUS?'pass46-focus':'pass46';
 const TIME='2026-12-10T16:00:00Z',DAY='2026-12-10',QUOTE='“She watches over the affairs of her household and does not eat the bread of idleness.” Proverbs 31:27';
 const SIZES=[[1180,820],[834,1112],[1024,768],[800,1280],[1920,1080],[1440,900],[1280,900],[1280,720],[390,844],[360,800]],TABS=['board','calendar','chores','meals','coins','more','person'];
@@ -17,14 +18,14 @@ mkdirSync(OUT,{recursive:true});mkdirSync(WORK+'/logs',{recursive:true});
 /* Record a complete assertion group while retaining every failure for the report. */
 function check(name,fn){try{fn();report.checks.push(name);}catch(e){report.failures.push(name+': '+e.message);}}
 /* Protect exact stored/access/sync regions with hashes so failures never print their contents. */
-const current=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8'),prior=execFileSync('git',['show','HEAD:app/index.html'],{encoding:'utf8'});
+const current=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8'),prior=execFileSync('git',['show','6653cda1dea4e0d5d0060c6cf780f84c2cb0c071:app/index.html'],{encoding:'utf8'});
 const sha=text=>createHash('sha256').update(text).digest('hex');
 check('Exact Pass 46 source boundary',()=>{
  assert.equal(sha(normalizePass46App(current)),sha(prior));
- assert.equal(sha(normalizePass46Release(readFileSync(new URL('../../whats-new/index.html',import.meta.url),'utf8'))),sha(execFileSync('git',['show','HEAD:whats-new/index.html'],{encoding:'utf8'})));
+ assert.equal(sha(normalizePass46Release(readFileSync(new URL('../../whats-new/index.html',import.meta.url),'utf8'))),sha(execFileSync('git',['show','6653cda1dea4e0d5d0060c6cf780f84c2cb0c071:whats-new/index.html'],{encoding:'utf8'})));
  assert.throws(()=>normalizePass46App(current.replace('WEATHER_TTL_MS=30','WEATHER_TTL_MS=31')));
  assert.notEqual(normalizePass46App(current.replace('COIN_JAR_LOW_MAX=33','COIN_JAR_LOW_MAX=34')),prior);
- for(const [start,end]of [['function seedData(){','    /* ==============='],['function migrate(','    /* ==============='],['    /* Append a dated ledger entry;','    /* =============== parent PIN'],['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;']]){const block=text=>{const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a);return text.slice(a,b);};assert.equal(sha(block(current)),sha(block(prior)),start);}
+ for(const [start,end]of [['function seedData(){','    /* ==============='],['function migrate(','    /* ==============='],['    /* Append a dated ledger entry;','    /* =============== parent PIN'],['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;']]){const block=text=>{const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a);return text.slice(a,b);};assert.equal(sha(block(normalizePass47App(current))),sha(block(prior)),start);}
  assert(!current.includes('open-meteo.com'));assert(!current.includes('serviceWorker.register'));
 });
 /* Let fonts, measured tracks and local images settle before taking evidence. */

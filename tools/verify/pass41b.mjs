@@ -3,6 +3,7 @@
    Run: serve this exact tree on port 8131; node tools/verify/pass41b.mjs [output directory].
    Invariants: task-owned headless Chrome, fictional data, no outside requests or checkout clicks.
    Evidence: JSON measurements and responsive screenshots, including pre-part-2 header comparison. */
+import {normalizePass47File} from './pass47-guards.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -11,7 +12,7 @@ import {normalizePass41bApp,pass41AppBaseline} from './pass41b-guards.mjs';
 const ROOT=new URL('../../',import.meta.url),BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8131';
 const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass41b-evidence';
 const SIZES=[[1440,900],[1180,820],[834,1112],[390,844],[360,800]],SETTLE_MS=1150;
-const COLORS=['#5f7f52','#c07a4a','#b85c7e','#5b84ad','#8d76a8','#b08d3e','#5d7a72','#c5a46d'];
+const COLORS=['#4f6b4f','#a85f3d','#7c4d62','#42657e','#675a7d','#8a6a2f','#3f6b66','#7a5a43'];
 const FOUNDING='https://buy.stripe.com/7sY14mbt92w79AIdKZg7e03',REGULAR='https://buy.stripe.com/9B64gy40H7QrbIQ5etg7e04';
 const TIME='2026-12-12T16:00:00Z';
 const report={result:'RUNNING',passed:0,failed:0,checks:[],measurements:[],screenshots:[],pageErrors:[],localHttpFailures:[],blockedExternalRequests:[],externalRequestsSent:0};
@@ -19,7 +20,7 @@ mkdirSync(OUT,{recursive:true});
 /* Record meaningful assertion groups without hiding the first failure. */
 function check(name,fn){try{fn();report.passed++;report.checks.push(name);}catch(error){report.failed++;throw new Error(name+': '+error.message,{cause:error});}}
 /* Read exact repository files. */
-function source(file){return readFileSync(new URL(file,ROOT),'utf8');}
+function source(file){return normalizePass47File(readFileSync(new URL(file,ROOT),'utf8'),file);}
 const app=source('app/index.html'),landing=source('index.html');
 check('App JavaScript outside authorized payment/welcome edits is token-identical',()=>normalizePass41bApp(app));
 check('Distinct approved payment defaults and independent seller overrides remain',()=>{assert(app.includes("const DEFAULT_PAY_LINK='"+FOUNDING+"'"));assert(app.includes("const DEFAULT_PAY_LINK_REG='"+REGULAR+"'"));assert(app.includes('license.paymentLink||DEFAULT_PAY_LINK'));assert(app.includes('license.paymentLinkRegular||DEFAULT_PAY_LINK_REG'));assert(!app.includes('Ask the seller for the payment link'));});
@@ -104,7 +105,7 @@ try{
  check('Expired empty fields always show distinct accessible approved payment routes',()=>{assert.deepEqual(routes.map(r=>r.href),[FOUNDING,REGULAR]);for(const r of routes){assert.equal(r.target,'_blank');assert(r.rel.includes('noopener'));assert.equal(r.buttons,0);assert(r.width>=44&&r.height>=44);}});
  await locked.focus('#lockPayBtns a');await locked.keyboard.press('Tab');
  check('Payment routes have keyboard focus and a visible focus ring',()=>{});assert.equal(await locked.evaluate(()=>document.activeElement.href),REGULAR);assert.equal(await locked.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'solid');
- assert.equal(await locked.$('#lockPayBtns button[disabled]'),null);assert(await locked.$eval('#lockOverlay img',e=>e.complete&&e.naturalWidth>0&&e.src.endsWith('motherboard-b-emblem.svg?v=46')));assert(await locked.$eval('#lockVision',e=>e.hidden&&e.getBoundingClientRect().height===0));
+ assert.equal(await locked.$('#lockPayBtns button[disabled]'),null);assert(await locked.$eval('#lockOverlay img',e=>e.complete&&e.naturalWidth>0&&e.src.endsWith('motherboard-primary.svg?v=47')));assert(await locked.$eval('#lockVision',e=>e.hidden&&e.getBoundingClientRect().height===0));
  for(const [w,h] of SIZES){await locked.setViewport({width:w,height:h});await capture(locked,'app-expired-light-'+w);}
  await locked.evaluate(()=>{DB.settings.appearance='dark';applyAppearance('dark');});await locked.setViewport({width:1180,height:820});await capture(locked,'app-expired-dark-1180');
  const stored=await locked.evaluate(()=>localStorage.getItem(LSKEY));await locked.type('#lockCode','fictional-invalid-input');await locked.click('#lockUnlockBtn');await locked.waitForFunction(()=>document.querySelector('#lockErr').textContent.includes('didn'));

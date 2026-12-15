@@ -2,6 +2,7 @@
    Parts: exact protected-source proof, fictional records, controlled clock, real controls and geometry.
    Run: serve the exact working tree on loopback 8143; node tools/verify/pass43.mjs.
    Invariants: outside browser requests intercepted, zero sent, no production family data or payment entry. */
+import {normalizePass47File} from './pass47-guards.mjs';
 import {normalizePass45Landing} from './pass45-guards.mjs';
 
 import assert from 'node:assert/strict';
@@ -25,10 +26,10 @@ function check(name,fn){fn();report.passed++;report.checks.push(name);}
 function block(text,start,end){const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a,start);return text.slice(a,b);}
 const current=normalizePass44App(readFileSync(new URL('app/index.html',ROOT),'utf8')) /* Pass 44 hash-pinned regions restored before Pass 43 proofs. */,prior=execFileSync('git',['show',HEAD+':app/index.html'],{encoding:'utf8'});
 check('Required HEAD and exact protected regions, no secret values logged',()=>{
- assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'6653cda1dea4e0d5d0060c6cf780f84c2cb0c071'); /* Pass 44: baseline moved to the Pass 43 commit; HEAD still names the Pass 42 prior. */
+ assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'403fa77c8066d4a29f8cf93fcf731b5ada4fffe7'); /* Pass 44: baseline moved to the Pass 43 commit; HEAD still names the Pass 42 prior. */
  for(const [start,end]of [['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;'],['function seedData(){','    /* ==============='],['function migrate(','    /* ==============='],['    function redeemDialog(','    /* Append an opposite delta'],['    function reverseCoinDialog(','    /* Return behavior'],['function wireCoins(app){','    /* =============== MEALS']])assert(sha(block(current,start,end))===sha(block(prior,start,end)),'Protected region equality: '+start);
  for(const regex of [/const CODE_DIGESTS=\{[\s\S]*?\};/,/const CODE_SALT='[^']*'/])assert(sha(current.match(regex)?.[0]||'')===sha(prior.match(regex)?.[0]||''),'Access bytes unchanged');
- for(const file of ['index.html','start/index.html','help/index.html','roadmap/index.html','wright-board-founders-edition.html','favicon.svg','favicon.ico','assets/motherboard-b-emblem.svg','assets/motherboard-b-nav.svg'])assert(sha(file==='index.html'?normalizePass45Landing(readFileSync(new URL(file,ROOT),'utf8')):readFileSync(new URL(file,ROOT)))===sha(execFileSync('git',['show',HEAD+':'+file])),'Unchanged surface '+file);
+ for(const file of ['index.html','start/index.html','help/index.html','roadmap/index.html','wright-board-founders-edition.html','favicon.svg','favicon.ico','assets/motherboard-b-emblem.svg','assets/motherboard-b-nav.svg'])assert(sha(file==='index.html'?normalizePass45Landing(readFileSync(new URL(file,ROOT),'utf8')):normalizePass47File(readFileSync(new URL(file,ROOT)),file))===sha(execFileSync('git',['show',HEAD+':'+file])),'Unchanged surface '+file);
 });
 check('Exact bounded historical normalization preserves every other app token',()=>{
  normalizePass41bApp(current);normalizePass43App(current);

@@ -112,7 +112,7 @@ try{
  const palette=await profile();await palette.goto(BASE+'/?sample-device=modern',{waitUntil:'networkidle0'});
  await check('Landing swatches equal member colors and canonical palette/circuit gold are current',async()=>{
   const colors=app.match(/const MEMBER_COLORS=(\[[^;]+\])/)[1].replaceAll("'",'"');assert.deepEqual(await palette.$$eval('[data-person-color]',els=>els.map(e=>e.dataset.personColor)),JSON.parse(colors));
-  const tokens=await palette.evaluate(()=>{const css=getComputedStyle(document.documentElement);return ['--cream','--paper','--ink','--sage','--sage-dark','--gold'].map(name=>css.getPropertyValue(name).trim());});assert.deepEqual(tokens,['#f6f3ec','#fffefa','#23332b','#566f5c','#405947','#c5a46d']);assert.equal(await palette.$eval('.trace-map>rect',e=>getComputedStyle(e).stroke),'rgb(197, 164, 109)');
+  const tokens=await palette.evaluate(()=>{const css=getComputedStyle(document.documentElement);return ['--cream','--paper','--ink','--sage','--sage-dark','--gold'].map(name=>css.getPropertyValue(name).trim());});assert.deepEqual(tokens,['#f6f3ec','#FFFDF8','#22322A','#526357','#2E4536','#c5a46d']);assert.equal(await palette.$eval('.trace-map>rect',e=>getComputedStyle(e).stroke),'rgb(197, 164, 109)');
  });await palette.close();
  await check('No browser errors or outside traffic sent',()=>{assert.deepEqual(report.pageErrors,[]);assert.equal(report.externalRequestsSent,0);});
  report.result='PASS';

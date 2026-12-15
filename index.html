@@ -9,12 +9,12 @@ Page check: open this route in light and dark mode; links keep their existing de
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MotherBoard | Family Command Center for Intentional Families</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">
-<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest?v=45">
-<meta name="theme-color" content="#405947">
+<link rel="icon" href="/favicon.ico?v=47" sizes="any">
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg?v=47">
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg?v=47">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=47">
+<link rel="manifest" href="/manifest.webmanifest?v=47">
+<meta name="theme-color" content="#2E4536">
 
 <!-- Page discovery and sharing. Keep this summary aligned with the public page.
 Canonical addresses use the same home for every family. Preview artwork never changes page layout.
@@ -25,17 +25,17 @@ Check: serve this page locally and inspect its source and shared preview fields.
 <meta property="og:description" content="Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mothering.app/">
-<meta property="og:image" content="https://mothering.app/assets/og-card.png">
+<meta property="og:image" content="https://mothering.app/assets/og-card.png?v=47">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
+<meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MotherBoard | Family Command Center for Intentional Families">
 <meta name="twitter:description" content="Organize your household with MotherBoard: a browser-based family command center for vision, calendars, routines, chores, and meals. No subscription.">
 <meta name="twitter:url" content="https://mothering.app/">
-<meta name="twitter:image" content="https://mothering.app/assets/og-card.png">
-<meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
+<meta name="twitter:image" content="https://mothering.app/assets/og-card.png?v=47">
+<meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
 <!-- Public product and maker details. Prices describe the two published one-time unlocks.
 Check: parse this block as JSON and compare the offers with the pricing section below. -->
 <script type="application/ld+json">
@@ -90,10 +90,10 @@ Check: parse this block as JSON and compare the offers with the pricing section 
 /* Tokens: Ketera palette. Why so few: luxury here is subtraction. Cream and
    paper carry the page, ink carries text, gold only ever draws a line, and
    the gold heart matches that same restrained palette. */
-:root{--warm:var(--cream);--charcoal:var(--ink);--forest:var(--sage-dark);--cream:#f6f3ec;--paper:#fffefa;--ink:#23332b;--sage:#566f5c;
---sage-dark:#405947;--deep:#26382d;--muted:#5c685e;--line:#e4e4dc;
+:root{--warm:var(--cream);--charcoal:var(--ink);--forest:var(--sage-dark);--cream:#f6f3ec;--paper:#FFFDF8;--ink:#22322A;--sage:#526357;
+--sage-dark:#2E4536;--deep:#26382d;--muted:#5c685e;--line:#DDD6C8;
 --soft:#efe9db;--gold:#c5a46d;--terra:#8f5a35;
---sage-soft:#e2eadd;--sky:#dde7e1;--peach:#f3e1cf;--lilac:#e7e0ec;
+--sage-soft:#D8E0CD;--sky:#DCE1DA;--peach:#E3D2BE;--lilac:#E7E0D0;
 --serif:Fraunces,Georgia,"Noto Serif","Liberation Serif",serif;
 --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
 --shadow:0 8px 26px rgba(54,62,54,.045)}
@@ -113,7 +113,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 header{height:70px;display:flex;align-items:center;border-bottom:1px solid rgba(221,214,198,.7)}
 header .wrap{width:100%;display:flex;align-items:center;gap:30px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:24px;font-weight:600}
-.brand svg{width:36px;height:36px;display:block}
+.brand>img{width:36px;height:36px;display:block}
 nav{margin-left:auto;display:flex;align-items:center;gap:28px;font-size:15.5px;font-weight:500}
 nav a{text-decoration:none;color:#3d4b41}
 nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
@@ -270,20 +270,8 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 footer .fbrand{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink)}
 footer span:last-child{margin-left:auto}
 
-/* The gold heart: lit at rest, one slow breath when motion is allowed.
-   Ketera ruled red out Dec 11 2026; gold is her chosen B reference.
-   Five seconds with a high floor (0.72 to 0.95, per the re-reviews), so
-   Tre's active glow breathes like a hearth and never blinks like an alert.
-   Reduced motion keeps heart and glow lit with no animation at all. */
-.emblem .mb-glow{opacity:.8;transform-box:fill-box;transform-origin:center}
-.emblem .mb-heart{transform-box:fill-box;transform-origin:center}
+/* Pass 47 primary is static line artwork. Existing page entrances retain reduced-motion behavior. */
 @media (prefers-reduced-motion:no-preference){
- .emblem .mb-glow{animation:glow 5s ease-in-out infinite}
- .emblem .mb-heart{animation:heart 5s ease-in-out infinite}
- .emblem .mb-nodes{animation:nodes 5s ease-in-out .35s infinite}
- @keyframes glow{0%,100%{opacity:.72;transform:scale(.98)}50%{opacity:.95;transform:scale(1.08)}}
- @keyframes heart{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
- @keyframes nodes{0%,100%{opacity:.82}50%{opacity:1}}
  .hero-copy>*{animation:rise .55s ease both}
  .hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}
  .hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}
@@ -314,7 +302,7 @@ footer span:last-child{margin-left:auto}
 @media (max-width:640px){
  .wrap{padding:0 18px}body{font-size:16px}
  header{height:56px}header .wrap{gap:14px}
- .brand{font-size:21px}.brand svg{width:31px;height:31px}
+ .brand{font-size:21px}.brand>img{width:31px;height:31px}
  nav{gap:16px;font-size:14px}nav .hide-p{display:none}.nav-cta{padding:8px 15px}
  .hero{display:flex;flex-direction:column;gap:0;padding:10px 0 44px}
  .board-figure{order:1;margin-top:0}
@@ -360,7 +348,6 @@ footer span:last-child{margin-left:auto}
 .ketera blockquote p{margin:0 0 12px}.board-example{font-size:11px;letter-spacing:.1em}
 header a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:640px){header .wrap{gap:8px}.brand{gap:5px;font-size:19px}nav{gap:8px;font-size:13px}.nav-cta{padding:8px 10px}.open-board{font-size:12px;max-width:62px;line-height:1.15}.hero-actions{margin-top:8px}.hero{padding-top:8px}.board-top{padding-block:8px 6px}.relief{margin-bottom:8px}.board-head{padding-bottom:5px}.board-example{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.emblem .mb-glow{opacity:.85}.emblem .mb-heart,.emblem .mb-glow,.emblem .mb-nodes{animation:none}}
 /* The desktop example keeps the full responsibility title readable before its share badge. */
 @media(min-width:641px){.resp-title{display:block}.resp-title h4{overflow-wrap:normal}.resp-title .share{display:inline-block;margin:0 0 8px}}
 /* Pass 40 illustrated tablet. The metal is a thin edge, while the white face and
@@ -370,7 +357,7 @@ header a{min-height:44px;display:inline-flex;align-items:center}
    The 29px top face leaves air around a 6px lens; phone uses 28px corners and a 5px lens.
    Screen padding tightens before text sizes do; headings, body and labels retain the sample scale.
    Tests: tools/verify/pass40.mjs checks computed colors, containment and responsive type. */
-:root{--tablet-white:#fffefa;--tablet-gold:#c5a46d;--tablet-radius:38px;
+:root{--tablet-white:#FFFDF8;--tablet-gold:#c5a46d;--tablet-radius:38px;
  --tablet-rim-width:3px;--tablet-side:19px;--tablet-top:29px;--tablet-bottom:20px}
 .tablet{position:relative;isolation:isolate;padding:var(--tablet-top) var(--tablet-side) var(--tablet-bottom);
  border-radius:var(--tablet-radius);box-shadow:0 26px 42px -22px rgba(59,51,34,.30),0 7px 15px rgba(69,61,43,.09)}
@@ -464,14 +451,14 @@ header a{min-height:44px;display:inline-flex;align-items:center}
 .old-hardware{max-width:572px;padding:44px 34px 68px;border-radius:30px;
  background:linear-gradient(120deg,#c1beb5,#f6f4ed 12%,#dbd8cf 88%,#aaa89f);
  box-shadow:0 25px 38px -18px #3b332250,0 5px 0 #bcb9b0,inset 0 1px 2px #fff}
-.old-hardware::before{content:"";position:absolute;inset:4px 4px 7px;z-index:-1;background:#fffefa;border-radius:26px;box-shadow:inset 0 -4px 8px #e9e6dd}
+.old-hardware::before{content:"";position:absolute;inset:4px 4px 7px;z-index:-1;background:#FFFDF8;border-radius:26px;box-shadow:inset 0 -4px 8px #e9e6dd}
 .old-camera{position:absolute;top:17px;left:50%;width:9px;height:9px;transform:translateX(-50%);border-radius:50%;background:#3d4843;box-shadow:0 0 0 3px #e5e4dc,inset 1px 1px 2px #131f1a}
-.home-button{position:absolute;bottom:16px;left:50%;width:36px;height:36px;transform:translateX(-50%);border:1px solid #c1beb4;border-radius:50%;background:linear-gradient(145deg,#f3f0e8,#fffefa);box-shadow:inset 0 2px 3px #b6b1a54d,0 1px 0 #fff}
+.home-button{position:absolute;bottom:16px;left:50%;width:36px;height:36px;transform:translateX(-50%);border:1px solid #c1beb4;border-radius:50%;background:linear-gradient(145deg,#f3f0e8,#FFFDF8);box-shadow:inset 0 2px 3px #b6b1a54d,0 1px 0 #fff}
 .home-button::after{content:"";position:absolute;inset:12px;border:1px solid #c3c5bb;border-radius:3px}
 /* The sage tablet uses a clean flat edge. A stand is omitted so the silhouette
    stays quiet and deliberate at phone size, rather than adding a small prop. */
-.sage-hardware{max-width:646px;padding:28px 22px 24px;border-radius:30px;background:#566f5c;
- box-shadow:inset 0 1px 2px #9eb2a0,inset 0 -4px 4px #283d30,0 24px 38px -20px #23332b66}
+.sage-hardware{max-width:646px;padding:28px 22px 24px;border-radius:30px;background:#526357;
+ box-shadow:inset 0 1px 2px #9eb2a0,inset 0 -4px 4px #283d30,0 24px 38px -20px #22322A66}
 .sage-camera{position:absolute;top:11px;left:50%;width:6px;height:6px;border-radius:50%;background:#283b30;box-shadow:0 0 0 1px #8a9e8d}
 .sage-hardware .device-board{padding:26px 30px}
 .device-board .focus-calendar .wrow{padding:18px 0}
@@ -480,16 +467,16 @@ header a{min-height:44px;display:inline-flex;align-items:center}
 /* A partial full-height door suggests a family kitchen without branded hardware.
    The wide glass stays readable; the handle and seam remain outside the sample. */
 .fridge-hardware{max-width:534px;padding:66px 32px 74px 66px;border:1px solid #c5c5ba;border-radius:18px 18px 12px 12px;
- background:linear-gradient(100deg,#d9d9cf,#f2f1e9 15%,#e8e8df 72%,#d7d8ce);box-shadow:inset 2px 0 2px #fffefa,inset -3px 0 5px #bdbfb4,0 24px 38px -24px #23332b77}
-.fridge-seam{position:absolute;left:1px;right:1px;bottom:40px;height:2px;background:#b2b5a8;box-shadow:0 1px 0 #fffefa}
+ background:linear-gradient(100deg,#d9d9cf,#f2f1e9 15%,#e8e8df 72%,#d7d8ce);box-shadow:inset 2px 0 2px #FFFDF8,inset -3px 0 5px #bdbfb4,0 24px 38px -24px #22322A77}
+.fridge-seam{position:absolute;left:1px;right:1px;bottom:40px;height:2px;background:#b2b5a8;box-shadow:0 1px 0 #FFFDF8}
 .fridge-hinge{position:absolute;left:16px;right:16px;top:12px;height:1px;background:#c0c3b6}
-.fridge-handle{position:absolute;left:23px;top:98px;width:12px;height:178px;border-radius:7px;background:linear-gradient(90deg,#a0a59b,#f9f9f2 40%,#bcc0b5);box-shadow:3px 2px 4px #23332b33}
-.fridge-hardware .device-glass{border:5px solid #354139;border-radius:16px;box-shadow:0 1px 2px #fffefa}
+.fridge-handle{position:absolute;left:23px;top:98px;width:12px;height:178px;border-radius:7px;background:linear-gradient(90deg,#a0a59b,#f9f9f2 40%,#bcc0b5);box-shadow:3px 2px 4px #22322A33}
+.fridge-hardware .device-glass{border:5px solid #354139;border-radius:16px;box-shadow:0 1px 2px #FFFDF8}
 .fridge-hardware .device-board{padding:20px}
 .fridge-hardware .focus-dinner{margin:0 0 14px}
 .fridge-hardware .device-board .wrow{padding:12px 0}
-.fridge-handle{border:1px solid #858d81;box-shadow:4px 3px 6px #23332b55,inset 1px 0 1px #fff}
-.fridge-handle::before,.fridge-handle::after{content:"";position:absolute;left:-4px;width:18px;height:7px;border-radius:3px;background:#949d90;box-shadow:1px 2px 2px #23332b44;z-index:-1}
+.fridge-handle{border:1px solid #858d81;box-shadow:4px 3px 6px #22322A55,inset 1px 0 1px #fff}
+.fridge-handle::before,.fridge-handle::after{content:"";position:absolute;left:-4px;width:18px;height:7px;border-radius:3px;background:#949d90;box-shadow:1px 2px 2px #22322A44;z-index:-1}
 .fridge-summary{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#edf3eb;color:var(--sage-dark);font-size:14px;font-weight:700}
 .fridge-handle::before{top:12px}.fridge-handle::after{bottom:12px}
 @media(max-width:640px){
@@ -540,10 +527,10 @@ header a{min-height:44px;display:inline-flex;align-items:center}
 .color-play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin:28px 0}
 .person-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .person-swatches button{min-width:44px;min-height:74px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;padding:10px 4px}
-.person-swatches button::before{content:"";display:block;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #23332b22}
-.person-swatches button[aria-pressed="true"]{outline:2px solid var(--sage-dark);outline-offset:2px;background:#e4ece4}
+.person-swatches button::before{content:"";display:block;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #22322A22}
+.person-swatches button[aria-pressed="true"]{outline:2px solid var(--sage-dark);outline-offset:2px;background:#E1E7DA}
 .person-swatches button:focus-visible{outline:3px solid var(--sage-dark);outline-offset:3px}
-.person-sample{--person-color:#5f7f52;--person-ink:#fffefa;border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--cream)}
+.person-sample{--person-color:#4f6b4f;--person-ink:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--cream)}
 .person-sample .sample-person{display:flex;align-items:center;gap:12px;margin:16px 0}
 .person-avatar{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--person-color);color:var(--person-ink);font-weight:700}
 .person-sample .person-chip{padding:5px 10px;border-radius:20px;background:var(--person-color);color:var(--person-ink);font-size:13px;font-weight:700}
@@ -557,40 +544,19 @@ header a{min-height:44px;display:inline-flex;align-items:center}
 
 
 /* Pass 45 Scripture and household examples. Fixed word space prevents rotation shifts. */
-.household-verse{background:#dce7d5;border:1px solid #b7c7ac;border-radius:24px;padding:36px 28px;margin:0 0 48px;text-align:center;color:#23332b}
+.household-verse{background:var(--paper);box-shadow:inset 0 5px 0 #D8E0CD;border:1px solid #C4CEB6;border-radius:24px;padding:36px 28px;margin:0 0 48px;text-align:center;color:#22322A}
 .household-verse blockquote{font:500 30px/1.5 Fraunces,Georgia,serif;max-width:920px;margin:0 auto 12px}
-.household-verse .verse-words{display:inline-block;width:8.2em;color:#405947;font:600 .68em/1.5 system-ui,sans-serif;font-style:normal;white-space:nowrap;vertical-align:middle}
-.household-verse cite{font:600 14px/1.5 system-ui,sans-serif;font-style:normal}.household-verse .verse-note{font:400 14px/1.5 system-ui,sans-serif;margin:8px 0 0;color:#405947}
+.household-verse .verse-words{display:inline-block;width:8.2em;color:#2E4536;font:600 .68em/1.5 system-ui,sans-serif;font-style:normal;white-space:nowrap;vertical-align:middle}
+.household-verse cite{font:600 14px/1.5 system-ui,sans-serif;font-style:normal}.household-verse .verse-note{font:400 14px/1.5 system-ui,sans-serif;margin:8px 0 0;color:#2E4536}
 @media(max-width:640px){.household-verse{padding:24px 18px;margin-bottom:28px}.household-verse blockquote{font-size:24px}}
+/* Pass 47 public surfaces follow Warm Paper; the existing device and explorer stay functional. */
+.tablet .dinner,.device-board .focus-dinner,.device-board .focus-vision,.fridge-summary,.pv-cell,.pv-vision .goals span,.note{background:var(--paper);border-color:var(--line)}
+.lockup .emblem{background:radial-gradient(ellipse,rgba(216,190,138,.14),transparent 70%)}
 </style></head><body>
 
 <header><div class="wrap">
- <a class="brand" href="/" aria-label="MotherBoard home"><!-- MotherBoard B, inline. Classes: .mb-heart (heart group, pulse scale and brightness), .mb-glow (radial halo, pulse opacity), .mb-nodes (gold nodes, optional warm sync). Set transform-box: fill-box and transform-origin: center on .mb-heart and .mb-glow. Reduced motion: no animation, heart and glow stay lit at rest opacity. Gradient ids are prefixed, rename the prefix if two copies share a page. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MotherBoard house board with a gold lit heart">
-<title>MotherBoard house board with a gold lit heart</title>
-<defs>
-<linearGradient id="mbn-board" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#516b58"/><stop offset=".5" stop-color="#3d5545"/>
-<stop offset="1" stop-color="#293b30"/></linearGradient>
-<linearGradient id="mbn-chip" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#31473a"/><stop offset="1" stop-color="#1b2921"/></linearGradient>
-<linearGradient id="mbn-gold" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#f0dcb0"/><stop offset=".5" stop-color="#cda873"/>
-<stop offset="1" stop-color="#a9824f"/></linearGradient>
-<linearGradient id="mbn-glass" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="rgba(232,242,234,.55)"/>
-<stop offset=".45" stop-color="rgba(232,242,234,.20)"/>
-<stop offset="1" stop-color="rgba(232,242,234,.06)"/></linearGradient>
-<radialGradient id="mbn-heart" cx=".5" cy=".34" r=".82">
-<stop offset="0" stop-color="#f7e3b8"/><stop offset=".52" stop-color="#cda873"/>
-<stop offset="1" stop-color="#a9824f"/></radialGradient>
-<radialGradient id="mbn-glow">
-<stop offset="0" stop-color="rgba(247,227,184,.66)"/>
-<stop offset=".62" stop-color="rgba(205,168,115,.26)"/>
-<stop offset="1" stop-color="rgba(205,168,115,0)"/></radialGradient>
-</defs>
-<path d="M46 18L46 8Q46 6 48 6L52 6Q54 6 54 8L54 24Z" fill="#26382d"/><path d="M32 3L61 25Q63 27 61.5 29Q60.5 31 58 31L55 31L55 57Q55 61 51 61L13 61Q9 61 9 57L9 31L6 31Q3.5 31 2.5 29Q1 27 3 25Z" fill="#3d5545"/><path d="M48 8.5L52 8.5L52 17L48 14Z" fill="#c08a63"/><g fill="none" stroke="#cda873" stroke-width="1.9" stroke-linecap="round"><path d="M32 27L32 19.5M26.5 27L26.5 22M37.5 27L37.5 22M21 34L14.5 34M21 42L15.5 42M43 34L49.5 34M43 42L48.5 42M32 49L32 55.5M26.5 49L26.5 53.5M37.5 49L37.5 53.5"/></g><g class="mb-nodes" fill="#f7e3b8"><circle cx="32" cy="18" r="2"/><circle cx="13" cy="34" r="2"/><circle cx="51" cy="34" r="2"/><circle cx="32" cy="57" r="2"/></g><rect x="21" y="27" width="22" height="22" rx="6" fill="#26382d" stroke="#cda873" stroke-width="2.2"/><circle class="mb-glow" cx="32" cy="38" r="9.5" fill="url(#mbn-glow)"/><g class="mb-heart"><path d="M50 90C20 68 0 52 0 30C0 12 12 0 26 0C38 0 47 7 50 18C53 7 62 0 74 0C88 0 100 12 100 30C100 52 80 68 50 90Z" transform="translate(23.8 31.5) scale(0.1650)" fill="#cda873"/></g><path d="M8 27L32 8L56 27" fill="none" stroke="#cda873" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+ <a class="brand" href="/" aria-label="MotherBoard home"><!-- Pass 47 transparent compact circuit house. -->
+<img src="/assets/motherboard-small.svg?v=47" width="64" height="64" alt="">
 MotherBoard</a>
  <nav><a class="hide-p" href="#how">How it works</a><a class="hide-p" href="#setup">Setup</a>
  <a class="hide-p" href="#pricing">Pricing</a><a class="open-board" href="/app/">Open your board</a><a class="nav-cta" href="/start/">Free trial</a></nav>
@@ -599,34 +565,10 @@ MotherBoard</a>
 <main class="wrap" id="top">
  <section class="hero">
   <div class="hero-copy">
-   <div class="lockup"><!-- MotherBoard B, inline. Classes: .mb-heart (heart group, pulse scale and brightness), .mb-glow (radial halo, pulse opacity), .mb-nodes (gold nodes, optional warm sync). Set transform-box: fill-box and transform-origin: center on .mb-heart and .mb-glow. Reduced motion: no animation, heart and glow stay lit at rest opacity. Gradient ids are prefixed, rename the prefix if two copies share a page. -->
-<svg class="emblem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="MotherBoard house board with a gold lit heart">
-<title>MotherBoard house board with a gold lit heart</title>
-<defs>
-<linearGradient id="mb-board" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#516b58"/><stop offset=".5" stop-color="#3d5545"/>
-<stop offset="1" stop-color="#293b30"/></linearGradient>
-<linearGradient id="mb-chip" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#31473a"/><stop offset="1" stop-color="#1b2921"/></linearGradient>
-<linearGradient id="mb-gold" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#f0dcb0"/><stop offset=".5" stop-color="#cda873"/>
-<stop offset="1" stop-color="#a9824f"/></linearGradient>
-<linearGradient id="mb-glass" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="rgba(232,242,234,.55)"/>
-<stop offset=".45" stop-color="rgba(232,242,234,.20)"/>
-<stop offset="1" stop-color="rgba(232,242,234,.06)"/></linearGradient>
-<radialGradient id="mb-heart" cx=".5" cy=".34" r=".82">
-<stop offset="0" stop-color="#f7e3b8"/><stop offset=".52" stop-color="#cda873"/>
-<stop offset="1" stop-color="#a9824f"/></radialGradient>
-<radialGradient id="mb-glow">
-<stop offset="0" stop-color="rgba(247,227,184,.66)"/>
-<stop offset=".62" stop-color="rgba(205,168,115,.26)"/>
-<stop offset="1" stop-color="rgba(205,168,115,0)"/></radialGradient>
-</defs>
-<path d="M176 70L176 40Q176 34 182 34L198 34Q204 34 204 40L204 92Z" fill="#26382d"/><path d="M120 14L230 98Q236 103 232 110Q229 115 222 115L210 115L210 210Q210 224 196 224L44 224Q30 224 30 210L30 115L18 115Q11 115 8 110Q4 103 10 98Z" fill="url(#mb-board)" stroke="#1f2d24" stroke-width="4" stroke-linejoin="round"/><path d="M183 41L197 41L197 72L183 61Z" fill="#c08a63"/><g fill="none" stroke="#cda873" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M120 108L120 74"/><path d="M108 108L108 84"/><path d="M132 108L132 84"/><path d="M97 108L97 97L84 87"/><path d="M143 108L143 97L156 87"/><path d="M85 122L42 122"/><path d="M155 122L198 122"/><path d="M85 136L62 136L52 147"/><path d="M155 136L178 136L188 147"/><path d="M85 152L44 152"/><path d="M155 152L196 152"/><path d="M85 166L66 166L56 186"/><path d="M155 166L174 166L184 186"/><path d="M120 178L120 208"/><path d="M108 178L108 202"/><path d="M132 178L132 202"/><path d="M97 178L97 191L89 201"/><path d="M143 178L143 191L151 201"/></g><g fill="#cda873"><rect x="94.6" y="101" width="4.8" height="8" rx="1.6"/><rect x="94.6" y="177" width="4.8" height="8" rx="1.6"/><rect x="105.6" y="101" width="4.8" height="8" rx="1.6"/><rect x="105.6" y="177" width="4.8" height="8" rx="1.6"/><rect x="117.6" y="101" width="4.8" height="8" rx="1.6"/><rect x="117.6" y="177" width="4.8" height="8" rx="1.6"/><rect x="129.6" y="101" width="4.8" height="8" rx="1.6"/><rect x="129.6" y="177" width="4.8" height="8" rx="1.6"/><rect x="140.6" y="101" width="4.8" height="8" rx="1.6"/><rect x="140.6" y="177" width="4.8" height="8" rx="1.6"/><rect x="78" y="119.6" width="8" height="4.8" rx="1.6"/><rect x="154" y="119.6" width="8" height="4.8" rx="1.6"/><rect x="78" y="133.6" width="8" height="4.8" rx="1.6"/><rect x="154" y="133.6" width="8" height="4.8" rx="1.6"/><rect x="78" y="149.6" width="8" height="4.8" rx="1.6"/><rect x="154" y="149.6" width="8" height="4.8" rx="1.6"/><rect x="78" y="163.6" width="8" height="4.8" rx="1.6"/><rect x="154" y="163.6" width="8" height="4.8" rx="1.6"/></g><rect x="57" y="128" width="10" height="15" rx="2.5" fill="#c08a63"/><path d="M176 216L176 203Q176 199 180 199L200 199L200 207Q200 216 191 216Z" fill="#c08a63"/><path d="M120 52L191 106L191 198Q191 209 180 209L60 209Q49 209 49 198L49 106Z" fill="url(#mb-glass)" stroke="rgba(255,254,250,.55)" stroke-width="1.8" stroke-linejoin="round"/><g class="mb-nodes" fill="#f7e3b8" stroke="#cda873" stroke-width="1.5"><circle cx="120" cy="74" r="4.4"/><circle cx="108" cy="84" r="4.4"/><circle cx="132" cy="84" r="4.4"/><circle cx="84" cy="87" r="4.4"/><circle cx="156" cy="87" r="4.4"/><circle cx="42" cy="122" r="4.4"/><circle cx="198" cy="122" r="4.4"/><circle cx="52" cy="147" r="4.4"/><circle cx="188" cy="147" r="4.4"/><circle cx="44" cy="152" r="4.4"/><circle cx="196" cy="152" r="4.4"/><circle cx="56" cy="186" r="4.4"/><circle cx="184" cy="186" r="4.4"/><circle cx="120" cy="208" r="4.4"/><circle cx="108" cy="202" r="4.4"/><circle cx="132" cy="202" r="4.4"/><circle cx="89" cy="201" r="4.4"/><circle cx="151" cy="201" r="4.4"/></g><rect x="85" y="108" width="70" height="70" rx="14" fill="url(#mb-chip)" stroke="url(#mb-gold)" stroke-width="3.8"/><circle class="mb-glow" cx="120" cy="144" r="28" fill="url(#mb-glow)"/><g class="mb-heart"><path d="M50 90C20 68 0 52 0 30C0 12 12 0 26 0C38 0 47 7 50 18C53 7 62 0 74 0C88 0 100 12 100 30C100 52 80 68 50 90Z" transform="translate(93.5 123.0) scale(0.5300)" fill="url(#mb-heart)" stroke="#f0dcb0" stroke-width="3.0" stroke-linejoin="round"/><path d="M101 132Q98 136 97.5 140" fill="none" stroke="rgba(255,246,222,.85)" stroke-width="2.8" stroke-linecap="round"/></g><path d="M23 105L120 33L217 105" fill="none" stroke="url(#mb-gold)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 103L120 31L217 103" fill="none" stroke="rgba(255,243,214,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+   <div class="lockup"><!-- Pass 47 hollow-heart master, hand-authored from the governing compact reference. -->
+<img class="emblem" src="/assets/motherboard-primary.svg?v=47" width="240" height="240" alt="Gold circuit house with a hollow heart">
 
-    <div class="lockup-text"><div class="eyebrow">The family operating system</div>
+    <div class="lockup-text"><div class="eyebrow">Designed for mothers. Built for families.</div>
     <div class="name">MotherBoard</div></div>
    </div>
    <h1><span class="hl">A Connected </span><span class="hl">Home for </span><em class="hl">Intentional Families</em></h1>
@@ -657,11 +599,11 @@ MotherBoard</a>
     </div>
      <section class="card cal-card"><div class="lab">CALENDAR</div><h4>This Week</h4>
       <div class="wrow"><div class="daytag"><b>WED</b><span class="today">TODAY</span></div>
-       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#7d9683"></span></div>
+       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#4F6B4F"></span></div>
       <div class="wrow"><div class="daytag"><b>THU</b></div>
-       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#a394bd"></span></div>
+       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#42657E"></span></div>
       <div class="wrow"><div class="daytag"><b>FRI</b></div>
-       <div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#c2a06d"></span></div>
+       <div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#C5A46D"></span></div>
       <div class="coins">View all 4 events</div>
      </section>
       <section class="card resp-card"><div class="lab">CHORES · TODAY, TOGETHER</div>
@@ -693,21 +635,21 @@ MotherBoard</a>
    <div class="sample-device device-alternative" data-device="sage" aria-hidden="true" inert>
     <div class="device-hardware sage-hardware"><span class="sage-camera"></span><div class="device-glass"><div class="device-board"><div class="example-label">ILLUSTRATIVE EXAMPLE, SAMPLE FAMILY</div><h3>Wednesday</h3>
      <div class="focus-calendar"><div class="lab">CALENDAR</div><h4>This Week</h4>      <div class="wrow"><div class="daytag"><b>WED</b><span class="today">TODAY</span></div>
-       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#7d9683"></span></div>
+       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#4F6B4F"></span></div>
       <div class="wrow"><div class="daytag"><b>THU</b></div>
-       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#a394bd"></span></div>
+       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#42657E"></span></div>
       <div class="wrow"><div class="daytag"><b>FRI</b></div>
-       <div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#c2a06d"></span></div>
+       <div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#C5A46D"></span></div>
 </div>
      <div class="focus-vision"><div class="lab">FAMILY VISION</div><p>We are becoming a family that learns together.</p></div>
     </div></div></div></div>
    <div class="sample-device device-alternative" data-device="fridge" aria-hidden="true" inert>
     <div class="device-hardware fridge-hardware"><span class="fridge-handle"></span><span class="fridge-seam"></span><span class="fridge-hinge"></span>
      <div class="device-glass"><div class="device-board"><div class="example-label">ILLUSTRATIVE EXAMPLE, SAMPLE FAMILY</div><h3>Wednesday</h3><div class="focus-dinner"><div class="lab">MEALS · TONIGHT'S DINNER</div><h4>Cozy taco bowls</h4><p>Dad is cooking</p></div><div class="lab">CALENDAR</div>      <div class="wrow"><div class="daytag"><b>WED</b><span class="today">TODAY</span></div>
-       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#7d9683"></span></div>
+       <div><div class="what">Family dinner</div><div class="when">6:30 PM · everyone</div></div><span class="dot" style="background:#4F6B4F"></span></div>
       <div class="wrow"><div class="daytag"><b>THU</b></div>
-       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#a394bd"></span></div>
-      <div class="wrow fridge-extra"><div class="daytag"><b>FRI</b></div><div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#c2a06d"></span></div>
+       <div><div class="what">Practice</div><div class="when">5:30 PM · Noah</div></div><span class="dot" style="background:#42657E"></span></div>
+      <div class="wrow fridge-extra"><div class="daytag"><b>FRI</b></div><div><div class="what">Movie night</div><div class="when">7:00 PM · everyone</div></div><span class="dot" style="background:#C5A46D"></span></div>
      <div class="fridge-summary fridge-extra">Mom: 1 of 5 responsibilities</div>
  </div></div>
     </div></div>
@@ -729,17 +671,17 @@ MotherBoard</a>
   <h2 id="personalize-title">Your family has its own colors.</h2>
   <p class="intro">Give each person a color that feels like them. Start with these, then adjust if you like. In setup, each person can pick their own color.</p>
   <div class="color-play">
-   <div><p id="color-preview-label">Try a person color</p><div class="person-swatches" role="group" aria-labelledby="color-preview-label"><button type="button" data-person-color="#5f7f52" style="--swatch:#5f7f52" aria-label="Sage, #5f7f52" aria-pressed="true">Sage</button>
-<button type="button" data-person-color="#c07a4a" style="--swatch:#c07a4a" aria-label="Clay, #c07a4a" aria-pressed="false">Clay</button>
-<button type="button" data-person-color="#b85c7e" style="--swatch:#b85c7e" aria-label="Rose, #b85c7e" aria-pressed="false">Rose</button>
-<button type="button" data-person-color="#5b84ad" style="--swatch:#5b84ad" aria-label="Sky, #5b84ad" aria-pressed="false">Sky</button>
-<button type="button" data-person-color="#8d76a8" style="--swatch:#8d76a8" aria-label="Lavender, #8d76a8" aria-pressed="false">Lavender</button>
-<button type="button" data-person-color="#b08d3e" style="--swatch:#b08d3e" aria-label="Honey, #b08d3e" aria-pressed="false">Honey</button>
-<button type="button" data-person-color="#5d7a72" style="--swatch:#5d7a72" aria-label="Eucalyptus, #5d7a72" aria-pressed="false">Eucalyptus</button>
-<button type="button" data-person-color="#c5a46d" style="--swatch:#c5a46d" aria-label="Champagne, #c5a46d" aria-pressed="false">Champagne</button></div></div>
+   <div><p id="color-preview-label">Try a person color</p><div class="person-swatches" role="group" aria-labelledby="color-preview-label"><button type="button" data-person-color="#4f6b4f" style="--swatch:#4f6b4f" aria-label="Moss, #4f6b4f" aria-pressed="true">Moss</button>
+<button type="button" data-person-color="#a85f3d" style="--swatch:#a85f3d" aria-label="Terracotta, #a85f3d" aria-pressed="false">Terracotta</button>
+<button type="button" data-person-color="#7c4d62" style="--swatch:#7c4d62" aria-label="Plum, #7c4d62" aria-pressed="false">Plum</button>
+<button type="button" data-person-color="#42657e" style="--swatch:#42657e" aria-label="Slate, #42657e" aria-pressed="false">Slate</button>
+<button type="button" data-person-color="#675a7d" style="--swatch:#675a7d" aria-label="Aubergine, #675a7d" aria-pressed="false">Aubergine</button>
+<button type="button" data-person-color="#8a6a2f" style="--swatch:#8a6a2f" aria-label="Bronze, #8a6a2f" aria-pressed="false">Bronze</button>
+<button type="button" data-person-color="#3f6b66" style="--swatch:#3f6b66" aria-label="Teal, #3f6b66" aria-pressed="false">Teal</button>
+<button type="button" data-person-color="#7a5a43" style="--swatch:#7a5a43" aria-label="Cocoa, #7a5a43" aria-pressed="false">Cocoa</button></div></div>
    <div class="person-sample" id="person-color-preview">
     <div class="eyebrow">Preview only · Sample person</div>
-    <div class="sample-person"><span class="person-avatar" aria-hidden="true">A</span><div><strong>Alex</strong><br><span id="person-color-name">Sage</span></div></div>
+    <div class="sample-person"><span class="person-avatar" aria-hidden="true">A</span><div><strong>Alex</strong><br><span id="person-color-name">Moss</span></div></div>
     <div class="sample-row"><span>Pack lunches</span><span class="person-chip">Alex</span></div>
     <div class="sample-row"><span class="sample-event"><span class="calendar-dot" aria-hidden="true"></span>Practice</span><span>5:30 PM · Alex</span></div>
    </div>

@@ -3,6 +3,7 @@
    Flow: validate each changed region against SHA-256, then restore its exact Pass 44 bytes.
    Invariants: unrelated source remains byte-for-byte subject to existing access/payment/sync guards.
    Tests: pass45 guards reject altered layout and copy; original suites exercise real controls. */
+import {normalizePass47File} from './pass47-guards.mjs';
 import assert from 'node:assert/strict';
 import {normalizePass46App,normalizePass46Release} from './pass46-guards.mjs';
 import {createHash} from 'node:crypto';
@@ -294,6 +295,7 @@ const LANDING_REGIONS=[
   ]
 ];
 export function normalizePass45Landing(input){
+ input=normalizePass47File(input,'index.html');
  if(!input.includes('<!-- PASS45 VERSE START -->'))return input;
  const prior=execFileSync('git',['show',PASS45_HEAD+':index.html'],{encoding:'utf8'});
  let text=input;

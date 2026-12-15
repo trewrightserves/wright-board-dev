@@ -10,10 +10,10 @@ Page check: open this route in light and dark mode; links keep their existing de
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Start Your Family Command Center | MotherBoard</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">
-<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=47" sizes="any">
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg?v=47">
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg?v=47">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=47">
 
 <!-- Page discovery and sharing. Keep this summary aligned with the public page.
 Canonical addresses use the same home for every family. Preview artwork never changes page layout.
@@ -24,17 +24,17 @@ Check: serve this page locally and inspect its source and shared preview fields.
 <meta property="og:description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mothering.app/start/">
-<meta property="og:image" content="https://mothering.app/assets/og-card.png">
+<meta property="og:image" content="https://mothering.app/assets/og-card.png?v=47">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
+<meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start Your Family Command Center | MotherBoard">
 <meta name="twitter:description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
 <meta name="twitter:url" content="https://mothering.app/start/">
-<meta name="twitter:image" content="https://mothering.app/assets/og-card.png">
-<meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
+<meta name="twitter:image" content="https://mothering.app/assets/og-card.png?v=47">
+<meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
 <style>/* Styles. Purpose: preserve the page's existing hierarchy on each screen size.
 Flow: base rules, component rules, then responsive and preference overrides.
 Invariants: keep the cascade order, pinned colors, focus cues, and reduced-motion choices.
@@ -45,8 +45,8 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
   /* Public front door stays light on every device; verified in tools/verify/pass20.mjs. */
   :root{/* These dimensions preserve the established component proportions. */
     color-scheme:light;
-    --warm:#f6f3ec;--paper:#fffefa;--line:#e4e4dc;--card-border:#e0e1da;--shadow:0 8px 26px rgba(54,62,54,.045); --forest:#405947; --charcoal:#23332b; --gold:#C5A46D;
-    --bronze:#405947; --sage:#566f5c; --sky:#edf4f8; --butter:#f7f0d9; --peach:#fbf1e7;
+    --warm:#f6f3ec;--paper:#FFFDF8;--line:#DDD6C8;--card-border:#e0e1da;--shadow:0 8px 26px rgba(54,62,54,.045); --forest:#2E4536; --charcoal:#22322A; --gold:#C5A46D;
+    --bronze:#2E4536; --sage:#526357; --sky:#DCE1DA; --butter:#E7D9BB; --peach:#E3D2BE;
   }
   *{box-sizing:border-box}
   body{/* Spacing leaves breathing room between neighboring content. Line heights preserve legibility and the established card density. */margin:0;background:var(--warm);color:var(--charcoal);
@@ -66,7 +66,7 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; manual light/dark
     background:var(--forest);color:#fff;font-weight:700;margin-bottom:10px}
   .step h2{/* Type sizes preserve the existing reading hierarchy. Spacing leaves breathing room between neighboring content. */font-family:Fraunces,Georgia,serif;color:var(--forest);font-size:1.15rem;margin:.1em 0 .35em}
   .step p{/* Spacing leaves breathing room between neighboring content. Type sizes preserve the existing reading hierarchy. These dimensions preserve the established component proportions. */margin:0;font-size:.97rem;color:#3c453b}
-  .step.s1{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:#f4f8f1}.step.s2{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:#fdf6e0}.step.s3{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:#fdf1e7}
+  .step.s1{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:var(--paper);box-shadow:inset 0 4px 0 #D8E0CD}.step.s2{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:var(--paper);box-shadow:inset 0 4px 0 #E7D9BB}.step.s3{/* Gradient stops and alpha values preserve the existing decorative contrast. */background:var(--paper);box-shadow:inset 0 4px 0 #DCE1DA}
   .cta{/* Spacing leaves breathing room between neighboring content. */text-align:center;margin:30px 0 6px}
   .cta a{/* Type sizes preserve the existing reading hierarchy. Weights distinguish headings and controls from supporting text. Inner spacing keeps text and touch controls clear of edges. Corner radii keep related controls and cards visually consistent. Heights preserve artwork proportions and touch-control space. */display:inline-block;background:var(--forest);color:#fff;text-decoration:none;
     font-size:1.15rem;font-weight:700;padding:16px 38px;border-radius:12px;min-height:56px}
@@ -105,7 +105,7 @@ Flow: read in document order; existing links and controls provide the next actio
 Invariants: keep heading order, labels, destinations, and artwork geometry.
 Tests: tools/verify/strip-comments.mjs; open this route to review layout and links.
 --><header>
-    <span class="brand-b"><img src="/assets/motherboard-b-nav.svg" width="48" height="48" alt=""><span>MotherBoard<small>Family Operating System</small></span></span>
+    <span class="brand-b"><img src="/assets/motherboard-small.svg?v=47" width="48" height="48" alt=""><span>MotherBoard<small>Family Operating System</small></span></span>
     <h1>Let's set up your family.</h1>
     <p class="sub">Designed for mothers. Built for families.</p>
     <p class="verse">"She watches over the affairs of her household and does not eat the bread of idleness." · Proverbs 31:27 (NIV)</p>

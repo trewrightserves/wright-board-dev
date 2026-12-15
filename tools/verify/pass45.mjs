@@ -2,6 +2,7 @@
    Purpose: fictional localhost proof of universal chrome and bounded full-space screens.
    Parts: fixed local clock, rich/sparse/empty fixtures, geometry, real controls and screenshots.
    Invariants: no family data, outside network, production writes or payment operations. */
+import {normalizePass47App} from './pass47-guards.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -21,7 +22,7 @@ const sha=text=>createHash('sha256').update(text).digest('hex');
 check('Exact approved presentation boundary and unchanged protected regions',()=>{
  assert.equal(sha(normalizePass45App(current)),sha(prior));
  for(const [start,end]of [['function seedData(){','    /* ==============='],['function migrate(','    /* ==============='],['    /* Append a dated ledger entry;','    /* =============== parent PIN'],['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;']]){
-  const block=text=>{const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a);return text.slice(a,b);};assert.equal(sha(block(current)),sha(block(prior)),start);
+  const block=text=>{const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a);return text.slice(a,b);};assert.equal(sha(block(normalizePass47App(current))),sha(block(prior)),start);
  }
  assert.throws(()=>normalizePass45App(current.replace('SCREEN_GUTTER_PX=12','SCREEN_GUTTER_PX=13')));
  assert.notEqual(sha(normalizePass45App(current.replace('COIN_JAR_LOW_MAX=33','COIN_JAR_LOW_MAX=34'))),sha(prior));
@@ -131,7 +132,7 @@ try{
   report.palette[report.palette.length-1].body=bodyContrast;
   check(theme+' '+intensity+' actual supporting body text contrast',()=>{assert(bodyContrast.length>15);assert(bodyContrast.every(sample=>sample.contrast>=4.5),JSON.stringify(bodyContrast.filter(sample=>sample.contrast<4.5)));});
 
-  check(theme+' '+intensity+' distinct visible tint and readable ink',()=>{assert(new Set(colors.map(c=>c.bg)).size>=5);for(const c of colors){assert(!['rgb(255, 255, 255)','rgb(255, 254, 250)','rgb(246, 243, 236)'].includes(c.bg));assert(contrast(c.ink,c.bg)>=4.5);assert(contrast(c.ink,c.band)>=4.5);}});
+  check(theme+' '+intensity+' distinct visible tint and readable ink',()=>{assert(new Set(colors.map(c=>c.band)).size>=5);if(theme==='light')assert(colors.every(c=>c.bg==='rgb(255, 253, 248)'));for(const c of colors){assert(!['rgb(255, 255, 255)','rgb(255, 254, 250)','rgb(246, 243, 236)'].includes(c.bg));assert(contrast(c.ink,c.bg)>=4.5);assert(contrast(c.ink,c.band)>=4.5);}});
   if(theme==='light')await page.screenshot({path:OUT+'/1180-intensity-'+intensity+'-board.png'});
   await page.reload({waitUntil:'networkidle0'});await settle();assert.equal(await page.evaluate(()=>deviceIntensity),intensity);
  }
@@ -139,7 +140,7 @@ try{
  /* Eight member panels stay bounded; entry and Back reuse the existing person page. */
  for(const [w,h]of [[1920,1080],[1180,820],[834,1112],[1024,768],[800,1280]]){
   await page.setViewport({width:w,height:h});await seed(fixture);const storedBefore=await page.evaluate(()=>JSON.stringify(DB));await page.click('[data-board-view="people"]');await settle();assert.equal(await page.evaluate(()=>JSON.stringify(DB)),storedBefore);
-  const people=await page.$$eval('.people-panel',nodes=>nodes.map(node=>({width:node.getBoundingClientRect().width,top:node.getBoundingClientRect().top,bottom:node.getBoundingClientRect().bottom,color:getComputedStyle(node).backgroundColor})));
+  const people=await page.$$eval('.people-panel',nodes=>nodes.map(node=>({width:node.getBoundingClientRect().width,top:node.getBoundingClientRect().top,bottom:node.getBoundingClientRect().bottom,color:node.style.getPropertyValue('--member-color')})));
   check(w+' People Board bounded eight people',()=>{assert.equal(people.length,8);assert.equal(new Set(people.map(p=>p.color)).size,8);assert(people.every(p=>p.width>100&&p.top>=0&&p.bottom<h-60));});
   await measure('people-board',w,h);await page.screenshot({path:OUT+'/'+w+'-people-board.png'});
   await page.reload({waitUntil:'networkidle0'});await settle();assert.equal(await page.evaluate(()=>deviceBoard),'people');
@@ -151,7 +152,7 @@ try{
  await page.evaluate(()=>{deviceBoard='family';localStorage.setItem(DEVICE_BOARD_KEY,'family');});
  /* Manifest-only installation has no offline HTML cache or service worker. */
  const manifest=JSON.parse(readFileSync(new URL('../../manifest.webmanifest',import.meta.url),'utf8'));
- check('Manifest standalone, palette, app start and existing icons',()=>{assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'/app/');assert.equal(manifest.theme_color,'#405947');assert.equal(manifest.background_color,'#f6f3ec');for(const icon of manifest.icons)assert(readFileSync(new URL('../..'+icon.src,import.meta.url)).length>0);assert(!current.includes('serviceWorker.register'));assert(current.includes('rel="manifest"'));});
+ check('Manifest standalone, palette, app start and existing icons',()=>{assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'/app/');assert.equal(manifest.theme_color,'#2E4536');assert.equal(manifest.background_color,'#f6f3ec');for(const icon of manifest.icons)assert(readFileSync(new URL('../..'+icon.src.split('?')[0],import.meta.url)).length>0);assert(!current.includes('serviceWorker.register'));assert(current.includes('rel="manifest"'));});
  /* Clean Scripture semantics, fixed word slot, real rotation and reduced-motion static. */
  for(const [w,h]of [[1440,1000],[390,844]]){
   await page.setViewport({width:w,height:h});await page.goto(BASE+'/',{waitUntil:'networkidle0'});await settle();

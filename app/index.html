@@ -18,8 +18,8 @@ Pass 29 keeps setup branding, moves device controls to More, and adds a neutral 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#405947" />
-    <link rel="manifest" href="/manifest.webmanifest?v=46" />
+    <meta name="theme-color" content="#2E4536" />
+    <link rel="manifest" href="/manifest.webmanifest?v=47" />
     <script>
     /* Appearance boot. Purpose: choose the household palette before styles can paint.
        Flow: read the local family document, resolve its choice, then set the root theme.
@@ -47,10 +47,10 @@ Pass 29 keeps setup branding, moves device controls to More, and adds a neutral 
     if(['family','people'].indexOf(deviceBoard)<0)deviceBoard='family';
     document.documentElement.dataset.intensity=deviceIntensity;
     </script>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg">
-<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=47" sizes="any" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg?v=47">
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-micro.svg?v=47">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=47" />
     <title>Family Organizer for Home and Homeschool | MotherBoard</title>
     <!-- Page discovery and sharing. Keep this summary aligned with the public page.
     Canonical addresses use the same home for every family. Preview artwork never changes page layout.
@@ -61,17 +61,17 @@ Pass 29 keeps setup branding, moves device controls to More, and adds a neutral 
     <meta property="og:description" content="Bring family plans, routines, chores, and meals together in MotherBoard. Open your household board in a browser, with no app download or account.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mothering.app/app/">
-    <meta property="og:image" content="https://mothering.app/assets/og-card.png">
+    <meta property="og:image" content="https://mothering.app/assets/og-card.png?v=47">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
+    <meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Family Organizer for Home and Homeschool | MotherBoard">
     <meta name="twitter:description" content="Bring family plans, routines, chores, and meals together in MotherBoard. Open your household board in a browser, with no app download or account.">
     <meta name="twitter:url" content="https://mothering.app/app/">
-    <meta name="twitter:image" content="https://mothering.app/assets/og-card.png">
-    <meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard B house board with a gold heart on cream.">
+    <meta name="twitter:image" content="https://mothering.app/assets/og-card.png?v=47">
+    <meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
     <style>/* Styles. Purpose: preserve the page's existing hierarchy on each screen size.
 Flow: base rules, component rules, then responsive and preference overrides.
 Invariants: keep the cascade order, pinned colors, focus cues, and reduced-motion choices.
@@ -82,16 +82,16 @@ Tests: comment equivalence in tools/verify/strip-comments.mjs; Board viewports i
       /* Warm neutral surfaces keep family members as the source of color.
          Sage-dark marks light actions; champagne stays in the logo, traces, and glow. */
       :root{/* These dimensions preserve the established component proportions. */
-        --bg:#f6f3ec; --bg2:#f2f1eb; --card:#fffefa; --card2:#f2f1eb;
-        --ink:#23332b; --ink2:#566f5c; --text:#23332b; --interactive-gold:#8f6d32; --line:#e4e4dc;
-        --accent:#405947; --accent-deep:#405947; --accent2:#405947; --good:#63924e; --bad:#bc5a38;
+        --bg:#f6f3ec; --bg2:#F7F2E8; --card:#FFFDF8; --card2:#F7F2E8;
+        --ink:#22322A; --ink2:#526357; --text:#22322A; --interactive-gold:#8f6d32; --line:#DDD6C8;
+        --accent:#2E4536; --accent-deep:#2E4536; --accent2:#2E4536; --good:#63924e; --bad:#bc5a38;
         --gold:#c5a46d; --trace:#c5a46d;
-        --sage:#e4ece4; --sky:#edf4f8; --butter:#f7f0d9; --peach:#fbf1e7; --rose:#fbf1e7;
-        --tagink:#405947;
+        --sage:#E1E7DA; --sky:#DCE1DA; --butter:#E7D9BB; --peach:#E3D2BE; --rose:#E3D2BE;
+        --tagink:#2E4536;
         --shadow:0 8px 26px rgba(54,62,54,.045);
         --radius:16px;
         --card-heading-surface:var(--card);
-        --bible-sage:#566f5c;
+        --bible-sage:#526357;
         color-scheme:light;
       }
       /* Household dark palette. Purpose: retain the pinned palette behind the saved choice.
@@ -1238,9 +1238,9 @@ nav.tabs button:focus-visible{outline:3px solid var(--interactive-gold);outline-
    Purpose: cream ground, visible category surfaces, deeper bands and member ownership.
    Flow: numeric CSS strength drives precomputed sRGB blends, avoiding color-mix on old boards.
    Invariants: body ink stays readable; member colors and household records stay unchanged. */
-:root{--tint-strength:1;--member-strength:.26}
-:root[data-intensity="minimal"]{--tint-strength:.62;--member-strength:.18}
-:root[data-intensity="colorful"]{--tint-strength:1.35;--member-strength:.36}
+:root{--tint-strength:1;--member-strength:.26;--ring-track:#E3DDCF}
+:root[data-intensity="minimal"]{--tint-strength:.55;--member-strength:.18}
+:root[data-intensity="colorful"]{--tint-strength:1.25;--member-strength:.36}
 #app .card,#app .visionbanner,#app .calday,#app .day-name,#app .people-panel{--ink2:var(--ink);background-color:var(--panel-surface,var(--card));border-color:var(--panel-edge,var(--line));color:var(--ink)}
 #app .card h2:first-child,#app .visionbanner h2:first-child{background:var(--panel-band,var(--card));color:var(--ink);border-radius:12px 12px 6px 6px}
 #app .card .muted,#app .visionbanner .muted,#app .card .tiny,#app .card small{color:var(--ink)}
@@ -1318,6 +1318,21 @@ body:not(.onboarding) nav.tabs button{min-height:44px;font-size:12px;padding:2px
 .weather-week>summary{min-height:44px;padding:12px 0;font-size:14px;cursor:pointer}.weather-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:280px;overflow:auto}.weather-periods>div{min-width:0;border-top:1px solid var(--line);padding:8px 0;font-size:14px}.weather-periods small{display:block;font-size:12px}
 @media(min-width:760px){.screen-board .bcard-focus .litem{min-height:24px;padding-block:2px;line-height:1.25}.screen-board .meal-preview .grow{line-height:1.2}}
 @media(min-width:760px){.screen-bounded[data-screen="display"]>#wxSlot{flex:1;min-height:0;overflow:auto}}
+
+/* Pass 47 Warm Paper + Forest. Keep Pass 46 geometry; ownership lives in rules and rings. */
+#app .hero-next{background:#2E4536;border-color:#2E4536;color:#FFF8E8;--ink:#FFF8E8;--ink2:#FFF8E8}
+#app .hero-next .muted,#app .hero-next .tiny,#app .hero-next small,#app .hero-next .next-detail,#app .hero-next .next-count{color:#FFF8E8}
+#app .hero-next .next-eyebrow{color:#D8BE8A}
+#app .hero-next .avatar{background:#FFFDF8!important;color:#22322A!important}
+[data-theme="dark"] .ribbon-brand img{filter:brightness(1.4)}
+#app .hero-next .tag{background:#435B4B;color:#FFF8E8;border-color:#435B4B}
+#app .progress-band button{border-top:4px solid var(--member-color,#6B6F6A);padding-top:1px}
+#app .meal-preview .tag{background:transparent}
+[data-theme="dark"]{--ring-track:#3F554D}
+#app .people-open{background:var(--panel-band)!important}
+#app .people-panel{border-top-color:var(--member-color)}
+:root:not([data-theme="dark"]) .banner-trial,:root:not([data-theme="dark"]) .samplebanner,:root:not([data-theme="dark"]) .strike-paused,:root:not([data-theme="dark"]) .tag.warn{background:#E7D9BB;border-color:#D9C6A0;color:#22322A}
+:root:not([data-theme="dark"]) .banner-sabbath{background:#E7D9BB;color:#22322A;border-color:#D9C6A0}
 </style>
   </head>
   <body>
@@ -1329,7 +1344,7 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
       <div class="setup-header">
         <div class="brandwrap">
           <!-- Version 41 refreshes the flat mark to the approved detailed emblem. -->
-          <img class="logo logo-b" src="/assets/motherboard-b-emblem.svg?v=46" width="80" height="80" alt="" />
+          <img class="logo logo-b" src="/assets/motherboard-primary.svg?v=47" width="80" height="80" alt="" />
           <div class="brand">Mother<span class="uswash">Board</span><small>Family Operating System</small></div>
         </div>
 
@@ -1344,8 +1359,8 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
 Flow: read in document order; existing links and controls provide the next action.
 Invariants: keep heading order, labels, destinations, and artwork geometry.
 Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18.mjs.
---><header class="app-brand" id="appBrand"><img src="/assets/motherboard-b-nav.svg?v=46" width="40" height="40" alt=""><span>MotherBoard</span><span class="app-area" id="appArea"></span></header>
-    <aside class="bottom-ribbon" id="bottomRibbon" aria-label="MotherBoard menu and household status"><p class="ribbon-quote">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p><nav class="tabs" id="tabs" aria-label="Sections"></nav><p class="ribbon-status" id="ribbonStatus"></p><div id="ribbonTools"><button type="button" id="fullscreenToggle" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><div class="ribbon-brand"><img src="/assets/motherboard-b-nav.svg?v=46" width="24" height="24" alt=""><span>MotherBoard</span></div></div></aside>
+--><header class="app-brand" id="appBrand"><img src="/assets/motherboard-small.svg?v=47" width="40" height="40" alt=""><span>MotherBoard</span><span class="app-area" id="appArea"></span></header>
+    <aside class="bottom-ribbon" id="bottomRibbon" aria-label="MotherBoard menu and household status"><p class="ribbon-quote">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p><nav class="tabs" id="tabs" aria-label="Sections"></nav><p class="ribbon-status" id="ribbonStatus"></p><div id="ribbonTools"><button type="button" id="fullscreenToggle" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><div class="ribbon-brand"><img src="/assets/motherboard-small.svg?v=47" width="24" height="24" alt=""><span>MotherBoard</span></div></div></aside>
     <!-- Keep these controls alive while moving them between More and this hidden parking place. -->
     <div id="moreControlsHome" hidden><section id="moreControls" class="card" aria-labelledby="screenSettingsTitle">
       <h2 id="screenSettingsTitle">Screen &amp; Settings</h2>
@@ -1396,7 +1411,7 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
          Version 41 replaces the stale inline house. Tests: tools/verify/pass41b.mjs. -->
     <div class="overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
       <div class="above lock-card">
-        <img class="lock-emblem" src="/assets/motherboard-b-emblem.svg?v=46" width="96" height="96" alt="MotherBoard">
+        <img class="lock-emblem" src="/assets/motherboard-primary.svg?v=47" width="96" height="96" alt="MotherBoard">
         <div class="tiny lock-edition">MotherBoard · Founders Edition</div>
         <p class="lock-verse">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>
         <div id="lockVision"></div>
@@ -1466,15 +1481,27 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     const LSKEY=APPEARANCE_STORAGE_KEY;
     /* Shipped display order includes conditional cards so hiding never removes their position. */
     const DEFAULT_BOARD_CARD_ORDER=Object.freeze(['clock','calendar','vision','routines','responsibilities','meals','faith','sync','focus','pulse','messages','medication','feelings','handover']);
+    /* Pass 47 member defaults. Exact shipped defaults migrate once; custom colors remain family choices. */
+    const MEMBER_COLORS=["#4f6b4f","#a85f3d","#7c4d62","#42657e","#675a7d","#8a6a2f","#3f6b66","#7a5a43"];
+    const LEGACY_MEMBER_COLORS=["#5f7f52","#c07a4a","#b85c7e","#5b84ad","#8d76a8","#b08d3e","#5d7a72","#c5a46d"];
+    /* Clone only changed people so reading or syncing cannot mutate the input document. */
+    function remapMemberColors(document){
+      if(document.settings.memberPaletteVersion===47||!Array.isArray(document.people))return;
+      document.people=document.people.map(p=>{
+        const index=LEGACY_MEMBER_COLORS.indexOf(String(p.color||'').toLowerCase());
+        return index<0?p:Object.assign({},p,{color:MEMBER_COLORS[index]});
+      });
+      document.settings.memberPaletteVersion=47;
+    }
     /* Build a fresh fictional household so the example never borrows real family information. */function seedData(){
       const T=todayStr();
       const P=/* Build one fictional person; care is optional caregiver guidance and the returned record gets a new id. */(name,nick,role,age,color,care)=>({id:uid(),name,nickname:nick,role,age,color,avatar:'',care:care||'',pinnedReward:''});
-      const alex=P('Alex','', 'parent',38/* Fictional sample value gives the example a useful starting point. */,'#5f7f52','');
-      const jordan=P('Jordan','', 'parent',36/* Fictional sample value gives the example a useful starting point. */,'#c07a4a','');
-      const maya=P('Maya','', 'child',9/* Fictional sample value gives the example a useful starting point. */,'#b85c7e','Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.');
-      const eli=P('Eli','', 'child',6/* Fictional sample value gives the example a useful starting point. */,'#5b84ad','Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.');
-      const noa=P('Noa','', 'child',1,'#8d76a8','Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.');
-      const biscuit=P('Biscuit','', 'pet',4/* Fictional sample value gives the example a useful starting point. */,'#b08d3e','Fed twice a day. Vet: Happy Paws Clinic, 555-0119.');
+      const alex=P('Alex','', 'parent',38/* Fictional sample value gives the example a useful starting point. */,'#4f6b4f','');
+      const jordan=P('Jordan','', 'parent',36/* Fictional sample value gives the example a useful starting point. */,'#a85f3d','');
+      const maya=P('Maya','', 'child',9/* Fictional sample value gives the example a useful starting point. */,'#7c4d62','Peanut allergy: EpiPen is in the kitchen drawer by the sink. Emergency contact: Grandma Rose, 555-0142.');
+      const eli=P('Eli','', 'child',6/* Fictional sample value gives the example a useful starting point. */,'#42657e','Loves dinosaurs. Emergency contact: Grandma Rose, 555-0142.');
+      const noa=P('Noa','', 'child',1,'#675a7d','Nap after lunch, usually 12:30–2:00. Formula and bottles are on the counter.');
+      const biscuit=P('Biscuit','', 'pet',4/* Fictional sample value gives the example a useful starting point. */,'#8a6a2f','Fed twice a day. Vet: Happy Paws Clinic, 555-0119.');
       // Portraits belong only to newly created fictional sample records.
       alex.avatar='/assets/avatar-alex.webp';
       jordan.avatar='/assets/avatar-jordan.webp';
@@ -1503,11 +1530,11 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
             {id:uid(),name:'Become debt-free',cur:40/* Fictional sample value gives the example a useful starting point. */,goal:100/* Fictional sample value gives the example a useful starting point. */,unit:'% of the way'}
           ],
           cards:[
-            {id:uid(),title:'A garden & family land someday',caption:'Land to grow food, host friends, and teach the kids where dinner comes from.',color:'#5f7f52',img:'',progress:25/* Fictional sample value gives the example a useful starting point. */},
-            {id:uid(),title:'Faith at the centre',caption:'Prayer, Scripture and worship woven into ordinary days.',color:'#8d76a8',img:'',progress:60/* Fictional sample value gives the example a useful starting point. */},
-            {id:uid(),title:'Learning together',caption:'Curious kids, real skills, and books on every table.',color:'#5b84ad',img:'',progress:45/* Fictional sample value gives the example a useful starting point. */},
-            {id:uid(),title:'Strong, healthy bodies',caption:'Good food, fresh air, and rest we actually take.',color:'#c07a4a',img:'',progress:35/* Fictional sample value gives the example a useful starting point. */},
-            {id:uid(),title:'Becoming debt-free',caption:'Every small payment is a step toward freedom.',color:'#b85c7e',img:'',progress:40/* Fictional sample value gives the example a useful starting point. */}
+            {id:uid(),title:'A garden & family land someday',caption:'Land to grow food, host friends, and teach the kids where dinner comes from.',color:'#4f6b4f',img:'',progress:25/* Fictional sample value gives the example a useful starting point. */},
+            {id:uid(),title:'Faith at the centre',caption:'Prayer, Scripture and worship woven into ordinary days.',color:'#675a7d',img:'',progress:60/* Fictional sample value gives the example a useful starting point. */},
+            {id:uid(),title:'Learning together',caption:'Curious kids, real skills, and books on every table.',color:'#42657e',img:'',progress:45/* Fictional sample value gives the example a useful starting point. */},
+            {id:uid(),title:'Strong, healthy bodies',caption:'Good food, fresh air, and rest we actually take.',color:'#a85f3d',img:'',progress:35/* Fictional sample value gives the example a useful starting point. */},
+            {id:uid(),title:'Becoming debt-free',caption:'Every small payment is a step toward freedom.',color:'#7c4d62',img:'',progress:40/* Fictional sample value gives the example a useful starting point. */}
           ],
           cleared:false
         },
@@ -1564,6 +1591,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       out.vision=Object.assign({},s.vision,(d&&d.vision)||{});
       out.license=Object.assign({},s.license,(d&&d.license)||{});
       out.discipline=Object.assign({},s.discipline,(d&&d.discipline)||{});
+      remapMemberColors(out);
       return out;
     }
     let firstRun=true, exampleSession=null;
@@ -1819,7 +1847,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Show title, msg, and emoji briefly as feedback; replace any earlier celebration timer. */function celebrate(title,msg,emoji){
       $('#celTitle').textContent=title; $('#celMsg').textContent=msg||''; $('#celEmoji').textContent=emoji||'🎉';
       const cf=$('#confetti'); cf.innerHTML='';
-      const cols=['#c07a4a','#5f7f52','#c5a46d','#b85c7e','#5b84ad'];
+      const cols=['#a85f3d','#4f6b4f','#c5a46d','#7c4d62','#42657e'];
       for(let i=0;i<26/* Rounding or clamping keeps the existing displayed range. */;i++){const el=document.createElement('i');el.style.left=(Math.random()*100/* The scale converts a fraction into the existing percent or full-circle representation. */)+'%';el.style.background=cols[i%cols.length];el.style.animationDelay=(Math.random()*0.5/* Rounding or clamping keeps the existing displayed range. */)+'s';cf.appendChild(el);}
       $('#celebrate').classList.add('show');
       clearTimeout(celTimer); celTimer=setTimeout(/* Defer this update for celebrate so feedback or pending work follows the intended delay. */()=>$('#celebrate').classList.remove('show'),2600/* Milliseconds preserve the existing wait or refresh cadence. */);
@@ -2558,7 +2586,6 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     }
     /* Read the checked role for field name so forms share the same role handling. */function readRoleKey(name){ const el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:'adult'; }
     const STARTER_CHORES=['Make the bed','Dishes after dinner','Take out the trash','Feed the pet','Tidy the living room'];
-    const MEMBER_COLORS=['#5f7f52','#c07a4a','#b85c7e','#5b84ad','#8d76a8','#b08d3e','#5d7a72','#c5a46d'];
     let setupFlow=null;
     /* Begin guided household setup without writing the fictional example as family data. */function openSetupFlow(){ firstRun=true; render(); }
     /* Enter a temporary example session so exploring cannot overwrite the saved household. */function exploreExample(){
@@ -2835,7 +2862,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
        Flow: move existing nodes with their handlers, then measure the available viewport.
        Invariants: no body overflow lock, duplicate controls, card ids or stored layout fields.
        Tests: pass45 covers every area, resize, sparse content, Arrange and local-only fixtures. */
-    const APP_VERSION=46,SCREEN_GUTTER_PX=12,SCREEN_MIN_WIDTH=760,SCREEN_FOUR_COLUMN_MIN_WIDTH=1000,SCREEN_WALL_COLUMNS=4,SCREEN_TABLET_COLUMNS=3;
+    const APP_VERSION=47,SCREEN_GUTTER_PX=12,SCREEN_MIN_WIDTH=760,SCREEN_FOUR_COLUMN_MIN_WIDTH=1000,SCREEN_WALL_COLUMNS=4,SCREEN_TABLET_COLUMNS=3;
     /* Keep all numeric coin labels truthful, including negatives and animated counts. */
     function coinUnit(amount){return Math.abs(Number(amount))===1?'coin':'coins';}
     /* Format a displayed amount without changing the stored numeric value. */
@@ -2907,10 +2934,12 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     document.fonts.ready.then(refreshScreenFit);
 
     /* Local appliance controls. No setting here is copied into DB or Family Sync. */
-    const DEVICE_SURFACE_WEIGHT=.72,DEVICE_BAND_WEIGHT=.98,DEVICE_MEMBER_BAND_WEIGHT=.42,DEVICE_DARK_MEMBER_BAND_WEIGHT=.28;
-    const COLOR_CATEGORIES={butter:'#f1dfa0',sage:'#d2e1c9',sky:'#c8dfe9',peach:'#edc6ad',gold:'#ead6a2',clay:'#e6b69e'};
-    const DARK_CATEGORIES={butter:'#4d421f',sage:'#2b4530',sky:'#263c3b',peach:'#51351f',gold:'#463c24',clay:'#4e2f26'};
-    const CARD_CATEGORIES={clock:'butter',calendar:'sky',vision:'sage',routines:'peach',responsibilities:'sage',meals:'butter',faith:'gold',sync:'sage',focus:'clay',pulse:'sage',messages:'sky'};
+    const DEVICE_DARK_SURFACE_WEIGHT=.72,DEVICE_DARK_MEMBER_BAND_WEIGHT=.28;
+    const COLOR_CATEGORIES={stone:'#E7E0D0',sage:'#D8E0CD',clay:'#E3D2BE',bronze:'#E7D9BB',slate:'#DCE1DA'};
+    const CATEGORY_EDGES={stone:'#D8D0BF',sage:'#C4CEB6',clay:'#D8C3AE',bronze:'#D9C6A0',slate:'#CBD2CA'};
+    const CATEGORY_ACCENTS={stone:'#6B6F6A',sage:'#4F6B4F',clay:'#A85F3D',bronze:'#8F6D32',slate:'#42657E'};
+    const DARK_CATEGORIES={stone:'#35413B',sage:'#324834',clay:'#4B3B30',bronze:'#493F29',slate:'#2D4242'};
+    const CARD_CATEGORIES={clock:'stone',calendar:'slate',vision:'sage',routines:'clay',responsibilities:'sage',meals:'bronze',faith:'bronze',sync:'sage',focus:'clay',pulse:'sage',messages:'stone'};
     /* Blend a safe six-digit color against the theme ground using a bounded strength. */
     function deviceBlend(base,tint,strength){
       const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
@@ -2929,35 +2958,37 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     /* Color is a screen preference, separate from the shared Light/Dark choice. */
     function mountDeviceColorSettings(slot){
       const panel=document.createElement('section');panel.className='card device-colors';
-      panel.innerHTML='<h2>Color on this screen</h2><p>Choose how much color fills your cards. Only this device changes.</p><label for="deviceIntensity">Color intensity</label><select id="deviceIntensity"><option value="minimal">Minimal · quiet color</option><option value="balanced">Balanced · everyday color</option><option value="colorful">Colorful · richer color</option></select>';
+      panel.innerHTML='<h2>Color on this screen</h2><p>Choose the strength of header bands and accents. Only this device changes.</p><label for="deviceIntensity">Color intensity</label><select id="deviceIntensity"><option value="minimal">Minimal · quiet color</option><option value="balanced">Balanced · everyday color</option><option value="colorful">Colorful · richer color</option></select>';
       slot.prepend(panel);const input=panel.querySelector('select');input.value=deviceIntensity;
       input.onchange=()=>{deviceIntensity=input.value;document.documentElement.dataset.intensity=deviceIntensity;try{localStorage.setItem(DEVICE_COLOR_KEY,deviceIntensity);}catch(e){}applyDevicePresentation($('#app'));refreshScreenFit();};
     }
     /* Tint existing nodes after composition. Text stays theme ink rather than member-color ink. */
     function applyDevicePresentation(app){
-      const dark=document.documentElement.dataset.theme==='dark',ground=dark?'#1e302e':'#fffefa',palette=dark?DARK_CATEGORIES:COLOR_CATEGORIES;
-      const rootStyle=getComputedStyle(document.documentElement),strength=Number(rootStyle.getPropertyValue('--tint-strength'))||1,memberStrength=Number(rootStyle.getPropertyValue('--member-strength'))||.26;
-      const routeCategory={calendar:'sky',chores:'sage',meals:'peach',coins:'gold',person:'sage',more:'sage'}[view]||'sage';
-      app.querySelectorAll('.card,.visionbanner,.calday,.day-name,.people-panel').forEach((node,i)=>{
-        const category=CARD_CATEGORIES[node.dataset.boardCard]||(node.closest('.hero-next')?'butter':node.matches('.bcard-clock')?'butter':null)||(['more','person','meals'].indexOf(view)>=0?['sage','butter','sky','peach'][i%4]:routeCategory);
-        node.style.setProperty('--panel-surface',deviceBlend(ground,palette[category],DEVICE_SURFACE_WEIGHT*strength));
-        node.style.setProperty('--panel-band',deviceBlend(ground,palette[category],Math.min(1,DEVICE_BAND_WEIGHT*strength)));
-        node.style.setProperty('--panel-edge',deviceBlend(ground,palette[category],1));
+      const dark=document.documentElement.dataset.theme==='dark',ground=dark?'#1e302e':'#FFFDF8',palette=dark?DARK_CATEGORIES:COLOR_CATEGORIES;
+      const rootStyle=getComputedStyle(document.documentElement),strength=Number(rootStyle.getPropertyValue('--tint-strength'))||1;
+      const routeCategory={calendar:'slate',chores:'sage',meals:'bronze',coins:'bronze',person:'sage',more:'stone'}[view]||'stone';
+      /* Colorful deepens bands only. Paper remains paper in all three device choices. */
+      const band=category=>strength<=1?deviceBlend(ground,palette[category],strength):deviceBlend(palette[category],dark?'#526357':CATEGORY_ACCENTS[category],(strength-1)*.55);
+      app.querySelectorAll('.card,.visionbanner,.calday,.day-name,.people-panel').forEach(node=>{
+        const category=CARD_CATEGORIES[node.dataset.boardCard]||(node.closest('.hero-weather')?'slate':routeCategory);
+        node.style.setProperty('--panel-surface',dark?deviceBlend(ground,palette[category],DEVICE_DARK_SURFACE_WEIGHT):ground);
+        node.style.setProperty('--panel-band',band(category));
+        node.style.setProperty('--panel-edge',dark?palette[category]:CATEGORY_EDGES[category]);
       });
       app.querySelectorAll('.coin-bank,.person-intro,.people-panel,[data-counter-owner],[data-pfilter],[data-day-person],.avatar,.ev,.day-block,.calrow,.personrow').forEach(node=>{
         const pid=node.dataset.coinPerson||node.dataset.counterOwner||node.dataset.pfilter||node.dataset.dayPerson||node.dataset.peoplePerson;
         const p=person(pid);let color=p?p.color:node.style.getPropertyValue('--member-color')||node.style.getPropertyValue('--person-color');
+        if(node.hasAttribute('data-counter-owner')&&!pid)color='#6B6F6A';
         if(!color){const dot=node.querySelector('.dot');if(dot)color=dot.style.backgroundColor;else if(node.matches('.avatar,.ev'))color=node.style.borderColor||node.style.borderLeftColor;}
         const match=(color||'').match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
         if(match)color='#'+match.slice(1).map(v=>Number(v).toString(16).padStart(2,'0')).join('');
-        if(/^#[0-9a-f]{6}$/i.test(color||'')){node.style.setProperty('--member-surface',deviceBlend(ground,color,dark?memberStrength*.7:memberStrength));node.classList.add('member-tinted');if(node.matches('.people-panel'))node.style.setProperty('--panel-band',deviceBlend(ground,color,dark?DEVICE_DARK_MEMBER_BAND_WEIGHT:DEVICE_MEMBER_BAND_WEIGHT));}
+        if(/^#[0-9a-f]{6}$/i.test(color||'')){
+          node.style.setProperty('--member-color',color);
+          node.style.setProperty('--member-surface',dark?deviceBlend(ground,color,.14):node.matches('.calrow,.ev,.day-block,.personrow')?'#F7F2E8':ground);
+          node.classList.add('member-tinted');
+          if(node.matches('.people-panel'))node.style.setProperty('--panel-band',dark?deviceBlend(ground,color,DEVICE_DARK_MEMBER_BAND_WEIGHT):band('sage'));
+        }
       });
-      /* Chore ownership comes from the existing edit id; multi-owner work remains category tinted. */
-      app.querySelectorAll('.chore-list>.card').forEach(node=>{
-        const edit=node.querySelector('[data-chedit]'),chore=edit&&DB.chores.find(c=>c.id===edit.dataset.chedit),p=chore&&chore.people.length===1?person(chore.people[0]):null;
-        if(p){node.style.setProperty('--panel-surface',deviceBlend(ground,p.color,dark?memberStrength*.7:memberStrength));node.style.setProperty('--panel-band',deviceBlend(ground,p.color,dark?DEVICE_DARK_MEMBER_BAND_WEIGHT:DEVICE_MEMBER_BAND_WEIGHT));}
-      });
-      if(view==='person'){const p=person(selectedPersonId);if(p)app.querySelectorAll('.person-grid>.card').forEach(node=>node.style.setProperty('--panel-surface',deviceBlend(ground,p.color,dark?memberStrength*.7:memberStrength)));}
       app.querySelectorAll('.screen-scroll,.detail-scroll,[data-board-card],.people-panel').forEach(node=>{
         const cue=()=>{node.dataset.scrollMore=String(node.scrollHeight-node.clientHeight-node.scrollTop>8);};
         node.onscroll=cue;cue();
@@ -3069,14 +3100,14 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     /* Render all visible people, including neutral zero-assignment states, from the Pulse's due pairs. */
     function choreCounterHTML(pairs){
       const owners=visiblePeople().map(p=>({id:p.id,name:p.nickname||p.name,color:p.color}));
-      if(pairs.some(x=>!x.person))owners.push({id:'',name:'Anyone',color:'var(--accent)'});
+      if(pairs.some(x=>!x.person))owners.push({id:'',name:'Anyone',color:'#6B6F6A'});
       /* People with work lead the summary; neutral owners stay available below them. */
       owners.sort((a,b)=>Number(pairs.some(x=>x.person===b.id))-Number(pairs.some(x=>x.person===a.id)));
       const radius=18,circumference=2*Math.PI*radius; /* An 18px radius leaves room for the stroke inside the 44px ring. */
       return '<h3 style="font-size:1rem;margin:0 0 8px">Chores today</h3><div class="chore-counter">'+owners.map(owner=>{
         const mine=pairs.filter(x=>x.person===owner.id),total=mine.length,done=mine.filter(x=>x.done).length;
         const count=total?done+'/'+total:'–';
-        return '<button type="button" data-goto="chores" data-counter-owner="'+escA(owner.id)+'" aria-label="'+escA(owner.name+': '+(total?done+' of '+total+' chores done':'no chores today')+'. Open Chores')+'"><span class="chore-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="'+radius+'" fill="none" stroke="var(--line)" stroke-width="4"/>'+(total?'<circle cx="22" cy="22" r="'+radius+'" fill="none" stroke="'+escA(owner.color)+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+circumference+'" stroke-dashoffset="'+circumference*(1-done/total)+'" transform="rotate(-90 22 22)"/>':'')+'</svg><b>'+count+'</b></span><span class="counter-name">'+esc(owner.name)+'<small>'+(total?'done today':'No chores today')+'</small></span></button>';
+        return '<button type="button" data-goto="chores" data-counter-owner="'+escA(owner.id)+'" aria-label="'+escA(owner.name+': '+(total?done+' of '+total+' chores done':'no chores today')+'. Open Chores')+'"><span class="chore-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="'+radius+'" fill="none" stroke="var(--ring-track,var(--line))" stroke-width="4"/>'+(total?'<circle cx="22" cy="22" r="'+radius+'" fill="none" stroke="'+escA(owner.color)+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+circumference+'" stroke-dashoffset="'+circumference*(1-done/total)+'" transform="rotate(-90 22 22)"/>':'')+'</svg><b>'+count+'</b></span><span class="counter-name">'+esc(owner.name)+'<small>'+(total?'done today':'No chores today')+'</small></span></button>';
       }).join('')+'</div>';
     }
     /* Wall clock.
@@ -3537,7 +3568,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Return configured feed definitions, using an empty list for older documents. */function calFeeds(){ return (DB.settings&&Array.isArray(DB.settings.calFeeds))?DB.settings.calFeeds:[]; }
     let feedBusy=false;          /* a fetch round is in flight */
     let calFeedLastTry=0;        /* last time the Calendar view kicked off a fetch round */
-    let feedColorSel='#5b84ad';  /* session-only: colour picked in the add-a-feed form */
+    let feedColorSel='#42657e';  /* session-only: colour picked in the add-a-feed form */
     let feedNameDraft='';        /* session-only: add-a-feed form field drafts, kept across re-renders and colour picks */
     let feedUrlDraft='';
     let feedPersonDraft='';
@@ -5161,8 +5192,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       app.querySelectorAll('[data-vc-down]').forEach(/* Apply this step to each item for vVision so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for vVision; save the changed family records. */()=>{const i=+b.dataset.vcDown;[V.cards[i+1],V.cards[i]]=[V.cards[i],V.cards[i+1]];save();render();}));
     }
     /* Edit vision card c while preserving its image, progress, and caption fields. */function visionCardDialog(c){
-      const isNew=!c; c=c||{title:'',caption:'',color:'#5f7f52',img:'',progress:''};
-      const cols=['#5f7f52','#8d76a8','#5b84ad','#c07a4a','#b85c7e','#a8842f','#5d7a72','#b08d3e'];
+      const isNew=!c; c=c||{title:'',caption:'',color:'#4f6b4f',img:'',progress:''};
+      const cols=['#4f6b4f','#675a7d','#42657e','#a85f3d','#7c4d62','#a8842f','#3f6b66','#8a6a2f'];
       openDlg(dlgHead(isNew?'Add vision card':'Edit vision card')+
         '<label>Title</label><input id="vcTitle" value="'+escA(c.title)+'">'+
         '<label>What are you believing & working for?</label><textarea id="vcCap">'+esc(c.caption)+'</textarea>'+
@@ -5324,7 +5355,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Paint the current wheel options on canvas so the result can be shown in the play view. */function drawWheel(){
       const cv=$('#wheel'); if(!cv)return;
       const ctx=cv.getContext('2d'); const opts=wheelOptions&&wheelOptions.length?wheelOptions:['Add options'];
-      const cols=['#c07a4a','#5f7f52','#5b84ad','#b85c7e','#c5a46d','#8d76a8'];
+      const cols=['#a85f3d','#4f6b4f','#42657e','#7c4d62','#c5a46d','#675a7d'];
       const R=cv.width/2/* Geometry preserves the existing wheel or image proportions. */; ctx.clearRect(0,0,cv.width,cv.height);
       opts.forEach(/* Apply this step to each item for drawWheel so all matching records or controls are handled. */(o,i)=>{
         const a0=wheelAngle+i*2/* Geometry preserves the existing wheel or image proportions. */*Math.PI/opts.length, a1=wheelAngle+(i+1)*2/* Geometry preserves the existing wheel or image proportions. */*Math.PI/opts.length;
@@ -5637,14 +5668,14 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       app.innerHTML=h; wireSettings(app); wireSettingsChrome(app); $('#exploreExample').onclick=exploreExample;
     }
     /* Edit person p or create a member; preserve avatar and role choices until the form is saved. */function personDialog(p){
-      const isNew=!p; p=p||{name:'',nickname:'',role:'child',age:'',color:'#5f7f52',avatar:'',care:''};
+      const isNew=!p; p=p||{name:'',nickname:'',role:'child',age:'',color:'#4f6b4f',avatar:'',care:''};
       let photoVal=p.avatar||'';
       openDlg(dlgHead(isNew?'Add a person or pet':'Edit '+(p.name||'profile'))+
         '<label>Role, first, because it decides what they see and can do</label>'+rolePickerHTML('pfRole',roleKeyForRole(p.role))+
         '<label>Name</label><input id="pfName" value="'+escA(p.name)+'">'+
         '<label>Nickname (optional)</label><input id="pfNick" value="'+escA(p.nickname||'')+'">'+
         '<div class="row"><div class="grow"><label>Age</label><input id="pfAge" type="number" min="0" value="'+(p.age??'')+'"></div>'+
-        '<div class="grow"><label>Color</label><input id="pfColor" type="color" value="'+escA(p.color||'#5f7f52')+'" style="padding:.2rem"></div></div>'+
+        '<div class="grow"><label>Color</label><input id="pfColor" type="color" value="'+escA(p.color||'#4f6b4f')+'" style="padding:.2rem"></div></div>'+
         '<label>Photo (optional)</label><div class="row" style="align-items:center"><span id="pfPhotoPrev">'+avatarHTML(p,'lg')+'</span><div class="grow"><input type="file" id="pfPhoto" accept="image/*" aria-label="Choose a photo" style="padding:.35rem"><div class="tiny">Pick a photo and it is shrunk to a tiny thumbnail on this device before saving, so the board stays small enough to sync.</div></div><button type="button" class="small" id="pfPhotoClear"'+(photoVal?'':' style="display:none"')+'>Remove photo</button></div>'+
         '<label>Caregiver info, allergies, emergency contacts, notes for a sitter</label><textarea id="pfCare">'+esc(p.care||'')+'</textarea>'+
         '<div class="row" style="margin-top:12px"><button type="button" class="primary grow" id="pfSave">Save</button></div>');

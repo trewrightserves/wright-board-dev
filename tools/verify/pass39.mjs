@@ -1,3 +1,4 @@
+import {normalizePass47File} from './pass47-guards.mjs';
 /* MotherBoard Pass 39 local verification.
    Parts: source/brand guards, fictional fixture, live navigation, responsive geometry and screenshots.
    Run: serve this exact repo on 127.0.0.1:8128; node tools/verify/pass39.mjs [output directory].
@@ -26,7 +27,7 @@ function check(name,fn){try{fn();report.passed++;report.checks.push(name);}catch
 /* Count an actual asynchronous interaction only after its DOM and state assertions complete. */
 async function interaction(name,fn){try{await fn();report.passed++;report.checks.push(name);}catch(error){report.failed++;throw new Error(name+': '+error.message,{cause:error});}}
 /* Read repo files using a fixed root rather than the caller's working directory. */
-function source(file){return readFileSync(new URL(file,ROOT),'utf8');}
+function source(file){return normalizePass47File(readFileSync(new URL(file,ROOT),'utf8'),file);}
 /* Guard canonical metadata and exact attributed wording, plus supplied vector geometry and local fonts. */
 function sourceChecks(){
  const old=execFileSync('git',['show',BASELINE+':index.html'],{encoding:'utf8'});
@@ -136,7 +137,7 @@ try{
  check('Trial, email, prices and live doors',()=>{for(const term of ['$23','$38','No subscription','No card','Email required','Five free days'])assert(truth.text.includes(term),term);for(const href of ['/start/','/app/','/help/','/whats-new/','/roadmap/'])assert(truth.links.some(a=>a.href===href));assert(truth.links.filter(a=>/trial/i.test(a.text)).every(a=>a.href==='/start/'));});
  for(const area of ['dashboard','calendar','responsibilities','meals','vision','messages']){await landing.click(`[data-area="${area}"]`);const state=await landing.evaluate(()=>({traces:[...document.querySelectorAll('.trace.lit')].map(el=>el.dataset.trace),nodes:[...document.querySelectorAll('.node.lit')].map(el=>el.dataset.node),label:document.querySelector('#preview .lab').textContent,pressed:document.querySelectorAll('#controls [aria-pressed="true"]').length}));check('Circuit '+area+' selects one trace and node',()=>{assert.deepEqual(state.traces,[area]);assert.deepEqual(state.nodes,[area]);assert.equal(state.pressed,1);assert(state.label.includes('EXAMPLE'));});}
  for(const [width,height] of [[1180,820],[390,844]]){await landing.setViewport({width,height});for(const [id,name] of [['how','circuit'],['pricing','offer']]){await landing.$eval('#'+id,el=>el.scrollIntoView({block:'start',behavior:'instant'}));await capture(landing,`landing-${name}-light-${width}x${height}`);const sectionFile=`landing-${name}-section-light-${width}x${height}.png`;await (await landing.$('#'+id)).screenshot({path:OUT+'/'+sectionFile});report.screenshots.push(sectionFile);}}
- await landing.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await landing.evaluate(()=>scrollTo(0,0));const reduced=await landing.$eval('.emblem .mb-glow',el=>({animation:getComputedStyle(el).animationName,opacity:parseFloat(getComputedStyle(el).opacity)}));check('Reduced motion stays lit and still',()=>{assert.equal(reduced.animation,'none');assert(reduced.opacity>=.7);});report.reducedMotion=reduced;
+ await landing.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await landing.evaluate(()=>scrollTo(0,0));const reduced=await landing.$eval('.emblem',el=>({animation:getComputedStyle(el).animationName,opacity:parseFloat(getComputedStyle(el).opacity),loaded:el.complete&&el.naturalWidth>0}));check('Reduced motion stays lit and still',()=>{assert.equal(reduced.animation,'none');assert(reduced.opacity>=.7);assert(reduced.loaded);});report.reducedMotion=reduced;
  for(const path of ['start','help','whats-new','roadmap']){const page=await profile('/'+path+'/');check(path+' B header resolves',()=>assert(source(path+'/index.html').includes('motherboard-b-nav.svg')));for(const [width,height] of [[1180,820],[390,844]]){await page.setViewport({width,height});await capture(page,path+'-header-light-'+width+'x'+height);}await page.close();}
  const page=await profile('/app/');
  const beforeFixture='/Users/trewright/pass39-work/screenshots/before/fixture.json';
