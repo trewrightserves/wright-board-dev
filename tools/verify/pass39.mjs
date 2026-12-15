@@ -14,7 +14,7 @@ import puppeteer from 'puppeteer-core';
    Flow: public surfaces first in light, then real app controls, setup and pinned dark.
    Invariants: the app owns formatting, access and layout; no injected product styles. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128',BASELINE='763aa3c7039248e1fd9059c9c418247ea51eb13e';
-const OUT=process.argv[2]||'/Users/trewright/pass39-work/screenshots';
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass39-evidence';
 const ROOT=new URL('../../',import.meta.url);
 const TIME='2026-12-10T16:00:00Z',SETTLE_MS=850,MIN_TARGET=44,TOLERANCE=1;
 const SIZES=[[1180,820],[834,1112],[390,844],[360,800],[1279,820],[1280,900],[1440,900]];
@@ -91,7 +91,7 @@ function expectedPulse(fixture){
  const values=[respTotal?Math.round(respDone/respTotal*100):null,goals,stepsTotal?Math.round(stepsDone/stepsTotal*100):null];
  const present=values.filter(v=>v!==null),average=present.length?Math.round(present.reduce((a,b)=>a+b,0)/present.length):null;
  const status=average===null?'No data yet':average>=70?'On Track':average>=40?'Making progress':'Just getting started';
- const note=average===null?'Nothing due or recorded yet today. The rings fill in as the day takes shape.':(respTotal?`${respDone} of ${respTotal} responsibilities done today`:'No responsibilities due today')+(stepsTotal?` · ${stepsTotal-stepsDone} routine steps to go`:'');
+ const note=average===null?'No data today.':(respTotal?`${respDone} of ${respTotal} responsibilities done today`:'No responsibilities due today')+(stepsTotal?` · ${stepsTotal-stepsDone} routine steps to go`:'');
  return {day,respTotal,respDone,stepsTotal,stepsDone,values,average,status,note};
 }
 /* Assert text and actual SVG fill from records, including muted rings and all status branches. */
@@ -101,9 +101,9 @@ async function verifyPulse(page,fixture,name){
  const actual=await page.evaluate(()=>{
   const card=document.querySelector('.boardgrid > [data-board-card="pulse"]');
   if(!card)return null;
-  return {view,heading:card.querySelector('h2').textContent,visible:card.checkVisibility(),description:card.querySelector('p').textContent,status:card.querySelector(':scope > .row .tag').textContent,note:card.querySelector(':scope > .row .muted').textContent,rings:[...card.querySelectorAll('.pulse')].map(r=>({label:r.querySelector('.ringlbl').textContent,value:r.querySelector('.ringpct').textContent,noData:r.querySelector('.ringpct').classList.contains('nd'),note:r.querySelector('.ringnote')?.textContent||'',svgCount:r.querySelectorAll('svg').length,offset:r.querySelector('[stroke-dashoffset]')?.getAttribute('stroke-dashoffset')??null}))};
+  return {view,heading:card.querySelector('h2').textContent,visible:card.checkVisibility(),description:card.querySelector(':scope > p')?.textContent||'',status:card.querySelector(':scope > .row .tag').textContent,note:card.querySelector(':scope > .row .muted').textContent,rings:[...card.querySelectorAll('.pulse')].map(r=>({label:r.querySelector('.ringlbl').textContent,value:r.querySelector('.ringpct').textContent,noData:r.querySelector('.ringpct').classList.contains('nd'),note:r.querySelector('.ringnote')?.textContent||'',svgCount:r.querySelectorAll('svg').length,offset:r.querySelector('[stroke-dashoffset]')?.getAttribute('stroke-dashoffset')??null}))};
  });
- check('Family Pulse '+name+' present on real Board',()=>{assert(actual);assert.equal(actual.view,'board');assert(actual.visible);assert.equal(actual.heading,'Family Pulse');assert.equal(actual.description,'Today’s responsibilities and routines; goals to date.');});
+ check('Family Pulse '+name+' present on real Board',()=>{assert(actual);assert.equal(actual.view,'board');assert(actual.visible);assert.equal(actual.heading,'Family Pulse');assert.equal(actual.description,'');});
  check('Family Pulse '+name+' has three labeled rings',()=>{assert.deepEqual(actual.rings.map(r=>r.label),['Chores','Goals','Routines']);assert(actual.rings.every(r=>r.svgCount===1));});
  check('Family Pulse '+name+' values and SVG fills derive from fixture',()=>{
   actual.rings.forEach((ring,i)=>{const value=expected.values[i];assert.equal(ring.noData,value===null);assert.equal(ring.value,value===null?'\u2013':value+'%');assert.equal(ring.note,value===null?'No data today':'');assert.equal(ring.offset,value===null?null:(188.5*(1-Math.max(0,Math.min(100,value))/100)).toFixed(1));});

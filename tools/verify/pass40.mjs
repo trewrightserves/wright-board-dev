@@ -15,7 +15,7 @@ import puppeteer from 'puppeteer-core';
 /* One exact origin prevents this harness from reaching live family or payment services.
    Geometry tolerates one CSS pixel for fractional text bounds, never horizontal page overflow. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8129',BASELINE='324cb73c2cb822c8dc94108e01fb2f3eb5b73cb2';
-const ROOT=new URL('../../',import.meta.url),OUT=process.argv[2]||'/Users/trewright/pass40-work/screenshots';
+const ROOT=new URL('../../',import.meta.url),OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass40-evidence';
 const VIEWPORTS=[[1440,900],[1180,820],[834,1112],[390,844],[360,800]];
 const TOLERANCE=1,SETTLE_MS=800,MIN_PHONE_CTA_HEIGHT=52,MIN_LABEL_SIZE=10;
 const PHONE_CTA_BASELINES={390:{top:693,bottom:745},360:{top:716,bottom:768}};
@@ -32,7 +32,7 @@ const baselineLanding=prior('index.html');
 
 /* Scope guards protect all real flows, brand geometry, exact copy and landing scripts.
    Flow: compare repository bytes, then compare the served page against those same bytes. */
-check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'aee75519165e1b1b58a2d12797c2e209640fc3a2') /* Pass 44 baseline. */);
+check('Approved baseline HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'6653cda1dea4e0d5d0060c6cf780f84c2cb0c071') /* Pass 44 baseline. */);
 for(const file of ['start/index.html','help/index.html','roadmap/index.html','whats-new/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg']){
  check(file+' unchanged',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 }

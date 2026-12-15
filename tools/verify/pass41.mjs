@@ -15,7 +15,7 @@ import puppeteer from 'puppeteer-core';
 /* Production timing is tested at its real value. One-pixel glyph tolerance allows
    fractional font bounds; layout rectangles must match the approved tree exactly. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8130',HEAD='a8f2cb61387cc5e6ab2f277f30bf06fd348761a6';
-const ROOT=new URL('../../',import.meta.url),OUT=process.argv[2]||'/Users/trewright/pass41-work/screenshots';
+const ROOT=new URL('../../',import.meta.url),OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass41-evidence';
 const DEVICES=['modern','old','sage','fridge'],SIZES=[[1440,900],[1180,820],[834,1112],[390,844],[360,800]];
 const SETTLE_MS=1100,TOLERANCE=1,CYCLE_WAIT_MS=6100;
 const TASKS=[['Pack lunches','Dad'],['Feed the dog','Ava'],['Take bins out','Dad'],['Tidy the shoes','Noah'],['Sign permission slip','Mom']];
@@ -32,7 +32,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 /* Compare text and physical controls with the inset screen, allowing glyph rounding only. */
 function contains(a,b){return b.left>=a.left-TOLERANCE&&b.right<=a.right+TOLERANCE&&b.top>=a.top-TOLERANCE&&b.bottom<=a.bottom+TOLERANCE;}
 const landing=source('index.html'),baseline=prior('index.html');
-check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'aee75519165e1b1b58a2d12797c2e209640fc3a2') /* Pass 44 baseline. */);
+check('Pinned HEAD',()=>assert.equal(execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),'6653cda1dea4e0d5d0060c6cf780f84c2cb0c071') /* Pass 44 baseline. */);
 for(const file of ['start/index.html','help/index.html','whats-new/index.html','roadmap/index.html','assets/motherboard-b-nav.svg','assets/motherboard-b-emblem.svg'])check(file+' byte-identical',()=>assert.equal(file==='whats-new/index.html'?normalizePass42Release(source(file)):source(file),prior(file)));
 check('Pass 41b app authorized boundary',()=>normalizePass41bApp(source('app/index.html')));
 check('Canonical copy, branding and original scripts preserved',()=>{

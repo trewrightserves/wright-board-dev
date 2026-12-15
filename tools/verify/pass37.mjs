@@ -10,7 +10,7 @@ import puppeteer from 'puppeteer-core';
    Flow: seed fictional local data, send through the real form, receive document updates, then reload.
    Evidence: required light screenshots and verification.json with timer, storage and geometry results. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
-const OUT=process.argv[2]||new URL('./out/pass37/',import.meta.url).pathname;
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass37-evidence';
 const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const WIDTH=1920,HEIGHT=1080,SETTLE_MS=700,OLD_AGE_MS=16*60*1000;
 const report={checks:[],pageErrors:[],externalRequests:0};

@@ -1,0 +1,18 @@
+{
+  "fixture": "Public Chicago 60601 test location, recorded 2026-12-15. Not a household address.",
+  "url": "https://api.zippopotam.us/us/60601",
+  "body": {
+    "country": "United States",
+    "country abbreviation": "US",
+    "post code": "60601",
+    "places": [
+      {
+        "place name": "Chicago",
+        "longitude": "-87.6181",
+        "latitude": "41.8858",
+        "state": "Illinois",
+        "state abbreviation": "IL"
+      }
+    ]
+  }
+}

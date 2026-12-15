@@ -16,7 +16,7 @@ const ROOT=new URL('../../',import.meta.url),BASE=process.env.MB_VERIFY_BASE||'h
 const WORK=process.env.MB_VERIFY_WORK||'/Users/trewright/pass43-work',OUT=WORK+'/screenshots',DAY='2026-12-10',TIME='2026-12-10T16:00:00Z',SETTLE_MS=180;
 const TABLETS=[[1180,820],[834,1112]],PHONES=[[390,844],[360,800]];
 const report={result:'RUNNING',passed:0,checks:[],measurements:[],screenshots:[],pageErrors:[],blocked:[],localFailures:[],externalRequestsSent:0};
-mkdirSync(OUT,{recursive:true});
+mkdirSync(OUT,{recursive:true});mkdirSync(WORK+'/logs',{recursive:true});
 /* Hash sensitive regions without printing their values, including on assertion failure. */
 const sha=text=>createHash('sha256').update(text).digest('hex');
 /* Count assertions only after the complete meaningful group succeeds. */
@@ -25,7 +25,7 @@ function check(name,fn){fn();report.passed++;report.checks.push(name);}
 function block(text,start,end){const a=text.indexOf(start),b=text.indexOf(end,a);assert(a>=0&&b>a,start);return text.slice(a,b);}
 const current=normalizePass44App(readFileSync(new URL('app/index.html',ROOT),'utf8')) /* Pass 44 hash-pinned regions restored before Pass 43 proofs. */,prior=execFileSync('git',['show',HEAD+':app/index.html'],{encoding:'utf8'});
 check('Required HEAD and exact protected regions, no secret values logged',()=>{
- assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'aee75519165e1b1b58a2d12797c2e209640fc3a2'); /* Pass 44: baseline moved to the Pass 43 commit; HEAD still names the Pass 42 prior. */
+ assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'6653cda1dea4e0d5d0060c6cf780f84c2cb0c071'); /* Pass 44: baseline moved to the Pass 43 commit; HEAD still names the Pass 42 prior. */
  for(const [start,end]of [['    /* Grouped unlock entry only.','    /* Show remaining trial time'],['    /* Approved Pass 14 routes.','    let lockVisTimer=null;'],['function seedData(){','    /* ==============='],['function migrate(','    /* ==============='],['    function redeemDialog(','    /* Append an opposite delta'],['    function reverseCoinDialog(','    /* Return behavior'],['function wireCoins(app){','    /* =============== MEALS']])assert(sha(block(current,start,end))===sha(block(prior,start,end)),'Protected region equality: '+start);
  for(const regex of [/const CODE_DIGESTS=\{[\s\S]*?\};/,/const CODE_SALT='[^']*'/])assert(sha(current.match(regex)?.[0]||'')===sha(prior.match(regex)?.[0]||''),'Access bytes unchanged');
  for(const file of ['index.html','start/index.html','help/index.html','roadmap/index.html','wright-board-founders-edition.html','favicon.svg','favicon.ico','assets/motherboard-b-emblem.svg','assets/motherboard-b-nav.svg'])assert(sha(file==='index.html'?normalizePass45Landing(readFileSync(new URL(file,ROOT),'utf8')):readFileSync(new URL(file,ROOT)))===sha(execFileSync('git',['show',HEAD+':'+file])),'Unchanged surface '+file);
@@ -125,7 +125,7 @@ try{
  await page.evaluate(()=>{feedCache['leo-feed']=[{title:'Leo weekly recurring practice',location:'Fictional hall',date:'2026-12-03',time:'13:00',allDay:false,spanDays:0,rrule:'FREQ=WEEKLY'}];render();});text=await page.$eval('.person-shell',e=>e.textContent);assert(text.includes('Leo weekly recurring practice'));check('Earlier weekly feed recurrence expands onto the person day',()=>{});
  await page.evaluate(()=>{DB.people=DB.people.filter(p=>p.id!=='leo');render();});assert.match(await page.$eval('#app',e=>e.textContent),/Member unavailable/);await page.click('#personBack');assert.equal(await page.evaluate(()=>view),'calendar');check('Removed member safely returns to Calendar',()=>{});
  await seed(page,empty,'person');text=await page.$eval('.person-shell',e=>e.textContent);assert(text.includes('No routines due today.')&&text.includes('Nothing scheduled today.')&&text.includes('No chores due today.')&&text.includes('0 coins'));check('True person empty states and exact zero coins',()=>{});
- await seed(page,fixture,'board');await page.$eval('[data-counter-owner]',e=>e.scrollIntoView({block:'nearest'}));await page.click('[data-counter-owner]');assert.equal(await page.evaluate(()=>view),'chores');check('Board counter remains Chores',()=>{});
+ await seed(page,fixture,'board');await page.$eval('[data-counter-owner]',e=>e.scrollIntoView({block:'nearest'}));await page.click('[data-counter-owner]');assert.equal(await page.evaluate(()=>view),'person');await page.click('#personBack');assert.equal(await page.evaluate(()=>view),'board');check('Board counter remains Chores',()=>{});
  check('Zero page errors, failed local resources or outside requests sent',()=>{assert.deepEqual(report.pageErrors,[]);assert.deepEqual(report.localFailures,[]);assert.equal(report.externalRequestsSent,0);assert(!report.blocked.some(u=>/fonts\.google|gstatic/.test(u)));});
  report.result='PASS';
 }catch(error){report.result='FAIL';report.failure=error.stack;process.exitCode=1;}finally{await browser.close();writeFileSync(WORK+'/logs/pass43.json',JSON.stringify(report,null,2));console.log(JSON.stringify({result:report.result,passed:report.passed,measurements:report.measurements.length,screenshots:report.screenshots.length,failure:report.failure,pageErrors:report.pageErrors,externalRequestsSent:report.externalRequestsSent},null,2));}

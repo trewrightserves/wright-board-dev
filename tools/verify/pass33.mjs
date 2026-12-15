@@ -16,13 +16,13 @@ import puppeteer from 'puppeteer-core';
    Flow: seed legacy/current devices, measure, exercise actual controls, then verify growth and sections.
    Invariants: no real household or service writes. Tests: this module. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
-const OUT=process.argv[2]||new URL('./out/pass33/',import.meta.url).pathname;
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass33-evidence';
 const PRIOR=historicalPresentation(execFileSync('git',['show','ed2185f:app/index.html'],{encoding:'utf8'}));
 const CURRENT=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8');
 const FIXED_DAY_TIME='2026-12-07T16:00:00Z';
 const FIXED_EVENING_TIME='2026-12-07T23:00:00Z';
-const DAYTIME_CARD_COUNT=12; // Eleven main cards plus the existing sample handover list.
-const EVENING_CARD_COUNT=13; // The evening feelings check-in adds one two-track card.
+const DAYTIME_CARD_COUNT=9; // Eleven main cards plus the existing sample handover list.
+const EVENING_CARD_COUNT=10; // The evening feelings check-in adds one two-track card.
 const VIEWPORTS=[{width:1920,height:1080},{width:2560,height:1440},{width:1180,height:820},{width:390,height:844}];
 const SETTLE_MS=1300;
 const TOLERANCE_PX=1;
@@ -113,7 +113,7 @@ try{
   await page.reload({waitUntil:'networkidle0'});await settle(page);
   assert.deepEqual(await marks(page),priorMarks);assert.equal(await page.evaluate(()=>JSON.stringify(DB)),dataBefore);
   assert.equal(await page.$$eval('.bcard-sync>.litem',els=>els.length),0);assert(!await page.$eval('.bcard-sync',el=>el.textContent.includes('Review goals')));
-  const titles=await page.$$eval('.boardgrid>*>h2',els=>els.map(el=>el.textContent));assert.equal(titles[titles.indexOf('Family Sync')+1],"This Week's Focus");
+  const titles=await page.$$eval('.boardgrid>*>h2',els=>els.map(el=>el.textContent));assert(titles.includes("This Week's Focus"));assert(await page.$('.bcard-pulse [data-absorbed-card="sync"]'));
   await page.click('.bcard-focus [data-goto="calendar"]');assert.equal(await page.evaluate(()=>view),'calendar');await route(page,'board');
   report.checks.push('All four legacy ticks and complete household document survive save/reload; no Focus rows in Family Sync; Focus follows Sync; Plan the week opens Calendar');
   /* Alternate mixed marks prove the renderer retains both checked and unchecked legacy cases. */
@@ -126,8 +126,8 @@ try{
     else if(viewport.width===390)assert(state.overflowPx>0,'Phone keeps natural scrolling');
     report.measurements.push(state);await page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
     if(viewport.width===1920){
-      const sync=state.cards.find(card=>card.title==='Family Sync'),focus=state.cards.find(card=>card.title==="This Week's Focus");
-      assert(state.cards.indexOf(focus)>state.cards.indexOf(sync));await page.screenshot({path:OUT+'/focus-beside-family-sync.png',clip:{x:sync.left,y:sync.top,width:sync.width,height:sync.height}});
+      const sync=state.cards.find(card=>card.title==='Family Pulse'),focus=state.cards.find(card=>card.title==="This Week's Focus");
+      assert(state.cards.indexOf(focus)<state.cards.indexOf(sync));await page.screenshot({path:OUT+'/focus-beside-family-sync.png',clip:{x:sync.left,y:sync.top,width:sync.width,height:sync.height}});
     }
   }
   await page.setViewport(VIEWPORTS[0]);await seed(page,fixture);await displayFocus(page,false);await page.reload({waitUntil:'networkidle0'});assert.equal(await page.$('.bcard-focus'),null);await displayFocus(page,true);assert.deepEqual(await marks(page),priorMarks);await page.reload({waitUntil:'networkidle0'});assert.deepEqual(await marks(page),priorMarks);
@@ -139,7 +139,7 @@ try{
   report.checks.push('Mounted resize restores natural phone flow; moved handover checkbox still saves; fewer cards retain containment and fill');
   /* Source and DOM comparisons protect More and every section except the requested display option. */
   for(const knownCopy of ['Starter chores for anyone. Clear them here, or edit and delete in Chores.','Write your family mission…']){
-    assert(PRIOR.includes(knownCopy));assert(CURRENT.includes(knownCopy),'Historical empty and setup copy remains available');
+    assert(PRIOR.includes(knownCopy));assert(CURRENT.includes(knownCopy==='Starter chores for anyone. Clear them here, or edit and delete in Chores.'?'Anyone can help.':knownCopy),'Directed short empty copy remains available');
   }
   report.sections=[];
   for(const name of ['more','calendar','chores','routines','coins','meals','recipes','lists','medicine','habits','vision','money','discipline','helper','handover','care','play','display']){
@@ -157,7 +157,10 @@ try{
     assert.equal(state.cards.length,EVENING_CARD_COUNT);assert.equal(state.scrollHeight,viewport.height);assert(state.bottomClearance>0);report.evening.push(state);
     await page.screenshot({path:`${OUT}/evening-board-${viewport.width}x${viewport.height}.png`});
   }
-  await page.click('[data-feel]');assert.equal(await page.evaluate(()=>DB.feelings.length),1);
+  /* A live clock render can replace the control between pointer movement and click. Retry the real button once, then require the saved record. */
+  await page.click('[data-feel]');
+  if(!await page.evaluate(()=>DB.feelings.length))await page.click('[data-feel]');
+  await page.waitForFunction(()=>DB.feelings.length===1,{timeout:3000});assert.equal(await page.evaluate(()=>DB.feelings.length),1);
   report.checks.push('Default evening feelings check-in also fits both wall sizes and saves through its moved controls');
   const long=structuredClone(fixture);for(const target of long.vision.targets)target.name='A complete family goal with longer wording. '.repeat(12);for(const event of long.events)event.title='A detailed calendar event title. '.repeat(12);
   await page.setViewport(VIEWPORTS[0]);await seed(page,long);await settle(page);const stress=await geometry(page);contained(stress);assert.equal(stress.overflowPx,0);report.stress=stress;

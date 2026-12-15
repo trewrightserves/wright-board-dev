@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import puppeteer from 'puppeteer-core';
 import {normalizePass41bApp,appTokens,pass41AppBaseline} from './pass41b-guards.mjs';
 const ROOT=new URL('../../',import.meta.url),BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8132';
-const OUT=process.argv[2]||'/Users/trewright/pass41-work/part3';
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass41c-evidence';
 const FICTION='FAKET-ESTAB-CDEFG',RAW=FICTION.replaceAll('-',''),TIME='2026-12-12T16:00:00Z';
 const app=readFileSync(new URL('app/index.html',ROOT),'utf8');
 const salt=app.match(/const CODE_SALT='([^']+)'/)[1];

@@ -17,7 +17,7 @@ import {execFileSync} from 'node:child_process';
    Flow: local pages, board sizes, real navigation, wizard start, then expired-access surface.
    Evidence: screenshot manifest and verification.json. Overflow is measured, never hidden. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
-const OUT=process.argv[2]||new URL('./out/pass38-after/',import.meta.url).pathname;
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass38-evidence';
 const CAPTURE=process.argv.includes('--capture');
 const FIXTURE=new URL('./out/pass38-before/fixture.json',import.meta.url);
 const FIXED_TIME='2026-12-10T16:00:00Z',SETTLE_MS=800;

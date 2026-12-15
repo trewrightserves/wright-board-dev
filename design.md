@@ -6,6 +6,18 @@ Use: apply these rules to app changes; verify Board geometry with tools/verify/p
 
 The recipe every build and review works from. Tré’s Dec 13 Pass 45 round 2 ruling below supersedes the historical white-paper card restraint and desktop-first assumptions. On Dec 10, 2026, Tre ruled that Ketera's Figma Make draft is the Bible for this light visual pass. It supersedes the former Light and Airy mock target and the earlier light palette. The source is her draft only, with no competitor brand or trade dress adopted. Existing behavior and layout remain the live Founders Edition baseline. If code and this file disagree, this file wins and the code gets fixed.
 
+## December 15, 2026 override, Pass 46
+
+Tre requests a much stronger home hierarchy: room-readable time/date, optional real weather, a dominant wide Next Up card with truthful countdown, and member-colored chore progress. The layout reference supplies hierarchy only. MotherBoard keeps Ketera colors, DM Sans/Fraunces, the bottom ribbon, and its own content and identity.
+
+The shared app branding header is retired on all tabs. The small approved B gold-heart mark and MotherBoard title live bottom right. Family/People and a user-gesture fullscreen toggle remain compact 44px controls in the ribbon. The exact Proverbs quotation remains readable at 12px or above. Setup, landing, help and lock branding remain unchanged.
+
+Family Board fixes Clock, Next Up and member progress above arrangeable cards. Original clock/calendar/responsibilities/sync identities remain available in Arrange and saved preferences; normal view absorbs Clock into hero, Next Up out of Calendar, progress out of Responsibilities, and Responsibilities/Family Sync setup actions into expandable Pulse sections. No records or preference ids are deleted. Calendar retains the saved-week list. Member rings count today's existing chore due pairs only; routines remain separately tallied. Rings open person detail; Anyone appears only for real unassigned chores.
+
+Weather is opt-in per device, US-only, using NWS public API with Zippopotam.us/GeoNames ZIP lookup. Store only public place label, coordinates rounded to three decimals, units and a 30-minute forecast/endpoint cache outside DB. Device geolocation runs only after a tap. Hourly forecast temperatures are labeled as forecasts. No household data goes to weather services. No Open-Meteo use. Failures do not block the Board.
+
+At tablet and big sizes the hero and progress are fixed and the remaining cards scroll internally. Lists use 14px body where practical and 12px supporting labels; actions retain 44px touch targets. Dense interactive cards may need scrolling before six rows where 44px controls and one-screen layout cannot both fit. Phones keep natural vertical flow and a complete compact ribbon. No new relational selectors, color mixing, container queries, dynamic viewport units or service worker.
+
 ## Light palette (Ketera Bible, Pass 38)
 
 - Cream `#f6f3ec`: page background.

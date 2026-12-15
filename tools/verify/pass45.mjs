@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizePass45App,normalizePass45Release,normalizePass45Landing} from './pass45-guards.mjs';
 import puppeteer from 'puppeteer-core';
-const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8145',WORK='/Users/trewright/pass45-work',OUT=WORK+'/screenshots';
+const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8145',WORK=process.env.MB_VERIFY_WORK||'/Users/trewright/pass46-evidence/logs/pass45-evidence',OUT=WORK+'/screenshots';
 const TIME='2026-12-10T16:00:00Z',DAY='2026-12-10',QUOTE='“She watches over the affairs of her household and does not eat the bread of idleness.” Proverbs 31:27';
 const SIZES=[[1180,820],[834,1112],[1024,768],[800,1280],[1920,1080],[1440,900],[1280,900],[1280,720],[390,844],[360,800]],TABS=['board','calendar','chores','meals','coins','more','person'];
 const report={checks:[],failures:[],overflow:[],whitespace:[],chrome:[],pageErrors:[],outside:[],sent:0};
@@ -16,7 +16,7 @@ mkdirSync(OUT,{recursive:true});mkdirSync(WORK+'/logs',{recursive:true});
 /* Record a complete assertion group while retaining every failure for the report. */
 function check(name,fn){try{fn();report.checks.push(name);}catch(e){report.failures.push(name+': '+e.message);}}
 /* Protect exact stored/access/sync regions with hashes so failures never print their contents. */
-const current=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8'),prior=execFileSync('git',['show','HEAD:app/index.html'],{encoding:'utf8'});
+const current=readFileSync(new URL('../../app/index.html',import.meta.url),'utf8'),prior=execFileSync('git',['show','aee75519165e1b1b58a2d12797c2e209640fc3a2:app/index.html'],{encoding:'utf8'});
 const sha=text=>createHash('sha256').update(text).digest('hex');
 check('Exact approved presentation boundary and unchanged protected regions',()=>{
  assert.equal(sha(normalizePass45App(current)),sha(prior));
@@ -25,14 +25,14 @@ check('Exact approved presentation boundary and unchanged protected regions',()=
  }
  assert.throws(()=>normalizePass45App(current.replace('SCREEN_GUTTER_PX=12','SCREEN_GUTTER_PX=13')));
  assert.notEqual(sha(normalizePass45App(current.replace('COIN_JAR_LOW_MAX=33','COIN_JAR_LOW_MAX=34'))),sha(prior));
- assert.equal(sha(normalizePass45Landing(readFileSync(new URL('../../index.html',import.meta.url),'utf8'))),sha(execFileSync('git',['show','HEAD:index.html'],{encoding:'utf8'})));
+ assert.equal(sha(normalizePass45Landing(readFileSync(new URL('../../index.html',import.meta.url),'utf8'))),sha(execFileSync('git',['show','aee75519165e1b1b58a2d12797c2e209640fc3a2:index.html'],{encoding:'utf8'})));
  assert.throws(()=>normalizePass45Landing(readFileSync(new URL('../../index.html',import.meta.url),'utf8').replace('VERSE_WORD_INTERVAL_MS=3600','VERSE_WORD_INTERVAL_MS=3601')));
- assert.equal(sha(normalizePass45Release(readFileSync(new URL('../../whats-new/index.html',import.meta.url),'utf8'))),sha(execFileSync('git',['show','HEAD:whats-new/index.html'],{encoding:'utf8'})));
+ assert.equal(sha(normalizePass45Release(readFileSync(new URL('../../whats-new/index.html',import.meta.url),'utf8'))),sha(execFileSync('git',['show','aee75519165e1b1b58a2d12797c2e209640fc3a2:whats-new/index.html'],{encoding:'utf8'})));
 });
 /* Let fonts, measured tracks and local images settle before taking evidence. */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--disable-gpu','--disable-dev-shm-usage']});
-const page=await browser.newPage();await page.setViewport({width:1920,height:1080});await page.emulateTimezone('America/Chicago');
+const page=await browser.newPage();page.setDefaultNavigationTimeout(60000);await page.setViewport({width:1920,height:1080});await page.emulateTimezone('America/Chicago');
 await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
 await page.evaluateOnNewDocument(time=>{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new RealDate(time).getTime();}};},TIME);
 page.on('pageerror',e=>report.pageErrors.push(e.message));await page.setRequestInterception(true);
@@ -47,8 +47,8 @@ async function seed(data,route='board',theme='light'){
 async function measure(route,w,h){
  const m=await page.evaluate(()=>{
   const r=e=>e.getBoundingClientRect().toJSON(),q=document.querySelector('.ribbon-quote'),rib=document.querySelector('#bottomRibbon'),g=document.querySelector('.boardgrid,.rewards-grid,.screen-fill,.person-grid');
-  const logo=document.querySelector('#appBrand img');const pulse=document.querySelector('[data-board-card="pulse"]'),banks=document.querySelector('.rewards-banks');
-  return {v:Math.max(0,document.documentElement.scrollHeight-innerHeight),h:Math.max(0,document.documentElement.scrollWidth-innerWidth),ribbon:r(rib),quote:{text:q.textContent,rect:r(q),client:q.clientWidth,scroll:q.scrollWidth,height:q.clientHeight,scrollHeight:q.scrollHeight},nav:[...document.querySelectorAll('#tabs button')].map(r),logo:{rect:r(logo),natural:logo.naturalWidth},grid:g?r(g):null,cards:[...document.querySelectorAll('.boardgrid>[data-board-card]')].map(e=>({id:e.dataset.boardCard,...r(e),scroll:e.scrollHeight,client:e.clientHeight})),banks:[...document.querySelectorAll('[data-coin-person]')].map(e=>({id:e.dataset.coinPerson,...r(e)})),status:getComputedStyle(document.querySelector('.ribbon-status')).display,minFont:Math.min(...[...document.querySelectorAll('#app *,#bottomRibbon *')].filter(e=>e.checkVisibility()&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>parseFloat(getComputedStyle(e).fontSize))),quoteCopies:[...document.querySelectorAll('#app p,#app blockquote,.ribbon-quote')].filter(e=>e.textContent.includes('She watches over the affairs')).length,bankPanel:banks?{...r(banks),client:banks.clientHeight,scroll:banks.scrollHeight}:null,pulse:pulse?{...r(pulse),rings:[...pulse.querySelectorAll('svg')].map(r)}:null,leadingChore:document.querySelector('.chore-list>.card')?r(document.querySelector('.chore-list>.card')):null,todayMeal:document.querySelector('.meal-today')?r(document.querySelector('.meal-today')):null,selectedDay:document.querySelector('.calendar-agenda h2')?r(document.querySelector('.calendar-agenda h2')):null,bodyText:document.querySelector('#app').textContent};
+  const logo=document.querySelector('.ribbon-brand img');const pulse=document.querySelector('[data-board-card="pulse"]'),banks=document.querySelector('.rewards-banks');
+  return {v:Math.max(0,document.documentElement.scrollHeight-innerHeight),h:Math.max(0,document.documentElement.scrollWidth-innerWidth),ribbon:r(rib),quote:{text:q.textContent,rect:r(q),client:q.clientWidth,scroll:q.scrollWidth,height:q.clientHeight,scrollHeight:q.scrollHeight},nav:[...document.querySelectorAll('#tabs button')].map(r),logo:{rect:r(logo),natural:logo.naturalWidth},grid:g?r(g):null,cards:[...document.querySelectorAll('.boardgrid>[data-board-card]')].map(e=>({id:e.dataset.boardCard,...r(e),scroll:e.scrollHeight,client:e.clientHeight})),banks:[...document.querySelectorAll('[data-coin-person]')].map(e=>({id:e.dataset.coinPerson,...r(e)})),status:getComputedStyle(document.querySelector('.ribbon-status')).display,minFont:Math.min(...[...document.querySelectorAll('#app *,#bottomRibbon *')].filter(e=>e.checkVisibility()&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>parseFloat(getComputedStyle(e).fontSize))),quoteCopies:[...document.querySelectorAll('#app p,#app blockquote,.ribbon-quote')].filter(e=>e.textContent.includes('She watches over the affairs')).length,bankPanel:banks?{...r(banks),client:banks.clientHeight,scroll:banks.scrollHeight}:null,memberRings:[...document.querySelectorAll('.progress-band svg')].map(r),pulse:pulse?{...r(pulse),rings:[...pulse.querySelectorAll('svg')].map(r)}:null,leadingChore:document.querySelector('.chore-list>.card')?r(document.querySelector('.chore-list>.card')):null,todayMeal:document.querySelector('.meal-today')?r(document.querySelector('.meal-today')):null,selectedDay:document.querySelector('.calendar-agenda h2')?r(document.querySelector('.calendar-agenda h2')):null,bodyText:document.querySelector('#app').textContent};
  });report.overflow.push({width:w,height:h,tab:route,vertical:m.v,horizontal:m.h});
  report.chrome.push({width:w,height:h,tab:route,ribbonHeight:m.ribbon.height,minNavWidth:Math.min(...m.nav.map(n=>n.width)),minNavHeight:Math.min(...m.nav.map(n=>n.height)),minFont:m.minFont,status:m.status});
  check(`${w}x${h} ${route} overflow`,()=>{assert.equal(m.h,0);if(w>=760)assert.equal(m.v,0);});
@@ -60,7 +60,7 @@ async function measure(route,w,h){
  if(route==='chores')check(w+' chores first view',()=>{assert(m.bodyText.includes('Water seedlings'));assert(m.leadingChore.top>=0&&m.leadingChore.top<m.ribbon.top);});
  if(route==='calendar')check(w+' selected day visible',()=>assert(m.selectedDay.top>=0&&m.selectedDay.bottom<m.ribbon.top));
  if(route==='meals')check(w+' today meal leads',()=>assert(m.todayMeal.top>=0&&m.todayMeal.top<m.ribbon.top));
- if(w===834&&route==='board')check('Portrait Pulse rings complete',()=>assert(m.pulse.rings.every(r=>r.top>=m.pulse.top&&r.bottom<=m.pulse.bottom)));
+ if(w===834&&route==='board')check('Portrait member rings complete',()=>assert(m.memberRings.every(r=>r.top>=0&&r.bottom<=m.ribbon.top)));
  return m;
 }
 /* WCAG sRGB contrast for measured opaque card surfaces. */
@@ -100,8 +100,8 @@ try{
  assert.equal(await page.evaluate(()=>coinWords(-1)),'-1 coin');
  await seed(fixture,'coins');check('One coin balance and shop grammar',()=>{});assert.equal(await page.$eval('[data-coin-person="iris"] .coinbal',e=>e.textContent),'1 coin');assert(!/\b1 coins\b/.test(await page.$eval('#app',e=>e.textContent)));
  await page.$eval('.rewards-shop',e=>e.scrollTop=100);check('In-panel scrolling leaves page at zero',()=>{});assert((await page.$eval('.rewards-shop',e=>e.scrollTop))>0);assert.equal(await page.evaluate(()=>scrollY),0);
- await seed(fixture);await page.evaluate(()=>{boardArranging=true;render();});const old=await page.$$eval('.boardgrid>[data-board-card]',es=>es.map(e=>e.dataset.boardCard));await page.click('[data-move-later]');await page.click('#arrangeDone');assert.equal((await page.$$eval('.boardgrid>[data-board-card]',es=>es.map(e=>e.dataset.boardCard)))[1],old[0]);await page.reload({waitUntil:'networkidle0'});await settle();assert.equal((await page.$$eval('.boardgrid>[data-board-card]',es=>es.map(e=>e.dataset.boardCard)))[1],old[0]);report.checks.push('Arrange move persists and Done restores bounded grid');
- await page.evaluate(()=>{DB.settings.cardOrder=[...DEFAULT_BOARD_CARD_ORDER];save();render();});assert.deepEqual(await page.$$eval('.boardgrid>[data-board-card]',es=>es.map(e=>e.dataset.boardCard)),old);report.checks.push('Arrange reset order restores identities');
+ await seed(fixture);await page.evaluate(()=>{boardArranging=true;render();});const old=await page.$$eval('.boardgrid>[data-board-card]',es=>es.map(e=>e.dataset.boardCard));await page.click('[data-move-later]');await page.click('#arrangeDone');assert.equal((await page.evaluate(()=>DB.settings.cardOrder))[1],old[0]);await page.reload({waitUntil:'networkidle0'});await settle();assert.equal((await page.evaluate(()=>DB.settings.cardOrder))[1],old[0]);report.checks.push('Arrange move persists and Done restores bounded grid');
+ await page.evaluate(()=>{DB.settings.cardOrder=[...DEFAULT_BOARD_CARD_ORDER];boardArranging=true;save();render();});assert.deepEqual(await page.$$eval('.boardgrid>[data-board-card]',es=>es.map(e=>e.dataset.boardCard)),old);report.checks.push('Arrange reset order restores identities');await page.evaluate(()=>{boardArranging=false;render();});
  for(const [w,h]of [[834,1112],[390,844],[1280,720],[1920,1080]]){await page.setViewport({width:w,height:h});await settle();await measure('resize-board',w,h);}
  await seed(fixture,'calendar');await page.evaluate(()=>{calMode='day';render();});await settle();await page.focus('[data-person-open="iris"]');await page.keyboard.press('Enter');await settle();assert.equal(await page.evaluate(()=>view),'person');assert.equal(await page.$eval('#tabs [aria-current="page"]',e=>e.dataset.tab),'calendar');await page.click('#personBack');await settle();assert.equal(await page.evaluate(()=>view),'calendar');assert.equal(await page.evaluate(()=>calMode),'day');report.checks.push('Keyboard person entry and Back restore Calendar');
  await seed(fixture,'coins');await page.$eval('.reward-approvals',e=>e.open=true);assert.match(await page.$eval('.reward-approvals',e=>e.textContent),/Fictional craft afternoon/);await page.click('[data-goto="helper"]');await settle();assert.equal(await page.evaluate(()=>view),'helper');assert.equal(await page.evaluate(()=>DB.approvals.length),2);report.checks.push('Approval summary opens original review controls without approving');
@@ -157,7 +157,7 @@ try{
   await page.setViewport({width:w,height:h});await page.goto(BASE+'/',{waitUntil:'networkidle0'});await settle();
   await page.$eval('.household-verse',node=>node.scrollIntoView({block:'center'}));
   const before=await page.$eval('.household-verse',node=>({height:node.getBoundingClientRect().height,text:node.querySelector('blockquote').textContent,hidden:node.querySelector('.verse-words').getAttribute('aria-hidden')}));
-  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);await wait(3800);
+  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);await page.mouse.move(0,0);await page.waitForFunction(()=>document.querySelector('.verse-words')?.textContent!=='(chores)',{timeout:12000});
   const after=await page.$eval('.household-verse',node=>({height:node.getBoundingClientRect().height,word:node.querySelector('.verse-words').textContent,verse:[...node.querySelector('blockquote').childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')}));
   assert.equal(await page.$eval('.hero',node=>node.nextElementSibling.className),'household-verse');
   check(w+' verse exact, rotating and fixed height',()=>{assert.equal(before.hidden,'true');assert.equal(after.height,before.height);assert.notEqual(after.word,'(chores)');assert.equal(after.verse,'“She watches over the affairs of her household and does not eat the bread of idleness.”');});

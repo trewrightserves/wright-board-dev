@@ -9,7 +9,7 @@ import { mkdirSync } from 'node:fs';
 
 const TARGET = process.argv[2] || 'https://mothering.app/?v=verify';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const OUT = new globalThis.URL('./out/pass29/default/', import.meta.url).pathname;
+const OUT = process.env.MB_VERIFY_OUT || new globalThis.URL('./out/pass29/default/', import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -73,7 +73,7 @@ async function run(browser, name, viewport) {
     };
   });
   assert.equal(metrics.horizontalOverflow,false);
-  assert(metrics.cardTitles.includes('Clock'),'The harness must reach the actual board');
+  assert(metrics.cardTitles.includes('Calendar')&&await page.$('#boardClockTime'),'The harness must reach the actual hero Board');
   assert.equal(metrics.headerHeight,null);
   assert.deepEqual(errors,[]);
   await page.screenshot({ path: OUT + name + '.png', fullPage: true });

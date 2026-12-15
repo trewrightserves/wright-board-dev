@@ -4,6 +4,7 @@
    Invariants: unrelated source remains byte-for-byte subject to existing access/payment/sync guards.
    Tests: pass45 guards reject altered layout and copy; original suites exercise real controls. */
 import assert from 'node:assert/strict';
+import {normalizePass46App,normalizePass46Release} from './pass46-guards.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 export const PASS45_HEAD="aee75519165e1b1b58a2d12797c2e209640fc3a2";
@@ -246,6 +247,7 @@ const REGIONS=[
 ];
 /* Normalize exactly reviewed presentation edits without allowing arbitrary new source. */
 export function normalizePass45App(input){
+ input=normalizePass46App(input);
  if(!input.includes('    /* Pass 45 screen composition.'))return input;
  const prior=execFileSync('git',['show',PASS45_HEAD+':app/index.html'],{encoding:'utf8'});
  let text=input;
@@ -261,6 +263,7 @@ export function normalizePass45App(input){
 }
 /* Strip only the one exact factual release entry from historical comparisons. */
 export function normalizePass45Release(input){
+ input=normalizePass46Release(input);
  const entry="<!-- PASS45 ENTRY START -->\n          <h3>A board that fits your screen</h3>\n          <p>Cards now carry warm family colors, with a color intensity choice for each screen. Switch between Family Board and People Board to see everyone\u2019s part. The bottom menu includes the Proverbs verse, and main areas fit tablets and bigger displays with scrolling inside panels. You can add MotherBoard to your home screen where your browser supports it. A new landing reflection keeps Scripture separate from rotating household examples.</p>\n<!-- PASS45 ENTRY END -->\n";
  if(!input.includes('<!-- PASS45 ENTRY START -->'))return input;
  assert.equal(input.split(entry).length,2,'One exact Pass 45 release entry');return input.replace(entry,'');

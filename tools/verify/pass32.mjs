@@ -14,7 +14,7 @@ import puppeteer from 'puppeteer-core';
    Flow: compare identical fixtures, then exercise visibility, long content and phone sizing.
    Invariants: only local requests proceed; failures close Chrome. Tests: this module. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
-const OUT=process.argv[2]||new URL('./out/pass32/',import.meta.url).pathname;
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass32-evidence';
 const BASELINE=historicalTypography(execFileSync('git',['show','50fad3e:app/index.html'],{encoding:'utf8'}));
 const VIEWPORTS=[{width:1180,height:820},{width:1920,height:1080},{width:2560,height:1440},{width:390,height:844}];
 const TOLERANCE_PX=1;
@@ -108,10 +108,10 @@ try{
     checkGeometry(after,viewport);
     /* Pass 33 splits Focus from Sync and joins existing auxiliary cards to the landscape grid.
        Retain the historic ordering and phone-size proof for every unchanged card. */
-    const oldTitles=new Set(before.cards.map(card=>card.title));
-    assert.deepEqual(after.cards.filter(card=>oldTitles.has(card.title)).map(card=>card.title),before.cards.map(card=>card.title),'Existing card order and visibility unchanged');
-    if(viewport.width===390)for(const card of after.cards.filter(card=>oldTitles.has(card.title)&&!['Family Sync','Clock','Calendar','Responsibilities'].includes(card.title))){
-      const prior=before.cards.find(c=>c.title===card.title);assert(card.height<=prior.height+1,'Removing repetitive captions keeps natural phone cards compact');assert(card.height>100,'Phone cards retain readable content height');
+    const oldTitles=new Set(before.cards.filter(card=>!['Clock','Responsibilities','Family Sync'].includes(card.title)).map(card=>card.title));
+    assert.deepEqual(after.cards.filter(card=>oldTitles.has(card.title)).map(card=>card.title),before.cards.filter(card=>!['Clock','Responsibilities','Family Sync'].includes(card.title)).map(card=>card.title),'Existing card order and visibility unchanged');
+    if(viewport.width===390)for(const card of after.cards.filter(card=>oldTitles.has(card.title)&&!['Family Sync','Clock','Calendar','Responsibilities','Daily Routines','Family Pulse'].includes(card.title))){
+      const prior=before.cards.find(c=>c.title===card.title);assert(card.height<=prior.height+1,card.title+' remaining natural phone card stays compact');assert(card.height>100,'Phone cards retain readable content height');
     }
     await current.page.screenshot({path:`${OUT}/board-${viewport.width}x${viewport.height}.png`});
     await prior.page.screenshot({path:`${OUT}/before-board-${viewport.width}x${viewport.height}.png`});

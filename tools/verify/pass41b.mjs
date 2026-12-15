@@ -9,7 +9,7 @@ import {execFileSync} from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 import {normalizePass41bApp,pass41AppBaseline} from './pass41b-guards.mjs';
 const ROOT=new URL('../../',import.meta.url),BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8131';
-const OUT=process.argv[2]||'/Users/trewright/pass41-work/part2';
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass41b-evidence';
 const SIZES=[[1440,900],[1180,820],[834,1112],[390,844],[360,800]],SETTLE_MS=1150;
 const COLORS=['#5f7f52','#c07a4a','#b85c7e','#5b84ad','#8d76a8','#b08d3e','#5d7a72','#c5a46d'];
 const FOUNDING='https://buy.stripe.com/7sY14mbt92w79AIdKZg7e03',REGULAR='https://buy.stripe.com/9B64gy40H7QrbIQ5etg7e04';
@@ -26,7 +26,7 @@ check('Distinct approved payment defaults and independent seller overrides remai
 check('No active or archive page references stale marks or the leaf sprig',()=>{
  const files=execFileSync('rg',['--files','-g','*.html','-g','!tools/verify/**'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n');
  for(const file of files){const html=source(file);assert(!/class="leafsprig"|M122 36 L150 12 L178 36|M5 21 L24 5 L43 21|src="[^\"]*(?:motherboard-logo|logo-lockup|circuit-heart)/i.test(html),file);}
- assert.equal((app.match(/src="\/assets\/motherboard-b-emblem.svg\?v=45"/g)||[]).length,2);assert(!app.includes('Family Command Center'));assert(app.includes('motherboard-b-nav.svg?v=45'));assert(app.includes('id="appBrand"'));
+ assert.equal((app.match(/src="\/assets\/motherboard-b-emblem.svg\?v=46"/g)||[]).length,2);assert(!app.includes('Family Command Center'));assert(app.includes('motherboard-b-nav.svg?v=46'));assert(app.includes('id="appBrand"'));
 });
 check('Real customization copy and original hero markup remain exact',()=>{
  assert(landing.includes('Light / Dark / Follow device'));assert(landing.includes('Reset card order'));assert(landing.includes('Preview only'));assert(!/whole.theme|theme palette|choose your theme|\u2014/i.test(landing));
@@ -104,7 +104,7 @@ try{
  check('Expired empty fields always show distinct accessible approved payment routes',()=>{assert.deepEqual(routes.map(r=>r.href),[FOUNDING,REGULAR]);for(const r of routes){assert.equal(r.target,'_blank');assert(r.rel.includes('noopener'));assert.equal(r.buttons,0);assert(r.width>=44&&r.height>=44);}});
  await locked.focus('#lockPayBtns a');await locked.keyboard.press('Tab');
  check('Payment routes have keyboard focus and a visible focus ring',()=>{});assert.equal(await locked.evaluate(()=>document.activeElement.href),REGULAR);assert.equal(await locked.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'solid');
- assert.equal(await locked.$('#lockPayBtns button[disabled]'),null);assert(await locked.$eval('#lockOverlay img',e=>e.complete&&e.naturalWidth>0&&e.src.endsWith('motherboard-b-emblem.svg?v=45')));assert(await locked.$eval('#lockVision',e=>e.hidden&&e.getBoundingClientRect().height===0));
+ assert.equal(await locked.$('#lockPayBtns button[disabled]'),null);assert(await locked.$eval('#lockOverlay img',e=>e.complete&&e.naturalWidth>0&&e.src.endsWith('motherboard-b-emblem.svg?v=46')));assert(await locked.$eval('#lockVision',e=>e.hidden&&e.getBoundingClientRect().height===0));
  for(const [w,h] of SIZES){await locked.setViewport({width:w,height:h});await capture(locked,'app-expired-light-'+w);}
  await locked.evaluate(()=>{DB.settings.appearance='dark';applyAppearance('dark');});await locked.setViewport({width:1180,height:820});await capture(locked,'app-expired-dark-1180');
  const stored=await locked.evaluate(()=>localStorage.getItem(LSKEY));await locked.type('#lockCode','fictional-invalid-input');await locked.click('#lockUnlockBtn');await locked.waitForFunction(()=>document.querySelector('#lockErr').textContent.includes('didn'));

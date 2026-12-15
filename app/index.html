@@ -19,7 +19,7 @@ Pass 29 keeps setup branding, moves device controls to More, and adds a neutral 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#405947" />
-    <link rel="manifest" href="/manifest.webmanifest?v=45" />
+    <link rel="manifest" href="/manifest.webmanifest?v=46" />
     <script>
     /* Appearance boot. Purpose: choose the household palette before styles can paint.
        Flow: read the local family document, resolve its choice, then set the root theme.
@@ -1262,6 +1262,62 @@ nav.tabs button:focus-visible{outline:3px solid var(--interactive-gold);outline-
 @media(min-width:760px){.people-board{grid-template-rows:repeat(var(--people-rows,2),minmax(0,1fr));height:100%}.screen-board .board-context .board-notices>h1,.screen-board .board-context .board-notices>div[style*="Fraunces"]{display:none}.bcard-sync [data-board-sync-status]{font-size:1.3rem;font-weight:600;margin:6px 0}.bcard-sync .board-setup{margin-top:6px!important}.rewards-banks .bank-grid{min-height:calc(100% - 52px);align-content:stretch;grid-auto-rows:minmax(166px,1fr)}.rewards-banks .coin-bank{height:100%}}
 @media(min-width:760px) and (max-width:999px){.people-board{grid-template-columns:repeat(2,minmax(0,1fr))}.people-open strong{font-size:1.25rem}.people-panel h3{margin-top:8px}}
 @media(max-width:759px){.board-switch button{padding:4px 8px;font-size:12px}.app-brand{padding:8px 12px;font-size:1.2rem}.app-brand .app-area{display:none}.people-board{grid-template-columns:1fr}.people-panel{max-height:420px}}
+
+/* Pass 46 layout. Purpose: a room-readable hero and compact universal ribbon.
+   Existing panels retain independent scrolling; phones keep natural page flow. */
+body:not(.onboarding) .app-brand{display:none}
+.bottom-ribbon{grid-template-columns:minmax(0,1fr) minmax(360px,520px) minmax(0,1fr) auto;gap:12px;padding:4px 12px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+.ribbon-quote,.ribbon-status{font-size:12px;line-height:1.25;grid-column:auto;grid-row:auto}
+body:not(.onboarding) nav.tabs{grid-column:auto;grid-row:auto}
+body:not(.onboarding) nav.tabs button{min-height:44px;font-size:12px;padding:2px}
+#ribbonTools{display:flex;align-items:center;gap:6px}.ribbon-brand{display:flex;align-items:center;gap:4px;font:600 14px Fraunces,Georgia,serif;white-space:nowrap}
+#fullscreenToggle{width:44px;height:44px;padding:0;font-size:26px}.board-switch{margin:0;gap:0}.board-switch button{font-size:12px;padding:3px 6px;min-height:44px}.ribbon-brand img{flex:none}
+.home-hero{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(240px,1fr) minmax(0,2fr);gap:12px;flex:none;margin-bottom:12px;min-height:210px}
+.home-hero .card{margin:0;padding:16px;min-width:0}.home-hero .bcard-clock{background:var(--bg);border:0;box-shadow:none;padding:8px 0}.home-hero .bcard-clock h2,.home-hero .board-greeting,.home-hero .clock-snapshot{display:none}
+.home-hero .board-clock{font:600 clamp(72px,6vw,116px)/1 'DM Sans',sans-serif;letter-spacing:-5px;white-space:nowrap}.home-hero .board-clock-period{font-size:20px;letter-spacing:0}.home-hero .clock-date{font:500 22px/1.4 Fraunces,Georgia,serif;margin:8px 0 0}
+.hero-next{background:var(--panel-surface,var(--butter))}.hero-next .next-up{border:0;padding:0;margin:0}.hero-next h3{font:500 clamp(30px,2.7vw,52px)/1.1 Fraunces,Georgia,serif;margin:12px 0}.hero-next .next-count{font:700 clamp(54px,5vw,92px)/1 'DM Sans',sans-serif}.hero-next .next-count span{font:500 12px/1.4 'DM Sans',sans-serif}.hero-next .next-facts{align-items:center}.hero-next .next-detail{font-size:14px}.next-eyebrow{font-size:12px}
+.progress-band{flex:none;margin-bottom:12px}.progress-band h3{font-size:12px!important;margin:0 0 4px!important}.progress-band .chore-counter{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;max-height:none;overflow:visible}.progress-band .chore-counter button{min-width:0;padding:4px;gap:5px;flex-direction:row;text-align:left;min-height:58px}.progress-band .chore-ring{width:44px;height:44px;flex:none}.progress-band .counter-name{font-size:13px;overflow-wrap:anywhere}.progress-band small{display:none}
+.hero-weather{min-width:0}.hero-weather .card{height:100%;padding:12px}.hero-weather h2{font-size:14px;margin:0 0 6px}.wx-current{font-size:32px;font-weight:700}.wx-condition{font-size:14px}.wx-hours{display:flex;justify-content:space-between;gap:5px;margin:8px 0}.wx-hours div{font-size:12px;text-align:center}.wx-credit{font-size:12px;margin:4px 0}.hero-weather p{margin:4px 0}
+@media(min-width:760px){.boardgrid.screen-board>[data-board-card]{font-size:14px;padding:10px}.boardgrid.screen-board>[data-board-card]>h2:first-child{font-size:17px;min-height:36px;padding:6px 10px;margin:-10px -10px 6px}.screen-board .litem,.screen-board .calrow{font-size:14px;min-height:32px;padding-block:4px}.screen-board .navrow{font-size:14px;min-height:44px}.screen-board .faith-photo{display:none}.screen-board .board-week summary{display:none}}
+@media(min-width:760px) and (max-width:1279px){.bottom-ribbon{grid-template-columns:minmax(0,1fr) minmax(350px,1.3fr) auto;gap:6px}.ribbon-status{grid-column:1;grid-row:2;font-size:12px}.ribbon-quote{grid-column:1;grid-row:1;text-align:left}.bottom-ribbon nav.tabs{grid-column:2;grid-row:1/3}#ribbonTools{grid-column:3;grid-row:1/3}.ribbon-brand span{display:none}.board-switch{flex-direction:column}.board-switch button{min-height:44px;padding:0 4px}.home-hero{grid-template-columns:minmax(210px,.8fr) minmax(200px,.8fr) minmax(0,1.7fr);min-height:200px}.home-hero .board-clock{font-size:76px}.home-hero .clock-date{font-size:18px}.progress-band .counter-name{font-size:12px}.progress-band .chore-counter button{flex-direction:column;text-align:center}}
+@media(min-width:760px) and (max-width:999px){.home-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}.hero-next{grid-column:1/-1}.hero-next h3{font-size:32px}.hero-next .next-count{font-size:52px}.home-hero .board-clock{font-size:76px}.home-hero .bcard-clock{min-height:120px}.home-hero .hero-next{padding:12px}.hero-next .next-up{display:grid;grid-template-columns:1fr 1fr;gap:4px}.hero-next .next-eyebrow{grid-column:1/-1}.hero-next h3{margin:4px 0}.progress-band .chore-counter{gap:3px}}
+@media(max-width:759px){.bottom-ribbon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:4px 6px}.ribbon-quote{grid-column:1/-1;font-size:12px;margin:0;text-align:center}.bottom-ribbon nav.tabs{grid-column:1;grid-row:2}.ribbon-status{display:none}#ribbonTools{grid-column:2;grid-row:2}.ribbon-brand{display:none}.board-switch{display:none!important}.home-hero{grid-template-columns:minmax(0,1fr);min-height:0}.home-hero .board-clock{font-size:80px}.home-hero .clock-date{font-size:22px}.hero-next{min-height:190px}.progress-band .chore-counter{grid-template-columns:repeat(3,minmax(0,1fr))}.progress-band .chore-counter button{flex-direction:column;text-align:center}.home-hero .bcard-clock{padding:8px}.home-hero .hero-weather{min-height:0}}
+
+
+/* Pass 46 measured refinements: prevent countdown wrapping and retain compact touch controls. */
+.hero-next .next-facts .next-count{max-width:none;white-space:nowrap;overflow-wrap:normal;min-width:2ch}.hero-next .next-count span{max-width:none;white-space:normal}
+.home-hero .bcard-clock{background:transparent!important}
+.progress-band .chore-counter{margin-bottom:0}.progress-band{margin-bottom:12px}
+.absorbed-summary>summary{min-height:44px;font-size:14px;padding:12px 0;cursor:pointer}.absorbed-summary .card{padding:8px!important;margin:0!important}.absorbed-summary h2{font-size:16px}.absorbed-summary .board-notices>h1,.absorbed-summary .board-notices>div[style*="Fraunces"]{display:none}.absorbed-summary .board-notices{margin:0}
+@media(min-width:760px) and (max-width:1279px){.board-switch{flex-direction:row}.board-switch button{padding:0 5px}.ribbon-brand span{display:inline;font-size:12px}.bottom-ribbon{grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr) auto}.ribbon-brand{gap:2px}}
+@media(min-width:760px) and (max-width:999px){.bottom-ribbon{grid-template-columns:minmax(0,1fr) auto}.ribbon-quote{grid-column:1;grid-row:1}.ribbon-status{grid-column:2;grid-row:1;font-size:12px;max-width:270px}.bottom-ribbon nav.tabs{grid-column:1;grid-row:2}#ribbonTools{grid-column:2;grid-row:2}.ribbon-brand span{display:inline}}
+@media(max-width:759px){.ribbon-brand{display:flex;font-size:12px}.ribbon-brand img{width:20px;height:20px}#ribbonTools{grid-column:1/-1;grid-row:3;justify-content:flex-end;height:44px}.bottom-ribbon nav.tabs{grid-column:1/-1}.board-switch{display:flex!important;flex-direction:row;margin-right:auto}.board-switch button{font-size:12px}}
+
+@media(min-width:760px) and (max-width:1279px){body:not(.onboarding) .bottom-ribbon nav.tabs{grid-column:2;grid-row:1/3}}
+@media(min-width:760px) and (max-width:999px){body:not(.onboarding) .bottom-ribbon nav.tabs{grid-column:1;grid-row:2}}
+@media(max-width:759px){body:not(.onboarding) .bottom-ribbon nav.tabs{grid-column:1/-1;grid-row:2}}
+@media(min-width:760px){.screen-board .calrow{min-height:24px;padding-block:2px}.screen-board button.calrow{min-height:44px}.screen-board .calday-lbl{font-size:12px}.hero-next .next-up h3{margin:8px 0}.screen-board .meal-preview .meal-thumb{width:32px;height:32px}.screen-board .meal-preview{min-height:44px;padding-block:3px}}
+
+.hero-next .next-up{position:relative;min-height:170px;padding-right:130px}.hero-next .next-count{position:absolute;right:0;top:45px}.hero-next .next-count.count-long{font-size:36px}.hero-next .next-eyebrow{padding-right:0}.hero-next .next-owner{display:flex;font-size:12px}.hero-next .next-detail{margin:8px 0}.hero-next .next-count span{display:block}.weather-empty{padding:12px 0}
+@media(min-width:1280px){.hero-next .next-up{padding-right:180px}.home-hero{height:220px;min-height:220px}}
+@media(min-width:760px) and (max-width:1279px){.home-hero{height:200px;min-height:200px}}
+@media(min-width:760px){.hero-next{overflow:auto}.hero-weather{overflow:auto}.hero-weather .card{height:auto;min-height:100%}}
+@media(min-width:760px) and (max-width:999px){.home-hero{height:310px;min-height:310px;grid-template-rows:130px 168px}.hero-next .next-up{display:block;min-height:140px}.hero-next .next-count{top:28px}.hero-next h3{font-size:30px}}
+@media(max-width:759px){.hero-next .next-up{min-height:170px;padding-right:100px}.hero-next .next-count{font-size:54px}.hero-next .next-count.count-long{font-size:26px}}
+
+@media(min-width:760px){.boardgrid.screen-board>.calendar-heading-door>h2:first-child{padding:0 10px;min-height:44px}.calendar-heading-door h2 button{display:block;min-height:44px;width:auto;flex:1;min-width:0;text-align:left;margin:0;border:0;background:transparent;box-shadow:none;padding:0;font:inherit;color:inherit}}
+
+.home-notices{flex:none;margin:0 0 8px}.home-notices .banner-trial,.home-notices .banner-sabbath,.home-notices .samplebanner{margin:0!important;padding:8px 12px;font-size:14px}.without-clock .hero-next{grid-column:2/-1}
+@media(min-width:760px){.boardgrid.screen-board>.calendar-heading-door>h2:first-child{margin-bottom:2px}.calendar-heading-door .board-week{padding-bottom:0}.calendar-heading-door .calrow{line-height:1.25}}
+@media(max-width:759px){.without-clock .hero-next{grid-column:auto}}
+.weather-title{display:block;width:100%;min-height:44px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;box-shadow:none;padding:0}
+
+/* Keep the real forecast and its source credit visible in the compact hero. */
+#heroWeather .card>h2:first-child{margin:-12px -12px 4px;padding:0 12px;min-height:44px;font:600 14px/1.2 'DM Sans',sans-serif}
+#heroWeather .wx-current{display:inline-block;font-size:30px;line-height:1}#heroWeather .wx-condition{line-height:1.25}#heroWeather .tiny{font-size:12px;line-height:1.25}#heroWeather .wx-hours{margin:6px 0}#heroWeather .wx-hours div{line-height:1.2}#heroWeather .wx-credit{line-height:1.2;position:sticky;bottom:0;background:var(--panel-surface,var(--card))}
+.weather-week>summary{min-height:44px;padding:12px 0;font-size:14px;cursor:pointer}.weather-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:280px;overflow:auto}.weather-periods>div{min-width:0;border-top:1px solid var(--line);padding:8px 0;font-size:14px}.weather-periods small{display:block;font-size:12px}
+@media(min-width:760px){.screen-board .bcard-focus .litem{min-height:24px;padding-block:2px;line-height:1.25}.screen-board .meal-preview .grow{line-height:1.2}}
+@media(min-width:760px){.screen-bounded[data-screen="display"]>#wxSlot{flex:1;min-height:0;overflow:auto}}
 </style>
   </head>
   <body>
@@ -1273,7 +1329,7 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
       <div class="setup-header">
         <div class="brandwrap">
           <!-- Version 41 refreshes the flat mark to the approved detailed emblem. -->
-          <img class="logo logo-b" src="/assets/motherboard-b-emblem.svg?v=45" width="80" height="80" alt="" />
+          <img class="logo logo-b" src="/assets/motherboard-b-emblem.svg?v=46" width="80" height="80" alt="" />
           <div class="brand">Mother<span class="uswash">Board</span><small>Family Operating System</small></div>
         </div>
 
@@ -1288,8 +1344,8 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
 Flow: read in document order; existing links and controls provide the next action.
 Invariants: keep heading order, labels, destinations, and artwork geometry.
 Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18.mjs.
---><header class="app-brand" id="appBrand"><img src="/assets/motherboard-b-nav.svg?v=45" width="40" height="40" alt=""><span>MotherBoard</span><span class="app-area" id="appArea"></span></header>
-    <aside class="bottom-ribbon" id="bottomRibbon" aria-label="MotherBoard menu and household status"><p class="ribbon-quote">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p><nav class="tabs" id="tabs" aria-label="Sections"></nav><p class="ribbon-status" id="ribbonStatus"></p></aside>
+--><header class="app-brand" id="appBrand"><img src="/assets/motherboard-b-nav.svg?v=46" width="40" height="40" alt=""><span>MotherBoard</span><span class="app-area" id="appArea"></span></header>
+    <aside class="bottom-ribbon" id="bottomRibbon" aria-label="MotherBoard menu and household status"><p class="ribbon-quote">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p><nav class="tabs" id="tabs" aria-label="Sections"></nav><p class="ribbon-status" id="ribbonStatus"></p><div id="ribbonTools"><button type="button" id="fullscreenToggle" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><div class="ribbon-brand"><img src="/assets/motherboard-b-nav.svg?v=46" width="24" height="24" alt=""><span>MotherBoard</span></div></div></aside>
     <!-- Keep these controls alive while moving them between More and this hidden parking place. -->
     <div id="moreControlsHome" hidden><section id="moreControls" class="card" aria-labelledby="screenSettingsTitle">
       <h2 id="screenSettingsTitle">Screen &amp; Settings</h2>
@@ -1340,7 +1396,7 @@ Tests: tools/verify/strip-comments.mjs; Board screenshots in tools/verify/pass18
          Version 41 replaces the stale inline house. Tests: tools/verify/pass41b.mjs. -->
     <div class="overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
       <div class="above lock-card">
-        <img class="lock-emblem" src="/assets/motherboard-b-emblem.svg?v=45" width="96" height="96" alt="MotherBoard">
+        <img class="lock-emblem" src="/assets/motherboard-b-emblem.svg?v=46" width="96" height="96" alt="MotherBoard">
         <div class="tiny lock-edition">MotherBoard · Founders Edition</div>
         <p class="lock-verse">&ldquo;She watches over the affairs of her household and does not eat the bread of idleness.&rdquo; Proverbs 31:27</p>
         <div id="lockVision"></div>
@@ -1557,7 +1613,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     let pinFailCount=0;         /* session-only: consecutive wrong PIN entries */
     let pinWaitUntil=0;         /* session-only: timestamp before which PIN tries are paused */
     let pinDialogOpen=false;    /* session-only: the PIN pad dialog is showing */
-    let wxCache=null, wxErr=false;
+    let wxErr=false;
     const timers={};            /* in-memory only, by design */
 
     const person=/* Find a saved person by id; return undefined when the person no longer exists. */id=>DB.people.find(/* Find the matching record for person; an absent match leaves the caller to handle missing data. */p=>p.id===id);
@@ -2202,40 +2258,82 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       const sundown=18/* The existing approximate sundown boundary is 6 PM. */*60/* There are 60 minutes in an hour. */; /* approximate sundown */
       return (d===5/* Date.getDay uses 5 for Friday. */&&mins>=sundown)||(d===6/* Date.getDay uses 6 for Saturday. */&&mins<sundown);
     }
-    /* =============== weather (Open-Meteo, no key) =============== *//* Module: weather (Open-Meteo, no key).
-Purpose: Keep weather useful even when forecast requests fail.
-Flow: Resolve the saved ZIP, fetch current and daily weather, then repaint cached guidance.
-Invariants: Forecast data stays device-local; failures use the family fallback text.
-Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this section.
-Coverage: Pass 18 is an integration regression check, not a dedicated test of every action here.
-*/
-    const WXICON={0:'☀️',1:'🌤️',2/* External protocol code selects the existing response or weather meaning. */:'⛅',3/* External protocol code selects the existing response or weather meaning. */:'☁️',45/* External protocol code selects the existing response or weather meaning. */:'🌫️',48/* External protocol code selects the existing response or weather meaning. */:'🌫️',51/* External protocol code selects the existing response or weather meaning. */:'🌦️',53/* External protocol code selects the existing response or weather meaning. */:'🌦️',55/* External protocol code selects the existing response or weather meaning. */:'🌦️',61/* External protocol code selects the existing response or weather meaning. */:'🌧️',63/* External protocol code selects the existing response or weather meaning. */:'🌧️',65/* External protocol code selects the existing response or weather meaning. */:'🌧️',66/* External protocol code selects the existing response or weather meaning. */:'🌧️',67/* External protocol code selects the existing response or weather meaning. */:'🌧️',71/* External protocol code selects the existing response or weather meaning. */:'🌨️',73/* External protocol code selects the existing response or weather meaning. */:'🌨️',75/* External protocol code selects the existing response or weather meaning. */:'🌨️',77/* External protocol code selects the existing response or weather meaning. */:'🌨️',80/* External protocol code selects the existing response or weather meaning. */:'🌦️',81/* External protocol code selects the existing response or weather meaning. */:'🌧️',82/* External protocol code selects the existing response or weather meaning. */:'🌧️',85/* External protocol code selects the existing response or weather meaning. */:'🌨️',86/* External protocol code selects the existing response or weather meaning. */:'🌨️',95/* External protocol code selects the existing response or weather meaning. */:'⛈️',96/* External protocol code selects the existing response or weather meaning. */:'⛈️',99/* External protocol code selects the existing response or weather meaning. */:'⛈️'};
-    const WXTXT={0:'Sunny',1:'Mostly sunny',2/* External protocol code selects the existing response or weather meaning. */:'Partly cloudy',3/* External protocol code selects the existing response or weather meaning. */:'Cloudy',45/* External protocol code selects the existing response or weather meaning. */:'Foggy',48/* External protocol code selects the existing response or weather meaning. */:'Foggy',51/* External protocol code selects the existing response or weather meaning. */:'Drizzly',53/* External protocol code selects the existing response or weather meaning. */:'Drizzly',55/* External protocol code selects the existing response or weather meaning. */:'Drizzly',61/* External protocol code selects the existing response or weather meaning. */:'Rainy',63/* External protocol code selects the existing response or weather meaning. */:'Rainy',65/* External protocol code selects the existing response or weather meaning. */:'Rainy',66/* External protocol code selects the existing response or weather meaning. */:'Rainy',67/* External protocol code selects the existing response or weather meaning. */:'Rainy',71/* External protocol code selects the existing response or weather meaning. */:'Snowy',73/* External protocol code selects the existing response or weather meaning. */:'Snowy',75/* External protocol code selects the existing response or weather meaning. */:'Snowy',77/* External protocol code selects the existing response or weather meaning. */:'Snowy',80/* External protocol code selects the existing response or weather meaning. */:'Showers',81/* External protocol code selects the existing response or weather meaning. */:'Showers',82/* External protocol code selects the existing response or weather meaning. */:'Showers',85/* External protocol code selects the existing response or weather meaning. */:'Snowy',86/* External protocol code selects the existing response or weather meaning. */:'Snowy',95/* External protocol code selects the existing response or weather meaning. */:'Stormy',96/* External protocol code selects the existing response or weather meaning. */:'Stormy',99/* External protocol code selects the existing response or weather meaning. */:'Stormy'};
-    /* Fetch location and forecast for the saved ZIP; update the local cache or fallback state and repaint extras. */async function loadWeather(){
-      const zip=(DB.settings.zip||'').trim();
-      if(!zip){wxCache=null;wxErr=false;return;}
-      try{
-        const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(zip)+'&count=1&language=en&format=json')).json();
-        if(!g.results||!g.results.length) throw new Error('no place');
-        const {latitude,longitude,name}=g.results[0];
-        const unit=DB.settings.unit==='C'?'celsius':'fahrenheit';
-        const f=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude='+latitude+'&longitude='+longitude+'&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit='+unit+'&timezone=auto&forecast_days=7')).json();
-        wxCache={place:name,cur:f.current,daily:f.daily,unit:DB.settings.unit}; wxErr=false;
-      }catch(e){ wxErr=true; wxCache=null; }
-      renderBoardExtras();
+    /* Weather module, Pass 46.
+       Purpose: opt-in US public forecasts from the National Weather Service.
+       Flow: resolve ZIP, round coordinates, cache points and forecasts on this device.
+       Invariants: never send household data; no automatic geolocation or synced location.
+       Tests: recorded public fixtures, units, caching, failures and browser CORS in pass46. */
+    const WEATHER_LOCATION_KEY='mb.weather.location.v46',WEATHER_CACHE_KEY='mb.weather.cache.v46',WEATHER_TTL_MS=30*60*1000,WEATHER_TIMEOUT_MS=15000,WEATHER_COORD_SCALE=1000,WEATHER_HOUR_COUNT=5,WEATHER_RAIN_THRESHOLD=50,WEATHER_DAILY_PERIOD_LIMIT=14;
+    let weatherLocation=readWeatherLocal(WEATHER_LOCATION_KEY),weatherSnapshot=readWeatherLocal(WEATHER_CACHE_KEY),weatherBusy=false,weatherAttempt=0;
+    /* Storage can be unavailable on older private browsers without breaking the Board. */
+    function readWeatherLocal(key){try{
+      const value=JSON.parse(localStorage.getItem(key)||'null');if(!value)return null;
+      if(key===WEATHER_LOCATION_KEY){if(!Number.isFinite(value.lat)||!Number.isFinite(value.lon)||Math.abs(value.lat)>90||Math.abs(value.lon)>180)return null;return {lat:Math.round(value.lat*WEATHER_COORD_SCALE)/WEATHER_COORD_SCALE,lon:Math.round(value.lon*WEATHER_COORD_SCALE)/WEATHER_COORD_SCALE,name:typeof value.name==='string'?value.name:'Device location',unit:value.unit==='C'?'C':'F'};}
+      if(key===WEATHER_CACHE_KEY){if(typeof value.key!=='string'||!Number.isFinite(value.at)||!Array.isArray(value.hours)||!value.hours.length||!Array.isArray(value.days)||!value.urls)return null;const valid=period=>period&&Number.isFinite(period.temperature)&&typeof period.startTime==='string'&&typeof period.endTime==='string';if(!value.hours.every(valid)||!value.days.every(valid))return null;nwsURL(value.urls.hourly);nwsURL(value.urls.daily);return value;}
+      return null;
+    }catch(e){return null;}}
+    /* Only coordinates and a public place label belong in this per-device store. */
+    function storeWeatherLocal(key,value){try{if(value)localStorage.setItem(key,JSON.stringify(value));else localStorage.removeItem(key);}catch(e){}}
+    /* Convert forecast temperatures locally so changing units needs no network call. */
+    function weatherTemperature(value,from='F'){return Math.round(weatherLocation&&weatherLocation.unit==='C'?(from==='C'?value:(value-32)*5/9):(from==='C'?value*9/5+32:value));}
+    /* Bound network waits and require successful JSON responses. No custom headers are needed. */
+    async function weatherJSON(url){
+      const ctl=typeof AbortController==='function'?new AbortController():null;
+      /* Public weather does not need board cookies or a referrer that might contain private URL state. */
+      const options={referrer:'',credentials:'omit'};if(ctl)options.signal=ctl.signal;
+      let timer;try{return await Promise.race([fetch(url,options).then(r=>{if(!r.ok)throw Error('Weather service '+r.status);return r.json();}),new Promise((resolve,reject)=>{timer=setTimeout(()=>{if(ctl)ctl.abort();reject(Error('Weather request timed out'));},WEATHER_TIMEOUT_MS);})]);}finally{clearTimeout(timer);}
     }
-    /* Return forecast markup or the family fallback so a missing network response leaves useful guidance. */function weatherCardHTML(){
-      if(!DB.settings.zip) return '<div class="card"><h2>Weather</h2><p class="muted">Add your ZIP / postal code in Settings and today\u2019s weather and the week ahead will live here.</p></div>';
-      if(wxErr||!wxCache) return '<div class="card"><h2>Weather</h2><p style="font-size:1.1rem">'+esc(DB.settings.weatherFallback)+'</p><p class="tiny">'+(wxErr?'We couldn\u2019t fetch the forecast just now, so here is your family\u2019s own note instead.':'Loading the forecast…')+'</p></div>';
-      const u='°'+wxCache.unit, c=wxCache.cur;
-      let days='';
-      wxCache.daily.time.forEach(/* Apply this step to each item for weatherCardHTML so all matching records or controls are handled. */(t,i)=>{
-        const d=parseD(t);
-        days+='<div class="wxday"><span class="tiny">'+(i===0?'Today':DOWS[d.getDay()])+'</span><span style="font-size:1.3rem">'+(WXICON[wxCache.daily.weather_code[i]]||'🌡️')+'</span><span><strong>'+Math.round(wxCache.daily.temperature_2m_max[i])+u+'</strong> <span class="muted">'+Math.round(wxCache.daily.temperature_2m_min[i])+u+'</span></span></div>';
-      });
-      return '<div class="card"><div class="row"><h2 class="grow">Weather · '+esc(wxCache.place)+'</h2><button class="small" data-act="unit" type="button">Show °'+(wxCache.unit==='F'?'C':'F')+'</button></div>'+
-        '<div class="row"><span class="wxbig">'+(WXICON[c.weather_code]||'🌡️')+'</span><div><div style="font-size:1.6rem;font-weight:800">'+Math.round(c.temperature_2m)+u+'</div><div class="muted">'+(WXTXT[c.weather_code]||'')+' right now</div></div></div>'+
-        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(74px,1fr));margin-top:10px">'+days+'</div></div>';
+    /* Parse public ZIP responses with spaced keys; never retain a street address. */
+    function weatherPlace(data){const place=data.places&&data.places[0];if(!place)throw Error('ZIP not found. Enter a US ZIP.');const lat=Number(place.latitude),lon=Number(place.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lon))throw Error('Location unavailable.');return {lat:Math.round(lat*WEATHER_COORD_SCALE)/WEATHER_COORD_SCALE,lon:Math.round(lon*WEATHER_COORD_SCALE)/WEATHER_COORD_SCALE,name:place['place name']+', '+place['state abbreviation'],unit:'F'};}
+    /* Accept only official forecast URLs returned by points, avoiding unexpected request targets. */
+    function nwsURL(value){const url=new URL(value);if(url.origin!=='https://api.weather.gov')throw Error('US forecast unavailable.');return url.href;}
+    /* Keep only finite hourly forecasts and the daily periods used by the display. */
+    function parseWeather(hourly,daily){
+      const valid=period=>period&&Number.isFinite(period.temperature)&&['F','C'].includes(period.temperatureUnit)&&Number.isFinite(Date.parse(period.startTime))&&Number.isFinite(Date.parse(period.endTime));
+      const hourlyPeriods=hourly&&hourly.properties&&hourly.properties.periods,dailyPeriods=daily&&daily.properties&&daily.properties.periods;
+      const hours=(Array.isArray(hourlyPeriods)?hourlyPeriods:[]).filter(valid);if(!hours.length)throw Error('Forecast unavailable.');return {hours,days:(Array.isArray(dailyPeriods)?dailyPeriods:[]).filter(valid)};
+    }
+    /* Cache URL discovery with the forecast. Failures leave old data clearly marked. */
+    async function loadWeather(){
+      if(!weatherLocation){wxErr=false;return;}
+      const key=weatherLocation.lat+','+weatherLocation.lon,now=Date.now();
+      if(weatherBusy)return;
+      if(weatherSnapshot&&weatherSnapshot.key===key&&now-weatherSnapshot.at<WEATHER_TTL_MS){wxErr=false;renderBoardExtras();return;}
+      if(weatherAttempt&&now-weatherAttempt<WEATHER_TTL_MS){renderBoardExtras();return;}
+      weatherBusy=true;weatherAttempt=now;renderBoardExtras();
+      try{
+        let urls=weatherSnapshot&&weatherSnapshot.key===key?weatherSnapshot.urls:null;
+        if(!urls){const point=await weatherJSON('https://api.weather.gov/points/'+key);urls={hourly:nwsURL(point.properties.forecastHourly),daily:nwsURL(point.properties.forecast)};}
+        if(!weatherLocation||key!==weatherLocation.lat+','+weatherLocation.lon)return;
+        const results=await Promise.all([weatherJSON(urls.hourly),weatherJSON(urls.daily)]);
+        /* A response must not restore a location that was removed while the request was pending. */
+        if(!weatherLocation||key!==weatherLocation.lat+','+weatherLocation.lon)return;
+        weatherSnapshot={key,at:now,urls,...parseWeather(results[0],results[1])};storeWeatherLocal(WEATHER_CACHE_KEY,weatherSnapshot);wxErr=false;
+      }catch(e){wxErr=true;}finally{weatherBusy=false;renderBoardExtras();if(weatherLocation&&key!==weatherLocation.lat+','+weatherLocation.lon){weatherAttempt=0;loadWeather();}}
+    }
+    setInterval(loadWeather,WEATHER_TTL_MS);
+    /* Display forecast data honestly, including expired caches and forecast rather than observation. */
+    function weatherCardHTML(showWeek=false){
+      if(!weatherLocation)return '<div class="weather-empty"><button type="button" data-weather-setup>Add weather</button></div>';
+      const snapshot=weatherSnapshot&&weatherSnapshot.key===weatherLocation.lat+','+weatherLocation.lon?weatherSnapshot:null;
+      const now=Date.now(),hours=snapshot?snapshot.hours.filter(p=>new Date(p.endTime).getTime()>now).slice(0,WEATHER_HOUR_COUNT):[],current=hours[0];
+      if(!current)return '<div class="card"><h2>Weather</h2><p>'+esc(weatherBusy?'Loading forecast…':'Forecast unavailable')+'</p><button type="button" data-weather-setup>Weather settings</button></div>';
+      const unit=weatherLocation.unit||'F',stale=now-snapshot.at>=WEATHER_TTL_MS;
+      const day=dstr(new Date()),today=snapshot.days.filter(p=>dstr(new Date(p.startTime))===day),high=today.filter(p=>p.isDaytime),low=today.filter(p=>!p.isDaytime);
+      const temp=p=>weatherTemperature(p.temperature,p.temperatureUnit);
+      const rain=hours.find(p=>p.probabilityOfPrecipitation&&Number(p.probabilityOfPrecipitation.value)>=WEATHER_RAIN_THRESHOLD&&/rain|showers|thunder/i.test(p.shortForecast));
+      return '<div class="card"><h2><button type="button" class="weather-title" data-weather-setup aria-label="Weather settings">'+esc(weatherLocation.name)+'</button></h2><span class="wx-current">'+temp(current)+'°'+unit+'</span> <span class="wx-condition">'+esc(current.shortForecast)+'</span><p class="tiny">Hourly forecast'+(high.length?' · H '+Math.max(...high.map(temp))+'°':'')+(low.length?' · L '+Math.min(...low.map(temp))+'°':'')+'</p><div class="wx-hours">'+hours.map(p=>'<div>'+esc(new Date(p.startTime).toLocaleTimeString('en-US',{hour:'numeric'}))+'<br><strong>'+temp(p)+'°</strong></div>').join('')+'</div>'+(rain?'<p class="tiny">'+Math.round(rain.probabilityOfPrecipitation.value)+'% rain chance '+'from '+esc(new Date(rain.startTime).toLocaleTimeString('en-US',{hour:'numeric'}))+'</p>':'')+'<p class="wx-credit">Weather: National Weather Service'+(stale?' · Stale':'')+'</p>'+(showWeek&&snapshot.days.length?'<details class="weather-week"><summary>Week ahead</summary><div class="weather-periods" tabindex="0" aria-label="Week ahead forecast, scroll for more">'+snapshot.days.slice(0,WEATHER_DAILY_PERIOD_LIMIT).map(period=>'<div><strong>'+esc(period.name||new Date(period.startTime).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+' · '+temp(period)+'°'+unit+'</strong><small>'+esc(period.shortForecast||'')+'</small></div>').join('')+'</div></details>':'')+'</div>';
+    }
+    /* Location is set only by this form or an explicit device-location tap. */
+    function openWeatherSetup(){
+      openDlg(dlgHead('Weather on this device')+'<p>US forecasts only. Location stays on this device; only rounded coordinates go to NWS, never household data.</p><form id="weatherSetup"><label for="weatherZip">US ZIP</label><input id="weatherZip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required><button type="submit" class="primary">Save ZIP</button></form><button type="button" id="weatherLocate">Use this device’s location</button><label for="weatherUnit">Temperature</label><select id="weatherUnit"><option value="F">Fahrenheit</option><option value="C">Celsius</option></select><button type="button" id="weatherRemove">Remove location</button><p id="weatherSetupStatus" role="status"></p><p class="tiny">Weather: National Weather Service. ZIP lookup: Zippopotam.us / GeoNames.</p>');
+      $('#weatherUnit').value=weatherLocation&&weatherLocation.unit||'F';
+      /* Save a public location without touching the shared family document. */
+      const accept=place=>{weatherLocation={...place,unit:$('#weatherUnit').value};storeWeatherLocal(WEATHER_LOCATION_KEY,weatherLocation);weatherSnapshot=null;storeWeatherLocal(WEATHER_CACHE_KEY,null);weatherAttempt=0;closeDlg();if(view==='board')render();loadWeather();};
+      $('#weatherSetup').onsubmit=async event=>{event.preventDefault();const status=$('#weatherSetupStatus');status.textContent='Finding ZIP…';try{accept(weatherPlace(await weatherJSON('https://api.zippopotam.us/us/'+encodeURIComponent($('#weatherZip').value.trim()))));}catch(e){status.textContent='ZIP lookup unavailable. Check a US ZIP and try again.';}};
+      $('#weatherLocate').onclick=()=>{const status=$('#weatherSetupStatus');if(!navigator.geolocation){status.textContent='Device location is unavailable. Enter a US ZIP.';return;}status.textContent='Waiting for location permission…';navigator.geolocation.getCurrentPosition(position=>accept({lat:Math.round(position.coords.latitude*WEATHER_COORD_SCALE)/WEATHER_COORD_SCALE,lon:Math.round(position.coords.longitude*WEATHER_COORD_SCALE)/WEATHER_COORD_SCALE,name:'Device location'}),()=>{status.textContent='Location unavailable. Enter a US ZIP.';},{maximumAge:WEATHER_TTL_MS,timeout:WEATHER_TIMEOUT_MS});};
+      $('#weatherUnit').onchange=()=>{if(weatherLocation){weatherLocation.unit=$('#weatherUnit').value;storeWeatherLocal(WEATHER_LOCATION_KEY,weatherLocation);renderBoardExtras();}};
+      $('#weatherRemove').onclick=()=>{weatherLocation=null;weatherSnapshot=null;weatherAttempt=0;storeWeatherLocal(WEATHER_LOCATION_KEY,null);storeWeatherLocal(WEATHER_CACHE_KEY,null);closeDlg();if(view==='board')render();};
     }
     /* =============== navigation =============== *//* Module: navigation.
 Purpose: Keep tabs and person selection aligned with the active view.
@@ -2249,7 +2347,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Build navigation from the active view so the selected tab stays aligned with the page. *//* Pass 39: Rewards routes to the saved coins view; pending Helper drafts remain on More. */function renderTabs(){
       const active=view==='person'?(personReturnState&&personReturnState.view==='board'?'board':'calendar'):(view==='more'||MORE_VIEWS.indexOf(view)>=0)?'more':view;
       const pending=Array.isArray(DB.approvals)?DB.approvals.length:0;
-      $('#ribbonStatus').textContent='MotherBoard Founders Edition · '+(syncOn()?'Saved on this device · Family sync on.':'Saved on this device · Family sync off.')+' Backup in Settings.';
+      $('#ribbonStatus').textContent='Founders Edition · Device saved · '+(syncOn()?'Sync on':'Sync off')+' · Backup: Settings';
       $('#appArea').textContent=(TABS.find(t=>t[0]===active)||['','More'])[1];
       $('#tabs').innerHTML=TABS.map(/* Return one derived value per item for renderTabs so stored records can be presented or summarized. */([k,l])=>'<button type="button" data-tab="'+k+'" class="'+(active===k?'on':'')+'"'+(active===k?' aria-current="page"':'')+'>'+l+(k==='more'&&pending?'<span class="tabbadge" aria-label="'+pending+' Helper drafts waiting">'+pending+'</span>':'')+'</button>').join('');
       $$('#tabs [data-tab]').forEach(/* Apply this step to each item for renderTabs so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for renderTabs; update the active screen or draft. */()=>{view=b.dataset.tab;render();window.scrollTo({top:0});}));
@@ -2408,7 +2506,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
         {key:'people',label:'Add your people',done:!locked&&DB.people.length>0},
         {key:'chore',label:'Add a first chore',done:!locked&&DB.chores.length>0},
         {key:'vision',label:'Write your vision',done:!locked&&!!(DB.vision.mission&&DB.vision.mission.trim())},
-        {key:'zip',label:'Set your weather ZIP',done:!!String(DB.settings.zip||'').trim()},
+        {key:'zip',label:'Set your weather ZIP',done:!!weatherLocation},
         {key:'reward',label:'Pin a reward goal',done:!locked&&DB.people.some(/* Test whether a matching record exists for setupSteps without changing the collection. */p=>!!p.pinnedReward)},
         {key:'sync',label:'Turn on family sync',done:syncOn(),optional:true},
         {key:'sleep',label:'Try the Board display',done:sleepDone,optional:true}
@@ -2720,6 +2818,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       }
       const fn={board:vBoard,calendar:vCalendar,person:vPerson,chores:vChores,routines:vRoutines,coins:vCoins,meals:vMeals,recipes:vRecipes,lists:vLists,medicine:vMedicine,habits:vHabits,health:vHabits,vision:vVision,money:vMoney,discipline:vDiscipline,helper:vHelper,handover:vHandover,care:vCare,play:vPlay,display:vDisplay,messages:vMessages,more:vMore,settings:vSettings}[view]||vBoard;
       app.innerHTML=''; fn(app);
+      composeHomeHero(app);
       composeScreen(app);
       refreshScreenFit();
       applyDevicePresentation(app);
@@ -2736,7 +2835,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
        Flow: move existing nodes with their handlers, then measure the available viewport.
        Invariants: no body overflow lock, duplicate controls, card ids or stored layout fields.
        Tests: pass45 covers every area, resize, sparse content, Arrange and local-only fixtures. */
-    const APP_VERSION=45,SCREEN_GUTTER_PX=12,SCREEN_MIN_WIDTH=760,SCREEN_FOUR_COLUMN_MIN_WIDTH=1000,SCREEN_WALL_COLUMNS=4,SCREEN_TABLET_COLUMNS=3;
+    const APP_VERSION=46,SCREEN_GUTTER_PX=12,SCREEN_MIN_WIDTH=760,SCREEN_FOUR_COLUMN_MIN_WIDTH=1000,SCREEN_WALL_COLUMNS=4,SCREEN_TABLET_COLUMNS=3;
     /* Keep all numeric coin labels truthful, including negatives and animated counts. */
     function coinUnit(amount){return Math.abs(Number(amount))===1?'coin':'coins';}
     /* Format a displayed amount without changing the stored numeric value. */
@@ -2822,9 +2921,9 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     /* Keep the compact choice visible only on Board; Arrange always uses Family Board. */
     function refreshBoardSwitch(){
       let control=$('#boardViewSwitch');
-      if(!control){control=document.createElement('div');control.id='boardViewSwitch';control.className='board-switch';control.setAttribute('aria-label','Board view');$('#appArea').before(control);}
+      if(!control){control=document.createElement('div');control.id='boardViewSwitch';control.className='board-switch';control.setAttribute('aria-label','Board view');$('#ribbonTools').prepend(control);}
       control.style.display=view==='board'&&!boardArranging?'flex':'none';
-      control.innerHTML=['family','people'].map(value=>'<button type="button" data-board-view="'+value+'" aria-pressed="'+(deviceBoard===value)+'">'+(value==='family'?'Family Board':'People Board')+'</button>').join('');
+      control.innerHTML=['family','people'].map(value=>'<button type="button" data-board-view="'+value+'" aria-pressed="'+(deviceBoard===value)+'">'+(value==='family'?'Family':'People')+'</button>').join('');
       control.querySelectorAll('button').forEach(button=>button.onclick=()=>{deviceBoard=button.dataset.boardView;try{localStorage.setItem(DEVICE_BOARD_KEY,deviceBoard);}catch(e){}render();});
     }
     /* Color is a screen preference, separate from the shared Light/Dark choice. */
@@ -2840,7 +2939,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const rootStyle=getComputedStyle(document.documentElement),strength=Number(rootStyle.getPropertyValue('--tint-strength'))||1,memberStrength=Number(rootStyle.getPropertyValue('--member-strength'))||.26;
       const routeCategory={calendar:'sky',chores:'sage',meals:'peach',coins:'gold',person:'sage',more:'sage'}[view]||'sage';
       app.querySelectorAll('.card,.visionbanner,.calday,.day-name,.people-panel').forEach((node,i)=>{
-        const category=CARD_CATEGORIES[node.dataset.boardCard]||(['more','person','meals'].indexOf(view)>=0?['sage','butter','sky','peach'][i%4]:routeCategory);
+        const category=CARD_CATEGORIES[node.dataset.boardCard]||(node.closest('.hero-next')?'butter':node.matches('.bcard-clock')?'butter':null)||(['more','person','meals'].indexOf(view)>=0?['sage','butter','sky','peach'][i%4]:routeCategory);
         node.style.setProperty('--panel-surface',deviceBlend(ground,palette[category],DEVICE_SURFACE_WEIGHT*strength));
         node.style.setProperty('--panel-band',deviceBlend(ground,palette[category],Math.min(1,DEVICE_BAND_WEIGHT*strength)));
         node.style.setProperty('--panel-edge',deviceBlend(ground,palette[category],1));
@@ -2876,18 +2975,66 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       app.innerHTML=h+'</div>';
       app.querySelectorAll('[data-person-open]').forEach(button=>button.onclick=()=>openPersonDay(button.dataset.personOpen));
     }
+    /* Pass 46 home composition.
+       Purpose: give time, the next saved plan and each person's real chores priority.
+       Invariants: existing card ids and preferences remain saved; Arrange exposes original cards.
+       Tests: tools/verify/pass46.mjs checks fit, counts, navigation and persistence. */
+    function composeHomeHero(app){
+      if(view!=='board'||boardArranging||deviceBoard==='people')return;
+      const grid=app.querySelector('.boardgrid');if(!grid)return;
+      const hero=document.createElement('section');hero.className='home-hero';hero.setAttribute('aria-label','Today at home');
+      const clock=grid.querySelector('[data-board-card="clock"]');
+      if(clock){clock.removeAttribute('data-board-card');hero.append(clock);}
+      const weather=document.createElement('div');weather.className='hero-weather';weather.id='heroWeather';weather.innerHTML=weatherCardHTML();hero.append(weather);
+      const next=grid.querySelector('#boardNextUp');if(next){const panel=document.createElement('div');panel.className='card hero-next';panel.append(next);hero.append(panel);}
+      grid.before(hero);
+      /* Trial, sample and Sabbath notices must stay visible outside collapsed summaries. */
+      const notices=document.createElement('section');notices.className='home-notices';
+      for(const notice of app.querySelectorAll('.banner-trial,.banner-sabbath,.samplebanner,#exitExample'))notices.append(notice);
+      if(notices.children.length)hero.before(notices);
+      if(!clock)hero.classList.add('without-clock');
+      /* The heading is the existing Calendar door, leaving five real rows more space. */
+      const calendar=grid.querySelector('.bcard-calendar'),calendarDoor=calendar&&calendar.querySelector('.card-actions button');if(calendarDoor){calendarDoor.textContent='Calendar';calendar.querySelector('h2').replaceChildren(calendarDoor);calendar.classList.add('calendar-heading-door');calendar.querySelector('.card-actions').remove();}
+      const counter=grid.querySelector('.chore-counter');
+      if(counter){const band=document.createElement('section');band.className='progress-band';band.setAttribute('aria-label','Chores today by person');const title=counter.previousElementSibling;if(title)band.append(title);band.append(counter);grid.before(band);
+        counter.querySelectorAll('[data-counter-owner]').forEach(original=>{const button=original.cloneNode(true);original.replaceWith(button);button.removeAttribute('data-goto');button.setAttribute('aria-label',button.getAttribute('aria-label').replace('Open Chores',button.dataset.counterOwner?'Open person day':'Open Chores'));button.onclick=()=>button.dataset.counterOwner?openPersonDay(button.dataset.counterOwner):(view='chores',render());});}
+      /* Keep Sabbath context with Scripture; the active Sabbath banner remains above the hero. */
+      const faith=grid.querySelector('.bcard-faith'),faithContext=faith&&faith.querySelector(':scope > .litem');if(faithContext)faith.querySelector('.scripture-preview').append(faithContext);
+      /* Absorbed summaries keep every action in Pulse; saved Arrange ids are untouched. */
+      const pulse=grid.querySelector('.bcard-pulse');
+      for(const id of ['responsibilities','sync']){const card=grid.querySelector('[data-board-card="'+id+'"]');if(card&&pulse){card.removeAttribute('data-board-card');card.dataset.absorbedCard=id;const details=document.createElement('details');details.className='absorbed-summary';const summary=document.createElement('summary');summary.textContent=id==='sync'?'Family Sync and setup':'Responsibilities and duties';details.append(summary,card);pulse.append(details);}}
+      app.querySelectorAll('[data-weather-setup]').forEach(button=>button.onclick=openWeatherSetup);
+    }
+    /* Enter only from a tap and reflect browser-owned state after Escape or browser controls. */
+    function refreshFullscreen(){
+      const active=!!(document.fullscreenElement||document.webkitFullscreenElement),button=$('#fullscreenToggle');
+      button.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');button.title=button.getAttribute('aria-label');button.setAttribute('aria-pressed',String(active));
+    }
+    /* Give unsupported browsers an actionable message without relying on optional toast helpers. */
+    function fullscreenFallback(){openDlg(dlgHead('Fullscreen')+'<p>Fullscreen is unavailable. Use Add to Home Screen or open the installed app.</p>');}
+    /* Feature detection supports older Safari without making unsupported promises. */
+    async function toggleFullscreen(){
+      try{const root=document.documentElement,active=document.fullscreenElement||document.webkitFullscreenElement;
+        const action=active?(document.exitFullscreen||document.webkitExitFullscreen):(root.requestFullscreen||root.webkitRequestFullscreen);
+        if(!action){fullscreenFallback();return;}
+        await action.call(active?document:root);refreshFullscreen();
+      }catch(e){fullscreenFallback();}
+    }
+    $('#fullscreenToggle').onclick=toggleFullscreen;
+    document.addEventListener('fullscreenchange',refreshFullscreen);document.addEventListener('webkitfullscreenchange',refreshFullscreen);
     /* End Pass 45 screen composition. */
-    /* Return the compact forecast or saved fallback for the Board summary. */function weatherLineHTML(){
-      if(!DB.settings.zip) return '<span class="muted">Add your ZIP in Settings and today\u2019s weather will appear here.</span>';
-      if(wxErr||!wxCache) return '<span>'+esc(DB.settings.weatherFallback)+'</span>';
-      const u='°'+wxCache.unit, c=wxCache.cur;
-      return '<span style="font-size:1.2rem">'+(WXICON[c.weather_code]||'🌡️')+'</span> <strong>'+Math.round(c.temperature_2m)+u+'</strong> '+(WXTXT[c.weather_code]||'')+' in '+esc(wxCache.place)+' · High '+Math.round(wxCache.daily.temperature_2m_max[0])+u+' / Low '+Math.round(wxCache.daily.temperature_2m_min[0])+u;
+    /* Idle display and Board share the same factual local forecast. */
+    function weatherLineHTML(){
+      if(!weatherLocation)return '';
+      const snapshot=weatherSnapshot&&weatherSnapshot.key===weatherLocation.lat+','+weatherLocation.lon?weatherSnapshot:null,current=snapshot&&snapshot.hours.find(period=>Date.parse(period.endTime)>Date.now());
+      if(!current)return '<p>Forecast unavailable</p>';
+      return '<div style="font-size:1.3rem;margin-top:8px"><strong>'+weatherTemperature(current.temperature,current.temperatureUnit)+'°'+(weatherLocation.unit||'F')+' · '+esc(current.shortForecast||'')+'</strong><div style="font-size:14px">Hourly forecast · Weather: National Weather Service'+(Date.now()-snapshot.at>=WEATHER_TTL_MS?' · Stale':'')+'</div></div>';
     }
     /* Pass 42 Board summaries.
        Flow: derive local event state and chore rings from existing records, without writes.
        Invariants: no assumed end, travel estimate, person identity or second tally store.
        Tests: pass42 fixes the clock and compares text, counts, routing and no-data states. */
-    const NEXT_JUST_STARTED_MINUTES=15;
+    const NEXT_JUST_STARTED_MINUTES=15,NEXT_MINUTE_COUNTDOWN_LIMIT=120,NEXT_MINUTES_PER_DAY=1440,NEXT_LOOKAHEAD_DAYS=30,NEXT_MINUTE_MS=60000,NEXT_HOURS_PER_DAY=24;
     /* Greet the shared household without guessing which person is looking at the screen. */
     function boardGreeting(now){
       const hour=now.getHours();
@@ -2906,16 +3053,18 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(next)return {...next,state:'upcoming',label:'Today',minutes:next.start-minutes};
       const untimed=events.find(e=>dayStartMinutes(e)===null);
       if(untimed)return {e:untimed,state:'untimed',label:untimed.allDay?'All day':'Any time today'};
+      const future=DB.events.filter(e=>e.date>day).concat(feedOccurrences(addDays(day,1),addDays(day,NEXT_LOOKAHEAD_DAYS),false)).map(e=>({e,start:dayStartMinutes(e),at:new Date(e.date+'T'+(e.time||'00:00')).getTime()})).filter(x=>x.start!==null&&Number.isFinite(x.at)).sort((a,b)=>a.at-b.at)[0];
+      if(future)return {...future,state:'upcoming',label:fmtDate(future.e.date),minutes:Math.ceil((future.at-now.getTime())/NEXT_MINUTE_MS)};
       return {state:'empty'};
     }
     /* Render only model-supported owner, time and feed location; notes are never inferred as places. */
     function nextUpHTML(now=new Date()){
       const next=nextUpState(now),e=next.e;
-      if(!e)return '<section class="next-up" data-next-state="empty"><p class="next-eyebrow">NEXT UP</p><h3>Nothing else scheduled</h3><p class="next-detail">A little room in the day.</p></section>';
+      if(!e)return '<section class="next-up" data-next-state="empty"><p class="next-eyebrow">NEXT UP</p><h3>Nothing else scheduled</h3></section>';
       const owners=eventPeople(e).map(id=>person(id)).filter(Boolean);
       const owner=owners.length?owners.map(p=>avatarHTML({...p,avatar:''},'sm')).join('')+esc(eventPeopleLabel(e)):e.feedName?esc(e.feedName):'Household calendar';
-      const count=next.state==='upcoming'?'<div class="next-count">'+(next.minutes<MINUTES_PER_HOUR?next.minutes:Math.floor(next.minutes/MINUTES_PER_HOUR)+'h '+next.minutes%MINUTES_PER_HOUR+'m')+'<span>'+(next.minutes<MINUTES_PER_HOUR?'min to start':'until start')+'</span></div>':'';
-      return '<section class="next-up" data-next-state="'+next.state+'"><div class="next-eyebrow">NEXT UP <span class="next-owner">'+owner+'</span></div><h3>'+esc(e.title)+'</h3><div class="next-facts"><div><p class="next-detail">'+esc(e.allDay?'All day':e.time?fmtTimeHM(e.time):'Any time today')+(e.location?' · '+esc(e.location):'')+'</p><span class="tag">'+esc(next.label)+'</span></div>'+count+'</div></section>';
+      const count=next.state==='upcoming'?'<div class="next-count '+(next.minutes>=NEXT_MINUTE_COUNTDOWN_LIMIT?'count-long':'')+'">'+(next.minutes<NEXT_MINUTE_COUNTDOWN_LIMIT?next.minutes:next.minutes>=NEXT_MINUTES_PER_DAY?Math.floor(next.minutes/NEXT_MINUTES_PER_DAY)+'d '+Math.floor(next.minutes%NEXT_MINUTES_PER_DAY/60)+'h':Math.floor(next.minutes/MINUTES_PER_HOUR)+'h '+next.minutes%MINUTES_PER_HOUR+'m')+'<span>'+(next.minutes<NEXT_MINUTE_COUNTDOWN_LIMIT?'min to start':'until start')+'</span></div>':next.state==='progress'?'<div class="next-count">Now</div>':'';
+      return '<section class="next-up" data-next-state="'+next.state+'"><div class="next-eyebrow">NEXT UP <span class="next-owner">'+owner+'</span></div><h3>'+esc(e.title)+'</h3><div class="next-facts"><div><p class="next-detail">'+esc(e.allDay?'All day':e.time?fmtTimeHM(e.time)+(Number.isFinite(e.mins)&&e.mins>0?' – '+fmtTimeHM(String(Math.floor((dayStartMinutes(e)+e.mins)/MINUTES_PER_HOUR)%NEXT_HOURS_PER_DAY).padStart(2,'0')+':'+String((dayStartMinutes(e)+e.mins)%MINUTES_PER_HOUR).padStart(2,'0')):''):'Any time today')+(e.location?' · '+esc(e.location):'')+'</p><span class="tag">'+esc(next.label)+'</span></div>'+count+'</div></section>';
     }
     /* Render all visible people, including neutral zero-assignment states, from the Pulse's due pairs. */
     function choreCounterHTML(pairs){
@@ -3087,7 +3236,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const orderedPhone=boardArranging||!isDefaultBoardOrder();
       for(const {node,slot}of boardPlacements){
         if(compact){
-          const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):grid.querySelector('.board-context');
+          const target=node.matches('.card')?grid:node.matches('.board-compose')?$('#messagesCard'):app.querySelector('.board-context');
           node.classList.toggle('board-aux',node.matches('.card'));
           if(node.parentElement!==target)target.append(node);
         }else{node.classList.remove('board-aux');node.classList.toggle('board-ordered-aux',orderedPhone&&!!node.dataset.boardCard);if(orderedPhone&&node.dataset.boardCard)grid.append(node);else slot.after(node);}
@@ -3171,7 +3320,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(cards.clock)h+=clockCardHTML();
       /* Calendar keeps its existing event markers and preview beside the new Clock. */
       const wkEnd=addDays(T,6/* Six days plus today makes the inclusive seven-day summary window. */);
-      h+='<div class="card bcard-calendar" data-board-card="calendar"><h2 class="heading-calendar">Calendar</h2><div id="boardNextUp">'+nextUpHTML()+'</div><details class="board-week"><summary>This week</summary><p class="muted">Today and this week</p>';
+      h+='<div class="card bcard-calendar" data-board-card="calendar"><h2 class="heading-calendar">Calendar</h2><div id="boardNextUp">'+nextUpHTML()+'</div><details class="board-week"><summary>This week</summary>';
       const wkRows=[];
       DB.events.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */e=>e.date>=T&&e.date<=wkEnd).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */e=>{
         const p=person(e.person);
@@ -3207,7 +3356,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const visIds=new Set(visiblePeople().map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */p=>p.id));
       const visRoutines=dueRoutines.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>visIds.has(x.r.person));
       if(!visRoutines.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.routines.length?'Create your first routine to get started.':!DB.routines.some(/* Test whether a matching record exists for vBoard without changing the collection. */r=>visIds.has(r.person))?'No routines assigned to the selected person.':'No routines due today. Enjoy the clear day.')+'</p>'+(!DB.routines.length?'<button type="button" data-goto="routines">Create a routine</button>':'');
-      visRoutines.slice(0,3/* Field width, base, or position follows the existing date, text, or identifier format. */).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */x=>{
+      visRoutines.slice(0,50/* Field width, base, or position follows the existing date, text, or identifier format. */).forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */x=>{
         const p=person(x.r.person);
         h+='<button type="button" class="navrow" data-routine-open="'+x.r.id+'"><span class="cbox'+(x.complete?' on':'')+'">'+(x.complete?'✓':'')+'</span><span class="grow" style="text-align:left">'+esc(x.r.name)+' <span class="muted" style="font-size:.875rem;font-weight:400">· '+(p?esc(p.nickname||p.name)+' · ':'')+x.doneSteps+' of '+x.totalSteps+' steps</span></span><span class="chev" aria-hidden="true">›</span></button>';
       });
@@ -3218,10 +3367,10 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         const mine=duePairs.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.person===p.id);
         return {p,total:mine.length,done:mine.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.done).length};
       }).filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */x=>x.total>0);
-      if(!respPeople.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.chores.length?'No responsibilities configured yet.':!DB.chores.some(/* Test whether a matching record exists for vBoard without changing the collection. */c=>c.people.some(/* Test whether a matching record exists for vBoard without changing the collection. */id=>visIds.has(id)))?'No responsibilities assigned to the selected person.':'No responsibilities due today. Enjoy the clear day.')+'</p>'+(!DB.chores.length?'<button type="button" data-goto="chores">Assign a responsibility</button>':'');
+      if(!respPeople.length) h+='<p class="muted" style="margin:.3rem 0">'+(!DB.chores.length?'No responsibilities configured yet.':!DB.chores.some(/* Test whether a matching record exists for vBoard without changing the collection. */c=>c.people.some(/* Test whether a matching record exists for vBoard without changing the collection. */id=>visIds.has(id)))?'No responsibilities assigned to the selected person.':'No responsibilities due today.')+'</p>'+(!DB.chores.length?'<button type="button" data-goto="chores">Assign a responsibility</button>':'');
       if(DB.settings.guidedSetup){
         const starters=DB.chores.filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */c=>!c.people.length);
-        if(starters.length)h+='<p class="muted">Starter chores for anyone. Clear them here, or edit and delete in Chores.</p>'+starters.slice(0,5/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */c=>{const done=!!(c.done[T]&&c.done[T].all);return '<button class="titem '+(done?'done':'')+'" data-choretap="'+c.id+'" data-key="all" aria-pressed="'+done+'"><span class="box">'+(done?'✓':'')+'</span><span class="tt grow">'+esc(c.title)+'</span></button>';}).join('');
+        if(starters.length)h+='<p class="muted">Anyone can help.</p>'+starters.slice(0,5/* Field width, base, or position follows the existing date, text, or identifier format. */).map(/* Return one derived value per item for vBoard so stored records can be presented or summarized. */c=>{const done=!!(c.done[T]&&c.done[T].all);return '<button class="titem '+(done?'done':'')+'" data-choretap="'+c.id+'" data-key="all" aria-pressed="'+done+'"><span class="box">'+(done?'✓':'')+'</span><span class="tt grow">'+esc(c.title)+'</span></button>';}).join('');
       }
       if(cards.duties){
         const dt=dutiesToday();
@@ -3235,7 +3384,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       h+='<div class="card bcard-meals" data-board-card="meals"><h2 class="heading-meals">Meals</h2>';
       SLOTS.forEach(/* Apply this step to each item for vBoard so all matching records or controls are handled. */([slot,label])=>{
         const m=mealAt(T,slot), cp=m.cook?person(m.cook):null;
-        h+='<button type="button" class="navrow meal-preview" data-goto="meals"><img class="meal-thumb" src="/assets/meal-'+slot+'.webp" alt="" /><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.875rem;font-weight:400">· '+esc(cp.nickname||cp.name)+' is cooking</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
+        h+='<button type="button" class="navrow meal-preview" data-goto="meals"><img class="meal-thumb" src="/assets/meal-'+slot+'.webp" alt="" /><span class="tag" style="flex:0 0 5.4rem;text-align:center">'+label+'</span><span class="grow" style="text-align:left">'+(m.name?esc(m.name):'<span class="muted">Not planned yet</span>')+(cp?' <span class="muted" style="font-size:.875rem;font-weight:400">· '+esc(cp.nickname||cp.name)+'</span>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
       });
       h+='</div>';
       /* 6 · Faith , the daily verse, the Sabbath state, and the family's faith rows */
@@ -3259,7 +3408,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         {label:'Assign responsibilities',done:DB.chores.length>0||DB.duties.length>0,goto:'chores'}
       ];
       h+='<div class="card bcard-sync" data-board-card="sync"><h2 class="heading-sync">Family Sync</h2><p class="sync-household">'+esc(DB.settings.householdName||'Your household')+' · '+DB.people.length+' members</p><p data-board-sync-status>'+ (syncState()==='synced'?'Synced':syncState()==='pending'?'Sync pending':'Sync off')+'</p><div class="board-context"></div></div>';
-      if(cards.focus)h+='<div class="card bcard-focus" data-board-card="focus"><h2 class="heading-sync">This Week\'s Focus</h2>'+focusRows.map(/* Present the existing derived marks without introducing a second state store. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Activity recorded':'Ready to discuss')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
+      if(cards.focus)h+='<div class="card bcard-focus" data-board-card="focus"><h2 class="heading-sync">This Week\'s Focus</h2>'+focusRows.map(/* Present the existing derived marks without introducing a second state store. */r=>'<div class="litem"><span aria-hidden="true">'+(r.done?'✓':'○')+'</span><span class="grow">'+r.label+'</span><span class="muted">'+(r.done?'Recorded':'')+'</span></div>').join('')+'<div class="card-actions"><button type="button" class="primary" data-goto="calendar">Plan the week</button></div></div>';
       /* 8 · Family Pulse , three rings from today's own numbers; a ring
          with nothing due and nothing recorded shows a muted no-data state */
       const pulseVals=[respPct,goalsPct,routinePct].filter(/* Keep matching records for vBoard so the next step uses only the intended subset. */v=>v!=null);
@@ -3270,8 +3419,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         const C=188.5/* Rounding or clamping keeps the existing displayed range. */, off=(C*(1-Math.max(0,Math.min(100/* The scale converts a fraction into the existing percent or full-circle representation. */,pct))/100/* The scale converts a fraction into the existing percent or full-circle representation. */)).toFixed(1);
         return '<div class="pulse"><div class="ringwrap"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" opacity=".18"/><circle cx="38" cy="38" r="30" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 38 38)"/></svg><span class="ringpct">'+pct+'%</span></div><span class="ringlbl">'+label+'</span></div>';
       };
-      const pulseNote=pulseAvg==null?'Nothing due or recorded yet today. The rings fill in as the day takes shape.':((respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':''));
-      h+='<div class="card bcard-pulse" data-board-card="pulse"><h2 class="heading-pulse">Family Pulse</h2><p class="muted">Today’s responsibilities and routines; goals to date.</p><div class="pulses">'+
+      const pulseNote=pulseAvg==null?'No data today.':((respTotal?respDone+' of '+respTotal+' responsibilities done today':'No responsibilities due today')+(stepsTotal?' · '+(stepsTotal-stepsDone)+' routine steps to go':''));
+      h+='<div class="card bcard-pulse" data-board-card="pulse"><h2 class="heading-pulse">Family Pulse</h2><div class="pulses">'+
         ring(respPct,'var(--accent)','Chores')+ring(goalsPct,'var(--accent)','Goals')+ring(routinePct,'var(--accent)','Routines')+
         '</div><div class="row" style="margin-top:.55rem"><span class="tag" style="font-size:.875rem">'+(pulseAvg!=null&&pulseAvg>=70/* The existing Pulse label marks 70 percent as On Track. */?'✓ ':'')+pulseStatus+'</span><span class="muted">'+pulseNote+'</span></div></div>';
       h+=messagesCardHTML();
@@ -3308,13 +3457,13 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       if(boardArranging)app.insertAdjacentHTML('afterbegin','<div class="arrange-bar"><div class="grow"><strong>Arrange cards</strong><span class="muted">Drag a grip or use the arrows.</span></div><button type="button" class="primary" id="arrangeDone">Done</button><span class="sr-only" id="arrangeStatus" role="status" aria-live="polite"></span></div>');
       refreshBoardFill(); wireBoard(app); wireMessages(app); wireBoardArrange(app);
     }
-    /* Update Board extras when asynchronous data arrives without forcing navigation. */function renderBoardExtras(){
-      const line=$('#wxLineSlot'); if(line) line.innerHTML=weatherLineHTML();
-      const s=$('#wxSlot'); if(s&&DB.settings.displayCards.weather){ s.innerHTML=weatherCardHTML(); wireWx(s); }
+    /* Update only forecast content so asynchronous weather never resets card scrolling. */
+    function renderBoardExtras(){
+      for(const slot of [$('#heroWeather'),$('#wxSlot')])if(slot){slot.innerHTML=weatherCardHTML(slot.id==='wxSlot');wireWx(slot);}
+      if(!firstRun)applyDevicePresentation($('#app'));
     }
-    /* Connect weather unit controls inside root so changes update the saved preference and forecast. */function wireWx(root){
-      root.querySelectorAll('[data-act="unit"]').forEach(/* Apply this step to each item for wireWx so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for wireWx; save the changed family records. */()=>{DB.settings.unit=DB.settings.unit==='F'?'C':'F';save();wxCache=null;loadWeather().then(/* Continue wireWx after the asynchronous result is ready. */()=>{if(view==='board')render();});}));
-    }
+    /* Reuse the device-only setup door wherever forecast controls appear. */
+    function wireWx(root){root.querySelectorAll('[data-weather-setup]').forEach(button=>button.onclick=openWeatherSetup);}
     /* Attach Board actions after rendering so controls act on the displayed records. */function wireBoard(app){
       wireWx(app);
       if($('#exitExample'))$('#exitExample').onclick=leaveExample;
@@ -3697,7 +3846,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     const DAY_HOUR_PX=176; // A 15 minute event gets the design system's 44px touch height.
     const DAY_LANE_GAP_PX=4;
     const EVENT_STRIPE_STEP_PX=6;
-    const BOARD_CALENDAR_PREVIEW_LIMIT=3;
+    const BOARD_CALENDAR_PREVIEW_LIMIT=50;
     /* Resolve the full explicit set, falling back to the primary only for older records. */
     function eventPeople(e){return [...new Set(Array.isArray(e.people)&&e.people.length?e.people:(e.person?[e.person]:[]))];}
     /* Infer Everyone only for explicit sets, so legacy unassigned events retain their meaning. */
@@ -4392,7 +4541,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     }
     /* Build balances, rewards, and ledger controls in app so coin decisions have visible context. */function vCoins(app){
       const owners=DB.people.filter(p=>p.role!=='pet').sort((a,b)=>Number(b.role==='child')-Number(a.role==='child'));
-      let h='<section class="detail-shell rewards-shell"><header class="detail-hero"><p class="detail-eyebrow">FAMILY REWARDS</p><h1 class="rewards-title">Big wins start with <span>little helpers.</span></h1><p class="sub">Chores earn coins. Balances and reward purchases come from your family’s ledger.</p></header><div class="rewards-grid">';
+      let h='<section class="detail-shell rewards-shell"><header class="detail-hero"><p class="detail-eyebrow">FAMILY REWARDS</p><h1 class="rewards-title">Big wins start with <span>little helpers.</span></h1><p class="sub">Earned and spent from your family ledger.</p></header><div class="rewards-grid">';
       h+='<section class="card detail-scroll rewards-banks" tabindex="0" aria-label="Family coin banks"><h2>Every little effort adds up</h2><div class="bank-grid">';
       owners.forEach(p=>{
         h+='<article class="coin-bank" data-coin-person="'+escA(p.id)+'" style="--member-color:'+escA(p.color)+'"><div class="bank-copy"><div class="row">'+avatarHTML({...p,avatar:''})+'<h3>'+esc(p.nickname||p.name)+'</h3></div><div class="coinbal">'+balance(p.id)+' <span>'+coinUnit(balance(p.id))+'</span></div><p class="muted">'+lifetime(p.id)+' earned so far</p>'+pinnedProgressHTML(p)+'</div>'+coinJarHTML(balance(p.id))+'</article>';
@@ -5239,7 +5388,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
     /* Build the remaining navigation choices in app so less frequent tools remain reachable. *//* Pass 39: Rewards has a direct tab, so More keeps the remaining real doors. */function vMore(app){
       const groups=[
         ['Screen & Settings',[
-          ['display','Display','The week\u2019s weather and the big-screen display'],
+          ['display','Display','Weather and idle display'],
           ['settings','Settings','People, family sync, licence, and your data']
         ]],
         ['Family',[
@@ -5321,8 +5470,8 @@ Tests: tools/verify/strip-comments.mjs proves comment-only equivalence for this 
 Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and sync interactions.
 */
     /* Build forecast and display choices in app so idle-screen behavior can be previewed. */function vDisplay(app){
-      let h='<h1 class="secttl">Display</h1><p class="sub">The week\u2019s weather in full, and the big-screen display for the kitchen.</p>';
-      h+='<div id="wxSlot">'+weatherCardHTML()+'</div>';
+      let h='<h1 class="secttl">Display</h1><p class="sub">Weather and idle display.</p>';
+      h+='<div id="wxSlot" class="screen-scroll" tabindex="0" aria-label="Weather forecast, scroll for more">'+weatherCardHTML(true)+'</div>';
       h+='<div class="card" style="margin-top:14px"><h2>Board display</h2><p class="muted">Show the idle screen now, the vision rotation, vision + today, privacy wallpaper, or clock, depending on your display settings. A parent tap exits it.</p>'+
         '<div class="row"><button type="button" class="primary" id="dspOpen">Open display now</button><button type="button" id="dspPriv">Privacy mode</button><button type="button" data-goto="settings">Display settings</button></div></div>';
       app.innerHTML=h;
@@ -5420,11 +5569,8 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       h+=setGroupOpen('duties','Duties', DB.duties.length?(DB.duties.length+(DB.duties.length===1?' duty':' duties')+' set'):'No duties yet')+'<p class="muted">A duty is a standing job for a weekday, school pickup, bedtime duty, feeding. Duties show in today\u2019s strip and on the Caregiver Card.</p>';
       DB.duties.forEach(/* Apply this step to each item for vSettings so all matching records or controls are handled. */d=>{const p=person(d.person); h+='<div class="litem"><span class="grow"><strong>'+esc(d.name)+'</strong> · '+DOW[d.day]+' · '+(p?esc(p.name):'')+'</span><button type="button" class="small danger" data-duty-del="'+d.id+'">✕</button></div>';});
       h+='<div class="row" style="margin-top:.5rem"><input id="duName" class="grow" placeholder="Duty, e.g. After-school pickup"><select id="duDay">'+DOW.map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */(d,i)=>'<option value="'+i+'"'+(i===new Date().getDay()?' selected':'')+'>'+d+'</option>').join('')+'</select><select id="duPerson">'+DB.people.map(/* Return one derived value per item for vSettings so stored records can be presented or summarized. */p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select><button type="button" class="primary" id="duAdd">Add duty</button></div>'+setGroupClose();
-      /* weather */
-      h+=setGroupOpen('weather','Weather', S.zip?('Weather: '+S.zip+' · °'+S.unit):'No ZIP set, add one for the forecast')+
-        '<label>ZIP / postal code</label><div class="row"><input id="wxZip" class="grow" value="'+escA(S.zip)+'" placeholder="e.g. 36801"><button type="button" class="primary" id="wxSave">Save & fetch</button></div>'+
-        '<label>Fallback line (shown if the forecast can\u2019t load)</label><input id="wxFb" value="'+escA(S.weatherFallback)+'">'+
-        '<label class="inline"><input type="checkbox" id="wxUnit" '+(S.unit==='C'?'checked':'')+'> Show temperatures in °C (off = °F)</label><p id="wxMsg" class="okmsg"></p>'+setGroupClose();
+      /* Weather is intentionally device-local, outside shared Settings fields. */
+      h+=setGroupOpen('weather','Weather',weatherLocation?weatherLocation.name:'No location set')+'<button type="button" id="weatherSettingsOpen">Set weather location</button><p class="tiny">National Weather Service · Zippopotam.us / GeoNames</p>'+setGroupClose();
       /* family sync */
       h+=setGroupOpen('sync','Family sync', syncOn()?(syncState()==='pending'?'Sync on · sync pending':'Sync on · family code set'):'Sync off · this device only');
       if(!syncOn()){
@@ -5611,7 +5757,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       app.querySelectorAll('[data-p-del]').forEach(/* Apply this step to each item for wireSettings so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{DB.people=DB.people.filter(/* Keep matching records for wireSettings so the next step uses only the intended subset. */p=>p.id!==b.dataset.pDel);save();render();}));
       $('#duAdd').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{const n=$('#duName').value.trim(); if(!n)return; DB.duties.push({id:uid(),name:n,day:+$('#duDay').value,person:$('#duPerson').value});save();render();});
       app.querySelectorAll('[data-duty-del]').forEach(/* Apply this step to each item for wireSettings so all matching records or controls are handled. */b=>b.addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{DB.duties=DB.duties.filter(/* Keep matching records for wireSettings so the next step uses only the intended subset. */d=>d.id!==b.dataset.dutyDel);save();render();}));
-      $('#wxSave').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{S.zip=$('#wxZip').value.trim();S.weatherFallback=$('#wxFb').value.trim();S.unit=$('#wxUnit').checked?'C':'F';save();wxCache=null;$('#wxMsg').textContent='Saved, fetching…';loadWeather().then(/* Continue wireSettings after the asynchronous result is ready. */()=>{$('#wxMsg').textContent=wxErr?'Saved, but the forecast didn\u2019t load, your fallback line will show instead.':'Saved and loaded.';});});
+      $('#weatherSettingsOpen').onclick=openWeatherSetup;
       $('#dpSave').addEventListener('click',/* Handle this user action for wireSettings; save the changed family records. */()=>{S.idleMode=$('#dpMode').value;S.wallpaper=$('#dpWall').value.trim();
         $$('.dpCard').forEach(/* Apply this step to each item for wireSettings so all matching records or controls are handled. */c=>S.displayCards[c.value]=c.checked); save(); render();});
       $('#arrangeCards').addEventListener('click',/* Enter arranging without changing the household until a card is moved. */()=>{boardArranging=true;view='board';render();window.scrollTo(0,0);$('#arrangeDone').focus({preventScroll:true});});
@@ -5762,7 +5908,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
     /* Return the composer action, rotating notes, and today's acknowledged announcements for the Board. */function messagesCardHTML(){
       const notes=DB.messages.filter(/* Keep matching records for messagesCardHTML so the next step uses only the intended subset. */m=>m.kind==='note').slice().sort(/* Compare two records for messagesCardHTML so their displayed or processed order is predictable. */(a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
       const history=DB.messages.filter(/* Keep matching records for messagesCardHTML so the next step uses only the intended subset. */m=>m.kind!=='note'&&messageSeen(m).length&&new Date(m.createdAt).toDateString()===new Date().toDateString()).slice().reverse();
-      return '<section class="card" id="messagesCard" data-board-card="messages"><h2>Messages</h2><p class="muted">A little closer, on every open family screen.</p><button type="button" class="primary" id="sendMessage">Send a message</button><div id="messageNotes">'+(notes.length?messageItem(notes[messageNoteIdx%notes.length]):'<p class="muted" style="margin-top:16px">Leave a gentle note or call everyone together.</p>')+'</div>'+pendingMessages().map(messageItem).join('')+(history.length?'<details><summary>Today’s history · '+history.length+'</summary>'+history.map(messageItem).join('')+'</details>':'')+'</section>';
+      return '<section class="card" id="messagesCard" data-board-card="messages"><h2>Messages</h2><p class="muted"></p><button type="button" class="primary" id="sendMessage">Send a message</button><div id="messageNotes">'+(notes.length?messageItem(notes[messageNoteIdx%notes.length]):'<p class="muted" style="margin-top:16px">Leave a gentle note or call everyone together.</p>')+'</div>'+pendingMessages().map(messageItem).join('')+(history.length?'<details><summary>Today’s history · '+history.length+'</summary>'+history.map(messageItem).join('')+'</details>':'')+'</section>';
     }
     /* Show the complete sent list using the same delivery lines and controls as the Board card. */
     function vMessages(app){
@@ -5873,7 +6019,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       const now=new Date();
       const dc=$('#dispClock'); if(dc) dc.textContent=now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
       const clock='<div class="clock">'+now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'')+'</div><div style="opacity:.85">'+now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'</div>';
-      const wxLine=wxCache?'<div style="font-size:1.3rem;margin-top:8px">'+(WXICON[wxCache.cur.weather_code]||'🌡️')+' '+Math.round(wxCache.cur.temperature_2m)+'°'+wxCache.unit+' · '+(WXTXT[wxCache.cur.weather_code]||'')+'</div>':'<div style="margin-top:8px;opacity:.85">'+esc(DB.settings.weatherFallback)+'</div>';
+      const wxLine=weatherLocation?weatherLineHTML():'';
       exit.innerHTML=parents().map(/* Return one derived value per item for paintDisplay so stored records can be presented or summarized. */p=>'<button type="button" data-exit-parent="'+p.id+'">'+avatarHTML(p,'sm')+' '+esc(p.nickname||p.name)+', tap to exit</button>').join('')+'<button type="button" data-exit-any>Close</button>';
       exit.querySelectorAll('[data-exit-parent],[data-exit-any]').forEach(/* Apply this step to each item for paintDisplay so all matching records or controls are handled. */b=>b.addEventListener('click',closeDisplay));
       wall.style.display='none';
@@ -5924,7 +6070,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       startSyncPolling();
       render();
       refreshAllFeeds().then(/* Continue this module after the asynchronous result is ready. */()=>{ if(view==='board'||view==='calendar') render(); });
-      if(DB.settings.zip) loadWeather();
+      if(weatherLocation) loadWeather();
       if(licenseState()==='expired') showLock();
       updateSyncDot();
     })();

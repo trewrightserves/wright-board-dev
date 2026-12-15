@@ -16,14 +16,14 @@ import puppeteer from 'puppeteer-core';
    Flow: seed legacy/current devices, measure, exercise actual controls, then verify resize and sections.
    Invariants: no real household or service writes. Tests: this module. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
-const OUT=process.argv[2]||'/Users/trewright/Applications/Custom_Apps/pass34-shots';
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass34-evidence';
 const PRIOR=historicalPresentation(execFileSync('git',['show','9d76648:app/index.html'],{encoding:'utf8'}));
 const FIXED_DAY_TIME='2026-12-07T16:00:00Z';
 const FIXED_EVENING_TIME='2026-12-07T23:00:00Z';
 // Pass 39 moves only the floating shell threshold; tablet cards remain content-sized.
 const WIDE_MIN_WIDTH=1280;
-const DAYTIME_CARD_COUNT=12; // Eleven main cards plus the existing sample handover list.
-const EVENING_CARD_COUNT=13; // The evening feelings check-in adds one two-track card.
+const DAYTIME_CARD_COUNT=9; // Eleven main cards plus the existing sample handover list.
+const EVENING_CARD_COUNT=10; // The evening feelings check-in adds one two-track card.
 const VIEWPORTS=[{width:1920,height:1080},{width:2560,height:1440},{width:1180,height:820},{width:390,height:844}];
 const SETTLE_MS=1300;
 const TOLERANCE_PX=1;
@@ -165,7 +165,7 @@ try{
   /* The floating six-tab menu intentionally changes shell rectangles and available fill.
      Compare every complete phone card under matched typography and retain full containment. */
   checkShell(await shell(page),'board');const phoneNow=await geometry(page),phonePrior=await geometry(old.page);contained(phoneNow);
-  for(const card of phoneNow.cards.filter(c=>!['Clock','Calendar','Responsibilities'].includes(c.title))){const prior=phonePrior.cards.find(c=>c.title===card.title);assert(prior);assert(card.height<=prior.height+(card.title==='Family Sync'?80:1),card.title+' natural phone height reflects compact copy and real household context');assert.deepEqual(card.escaped,prior.escaped);assert.equal(card.overflow,prior.overflow);}
+  for(const card of phoneNow.cards.filter(c=>!['Clock','Calendar','Responsibilities','Family Pulse','Daily Routines'].includes(c.title))){const prior=phonePrior.cards.find(c=>c.title===card.title);assert(prior);assert(card.height<=prior.height+(card.title==='Family Sync'?80:1),card.title+' natural phone height reflects compact copy and real household context');assert.deepEqual(card.escaped,prior.escaped);assert.equal(card.overflow,prior.overflow);}
   report.checks.push('390x844 complete card heights equal Pass 33 under matched Fraunces; floating six-tab shell and containment measured');
   /* Resize a mounted Board across the inclusive threshold without a render call. */
   report.resizes=[];

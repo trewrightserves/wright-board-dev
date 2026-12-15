@@ -11,7 +11,7 @@ import puppeteer from 'puppeteer-core';
    Flow: exercise actual controls, reload and sync, then measure shuffled layouts in both themes.
    Tests: assertions below cover the public Arrange contract and preserve existing card actions. */
 const BASE=process.env.MB_VERIFY_BASE||'http://127.0.0.1:8128';
-const OUT=process.argv[2]||new URL('./out/pass36/',import.meta.url).pathname;
+const OUT=process.argv[2]||'/Users/trewright/pass46-evidence/logs/pass36-evidence';
 const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const FIXED_TIME='2026-12-07T16:00:00Z';
 const EVENING_TIME='2026-12-07T23:00:00Z';
@@ -89,7 +89,13 @@ async function settings(page){
 /* Enter Arrange through its actual Display preference control. */
 async function arrange(page){await settings(page);await page.click('#arrangeCards');await settle(page);assert(await page.$('.boardgrid.arranging'));}
 /* Read both physical and persisted order, retaining conditional and hidden ids in storage. */
-async function order(page){return page.evaluate(()=>({dom:[...$('.boardgrid').children].map(card=>card.dataset.boardCard),saved:JSON.parse(localStorage.getItem(LSKEY)).settings.cardOrder,normalized:boardCardOrder()}));}
+async function order(page){return page.evaluate(()=>{
+ const dom=[...$('.boardgrid').children].map(card=>card.dataset.boardCard),saved=JSON.parse(localStorage.getItem(LSKEY)).settings.cardOrder,normalized=boardCardOrder();
+ /* Fixed hero/Pulse ids retain their saved slots while only the remaining cards change physical order. */
+ const absorbed=[];if(document.querySelector('.home-hero .bcard-clock'))absorbed.push('clock');for(const e of document.querySelectorAll('[data-absorbed-card]'))absorbed.push(e.dataset.absorbedCard);
+ for(const id of normalized.filter(id=>absorbed.includes(id))){const index=normalized.indexOf(id),next=normalized.slice(index+1).find(next=>dom.includes(next));dom.splice(next?dom.indexOf(next):dom.length,0,id);}
+ return {dom,saved,normalized};
+ });}
 /* The visible projection of saved ids must match DOM order exactly, with no duplicates. */
 function matching(state){assert.equal(new Set(state.dom).size,state.dom.length);assert.deepEqual(state.dom,state.saved.filter(id=>state.dom.includes(id)));}
 /* Capture complete descendants, row bounds and touch controls for honest fit evidence. */
@@ -116,7 +122,7 @@ function contained(state,wall=false){
   assert.equal(state.navigation.length,6);for(const button of state.navigation){assert(button.visible);assert(button.width>=MIN_ACTION_PX&&button.height>=MIN_ACTION_PX);assert(button.left>=0&&button.right<=state.width&&button.top>=0&&button.bottom<=state.height);}
   const tablet=state.width>=760&&!state.arranging;
   if(tablet)assert.equal(state.scrollHeight,state.height,'Tablet page stays one screen');
-  for(const card of state.cards){if(tablet){assert(!card.scrollX,'No sideways card scroll');assert.equal(card.scrollMode,'auto');}if(!tablet){assert(!card.overflow,card.id+' scroll bounds');assert.deepEqual(card.escaped,[],card.id+' descendant containment');}
+  for(const card of state.cards){if(tablet){assert(!card.scrollX,'No sideways card scroll: '+card.id);assert.equal(card.scrollMode,'auto');}if(!tablet){assert(!card.overflow,card.id+' scroll bounds');assert.deepEqual(card.escaped,[],card.id+' descendant containment');}
     for(const action of card.actions){assert(action.height>=MIN_ACTION_PX-TOLERANCE_PX,card.id+' action height');assert(action.width>=MIN_ACTION_PX-TOLERANCE_PX,card.id+' action width');}}
   if(wall&&!state.arranging){assert.equal(state.scrollHeight,state.height,'Shuffled Board fits exactly one screen');assert(state.bottomClearance>=12);}
   if(state.width===390)for(let index=1;index<state.cards.length;index++){assert.equal(state.cards[index].left,state.cards[0].left);assert(state.cards[index].top>=state.cards[index-1].bottom,'Natural single-column flow');}
@@ -176,7 +182,7 @@ try{
   /* Ordinary card taps resume unchanged outside Arrange mode. */
   await page.click('.bcard-focus [data-goto="calendar"]');assert.equal(await page.evaluate(()=>view),'calendar');
   await settings(page);await page.click('.dpCard[value="clock"]');await page.click('#dpSave');await page.click('#tabs [data-tab="board"]');
-  assert.equal(await page.$('[data-board-card="clock"]'),null);assert.deepEqual((await order(page)).saved,touched.saved);
+  assert.equal(await page.$('#boardClockTime'),null);assert.deepEqual((await order(page)).saved,touched.saved);
   await page.reload({waitUntil:'networkidle0'});await settings(page);await page.click('.dpCard[value="clock"]');await page.click('#dpSave');await page.click('#tabs [data-tab="board"]');assert.deepEqual(await order(page),touched);
   report.checks.push('Write-free legacy boot/default merge; mouse and touch capture; live landing target; cancel; inert actions; both fallback arrows; Done; normal taps; reload; hide/reshow retain exact slot');
   /* Exercise the actual versioned sync code rather than copying the document directly between devices. */
@@ -200,11 +206,11 @@ try{
   /* Measure a deliberate shuffle with every default card enabled in both palettes and both modes. */
   for(const theme of ['light','dark'])for(const viewport of VIEWPORTS){
     const shuffled=structuredClone(fixture);shuffled.settings.cardOrder=SHUFFLE;shuffled.settings.appearance=theme;
-    await page.setViewport(viewport);await seed(page,shuffled);matching(await order(page));const normal=await geometry(page);contained(normal,viewport.width>=1920);assert.equal(normal.cards.length,12);report.measurements.push({theme,...normal});
+    await page.setViewport(viewport);await seed(page,shuffled);matching(await order(page));const normal=await geometry(page);contained(normal,viewport.width>=1920);assert.equal(normal.cards.length,9);report.measurements.push({theme,...normal});
     if(theme==='light'&&viewport.width===1920)await capture(page,OUT+'/board-rearranged-1920x1080.png');
     await arrange(page);matching(await order(page));const active=await geometry(page);contained(active,viewport.width>=1920);report.measurements.push({theme,...active});
     if(theme==='light'&&viewport.width===390)await capture(page,OUT+'/board-arrange-390x844.png');
-    await page.click('#arrangeDone');await settle(page);assert.deepEqual((await order(page)).dom,normal.cards.map(card=>card.id));
+    await page.click('#arrangeDone');await settle(page);assert.deepEqual((await order(page)).dom.filter(id=>!['clock','responsibilities','sync'].includes(id)),normal.cards.map(card=>card.id));
   }
   /* Resizing the same mounted custom Board preserves order across the reparenting boundary. */
   for(const viewport of [VIEWPORTS[0],VIEWPORTS[3],VIEWPORTS[2],VIEWPORTS[1]]){await page.setViewport(viewport);await settle(page);matching(await order(page));contained(await geometry(page),viewport.width>=1920);}
@@ -212,7 +218,7 @@ try{
   await page.evaluate(time=>{const DayDate=Date;window.Date=class extends DayDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return new DayDate(time).getTime();}};},EVENING_TIME);
   for(const theme of ['light','dark'])for(const viewport of VIEWPORTS.slice(0,2)){
     const shuffled=structuredClone(fixture);shuffled.settings.cardOrder=['feelings',...SHUFFLE.filter(id=>id!=='feelings')];shuffled.settings.appearance=theme;
-    await page.setViewport(viewport);await seed(page,shuffled);const evening=await geometry(page);contained(evening,true);assert.equal(evening.cards.length,13);report.measurements.push({theme,evening:true,...evening});matching(await order(page));
+    await page.setViewport(viewport);await seed(page,shuffled);const evening=await geometry(page);contained(evening,true);assert.equal(evening.cards.length,10);report.measurements.push({theme,evening:true,...evening});matching(await order(page));
   }
   /* Capture Settings directly after the long run; real More/Settings navigation is exercised above. */
   await page.setViewport(VIEWPORTS[2]);await seed(page,fixture);await page.evaluate(()=>{view='settings';settingsOpen.display=true;render();window.scrollTo(0,0);});await settle(page);assert.equal(await page.$eval('[data-setgroup="display"]',el=>el.querySelectorAll('#arrangeCards,#resetCardOrder').length),2);
