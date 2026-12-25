@@ -178,3 +178,31 @@
     gap:4px;
   }
 }
+
+/* Mobile interactive sample board repair (D-08, Dec 25, 2026).
+   Why: At 390px, .task-columns used 3x185px horizontal scroll (clipping Noah and Maya)
+   and .board-nav clipped the rightmost tabs (Household, Messages, Faith).
+   Stack routine cards in one column and show all 8 tabs in a 4x2 grid under 720px;
+   desktop and tablet (>720px) stay untouched. */
+@media(max-width:720px){
+  .task-columns{
+    grid-template-columns:1fr;
+    overflow-x:visible;
+    padding-bottom:0;
+    gap:12px;
+  }
+  .board-nav{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:4px;
+    overflow-x:visible;
+    padding:8px;
+    justify-content:stretch;
+  }
+  .board-nav button{
+    min-width:0;
+    width:100%;
+    padding:8px 4px;
+    font-size:11px;
+  }
+}

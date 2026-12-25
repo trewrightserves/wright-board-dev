@@ -1333,6 +1333,21 @@ body:not(.onboarding) nav.tabs button{min-height:44px;font-size:12px;padding:2px
 #app .people-panel{border-top-color:var(--member-color)}
 :root:not([data-theme="dark"]) .banner-trial,:root:not([data-theme="dark"]) .samplebanner,:root:not([data-theme="dark"]) .strike-paused,:root:not([data-theme="dark"]) .tag.warn{background:#E7D9BB;border-color:#D9C6A0;color:#22322A}
 :root:not([data-theme="dark"]) .banner-sabbath{background:#E7D9BB;color:#22322A;border-color:#D9C6A0}
+
+/* Example board layout repair (D-02 + P-05, Dec 25, 2026).
+   Scoped to body.example-mode so signed-in family boards stay untouched. */
+.samplebanner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.samplebanner-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.example-mode #app.screen-bounded{height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:92px!important}
+body.example-mode .boardgrid.screen-board{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;grid-auto-rows:auto!important;align-items:start}
+body.example-mode .boardgrid.screen-board>.card,body.example-mode .boardgrid.screen-board>.visionbanner{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+body.example-mode .boardgrid .bcard-vision>div:last-child{margin-top:14px!important;position:static!important}
+body.example-mode .boardgrid .pulses{overflow:visible!important;padding-bottom:4px}
+body.example-mode .boardgrid .pulse .ringlbl{display:block;margin-top:4px;line-height:1.2}
+@media(max-width:759px){
+  body.example-mode #app,body.example-mode #app.screen-bounded{padding-bottom:176px!important}
+  body.example-mode .bcard-vision>div:last-child{margin-top:14px!important;position:static!important}
+}
 </style>
   </head>
   <body>
@@ -2617,6 +2632,7 @@ Coverage: Pass 18 is an integration regression check, not a dedicated test of ev
       if(!setupFlow)setupFlow={step:0,name:'',zip:'',own:'',color:MEMBER_COLORS[0],members:[],mission:'',statement:'',code:genFamilyCode(),email:''};
       const f=setupFlow, step=f.step;
       document.body.classList.add('onboarding');
+      document.body.classList.remove('example-mode');
       const titles=['This is your family board.','Make room on your screen','Make it your home','Bring your people together','Give your days a direction','One family, every screen'];
       const WELCOME_STEP=0;
       let h='<section class="wizard" aria-labelledby="wizardTitle"><p class="muted">'+(step?'Step '+step+' of 5':'Welcome to MotherBoard')+'</p>';
@@ -2823,6 +2839,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       applyAppearance(DB.settings.appearance);
       if(firstRun){renderSetupStep();return;}
       document.body.classList.remove('onboarding');
+      document.body.classList.toggle('example-mode',!!exampleSession);
       if(exampleSession&&view==='settings'){
         $('#app').innerHTML='<div class="card"><h1>Example board</h1><p>This fictional family is for exploring. Settings and sync are available on your own board.</p><button id="exitExample">Leave example</button></div>';
         $('#exitExample').onclick=leaveExample;return;
@@ -3021,7 +3038,7 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
       grid.before(hero);
       /* Trial, sample and Sabbath notices must stay visible outside collapsed summaries. */
       const notices=document.createElement('section');notices.className='home-notices';
-      for(const notice of app.querySelectorAll('.banner-trial,.banner-sabbath,.samplebanner,#exitExample'))notices.append(notice);
+      for(const notice of app.querySelectorAll('.banner-trial,.banner-sabbath,.samplebanner'))notices.append(notice);
       if(notices.children.length)hero.before(notices);
       if(!clock)hero.classList.add('without-clock');
       /* The heading is the existing Calendar door, leaving five real rows more space. */
@@ -3325,9 +3342,8 @@ Integration: tools/verify/pass18.mjs covers the Board, messages, migration, and 
         getStartedHTML='<div style="margin-top:14px"><button type="button" class="small" id="setupChip" style="border-radius:999px">'+(gsComplete?'✓ Setup complete · '+gsReq.done+' of '+gsReq.total+' required steps':'Setup · '+gsDone+' of '+gsSteps.length+', tap to keep going')+'</button></div>';
       }
       if(exampleSession||isUntouchedDemo()){
-        h+='<div class="samplebanner"><span class="grow">You are looking at a sample family</span><button type="button" class="primary small" id="sampleSetupBtn">Set up my family</button></div>';
+        h+='<div class="samplebanner"><span class="grow">You are looking at a sample family</span><div class="samplebanner-actions"><button type="button" class="primary small" id="sampleSetupBtn">Set up my family</button>'+(exampleSession?'<button type="button" class="small" id="exitExample">Leave example</button>':'')+'</div></div>';
       }
-      if(exampleSession)h+='<button id="exitExample">Leave example</button>';
       /* The appliance Board has no weather source; retain weather tools outside this view. */
       const boardNotices=h; h='';
       /* ---- shared tallies behind the concept cards ---- */

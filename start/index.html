@@ -18,10 +18,10 @@ Page check: open this route in light and dark mode; links keep their existing de
 <!-- Page discovery and sharing. Keep this summary aligned with the public page.
 Canonical addresses use the same home for every family. Preview artwork never changes page layout.
 Check: serve this page locally and inspect its source and shared preview fields. -->
-<meta name="description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
+<meta name="description" content="Set up your family command center in about five minutes. Add your people, share a family code (three words and four numbers), and start a free 5-day trial. No card needed.">
 <link rel="canonical" href="https://mothering.app/start/">
 <meta property="og:title" content="Start Your Family Command Center | MotherBoard">
-<meta property="og:description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
+<meta property="og:description" content="Set up your family command center in about five minutes. Add your people, share a family code (three words and four numbers), and start a free 5-day trial. No card needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mothering.app/start/">
 <meta property="og:image" content="https://mothering.app/assets/og-card.png?v=47">
@@ -31,7 +31,7 @@ Check: serve this page locally and inspect its source and shared preview fields.
 <meta property="og:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start Your Family Command Center | MotherBoard">
-<meta name="twitter:description" content="Set up your family command center in about five minutes. Add your people, share a three-word family code, and start a free 5-day trial. No card needed.">
+<meta name="twitter:description" content="Set up your family command center in about five minutes. Add your people, share a family code (three words and four numbers), and start a free 5-day trial. No card needed.">
 <meta name="twitter:url" content="https://mothering.app/start/">
 <meta name="twitter:image" content="https://mothering.app/assets/og-card.png?v=47">
 <meta name="twitter:image:alt" content="MotherBoard. A Connected Home for Intentional Families. MotherBoard circuit house with a gold heart on cream.">
@@ -96,9 +96,43 @@ Tests: local route and viewport review. The fourteen-rem cap balances the tall a
 /* Brand chip stays distinct on the existing light page; words remain real text. */
 .brand-b{display:inline-flex;align-items:center;gap:10px;font:600 27px/1.1 Fraunces,Georgia,serif;color:var(--ink,var(--forest));text-align:left}
 .brand-b img{display:block;width:48px;height:48px;flex:none}.brand-b small{display:block;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-top:4px}
+
+/* Shared sticky top header matching /help (D-06, Dec 25, 2026). */
+.site-header{background:rgba(255,253,248,0.94);backdrop-filter:blur(14px);position:sticky;top:0;z-index:30;border-bottom:1px solid #E9E4D8}
+.nav-shell{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-header .brand{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.03em;color:#22322A;text-decoration:none;white-space:nowrap}
+.site-header .brand img{width:36px;height:36px;display:block}
+.site-nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
+.site-nav a{color:#4B5950;text-decoration:none;min-height:auto;min-width:auto}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:#2E4536}
+.site-header .btn-primary{display:inline-flex;align-items:center;justify-content:center;background:#2E4536;color:#FFFDF8;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:10px;min-height:42px;white-space:nowrap}
+.site-header .btn-primary:hover{background:#24382B;color:#FFFDF8}
+@media(max-width:720px){
+  .nav-shell{padding:10px 16px;gap:10px;flex-wrap:wrap}
+  .site-header .brand{font-size:21px}
+  .site-header .brand img{width:30px;height:30px}
+  .site-nav{order:3;width:100%;justify-content:space-between;gap:10px;font-size:13px;padding-top:6px;border-top:1px solid #E9E4D8}
+  .site-header .btn-primary{padding:8px 13px;font-size:13px;min-height:38px}
+}
 </style>
 </head>
 <body>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/" aria-label="MotherBoard home">
+          <img src="/assets/motherboard-small.svg?v=47" width="36" height="36" alt="" />
+          <span>MotherBoard</span>
+        </a>
+        <nav class="site-nav" aria-label="Start navigation">
+          <a href="/">Home</a>
+          <a href="/start/" aria-current="page">Start free trial</a>
+          <a href="/help/">Help</a>
+          <a href="/whats-new/">What's New</a>
+          <a href="/roadmap/">Roadmap</a>
+        </nav>
+        <a class="btn-primary" href="/app/">Open your board</a>
+      </div>
+    </header>
 <div class="wrap">
   <!-- Section: header. Purpose: group related content and controls.
 Flow: read in document order; existing links and controls provide the next action.
@@ -115,7 +149,7 @@ Tests: tools/verify/strip-comments.mjs; open this route to review layout and lin
     <div class="step s1">
       <span class="n">1</span>
       <h2>Make it yours</h2>
-      <p>A short guided setup helps you name your household, set your weather ZIP, and make your own profile. No email or account needed.</p>
+      <p>A short guided setup helps you name your household, set your weather ZIP, and make your own profile. Enter your email at the final step to receive your family code backup and start your 5-day trial. No password, login account, or credit card needed.</p>
     </div>
     <div class="step s2">
       <span class="n">2</span>
@@ -125,7 +159,7 @@ Tests: tools/verify/strip-comments.mjs; open this route to review layout and lin
     <div class="step s3">
       <span class="n">3</span>
       <h2>Put it on the family screen</h2>
-      <p>Your board gives you a three-word family code. Open MotherBoard on any other screen, enter the same code, and the whole house stays in step.</p>
+      <p>Your board gives you a family code made of three words and four numbers (like marble-timber-iris-2416). Open MotherBoard on any other screen, enter the same code, and the whole house stays in step.</p>
     </div>
   </div>
 

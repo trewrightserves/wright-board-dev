@@ -196,9 +196,43 @@ QA: check supplied copy, links, light appearance, and wrapping at tablet and pho
 /* Brand chip stays distinct on the existing light page; words remain real text. */
 .brand-b{display:inline-flex;align-items:center;gap:10px;font:600 27px/1.1 Fraunces,Georgia,serif;color:var(--ink,var(--forest));text-align:left}
 .brand-b img{display:block;width:48px;height:48px;flex:none}.brand-b small{display:block;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-top:4px}
+
+/* Shared sticky top header matching /help (D-06, Dec 25, 2026). */
+.site-header{background:rgba(255,253,248,0.94);backdrop-filter:blur(14px);position:sticky;top:0;z-index:30;border-bottom:1px solid #E9E4D8}
+.nav-shell{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-header .brand{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.03em;color:#22322A;text-decoration:none;white-space:nowrap}
+.site-header .brand img{width:36px;height:36px;display:block}
+.site-nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
+.site-nav a{color:#4B5950;text-decoration:none;min-height:auto;min-width:auto}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:#2E4536}
+.site-header .btn-primary{display:inline-flex;align-items:center;justify-content:center;background:#2E4536;color:#FFFDF8;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:10px;min-height:42px;white-space:nowrap}
+.site-header .btn-primary:hover{background:#24382B;color:#FFFDF8}
+@media(max-width:720px){
+  .nav-shell{padding:10px 16px;gap:10px;flex-wrap:wrap}
+  .site-header .brand{font-size:21px}
+  .site-header .brand img{width:30px;height:30px}
+  .site-nav{order:3;width:100%;justify-content:space-between;gap:10px;font-size:13px;padding-top:6px;border-top:1px solid #E9E4D8}
+  .site-header .btn-primary{padding:8px 13px;font-size:13px;min-height:38px}
+}
 </style>
   </head>
   <body>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/" aria-label="MotherBoard home">
+          <img src="/assets/motherboard-small.svg?v=47" width="36" height="36" alt="" />
+          <span>MotherBoard</span>
+        </a>
+        <nav class="site-nav" aria-label="Roadmap navigation">
+          <a href="/">Home</a>
+          <a href="/start/">Start free trial</a>
+          <a href="/help/">Help</a>
+          <a href="/whats-new/">What's New</a>
+          <a href="/roadmap/" aria-current="page">Roadmap</a>
+        </nav>
+        <a class="btn-primary" href="/app/">Open your board</a>
+      </div>
+    </header>
     <div class="wrap">
       <!-- Section: site. Purpose: share Help's front door treatment.
       Flow: brand, subtitle, verse, then board action. Invariants: preserve artwork and destination.
