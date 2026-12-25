@@ -45,3 +45,13 @@ in index.html only; no other wording changed:
 - Devices section: "screens you already own, no dedicated hardware to buy"
 Grep of index.html and assets/landing/ confirms zero em dash characters
 remain in the landing files.
+
+## Addition, Dec 25 2026: Helper strip (Tre's direction)
+
+A short advertisement section for the MotherBoard Helper was added to the
+landing page between the Community section and the footer: eyebrow
+"MOTHERBOARD HELPER", headline "Questions? Meet the MotherBoard Helper.",
+one body line, and an "Ask the Helper" text link to /help. Link only; no
+Pickaxe embed or script was added to the landing page. A small
+.helper-strip padding rule was appended to assets/landing/style.css.
+Nothing else changed; the landing still contains zero em dash characters.

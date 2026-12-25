@@ -100,3 +100,10 @@
 
 /* Keep color localized to the hero's profile avatars rather than the page background. */
 .hero-avatars .portrait>circle:first-child{fill:color-mix(in srgb,var(--avatar-pastel) 84%,var(--avatar-accent) 16%)}
+
+/* Helper strip (Pass 48 addition): a short advertisement section between
+   the Community section and the footer. It describes the MotherBoard
+   Helper and links to /help, where the assistant runs. The landing page
+   carries no embed or script for it. */
+.helper-strip{padding:72px 0}
+@media(max-width:720px){.helper-strip{padding:48px 0}}
