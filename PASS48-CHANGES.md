@@ -35,3 +35,13 @@ later pass, not part of Pass 48.
 
 ## Rollback
 Pass 47 production commit 826417a2b48b34163524e176fb71d4fcfa405d01.
+
+## Fix, Dec 25 2026: em dashes removed (Tré's direction)
+The 4 em dashes in the landing copy were replaced with normal punctuation,
+in index.html only; no other wording changed:
+- Title: "MotherBoard: Make room for what matters"
+- Meta description: "MotherBoard, a connected home for intentional families."
+- Story section: "what needs tending, all at a glance"
+- Devices section: "screens you already own, no dedicated hardware to buy"
+Grep of index.html and assets/landing/ confirms zero em dash characters
+remain in the landing files.
