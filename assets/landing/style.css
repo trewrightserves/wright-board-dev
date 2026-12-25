@@ -107,3 +107,74 @@
    carries no embed or script for it. */
 .helper-strip{padding:72px 0}
 @media(max-width:720px){.helper-strip{padding:48px 0}}
+
+
+/* Mobile hero layout repair (Pass 48 follow-up, Dec 25, 2026).
+   Why: The late carousel override (.hero{grid-template-columns:.96fr 1.06fr}) beat
+   the earlier @media(max-width:720px) single-column rule, squeezing the hero copy
+   into a narrow left column while overlapping the floating sample board, avatars,
+   and carousel dots on 390px screens. Keep desktop and tablet (>720px) untouched. */
+@media(max-width:720px){
+  .hero{
+    grid-template-columns:1fr;
+    gap:24px;
+    padding:28px 0 32px;
+  }
+  .hero-copy{
+    width:100%;
+    max-width:none;
+  }
+  .hero-description{
+    max-width:none;
+  }
+  .hero-art{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:0;
+    width:100%;
+  }
+  .hero-photo-frame{
+    order:1;
+    width:100%;
+    aspect-ratio:1.3;
+    border-radius:60px 16px 16px 16px;
+  }
+  .hero-dots{
+    order:2;
+    position:static;
+    left:auto;
+    bottom:auto;
+    justify-content:center;
+    gap:4px;
+    margin:0;
+  }
+  .hero-dots button{
+    width:24px;
+    height:24px;
+  }
+  .floating-board{
+    order:3;
+    position:static;
+    right:auto;
+    bottom:auto;
+    width:100%;
+    max-width:none;
+    padding:14px 16px;
+  }
+  .float-head{
+    font-size:16px;
+  }
+  .hero-avatars{
+    min-height:60px;
+    margin:12px 0 10px;
+    gap:6px;
+  }
+  .hero-avatars .portrait{
+    width:clamp(38px,11vw,46px);
+  }
+  .hero-avatars .person{
+    font-size:11px;
+    gap:4px;
+  }
+}
