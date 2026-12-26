@@ -2,8 +2,9 @@
    Purpose: interactions for Ketera's approved landing page (published v3):
    hero photo rotation, interactive feature sample, avatar studio, rotating
    verse examples, dialogs and reveal motion.
-   Change from the preview source: the trial button is a plain link to /start,
-   so the preview sign-up dialog and its handler are removed.
+   Change from the preview source: the preview sign-up dialog is removed.
+   Affiliate preview hold (Dec 26, 2026): trial buttons open a coming soon
+   dialog instead of linking to /start; see the trial handler near the end.
    Run: loaded with defer by index.html. Check: open / and exercise the sample
    board, avatar studio and community dialog; the script makes no network calls. */
 'use strict';
@@ -97,4 +98,8 @@ if('IntersectionObserver' in window&&!reduceMotion.matches){
 }
 $('.mobile-menu').onclick=()=>{const open=$('.site-header nav').classList.toggle('open');$('.mobile-menu').setAttribute('aria-expanded',String(open));};$$('.site-header nav a').forEach(a=>a.addEventListener('click',()=>{$('.site-header nav').classList.remove('open');$('.mobile-menu').setAttribute('aria-expanded','false')}));
 $('#community-button').onclick=()=>show('<img src="assets/landing/motherboard-logo.svg" alt=""><h3>MotherBoard Families</h3><p>Our Facebook community is coming soon. The group link will be added before launch.</p>');
+/* Affiliate preview hold: trial buttons announce the opening instead of
+   starting a trial. Remove this handler and restore the /start hrefs in
+   index.html when trials open. */
+$$('.trial-cta').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show('<img src="assets/landing/motherboard-logo.svg" alt=""><h3>Almost ready</h3><p>We are putting the final touches on MotherBoard. Trials open in the next 24 to 48 hours, and you will be able to start your free trial right from this page.</p>');}));
 $('#photo-credits').onclick=()=>show('<h3>Photography</h3><p>Real family and lifestyle stock photographs from Pexels.</p><p><a href="https://www.pexels.com/photo/mother-and-smiling-children-by-table-in-kitchen-5082624/" target="_blank" rel="noopener">Vanessa Loring</a> · <a href="https://www.pexels.com/photo/family-preparing-crepes-together-3807337/" target="_blank" rel="noopener">Elina Fairytale</a> · <a href="https://www.pexels.com/photo/family-laughing-during-breakfast-8054788/" target="_blank" rel="noopener">Annushka Ahuja</a> · <a href="https://www.pexels.com/photo/father-mother-with-baby-and-son-in-kitchen-19773975/" target="_blank" rel="noopener">Jonathan Borba</a> · <a href="https://www.pexels.com/photo/a-mother-and-her-children-unpacking-goods-in-the-kitchen-8657203/" target="_blank" rel="noopener">Ron Lach</a> · <a href="https://www.pexels.com/photo/a-little-girl-preparing-food-with-her-mother-in-a-kitchen-5593096/" target="_blank" rel="noopener">RDNE Stock project</a> · <a href="https://www.pexels.com/photo/cheerful-diverse-friends-talking-at-table-with-coffee-in-cafe-6457517/" target="_blank" rel="noopener">Pexels community photography</a></p>');
