@@ -1,0 +1,15 @@
+<!-- MotherBoard Pass 47 small vector.
+Purpose: production circuit-house branding from the governing Nano Banana reference.
+Parts: house, chimney, heart, traces and nodes; transparent ground.
+Verify: node tools/verify/pass47.mjs; visual sheet via pass47-brand-proof.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MotherBoard">
+<title>MotherBoard</title>
+<!-- Pass 47 small mark: bold house, chimney, solid gold heart, three traces. Transparent. -->
+<g fill="none" stroke="#8F6D32" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 60H13Q10 60 10 57V31H4L32 6L44 17V11H51V23L60 31H54V57Q54 60 51 60H36" stroke-width="4.5"/>
+<path d="M15 52H21M49 52H43M24 26V20" stroke="#C5A46D" stroke-width="2.8"/>
+</g>
+<circle cx="24" cy="18" r="2.5" fill="#8F6D32"/><circle cx="23" cy="52" r="2.5" fill="#8F6D32"/><circle cx="41" cy="52" r="2.5" fill="#8F6D32"/>
+<path d="M32 50C24 43 20 39 20 34Q20 28 26 28Q30 28 32 32Q34 28 38 28Q44 28 44 34Q44 39 32 50Z" fill="#C5A46D" stroke="#8F6D32" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M32 50V62" stroke="#8F6D32" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

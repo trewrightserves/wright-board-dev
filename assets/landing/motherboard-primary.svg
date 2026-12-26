@@ -1,0 +1,38 @@
+<!-- MotherBoard Pass 47 primary vector.
+Purpose: production circuit-house branding from the governing Nano Banana reference.
+Parts: house, chimney, heart, traces and nodes; transparent ground.
+Verify: node tools/verify/pass47.mjs; visual sheet via pass47-brand-proof.mjs. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="MotherBoard circuit house with a gold heart">
+<title>MotherBoard circuit house with a gold heart</title>
+<!-- Hand-authored Pass 47 primary mark from Ketera's compact Nano Banana master.
+     Parts: pitched house with right chimney, circuit traces and nodes, gold heart, central trace.
+     Invariants: transparent, no raster, no text, gold heart never red. -->
+<g fill="none" stroke="#8F6D32" stroke-linecap="round" stroke-linejoin="round">
+  <!-- House shell, open at the bottom center so the heart trace can leave the board. -->
+  <path d="M108 224H48Q38 224 38 214V114H14L120 20L166 61V42Q166 38 170 38H190Q194 38 194 42V86L226 114H202V214Q202 224 192 224H132" stroke-width="6.5"/>
+  <!-- Upper traces rising from the heart area. -->
+  <g stroke="#C5A46D" stroke-width="4">
+    <path d="M96 94V62"/><path d="M120 92V52"/><path d="M142 66L164 84"/>
+    <path d="M52 104L96 66Q102 61 110 61H112V94"/>
+    <path d="M146 82Q152 76 160 82L186 104Q190 108 190 114V132"/>
+    <path d="M54 150V118Q54 110 60 104L84 84"/>
+    <path d="M54 172V204Q54 210 60 210H92"/>
+    <path d="M148 210H180Q186 210 186 204V166Q186 158 178 164L148 190"/>
+    <path d="M68 196V172L86 190"/>
+  </g>
+  <g fill="none" stroke="#8F6D32" stroke-width="3.5">
+    <circle cx="96" cy="56" r="6"/><circle cx="120" cy="46" r="6"/><circle cx="140" cy="64" r="6"/>
+    <circle cx="86" cy="82" r="5"/><circle cx="142" cy="88" r="5"/><circle cx="190" cy="140" r="6"/>
+    <circle cx="54" cy="158" r="6"/><circle cx="98" cy="210" r="6"/><circle cx="142" cy="210" r="6"/>
+    <circle cx="144" cy="194" r="5"/><circle cx="190" cy="158" r="5"/>
+  </g>
+  <!-- Echo trace hugging the heart, as in the master. -->
+  <path d="M66 150Q58 118 78 100Q96 84 120 92Q144 84 162 100Q182 118 174 150Q168 172 140 194" stroke="#C5A46D" stroke-width="3.5"/>
+</g>
+<!-- Illuminated hollow heart; a narrow gold core retains the governing line geometry. -->
+<path d="M120 184C92 161 76 145 76 125Q76 102 99 102Q113 102 120 114Q127 102 141 102Q164 102 164 125Q164 145 120 184Z" fill="none" stroke="#8F6D32" stroke-width="7" stroke-linejoin="round"/>
+<path d="M120 184V230" fill="none" stroke="#8F6D32" stroke-width="6" stroke-linecap="round"/>
+<path fill="none" stroke="#E3C888" d="M108 224H48Q38 224 38 214V114H14L120 20L166 61V42Q166 38 170 38H190Q194 38 194 42V86L226 114H202V214Q202 224 192 224H132" stroke-width="3.2"/>
+<path d="M120 184C92 161 76 145 76 125Q76 102 99 102Q113 102 120 114Q127 102 141 102Q164 102 164 125Q164 145 120 184Z" fill="none" stroke="#E3C888" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M120 184V230" fill="none" stroke="#E3C888" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
