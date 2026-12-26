@@ -5,8 +5,11 @@
    Change from the preview source: the preview sign-up dialog is removed.
    Affiliate preview hold (Dec 26, 2026): trial buttons open a coming soon
    dialog instead of linking to /start; see the trial handler near the end.
+   The dialog's optional remind form posts to our sync service; that post
+   is the only network call this script makes.
    Run: loaded with defer by index.html. Check: open / and exercise the sample
-   board, avatar studio and community dialog; the script makes no network calls. */
+   board, avatar studio and community dialog; the only network call is the
+   remind form post described above. */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const colors=[['Berry','#f6dce8','#a1265c','#85204c'],['Marigold','#f8e7ce','#915307','#774304'],['Ocean','#dce9fa','#205cb2','#1d4b90'],['Orchid','#eddef7','#743ba1','#602d88'],['Jade','#d9efe4','#15724c','#125b3d'],['Coral','#f9e1da','#ad432d','#8e3624'],['Lagoon','#d7eff2','#006f81','#005868'],['Indigo','#e4e1fa','#4d48ac','#403b90']];
@@ -99,7 +102,11 @@ if('IntersectionObserver' in window&&!reduceMotion.matches){
 $('.mobile-menu').onclick=()=>{const open=$('.site-header nav').classList.toggle('open');$('.mobile-menu').setAttribute('aria-expanded',String(open));};$$('.site-header nav a').forEach(a=>a.addEventListener('click',()=>{$('.site-header nav').classList.remove('open');$('.mobile-menu').setAttribute('aria-expanded','false')}));
 $('#community-button').onclick=()=>show('<img src="assets/landing/motherboard-primary.svg" alt=""><h3>MotherBoard Families</h3><p>Our Facebook community is coming soon. The group link will be added before launch.</p>');
 /* Affiliate preview hold: trial buttons announce the opening instead of
-   starting a trial. Remove this handler and restore the /start hrefs in
-   index.html when trials open. */
-$$('.trial-cta').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show('<img src="assets/landing/motherboard-primary.svg" alt=""><h3>Almost ready</h3><p>We are putting the final touches on MotherBoard. Trials open in the next 24 to 48 hours, and you will be able to start your free trial right from this page.</p>');}));
+   starting a trial, with an optional email reminder (see wireRemind).
+   Remove this handler and restore the /start hrefs in index.html when
+   trials open. */
+$$('.trial-cta').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show('<img src="assets/landing/motherboard-primary.svg" alt=""><h3>Almost ready</h3><p>We are putting the final touches on MotherBoard. Trials open in the next 24 to 48 hours, and you will be able to start your free trial right from this page.</p><p class="remind-label">Want us to email you when trials open?</p><form class="remind-form" id="remind-form"><input type="email" id="remind-email" placeholder="Your email address" autocomplete="email" required><button class="btn primary" type="submit">Remind me</button></form><p class="remind-note" id="remind-note" role="status"></p>');wireRemind();}));
+/* Remind form: posts the visitor email to our own sync service, which
+   stores it for the trial opening announcement. */
+function wireRemind(){const form=$('#remind-form');if(!form)return;form.addEventListener('submit',async e=>{e.preventDefault();const note=$('#remind-note'),email=$('#remind-email').value.trim();note.textContent='';try{const r=await fetch('https://sync.mothering.app/v1/remind',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});if(!r.ok)throw new Error('remind post failed');form.outerHTML='<p class="remind-done">You are on the list. We will email you the moment trials open.</p>';}catch(err){note.textContent='That did not go through. Please check the address and try again.';}});}
 $('#photo-credits').onclick=()=>show('<h3>Photography</h3><p>Real family and lifestyle stock photographs from Pexels.</p><p><a href="https://www.pexels.com/photo/mother-and-smiling-children-by-table-in-kitchen-5082624/" target="_blank" rel="noopener">Vanessa Loring</a> · <a href="https://www.pexels.com/photo/family-preparing-crepes-together-3807337/" target="_blank" rel="noopener">Elina Fairytale</a> · <a href="https://www.pexels.com/photo/family-laughing-during-breakfast-8054788/" target="_blank" rel="noopener">Annushka Ahuja</a> · <a href="https://www.pexels.com/photo/father-mother-with-baby-and-son-in-kitchen-19773975/" target="_blank" rel="noopener">Jonathan Borba</a> · <a href="https://www.pexels.com/photo/a-mother-and-her-children-unpacking-goods-in-the-kitchen-8657203/" target="_blank" rel="noopener">Ron Lach</a> · <a href="https://www.pexels.com/photo/a-little-girl-preparing-food-with-her-mother-in-a-kitchen-5593096/" target="_blank" rel="noopener">RDNE Stock project</a> · <a href="https://www.pexels.com/photo/cheerful-diverse-friends-talking-at-table-with-coffee-in-cafe-6457517/" target="_blank" rel="noopener">Pexels community photography</a></p>');
