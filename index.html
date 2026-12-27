@@ -38,6 +38,21 @@ assets/landing/ must resolve and the pricing panel shows the founding price only
 <link rel="manifest" href="/manifest.webmanifest?v=47">
 <meta name="theme-color" content="#2E4536"><link rel="stylesheet" href="assets/landing/style.css">
 <script src="assets/landing/app.js" defer></script>
+<!-- Meta Pixel: MotherBoard -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1076128822187026');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1076128822187026&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
+<meta name="facebook-domain-verification" content= + VERIFY_TOKEN + >
 </head>
 <body>
 <header class="site-header"><div class="nav-shell"><a class="brand" href="#top" aria-label="MotherBoard home"><img src="assets/landing/motherboard-small.svg" alt=""><span>MotherBoard</span></a><nav aria-label="Main navigation"><a href="#features">How it works</a><a href="#family">For your family</a><a href="#pricing">Pricing</a><a href="#community">Community</a></nav><a class="btn small primary" href="#pricing">Try MotherBoard</a><button class="mobile-menu" aria-label="Toggle menu" aria-expanded="false">☰</button></div></header>
