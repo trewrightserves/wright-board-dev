@@ -1,0 +1,4 @@
+# robots.txt
+# Keep the unlisted preview out of search crawlers.
+User-agent: *
+Disallow: /
